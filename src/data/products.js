@@ -805,7 +805,28 @@ const BOTTLE_PRICES = PRODUCTS.flatMap((product) =>
   bottleFormats(product).map((entry) => entry.priceFils),
 )
 
-export const PRICE_BOUNDS = {
-  minFils: Math.floor(Math.min(...BOTTLE_PRICES) / 1000) * 1000,
-  maxFils: Math.ceil(Math.max(...BOTTLE_PRICES) / 1000) * 1000,
-}
+/** { minFils, maxFils } round a list of prices, out to whole dinars. */
+const boundsOf = (prices) => ({
+  minFils: Math.floor(Math.min(...prices) / 1000) * 1000,
+  maxFils: Math.ceil(Math.max(...prices) / 1000) * 1000,
+})
+
+export const PRICE_BOUNDS = boundsOf(BOTTLE_PRICES)
+
+/**
+ * The same bounds for each view of /shop (docs/redesign.md §5): `all` is
+ * every bottle and oil (PRICE_BOUNDS itself), and `spray`, `oil` and
+ * `sample` the formats of that FORMATS kind alone — the price range follows
+ * the view, and the samples' bounds sit far below the bottles'.
+ */
+const pricesOfKind = (kind) =>
+  PRODUCTS.flatMap((product) =>
+    product.formats.filter((entry) => FORMAT_BY_ID[entry.id]?.kind === kind).map((entry) => entry.priceFils),
+  )
+
+export const PRICE_BOUNDS_BY_FORMAT = Object.freeze({
+  all: PRICE_BOUNDS,
+  spray: Object.freeze(boundsOf(pricesOfKind('spray'))),
+  oil: Object.freeze(boundsOf(pricesOfKind('oil'))),
+  sample: Object.freeze(boundsOf(pricesOfKind('sample'))),
+})

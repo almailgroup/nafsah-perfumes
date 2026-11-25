@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Gift, Plus, X } from 'lucide-react'
-import BottleVisual from './BottleVisual'
 import FormatToggle from './product/FormatToggle'
 import LayeringGuide from './product/LayeringGuide'
 import OlfactoryPyramid from './product/OlfactoryPyramid'
@@ -10,9 +9,11 @@ import RatingBadge from './reviews/RatingBadge'
 import ReviewsSection from './reviews/ReviewsSection'
 import DeliveryBadge from './trust/DeliveryBadge'
 import { TryFirstBanner } from './trust/TryFirst'
+import { ArchVial } from './ui/Arch'
+import { Eyebrow } from './ui/Ornament'
 import { useCart } from '../context/cart-context'
-import { CATALOGUE_NUMBERS, concentrationFor, formatOf } from '../data/products'
-import { CONCENTRATION_BY_ID, FAMILY_BY_ID, FORMAT_BY_ID } from '../data/taxonomy'
+import { CATALOGUE_NUMBERS, formatOf } from '../data/products'
+import { FAMILY_BY_ID, FORMAT_BY_ID } from '../data/taxonomy'
 import { useOverlay } from '../hooks/useOverlay'
 import { useLocale } from '../i18n/locale-context'
 import { classNames, formatMl, formatNumber, formatOrdinal, formatPrice } from '../lib/format'
@@ -23,13 +24,13 @@ const REVIEWS_ID = 'product-reviews'
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-/** A ruled section of the page with a small green eyebrow for its heading. */
+/** A ruled section of the page; its heading is the house eyebrow, lozenge first. */
 function Section({ id, title, lede, children, className }) {
   return (
     <section aria-labelledby={id} className={classNames('mt-12 border-t border-snow-200 pt-10', className)}>
-      <h3 id={id} className="ticket text-green-600">
+      <Eyebrow as="h3" id={id}>
         {title}
-      </h3>
+      </Eyebrow>
       {lede && <p className="t-body mt-3 max-w-[36rem] text-snow-600">{lede}</p>}
       <div className="mt-7">{children}</div>
     </section>
@@ -107,8 +108,8 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
     formatOf(product, initialFormatId) ||
     product.formats[0]
   const formatLabel = tr(FORMAT_BY_ID[format.id])
-  const concentration = CONCENTRATION_BY_ID[concentrationFor(product, format.id)]
   const catalogue = CATALOGUE_NUMBERS[product.id]
+  const family = FAMILY_BY_ID[product.family]
   const name = tr(product.name)
   const price = formatPrice(format.priceFils, lang)
   const year = formatNumber(product.year, lang, { useGrouping: false })
@@ -164,28 +165,37 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">
           <div className="lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-            {/* The vial plate. Decorative art and two lines of record: no figure
-                semantics, since nothing here captions an image. */}
-            <div className="relative flex flex-col justify-between overflow-hidden border-b border-snow-200 bg-snow-100 px-6 py-6 sm:px-10 sm:py-7 lg:sticky lg:top-0 lg:h-[calc(92vh-2px)] lg:self-start lg:border-b-0 lg:border-e">
-              <div aria-hidden="true" className="mashrabiya-band pointer-events-none absolute inset-0" />
-              <p className="relative flex flex-wrap items-center gap-x-4 gap-y-1 pe-12 lg:pe-0">
-                <span className="ticket text-green-600">
-                  {t('product.catalogueNo', { no: formatOrdinal(catalogue, lang) })}
-                </span>
+            {/* The vial plate: the house arch on tint, the vial on its shelf,
+                lit from the reading start. Decorative art and two lines of
+                record: no figure semantics, since nothing here captions an
+                image. The arch is sized to its box (a size container), so it
+                keeps its 3:4 whatever the column's height. */}
+            <div className="relative flex flex-col justify-between gap-5 overflow-hidden border-b border-snow-200 bg-snow-50 px-6 py-6 sm:px-10 sm:py-7 lg:sticky lg:top-0 lg:h-[calc(92vh-2px)] lg:self-start lg:border-b-0 lg:border-e lg:py-9">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pe-12 lg:pe-0">
+                <Eyebrow as="span">{t('product.catalogueNo', { no: formatOrdinal(catalogue, lang) })}</Eyebrow>
                 {(product.isNew || product.bestseller) && (
-                  <span className="ticket text-green-600">
+                  <span className="t-eyebrow text-snow-600">
                     {product.isNew ? t('newBadge') : t('bestsellerBadge')}
                   </span>
                 )}
-              </p>
-
-              <div className="relative mx-auto h-[13.5rem] w-full py-3 sm:h-[20rem] sm:py-4 lg:h-auto lg:min-h-0 lg:flex-1 lg:py-8">
-                <BottleVisual palette={product.palette} catalogue={catalogue} label={concentration?.abbr} />
               </div>
 
-              <p className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <span className="ticket text-snow-600">{tr(FAMILY_BY_ID[product.family])}</span>
-                <span className="ticket text-snow-600">{t('product.introducedIn', { year })}</span>
+              <div className="flex h-[19rem] w-full items-center justify-center [container-type:size] sm:h-[26rem] lg:h-auto lg:min-h-0 lg:flex-1">
+                <ArchVial
+                  product={product}
+                  formatId={format.id}
+                  tone="tint"
+                  lattice
+                  vial={0.58}
+                  floor={0.84}
+                  frameInset={12}
+                  className="w-[min(100cqw,75cqh)]"
+                />
+              </div>
+
+              <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <span className="t-eyebrow text-snow-600">{tr(family?.short ?? family)}</span>
+                <span className="t-eyebrow text-snow-600">{t('product.introducedIn', { year })}</span>
               </p>
             </div>
 
@@ -195,11 +205,11 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                   ref={titleRef}
                   id={TITLE_ID}
                   tabIndex={-1}
-                  className="t-h2 pe-12 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="t-h2x pe-12 text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                 >
                   {name}
                 </h2>
-                <p className="t-body mt-3 text-[17px]">{tr(product.tagline)}</p>
+                <p className="t-lede mt-4 text-snow-600">{tr(product.tagline)}</p>
                 <div className="mt-4 empty:hidden">
                   <RatingBadge productId={product.id} onClick={scrollToReviews} />
                 </div>
@@ -207,9 +217,9 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                 <ProductFacts product={product} formatId={format.id} className="mt-7" />
 
                 <div className="mt-8">
-                  <h3 id="product-format-heading" className="ticket text-green-600">
+                  <Eyebrow as="h3" id="product-format-heading">
                     {t('product.formatHeading')}
-                  </h3>
+                  </Eyebrow>
                   <div className="mt-3.5">
                     <FormatToggle
                       product={product}
@@ -231,7 +241,7 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                   </p>
 
                   <div ref={actionsRef} className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <button type="button" onClick={handleAdd} className="btn-green w-full">
+                    <button type="button" onClick={handleAdd} className="btn-ink w-full">
                       <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                       {t('addToCart')}
                       <span className="sr-only"> — {context}</span>
@@ -250,9 +260,9 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                 </div>
 
                 <section aria-labelledby="product-about" className="mt-10">
-                  <h3 id="product-about" className="ticket text-green-600">
+                  <Eyebrow as="h3" id="product-about">
                     {t('product.about')}
-                  </h3>
+                  </Eyebrow>
                   <p className="t-body mt-3">{tr(product.description)}</p>
                 </section>
 
@@ -291,7 +301,9 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                 <div className="flex max-w-[40rem] items-center gap-4">
                   <p className="min-w-0 flex-1">
                     <span className="block truncate font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">
-                      {name} · {formatLabel}
+                      {name}
+                      {t('product.sep')}
+                      {formatLabel}
                     </span>
                     <span className="t-figure block text-[1.05rem] leading-snug text-ink-950">{price}</span>
                   </p>
@@ -299,7 +311,7 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                     type="button"
                     onClick={handleAdd}
                     tabIndex={showBar ? 0 : -1}
-                    className="btn-green shrink-0 px-6"
+                    className="btn-ink shrink-0 px-6"
                   >
                     <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                     {t('addToCart')}

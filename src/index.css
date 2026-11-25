@@ -36,6 +36,20 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* The page gutter (Wrap, .wrap, .rail-bleed): 20 / 36 / 56px. */
+    --gutter: 20px;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --gutter: 36px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --gutter: 56px;
+    }
   }
 
   html {
@@ -410,6 +424,398 @@
   [dir='rtl'] .field {
     @apply font-sans-ar;
   }
+
+  /* =======================================================================
+   * THE REDESIGN TYPE SCALE (docs/redesign.md §8)
+   *
+   * Unlike the classes above, these set no colour: they inherit it, so the
+   * same class reads ink on paper and paper on the green bands. Jost carries
+   * the Latin at 300 for display (a light weight on paper only gains);
+   * Arabic takes Reem Kufi at the same steps, a little larger, with no
+   * tracking, no case and a looser line.
+   * ===================================================================== */
+
+  /* Display: the hero headline. */
+  .t-hero {
+    @apply font-display;
+    font-size: clamp(3.25rem, 9.6vw, 8.6rem);
+    font-weight: 300;
+    line-height: 0.94;
+    letter-spacing: -0.048em;
+  }
+
+  /* Reem Kufi's lightest cut is 400 and its letters stand tall, so it
+     matches Jost 300 at about the Latin size rather than above it. */
+  [dir='rtl'] .t-hero {
+    @apply font-display-ar;
+    font-size: clamp(3.3rem, 9.4vw, 8.4rem);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: 0;
+  }
+
+  /* h2: section titles. */
+  .t-h2x {
+    @apply font-display;
+    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  [dir='rtl'] .t-h2x {
+    @apply font-display-ar;
+    font-size: clamp(2.15rem, 4.4vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  /* h3: card, step and column titles, 22–26px. */
+  .t-h3 {
+    @apply font-display;
+    font-size: clamp(1.375rem, 1.18rem + 0.5vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+
+  [dir='rtl'] .t-h3 {
+    @apply font-display-ar;
+    font-size: clamp(1.4rem, 1.2rem + 0.55vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  /* The pull quote: Jost 300 italic. Arabic has no italic; Reem Kufi stands. */
+  .t-quote {
+    @apply font-display;
+    font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.6rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+  }
+
+  [dir='rtl'] .t-quote {
+    @apply font-display-ar;
+    font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  /* The italic turn inside a headline ("last thing"). Arabic has no italic
+     to turn to, so it keeps its upright form. */
+  .t-em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  [dir='rtl'] .t-em {
+    font-style: normal;
+  }
+
+  /* Lede: the paragraph under a display title. */
+  .t-lede {
+    @apply font-sans;
+    font-size: clamp(1.0625rem, 0.98rem + 0.32vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  [dir='rtl'] .t-lede {
+    @apply font-sans-ar;
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.175rem);
+    line-height: 1.9;
+  }
+
+  /* Body copy, 16–17px / 1.65. */
+  .t-copy {
+    @apply font-sans;
+    font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  [dir='rtl'] .t-copy {
+    @apply font-sans-ar;
+    font-size: 0.96875rem;
+    line-height: 1.9;
+  }
+
+  /* Small print, captions and meta, 13–14px. */
+  .t-small {
+    @apply font-sans;
+    font-size: 0.84375rem;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+  }
+
+  [dir='rtl'] .t-small {
+    @apply font-sans-ar;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  /* The ticket at the spec's tracking: eyebrows, flags, step numbers. */
+  .t-eyebrow {
+    @apply font-sans uppercase;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    font-feature-settings: 'lnum', 'tnum';
+  }
+
+  [dir='rtl'] .t-eyebrow {
+    @apply font-sans-ar normal-case;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Reem Kufi sets its words close; the house opens them a touch, on every
+     Arabic display class, old and new. */
+  [dir='rtl'] .t-hero,
+  [dir='rtl'] .t-h2x,
+  [dir='rtl'] .t-h3,
+  [dir='rtl'] .t-quote,
+  [dir='rtl'] .t-display,
+  [dir='rtl'] .t-h2,
+  [dir='rtl'] .t-title {
+    word-spacing: 0.14em;
+  }
+
+  /* ---- The page container ---- */
+
+  /* Wrap: max 1560px with the 20 / 36 / 56px gutter. */
+  .wrap {
+    width: 100%;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* =======================================================================
+   * THE ARCH
+   *
+   * The round-headed arch of Kuwaiti doors and majlis windows. A 9999px
+   * radius on the two top corners is scaled back by the browser until the
+   * pair exactly spans the width, so the head is a true semicircle at any
+   * ratio, and an inset frame drawn the same way is concentric with it.
+   * The shape is symmetric, so physical corners are direction-safe here.
+   * ===================================================================== */
+
+  .arch {
+    border-radius: 9999px 9999px 0 0;
+    overflow: hidden;
+    /* A stacking context of its own, so transformed art inside is clipped
+       to the head in every engine. */
+    isolation: isolate;
+  }
+
+  /* The inner gold hairline: an architrave that follows the head and runs
+     down to the foot, open at the bottom as a doorway is. --arch-inset sets
+     its distance from the edge, --arch-line its colour. Uses ::after, so the
+     element keeps ::before. */
+  .arch-frame {
+    position: relative;
+  }
+
+  .arch-frame::after {
+    content: '';
+    position: absolute;
+    inset: var(--arch-inset, 10px) var(--arch-inset, 10px) 0;
+    border: 1px solid var(--arch-line, theme('colors.gold.500 / 55%'));
+    border-bottom: 0;
+    border-radius: 9999px 9999px 0 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* ---- Bands ---- */
+
+  /* The panel: snow-100 raised ground. */
+  .panel {
+    @apply bg-snow-100;
+  }
+
+  /* The one deep-green band: green-700 with the khatim lattice faint over
+     it, faded out toward the edges. Content inside paints above the lattice. */
+  .band-green {
+    @apply bg-green-700 text-snow-50;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .band-green::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fbfaf7' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+    background-position: 50% 0;
+    opacity: 0.075;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 85%);
+  }
+
+  /* Focus on green: a paper ring on a green-700 gap (on paper it is a
+     green-600 ring on a paper gap). */
+  .on-green :focus-visible,
+  .on-green:focus-visible,
+  .band-green :focus-visible {
+    @apply ring-snow-50 ring-offset-green-700;
+  }
+
+  /*
+   * Al Sadu. The Bedouin weave of Kuwait, drawn the way it is woven: on a
+   * grid of warp-faced picks (--u), so every edge is axis-aligned and
+   * crisp and the diagonals step, as they do on the loom. From the edge
+   * in: an ink selvedge, a gold pick, a row of teeth (dhurs), and the
+   * centre field of eyes (eyoun) — paper diamonds with gold hearts and an
+   * ink pupil, a small gold eye between each pair — on pine green. Symmetric about the middle of the
+   * band in both directions, so it needs no mirroring. 25 picks tall:
+   * 50px at the default --u of 2px. Decorative: aria-hidden on the element.
+   */
+  .sadu {
+    --u: 2px;
+    --sadu-ink: theme('colors.ink.950');
+    --sadu-gold: theme('colors.gold.500');
+    --sadu-paper: theme('colors.snow.50');
+    --sadu-green: theme('colors.green.700');
+    display: block;
+    width: 100%;
+    height: calc(var(--u) * 25);
+    background-image:
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 1.5), var(--sadu-ink) calc(var(--u) * 1.5) calc(var(--u) * 6.5), transparent calc(var(--u) * 6.5) calc(var(--u) * 8)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 2.5), var(--sadu-ink) calc(var(--u) * 2.5) calc(var(--u) * 5.5), transparent calc(var(--u) * 5.5) calc(var(--u) * 8)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 3.5), var(--sadu-ink) calc(var(--u) * 3.5) calc(var(--u) * 4.5), transparent calc(var(--u) * 4.5) calc(var(--u) * 8)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 3.5), var(--sadu-ink) calc(var(--u) * 3.5) calc(var(--u) * 4.5), transparent calc(var(--u) * 4.5) calc(var(--u) * 8)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 2.5), var(--sadu-ink) calc(var(--u) * 2.5) calc(var(--u) * 5.5), transparent calc(var(--u) * 5.5) calc(var(--u) * 8)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 1.5), var(--sadu-ink) calc(var(--u) * 1.5) calc(var(--u) * 6.5), transparent calc(var(--u) * 6.5) calc(var(--u) * 8)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 11.5), var(--sadu-paper) calc(var(--u) * 11.5) calc(var(--u) * 12.5), transparent calc(var(--u) * 12.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 10.5), var(--sadu-paper) calc(var(--u) * 10.5) calc(var(--u) * 13.5), transparent calc(var(--u) * 13.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 9.5), var(--sadu-paper) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-gold) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-paper) calc(var(--u) * 12.5) calc(var(--u) * 14.5), transparent calc(var(--u) * 14.5) calc(var(--u) * 23.5), var(--sadu-gold) calc(var(--u) * 23.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 1.5), transparent calc(var(--u) * 1.5) calc(var(--u) * 8.5), var(--sadu-paper) calc(var(--u) * 8.5) calc(var(--u) * 10.5), var(--sadu-gold) calc(var(--u) * 10.5) calc(var(--u) * 13.5), var(--sadu-paper) calc(var(--u) * 13.5) calc(var(--u) * 15.5), transparent calc(var(--u) * 15.5) calc(var(--u) * 22.5), var(--sadu-gold) calc(var(--u) * 22.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 2.5), transparent calc(var(--u) * 2.5) calc(var(--u) * 7.5), var(--sadu-paper) calc(var(--u) * 7.5) calc(var(--u) * 9.5), var(--sadu-gold) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-ink) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-gold) calc(var(--u) * 12.5) calc(var(--u) * 14.5), var(--sadu-paper) calc(var(--u) * 14.5) calc(var(--u) * 16.5), transparent calc(var(--u) * 16.5) calc(var(--u) * 21.5), var(--sadu-gold) calc(var(--u) * 21.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 1.5), transparent calc(var(--u) * 1.5) calc(var(--u) * 8.5), var(--sadu-paper) calc(var(--u) * 8.5) calc(var(--u) * 10.5), var(--sadu-gold) calc(var(--u) * 10.5) calc(var(--u) * 13.5), var(--sadu-paper) calc(var(--u) * 13.5) calc(var(--u) * 15.5), transparent calc(var(--u) * 15.5) calc(var(--u) * 22.5), var(--sadu-gold) calc(var(--u) * 22.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 9.5), var(--sadu-paper) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-gold) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-paper) calc(var(--u) * 12.5) calc(var(--u) * 14.5), transparent calc(var(--u) * 14.5) calc(var(--u) * 23.5), var(--sadu-gold) calc(var(--u) * 23.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 10.5), var(--sadu-paper) calc(var(--u) * 10.5) calc(var(--u) * 13.5), transparent calc(var(--u) * 13.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, transparent 0 calc(var(--u) * 11.5), var(--sadu-paper) calc(var(--u) * 11.5) calc(var(--u) * 12.5), transparent calc(var(--u) * 12.5) calc(var(--u) * 24)),
+      linear-gradient(180deg, var(--sadu-ink) 0 calc(var(--u) * 2), var(--sadu-paper) calc(var(--u) * 2) calc(var(--u) * 3), var(--sadu-gold) calc(var(--u) * 3) calc(var(--u) * 4), var(--sadu-paper) calc(var(--u) * 4) calc(var(--u) * 8), var(--sadu-green) calc(var(--u) * 8) calc(var(--u) * 17), var(--sadu-paper) calc(var(--u) * 17) calc(var(--u) * 21), var(--sadu-gold) calc(var(--u) * 21) calc(var(--u) * 22), var(--sadu-paper) calc(var(--u) * 22) calc(var(--u) * 23), var(--sadu-ink) calc(var(--u) * 23) calc(var(--u) * 25));
+    background-position:
+      50% calc(var(--u) * 4),
+      50% calc(var(--u) * 5),
+      50% calc(var(--u) * 6),
+      50% calc(var(--u) * 18),
+      50% calc(var(--u) * 19),
+      50% calc(var(--u) * 20),
+      50% calc(var(--u) * 8),
+      50% calc(var(--u) * 9),
+      50% calc(var(--u) * 10),
+      50% calc(var(--u) * 11),
+      50% calc(var(--u) * 12),
+      50% calc(var(--u) * 13),
+      50% calc(var(--u) * 14),
+      50% calc(var(--u) * 15),
+      50% calc(var(--u) * 16),
+      0 0;
+    background-size:
+      calc(var(--u) * 8) calc(var(--u) * 1),
+      calc(var(--u) * 8) calc(var(--u) * 1),
+      calc(var(--u) * 8) calc(var(--u) * 1),
+      calc(var(--u) * 8) calc(var(--u) * 1),
+      calc(var(--u) * 8) calc(var(--u) * 1),
+      calc(var(--u) * 8) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      calc(var(--u) * 24) calc(var(--u) * 1),
+      100% 100%;
+    background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  }
+
+  /* A finer band, for tight places: 25 picks of 1.5px. */
+  .sadu-sm {
+    --u: 1.5px;
+  }
+
+  /* ---- Rail: a snapping horizontal scroller with a peek of the next item ---- */
+
+  /*
+   * Items take --rail-item of the rail (84% by default, so the next one
+   * shows at the end) with --rail-gap between. Add .rail-bleed inside a
+   * Wrap to run the rail out to the screen edge while its first item stays
+   * on the gutter. Utilities override it (md:grid-flow-row md:grid-cols-3
+   * md:overflow-visible), so the same list can become a grid on wider
+   * screens. Scrolls the reading way round in Arabic with no extra rules.
+   */
+  .rail {
+    --rail-item: 84%;
+    --rail-gap: 12px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--rail-item);
+    gap: var(--rail-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rail-pad, 0px);
+    padding-inline: var(--rail-pad, 0px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > * {
+    scroll-snap-align: start;
+  }
+
+  .rail-bleed {
+    --rail-pad: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  /* ---- Reveal ---- */
+
+  /*
+   * Fade-up on enter. Nothing is hidden by the class alone: only the Reveal
+   * component (or a script) sets data-reveal="hidden", once it knows an
+   * IntersectionObserver will bring the element back, and reduced motion
+   * cancels the hidden state outright.
+   */
+  .reveal {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 22px));
+    transition: none;
+  }
 }
 
 /* Dual-thumb price slider: two stacked native range inputs whose tracks are
@@ -487,6 +893,34 @@ input[type='search']::-webkit-search-cancel-button {
   appearance: none;
 }
 
+/* The smoke wisp leans toward the reading end. */
+.animate-smoke {
+  --smoke-lean: 6%;
+}
+
+[dir='rtl'] .animate-smoke {
+  --smoke-lean: -6%;
+}
+
+/*
+ * Ambient loops (lattice light, smoke) run only while useAmbient says they
+ * are on screen: it sets data-paused on their container otherwise, and
+ * every animation inside holds its frame.
+ */
+[data-paused],
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+@media print {
+  .reveal[data-reveal='hidden'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -495,5 +929,21 @@ input[type='search']::-webkit-search-cancel-button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Static states: the ambient loops and entrances show their still frame
+     (the element's own style) rather than a frame they stopped on. */
+  .animate-breathe,
+  .animate-smoke,
+  .animate-rise,
+  .animate-float {
+    animation: none !important;
+  }
+
+  .reveal,
+  .reveal[data-reveal='hidden'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

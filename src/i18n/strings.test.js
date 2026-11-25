@@ -6,7 +6,19 @@ import { LocaleProvider } from './LocaleProvider'
 import { interpolate, translate, translateCount, translateValue, useLocale } from './locale-context'
 import { CORE, DICTIONARIES, LANGUAGES, STRINGS, mergeStrings } from './strings'
 
-const NAMESPACES = ['catalogue', 'product', 'reviews', 'trust', 'finder', 'checkout', 'gifting', 'delivery']
+const NAMESPACES = [
+  'catalogue',
+  'product',
+  'reviews',
+  'trust',
+  'finder',
+  'checkout',
+  'gifting',
+  'delivery',
+  'nav',
+  'home',
+  'shop',
+]
 
 const audit = (core, dictionaries = {}) => auditStrings({ core, dictionaries })
 const empty = { en: {}, ar: {} }
@@ -17,7 +29,7 @@ describe('the shipped dictionaries', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  it('merge all eight feature dictionaries', () => {
+  it('merge all eleven feature dictionaries', () => {
     expect(Object.keys(DICTIONARIES).sort()).toEqual([...NAMESPACES].sort())
     for (const name of NAMESPACES) {
       expect(DICTIONARIES[name].en, name).toBeTypeOf('object')
@@ -40,6 +52,19 @@ describe('the shipped dictionaries', () => {
         for (const [key, value] of Object.entries(dict[lang])) expect(STRINGS[lang][key], key).toBe(value)
       }
     }
+  })
+
+  // docs/redesign.md §9: beside Arabic-Indic digits the Latin middle dot
+  // reads as another digit (٣ · ٥ looks like ٣٠٥), and between Arabic words
+  // it is foreign punctuation. Arabic separates with "،" or " — ".
+  it('never use the Latin middle dot in Arabic', () => {
+    const dotted = Object.entries(STRINGS.ar)
+      .flatMap(([key, value]) => (Array.isArray(value) ? value.map((item, i) => [`${key}[${i}]`, item]) : [[key, value]]))
+      .filter(([, value]) => typeof value === 'string' && /[·•∙⋅]/.test(value))
+      .map(([key, value]) => `${key}: ${value}`)
+    expect(dotted, dotted.join('\n')).toEqual([])
+    // Every dictionary is in STRINGS, so this covers CORE and dict/*.js alike.
+    expect(Object.keys(STRINGS.ar).length).toBeGreaterThan(Object.keys(CORE.ar).length)
   })
 })
 

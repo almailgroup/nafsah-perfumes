@@ -6,25 +6,35 @@
  *
  * Filters = {
  *   query,            // free text, EN or AR; every word must be found
- *   families[],       // FAMILIES ids — a fragrance's primary family
+ *   families[],       // FAMILIES ids — a fragrance's primary family (either-or)
  *   notes[],          // NOTES ids — a fragrance must carry ALL of them
- *   concentrations[], // CONCENTRATIONS ids — a bottle or oil in one of them (oils are attar)
+ *   concentrations[], // CONCENTRATIONS ids — a format of the view in one of them (oils are attar)
  *   sillage[],        // SILLAGE ids
  *   genders[],        // GENDERS ids
- *   priceRange,       // [minFils, maxFils] — a bottle or oil inside it, never the sample
+ *   priceRange,       // [minFils, maxFils] — a format of the view inside it
  *   sort,             // SORTS id
+ *   format,           // the view (VIEWS): 'all' bottles and oils, never the sample (the
+ *                     //   default), or one FORMATS kind — 'spray', 'oil' or 'sample'
+ *   heat,             // true: heat resistance of HEAT_MIN or more ("For the heat")
+ *   gift,             // true: the gift landing — finds nothing different, the cards add as gifts
  * }
  *
- * Concentration and price are met by the same bottle: an extrait whose only
- * bottle under 35 KWD is its quarter-tola attar is not an extrait under 35.
+ * Concentration and price are met by the same format of the view: an
+ * extrait whose only bottle under 35 KWD is its quarter-tola attar is not an
+ * extrait under 35. The view decides which formats count: in the sample view
+ * the price range is the samples' (PRICE_BOUNDS_BY_FORMAT.sample) and a card
+ * is priced as its 2 ml vial.
+ *
+ * The same fields as the /shop address (src/lib/shop-url ShopFilters), save
+ * the price, which is fils here and whole dinars there: fromShop() and
+ * toShop() turn one into the other.
  */
 import { NOTE_LIST, NOTES } from '../data/notes'
 import {
   allNotes,
   bottleFormats,
   concentrationFor,
-  fromPriceFils,
-  PRICE_BOUNDS,
+  PRICE_BOUNDS_BY_FORMAT,
 } from '../data/products'
 import {
   CONCENTRATION_BY_ID,
@@ -34,6 +44,7 @@ import {
   SILLAGE_BY_ID,
 } from '../data/taxonomy'
 import { toLatinDigits } from './format'
+import { HEAT_MIN, SHOP_VIEWS, priceRangeFils, sanitizeShop, withPriceRange } from './shop-url'
 
 /* ---------------------------------------------------------------------------
  * Text
@@ -248,6 +259,57 @@ export function noteSuggestions(query, lang = 'en', limit = 8, { exclude = [], c
 }
 
 /* ---------------------------------------------------------------------------
+ * Views
+ * ------------------------------------------------------------------------- */
+
+/**
+ * The views of /shop (shop-url SHOP_VIEWS): 'all' — every bottle and oil,
+ * never the sample — then one FORMATS kind each: the sprays, the oils, the
+ * 2 ml samples.
+ */
+export const VIEWS = SHOP_VIEWS
+
+const VIEW_IDS = new Set(VIEWS)
+
+const viewOf = (value) => (VIEW_IDS.has(value) ? value : 'all')
+
+/**
+ * The formats of a fragrance a view sells, in the fragrance's own order:
+ * 'all' its bottles and oils (never the sample), else the formats of that
+ * kind. Empty when the fragrance has none (an attar has no spray).
+ */
+export const viewFormats = (product, view = 'all') => {
+  const kind = viewOf(view)
+  if (kind === 'all') return bottleFormats(product)
+  return product.formats.filter((entry) => FORMAT_BY_ID[entry.id]?.kind === kind)
+}
+
+/** A view's price slider domain, [minFils, maxFils]: whole dinars around its formats. */
+export const priceBounds = (view = 'all') => {
+  const bounds = PRICE_BOUNDS_BY_FORMAT[viewOf(view)]
+  return [bounds.minFils, bounds.maxFils]
+}
+
+/** "For the heat": a heat resistance (HEAT_SCALE value) of HEAT_MIN or more. */
+export const forTheHeat = (product) => Number(product?.heatResistance) >= HEAT_MIN
+
+/**
+ * The concentrations some fragrance offers in a view: in the oils only
+ * attar, in the sprays every concentration but attar, in 'all' and the
+ * samples (a vial is its fragrance's own concentration) all four.
+ */
+export function viewConcentrations(products, view = 'all') {
+  const ids = new Set()
+  for (const product of products) {
+    for (const entry of viewFormats(product, view)) ids.add(concentrationFor(product, entry.id))
+  }
+  return ids
+}
+
+/** Re-exported so the catalogue and the address share one threshold. */
+export { HEAT_MIN }
+
+/* ---------------------------------------------------------------------------
  * Filters
  * ------------------------------------------------------------------------- */
 
@@ -262,8 +324,8 @@ const FACET_IDS = {
   genders: GENDER_BY_ID,
 }
 
-/** The price slider's domain, in fils: whole dinars around every bottle and oil. */
-export const FULL_RANGE = Object.freeze([PRICE_BOUNDS.minFils, PRICE_BOUNDS.maxFils])
+/** The price slider's domain in the 'all' view, in fils: whole dinars around every bottle and oil. */
+export const FULL_RANGE = Object.freeze(priceBounds('all'))
 
 export const DEFAULT_FILTERS = Object.freeze({
   query: '',
@@ -274,6 +336,9 @@ export const DEFAULT_FILTERS = Object.freeze({
   genders: [],
   priceRange: FULL_RANGE,
   sort: 'featured',
+  format: 'all',
+  heat: false,
+  gift: false,
 })
 
 /** Sort orders. `rating` is offered only once a fragrance has a review. */
@@ -296,18 +361,32 @@ export const availableSorts = (aggregates) =>
 
 const own = (table, id) => typeof id === 'string' && Object.hasOwn(table, id)
 
-const clampFils = (value, fallback) => {
-  // null and '' are not zero.
-  const number = typeof value === 'number' || (typeof value === 'string' && value.trim()) ? Number(value) : NaN
-  if (!Number.isFinite(number)) return fallback
-  return Math.min(FULL_RANGE[1], Math.max(FULL_RANGE[0], Math.round(number)))
+// null and '' are not zero.
+const toFils = (value) =>
+  typeof value === 'number' || (typeof value === 'string' && value.trim()) ? Number(value) : NaN
+
+/**
+ * A price range held to a view's bounds and put in order. A missing end is
+ * open; a range wholly outside the bounds — left over from another view, the
+ * bottles' range in the sample view — is read as the whole view rather than
+ * pinned to one end of it.
+ */
+function clampRange(range, [floor, ceiling]) {
+  let low = toFils(range[0])
+  let high = toFils(range[1])
+  low = Number.isFinite(low) ? Math.round(low) : floor
+  high = Number.isFinite(high) ? Math.round(high) : ceiling
+  if (low > high) [low, high] = [high, low]
+  if (high < floor || low > ceiling) return [floor, ceiling]
+  return [Math.max(floor, low), Math.min(ceiling, high)]
 }
 
 /**
  * Filters from anything — a partial patch, the Scent Finder, a stale link —
- * made safe: unknown ids dropped, each id once, the price range clamped to
- * the slider and put in order, an unknown sort read as featured. Missing
- * fields take their defaults.
+ * made safe: unknown ids dropped, each id once, the view known (else 'all'),
+ * the price range clamped to the view's slider and put in order, an unknown
+ * sort read as featured, the flags true only when true. Missing fields take
+ * their defaults.
  */
 export function sanitizeFilters(input = {}) {
   const source = input && typeof input === 'object' ? input : {}
@@ -317,51 +396,83 @@ export function sanitizeFilters(input = {}) {
     const list = Array.isArray(source[facet]) ? source[facet] : []
     filters[facet] = [...new Set(list.filter((id) => own(FACET_IDS[facet], id)))]
   }
-  if (Array.isArray(source.priceRange) && source.priceRange.length === 2) {
-    const low = clampFils(source.priceRange[0], FULL_RANGE[0])
-    const high = clampFils(source.priceRange[1], FULL_RANGE[1])
-    filters.priceRange = [Math.min(low, high), Math.max(low, high)]
-  }
+  filters.format = viewOf(source.format)
+  const bounds = priceBounds(filters.format)
+  filters.priceRange =
+    Array.isArray(source.priceRange) && source.priceRange.length === 2
+      ? clampRange(source.priceRange, bounds)
+      : bounds
   if (SORT_IDS.has(source.sort)) filters.sort = source.sort
+  filters.heat = source.heat === true
+  filters.gift = source.gift === true
   return filters
 }
 
-export const isFullRange = (range) =>
-  !range || (range[0] <= FULL_RANGE[0] && range[1] >= FULL_RANGE[1])
+/** Whether a range covers the whole of a view's slider (no range at all does). */
+export const isFullRange = (range, view = 'all') => {
+  if (!range) return true
+  const [floor, ceiling] = priceBounds(view)
+  return range[0] <= floor && range[1] >= ceiling
+}
 
-/** How many filters narrow the catalogue — each id, the query and the price count once. */
-export function activeFilterCount(filters) {
+/**
+ * How many filters narrow the catalogue — each id, the query and the price
+ * count once. The view and "For the heat" are not counted: they are chosen
+ * beside the grid, not in the filters. `exclude` leaves facets out, e.g.
+ * ['families'] for /shop, whose families are tabs rather than filters.
+ */
+export function activeFilterCount(filters, { exclude = [] } = {}) {
   let count = filters.query?.trim() ? 1 : 0
-  for (const facet of FACETS) count += filters[facet]?.length ?? 0
-  if (!isFullRange(filters.priceRange)) count += 1
+  for (const facet of FACETS) if (!exclude.includes(facet)) count += filters[facet]?.length ?? 0
+  if (!isFullRange(filters.priceRange, filters.format)) count += 1
   return count
 }
 
 /**
- * The bottles and oils (never the sample) that meet the price range and the
- * concentration filter together — one format must satisfy both. With
- * `except: 'concentrations'`, the price alone.
+ * The formats of the view (bottles and oils, never the sample, in 'all')
+ * that meet the price range and the concentration filter together — one
+ * format must satisfy both. With `except: 'concentrations'`, the price
+ * alone. In the fragrance's own format order.
  */
 export const matchingFormats = (product, filters = {}, { except = null } = {}) => {
+  const view = viewOf(filters.format)
   const range = filters.priceRange
+  const full = isFullRange(range, view)
   const ids = except === 'concentrations' ? [] : filters.concentrations ?? []
-  return bottleFormats(product).filter(
+  return viewFormats(product, view).filter(
     (entry) =>
-      (isFullRange(range) || (entry.priceFils >= range[0] && entry.priceFils <= range[1])) &&
+      (full || (entry.priceFils >= range[0] && entry.priceFils <= range[1])) &&
       (!ids.length || ids.includes(concentrationFor(product, entry.id))),
   )
 }
 
 /**
- * The price a fragrance's card leads with: the cheapest bottle or oil that
- * meets the price and concentration filters, else its plain "from" price.
+ * What a card offers under the filters: `format`, the format its quick-add
+ * adds — the first of the view's formats inside the price and concentration
+ * filters (the full bottle, with none on; a tola for an attar; the 2 ml vial
+ * in the sample view); `priceFils`, the price it leads with — the cheapest
+ * of those; and `from`, whether more than one is in play, so the price
+ * reads "from". A fragrance the filters leave nothing of (it would not be in
+ * the results) falls back to the view's formats, then its bottles.
  */
-export const displayPriceFils = (product, filters = {}) => {
-  const active = !isFullRange(filters.priceRange) || (filters.concentrations?.length ?? 0) > 0
-  if (!active) return fromPriceFils(product)
+export function cardOffer(product, filters = {}) {
   const matching = matchingFormats(product, filters)
-  return matching.length ? Math.min(...matching.map((entry) => entry.priceFils)) : fromPriceFils(product)
+  const view = matching.length ? matching : viewFormats(product, filters.format)
+  const bottles = view.length ? view : bottleFormats(product)
+  const priced = bottles.length ? bottles : product.formats
+  return {
+    format: priced[0],
+    priceFils: Math.min(...priced.map((entry) => entry.priceFils)),
+    from: priced.length > 1,
+  }
 }
+
+/**
+ * The price a fragrance's card leads with: the cheapest format of the view
+ * that meets the price and concentration filters, else the view's cheapest
+ * (with no filters, its plain "from" price — the cheapest bottle or oil).
+ */
+export const displayPriceFils = (product, filters = {}) => cardOffer(product, filters).priceFils
 
 // Concentration is not here: it is met format by format, with the price.
 const PREDICATES = {
@@ -371,13 +482,18 @@ const PREDICATES = {
   genders: (product, ids) => ids.includes(product.gender),
 }
 
-/** Whether a fragrance passes every filter, leaving out the facet named in `except`. */
+/**
+ * Whether a fragrance passes every filter, leaving out the facet named in
+ * `except`: the facets, "For the heat", a format of the view inside the
+ * price and concentration filters, and the query.
+ */
 export function matchesFilters(product, filters, { except = null } = {}) {
   for (const facet of FACETS) {
     if (facet === except || facet === 'concentrations') continue
     const ids = filters[facet]
     if (ids?.length && !PREDICATES[facet](product, ids)) return false
   }
+  if (filters.heat && !forTheHeat(product)) return false
   if (!matchingFormats(product, filters, { except }).length) return false
   return matchesQuery(product, filters.query)
 }
@@ -394,9 +510,10 @@ const PRICE_DIRECTION = { 'price-asc': 1, 'price-desc': -1 }
 /**
  * The fragrances in order. Array#sort is stable, so ties keep catalogue
  * order. By price: the price each card shows under `filters` (displayPriceFils
- * — the cheapest bottle inside the price and concentration filters), so the
- * grid reads in order. By rating: highest average first, then most reviews;
- * fragrances nobody has reviewed yet follow, in featured order.
+ * — the cheapest format of the view inside the price and concentration
+ * filters; the sample in the sample view), so the grid reads in order. By
+ * rating: highest average first, then most reviews; fragrances nobody has
+ * reviewed yet follow, in featured order.
  */
 export function sortProducts(products, sort = 'featured', { aggregates = {}, filters = null } = {}) {
   const list = [...products]
@@ -430,9 +547,9 @@ export function filterProducts(products, filters, { aggregates = {} } = {}) {
  * shopper would see on choosing it. Families, concentrations, projection and
  * gender are either-or within the facet, so its own selection is left out.
  * Notes must all be present, so a note's count is the current results that
- * also carry it. A concentration counts a fragrance only when a bottle in
- * that concentration is inside the price range. Every option of the facet is
- * listed, zeros included.
+ * also carry it. A concentration counts a fragrance only when a format of
+ * the view in that concentration is inside the price range. Every option of
+ * the facet is listed, zeros included.
  */
 export function facetCounts(products, filters, facet) {
   const clean = sanitizeFilters(filters)
@@ -461,4 +578,75 @@ export function facetCounts(products, filters, facet) {
     }
   }
   return counts
+}
+
+/* ---------------------------------------------------------------------------
+ * Changing the view
+ * ------------------------------------------------------------------------- */
+
+/**
+ * The filters on switching to another view, as the view switch applies
+ * them: the price range opens to the new view's bounds (the samples' are
+ * not the bottles'), and a concentration no fragrance offers in that view is
+ * let go (attar among the sprays, an extrait among the oils), so a switch
+ * never strands the shopper on an empty grid for a reason they cannot see.
+ * Everything else stays. The same view: the filters unchanged.
+ */
+export function switchView(products, filters, view) {
+  const clean = sanitizeFilters(filters)
+  const next = viewOf(view)
+  if (next === clean.format) return clean
+  const offered = viewConcentrations(products, next)
+  return sanitizeFilters({
+    ...clean,
+    format: next,
+    priceRange: priceBounds(next),
+    concentrations: clean.concentrations.filter((id) => offered.has(id)),
+  })
+}
+
+/**
+ * How many fragrances each view would show, as switchView would leave the
+ * filters — what the shopper sees on choosing it: { all, spray, oil, sample }.
+ */
+export function viewCounts(products, filters) {
+  const clean = sanitizeFilters(filters)
+  return Object.fromEntries(
+    VIEWS.map((view) => {
+      const next = switchView(products, clean, view)
+      return [view, products.reduce((n, product) => n + Number(matchesFilters(product, next)), 0)]
+    }),
+  )
+}
+
+/** How many fragrances "For the heat" would show with every other filter as it is. */
+export const heatCount = (products, filters) => {
+  const clean = { ...sanitizeFilters(filters), heat: true }
+  return products.reduce((n, product) => n + Number(matchesFilters(product, clean)), 0)
+}
+
+/* ---------------------------------------------------------------------------
+ * The /shop address
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Catalogue filters from a ShopFilters object (src/lib/shop-url — what
+ * parseShop reads off an address): its min and max, whole dinars, become a
+ * fils range inside the view's bounds; every other field is the same.
+ */
+export function fromShop(shop) {
+  const clean = sanitizeShop(shop)
+  return sanitizeFilters({ ...clean, priceRange: priceRangeFils(clean, priceBounds(clean.format)) })
+}
+
+/**
+ * The ShopFilters object for catalogue filters — what shopSearch and
+ * shopHref write: the price range as whole dinars, each end left open when
+ * it sits at the view's bound. fromShop(toShop(f)) gives back f (with the
+ * query trimmed); toShop(fromShop(s)) gives back sanitizeShop(s).
+ */
+export function toShop(filters) {
+  const clean = sanitizeFilters(filters)
+  const { priceRange, ...rest } = clean
+  return withPriceRange(rest, priceRange, priceBounds(clean.format))
 }

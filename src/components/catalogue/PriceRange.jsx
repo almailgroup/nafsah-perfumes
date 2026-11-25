@@ -10,10 +10,6 @@ const STEP = 1000
 // each end. The rail and its fill are drawn on that same inner span.
 const INSET = 20
 
-const [FLOOR, CEILING] = FULL_RANGE
-const SPAN = CEILING - FLOOR
-const fraction = (value) => (value - FLOOR) / SPAN
-
 /**
  * The dual-thumb price range in KWD.
  *
@@ -24,21 +20,32 @@ const fraction = (value) => (value - FLOOR) / SPAN
  * one on the side being pulled towards — so they can always be pulled apart,
  * and pressing the bare rail moves the nearer thumb there. The thumb in hand
  * (or in focus) is drawn above the other.
+ *
+ * range     [lowFils, highFils]
+ * bounds    the slider's [floorFils, ceilingFils] — whole dinars; on /shop
+ *           they follow the view (lib/catalogue priceBounds). Default: every
+ *           bottle and oil (FULL_RANGE).
+ * onChange  onChange([lowFils, highFils])
  */
-export default function PriceRange({ range, onChange, className }) {
+export default function PriceRange({ range, bounds = FULL_RANGE, onChange, className }) {
   const { lang, t, isRtl } = useLocale()
   const labelId = useId()
   const railRef = useRef(null)
   const drag = useRef(null)
   const [front, setFront] = useState('max')
-  const [low, high] = range
+  const [floor, ceiling] = bounds
+  const span = Math.max(STEP, ceiling - floor)
+  const fraction = (value) => Math.min(1, Math.max(0, (value - floor) / span))
+  // Held inside the bounds: a range left over from another view never draws off the rail.
+  const low = Math.min(ceiling, Math.max(floor, range?.[0] ?? floor))
+  const high = Math.max(low, Math.min(ceiling, range?.[1] ?? ceiling))
 
   const valueAt = (clientX) => {
     const rect = railRef.current.getBoundingClientRect()
     const usable = rect.width - INSET * 2
     const offset = isRtl ? rect.right - INSET - clientX : clientX - rect.left - INSET
     const ratio = Math.min(1, Math.max(0, offset / usable))
-    return FLOOR + Math.round((ratio * SPAN) / STEP) * STEP
+    return floor + Math.round((ratio * span) / STEP) * STEP
   }
 
   const move = (thumb, value) => {
@@ -99,10 +106,10 @@ export default function PriceRange({ range, onChange, className }) {
   return (
     <div role="group" aria-labelledby={labelId} className={classNames('w-full', className)}>
       <div className="flex items-baseline justify-between gap-4 leading-4">
-        <span id={labelId} className="ticket text-snow-600">
+        <span id={labelId} className="t-eyebrow leading-4 text-snow-600">
           {t('price')}
         </span>
-        <span className="t-figure text-[14px] leading-4 text-ink-950" aria-hidden="true">
+        <span className="t-figure text-[13.5px] font-normal leading-4 text-ink-950" aria-hidden="true">
           {formatPrice(low, lang)} – {formatPrice(high, lang)}
         </span>
       </div>
@@ -115,16 +122,16 @@ export default function PriceRange({ range, onChange, className }) {
         className="relative mt-1 h-10 cursor-pointer touch-pan-y select-none"
       >
         <div className="pointer-events-none absolute inset-x-5 top-1/2 h-px -translate-y-1/2 bg-snow-300" />
-        <div className="pointer-events-none absolute top-1/2 h-0.5 -translate-y-1/2 bg-green-600" style={fill} />
+        <div className="pointer-events-none absolute top-1/2 h-[1.5px] -translate-y-1/2 bg-green-600" style={fill} />
         <input
-          type="range" min={FLOOR} max={CEILING} step={STEP} value={low} data-thumb="min"
+          type="range" min={floor} max={ceiling} step={STEP} value={low} data-thumb="min"
           aria-label={t('catalogue.priceMin')} aria-valuetext={formatPrice(low, lang)}
           onChange={(event) => move('min', Number(event.target.value))}
           onFocus={() => setFront('min')}
           className={thumbClass('min')}
         />
         <input
-          type="range" min={FLOOR} max={CEILING} step={STEP} value={high} data-thumb="max"
+          type="range" min={floor} max={ceiling} step={STEP} value={high} data-thumb="max"
           aria-label={t('catalogue.priceMax')} aria-valuetext={formatPrice(high, lang)}
           onChange={(event) => move('max', Number(event.target.value))}
           onFocus={() => setFront('max')}

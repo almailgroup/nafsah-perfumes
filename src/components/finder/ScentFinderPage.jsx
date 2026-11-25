@@ -9,6 +9,18 @@ import { useRouter } from '../../router/router-context'
 // Long enough to see the card take the choice, short enough not to wait for it.
 const ADVANCE_MS = 380
 
+/**
+ * Where an address opens the finder: a full set of answers goes straight to
+ * the results; some answers (the homepage's first question sends
+ * ?occasion=office) open on the first question still unanswered, with the
+ * given answers kept; none, on the intro.
+ */
+function openingFor(answers) {
+  if (isComplete(answers)) return { phase: 'results', step: 0 }
+  if (Object.keys(answers).length === 0) return { phase: 'intro', step: 0 }
+  return { phase: 'quiz', step: QUESTIONS.findIndex((question) => !answers[question.id]) }
+}
+
 /** The query string with the finder's own parameters replaced by `answers` and anything else kept. */
 function withAnswers(search, answers) {
   const params = new URLSearchParams(search)
@@ -23,8 +35,10 @@ function withAnswers(search, answers) {
  *
  * On the results the answers are mirrored in the address
  * (?occasion=…&vibe=…), so a result can be shared or bookmarked, and an
- * address carrying a full set of answers opens straight on its results.
- * Nothing is stored anywhere else.
+ * address carrying a full set of answers opens straight on its results. One
+ * carrying only some — the homepage's first question links to
+ * ?occasion=<id> — opens on the first question still unanswered, the given
+ * answers kept (Back reaches them). Nothing is stored anywhere else.
  *
  * App keys this page on the router's navigation key, so following a link to
  * the finder (or back and forward) starts again from the address.
@@ -33,9 +47,10 @@ export default function ScentFinderPage({ onOpenProduct, onSeeAll }) {
   const { t } = useLocale()
   const { search, replaceSearch } = useRouter()
   const [initial] = useState(() => answersFromSearch(search))
+  const [opening] = useState(() => openingFor(initial))
   const [answers, setAnswers] = useState(initial)
-  const [phase, setPhase] = useState(() => (isComplete(initial) ? 'results' : 'intro'))
-  const [step, setStep] = useState(0)
+  const [phase, setPhase] = useState(opening.phase)
+  const [step, setStep] = useState(opening.step)
   // Set while an answer is being changed from the results: moving on returns there.
   const [editing, setEditing] = useState(false)
   const headingRef = useRef(null)

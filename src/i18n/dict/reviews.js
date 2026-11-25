@@ -109,7 +109,7 @@ export default {
     'reviews.empty': 'لا توجد مراجعات بعد. كن أول من يكتب مراجعة عن {name}.',
     'reviews.write': 'اكتب مراجعة',
     'reviews.local': 'إلى أن تربط الدار خدمة المراجعات، تبقى كل مراجعة محفوظة في المتصفح الذي كُتبت فيه.',
-    'reviews.pending': 'محفوظة في هذا المتصفح فقط · لم تُرسل إلى نَفْسَة',
+    'reviews.pending': 'محفوظة في هذا المتصفح فقط — لم تُرسل إلى نَفْسَة',
     'reviews.showAll.zero': 'عرض المراجعات',
     'reviews.showAll.one': 'عرض المراجعة',
     'reviews.showAll.two': 'عرض المراجعتين',

@@ -127,7 +127,7 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
                 </span>
                 <span className="block font-sans text-[12px] leading-snug text-snow-600 rtl:font-sans-ar">
                   {volume}
-                  {vial && ` · ${vial}`}
+                  {vial && `${t('product.sep')}${vial}`}
                 </span>
               </span>
             </span>

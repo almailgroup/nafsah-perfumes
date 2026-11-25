@@ -36,12 +36,12 @@ export default function ActiveFilters({ chips, onRemove, onClear, onEmpty, showC
               data-chip
               onClick={() => removeAt(index, chip)}
               aria-label={t('catalogue.remove', { label: chip.label })}
-              className="group inline-flex min-h-9 max-w-full items-center gap-2.5 border border-snow-300 bg-snow-100 px-3 py-1.5 text-start font-sans text-[13px] text-ink-950 transition-colors duration-200 hover:border-green-600 rtl:font-sans-ar"
+              className="group inline-flex min-h-9 max-w-full items-center gap-2.5 border border-snow-300 bg-snow-100 px-3 py-1.5 text-start font-sans text-[13px] text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950 rtl:font-sans-ar"
             >
               <span className="min-w-0 break-words">{chip.label}</span>
               <X
                 aria-hidden="true"
-                className="h-3 w-3 shrink-0 text-snow-600 transition-colors group-hover:text-green-600"
+                className="h-3 w-3 shrink-0 text-snow-600 transition-colors group-hover:text-ink-950"
                 strokeWidth={1.75}
               />
             </button>
@@ -55,7 +55,7 @@ export default function ActiveFilters({ chips, onRemove, onClear, onEmpty, showC
             onEmpty?.()
             onClear()
           }}
-          className="ticket min-h-9 text-green-600 underline underline-offset-4 transition-colors hover:text-ink-950"
+          className="t-eyebrow min-h-9 border-b border-gold-500/70 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
         >
           {t('catalogue.clearAll')}
         </button>

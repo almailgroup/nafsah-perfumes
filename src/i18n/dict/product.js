@@ -18,6 +18,8 @@ export default {
     'product.fact.longevity': 'Longevity',
     'product.fact.projection': 'Projection',
     'product.longevityValue': '{hours} · {band}',
+    // Between items written in a row: a season list, a format and its vial.
+    'product.sep': ' · ',
     'product.oilShare': '{min}–{max}% perfume oil',
     'product.oilPure': 'Pure oil, alcohol-free',
 
@@ -69,7 +71,9 @@ export default {
     'product.fact.gender': 'النوع',
     'product.fact.longevity': 'الثبات',
     'product.fact.projection': 'الفوحان',
-    'product.longevityValue': '{hours} · {band}',
+    // An Arabic comma, never a middle dot: '·' beside ١٢ reads as another digit.
+    'product.longevityValue': '{hours}، {band}',
+    'product.sep': '، ',
     'product.oilShare': 'زيوت عطرية بنسبة {min}–{max}٪',
     'product.oilPure': 'زيت خالص بلا كحول',
 

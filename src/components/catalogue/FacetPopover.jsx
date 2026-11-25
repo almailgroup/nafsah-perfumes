@@ -45,11 +45,8 @@ export default function FacetPopover({ label, count = 0, open, onOpenChange, wid
         aria-controls={panelId}
         onClick={() => onOpenChange(!open)}
         className={classNames(
-          'inline-flex h-10 items-center gap-2.5 border px-4 font-sans text-[11px] font-medium uppercase tracking-wide2 transition-colors duration-300',
-          'rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal',
-          open || count > 0
-            ? 'border-green-600 text-green-600'
-            : 'border-snow-300 text-ink-950 hover:border-green-600 hover:text-green-600',
+          't-eyebrow relative inline-flex h-10 items-center gap-2 px-3 transition-colors duration-400 ease-house',
+          count > 0 ? 'text-green-600' : 'text-ink-950 hover:text-green-600',
         )}
       >
         {label}
@@ -62,8 +59,16 @@ export default function FacetPopover({ label, count = 0, open, onOpenChange, wid
         )}
         <ChevronDown
           aria-hidden="true"
-          className={classNames('h-3.5 w-3.5 transition-transform duration-300', open && 'rotate-180')}
-          strokeWidth={1.5}
+          className={classNames('h-3.5 w-3.5 transition-transform duration-400 ease-house', open && 'rotate-180')}
+          strokeWidth={1.25}
+        />
+        {/* Open: a hairline under the name, from the reading start. */}
+        <span
+          aria-hidden="true"
+          className={classNames(
+            'pointer-events-none absolute inset-x-3 bottom-1 h-px origin-left bg-current transition-transform duration-600 ease-house motion-reduce:transition-none rtl:origin-right',
+            open ? 'scale-x-100' : 'scale-x-0',
+          )}
         />
       </button>
 
@@ -73,7 +78,7 @@ export default function FacetPopover({ label, count = 0, open, onOpenChange, wid
           role="group"
           aria-label={label}
           className={classNames(
-            'absolute start-0 top-full z-30 mt-2 animate-scale-in border border-snow-200 bg-snow-50 p-5 shadow-[0_22px_48px_-30px_rgba(8,20,15,0.55)]',
+            'absolute start-0 top-full z-30 mt-2 animate-scale-in border border-t-gold-500/60 border-snow-200 bg-snow-50 p-5 shadow-[0_22px_48px_-30px_rgba(8,20,15,0.55)]',
             wide ? 'w-[24rem]' : 'w-[19rem]',
           )}
         >

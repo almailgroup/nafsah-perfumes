@@ -152,7 +152,7 @@ export default {
     'checkout.backToCart': 'العودة إلى السلة',
     'checkout.next.delivery': 'التالي: التوصيل',
     'checkout.next.review': 'التالي: المراجعة',
-    'checkout.placeOrder': 'تأكيد الطلب · {total}',
+    'checkout.placeOrder': 'تأكيد الطلب — {total}',
     'checkout.placeOrderShort': 'تأكيد الطلب',
     'checkout.placing': 'جارٍ تأكيد طلبك',
     'checkout.optional': 'اختياري',
@@ -278,7 +278,7 @@ export default {
     'checkout.promise.same-day': 'اليوم، {when}',
     'checkout.promise.next-day': 'غداً، {when}',
     'checkout.promise.later': '{when}',
-    'checkout.promise.remote': '{when} · منطقة بعيدة',
+    'checkout.promise.remote': '{when}، منطقة بعيدة',
 
     'checkout.empty.body': 'أضف عطراً إلى السلة لإتمام الطلب.',
   },

@@ -126,7 +126,8 @@ describe('ProductFacts', () => {
   it('has no Latin digits in Arabic', () => {
     const shown = text(render('ar', <ProductFacts product={oudNoir} formatId="full" />))
     expect(shown).toContain('زيوت عطرية بنسبة ٢٠–٣٠٪')
-    expect(shown).toContain('١٢ ساعة · ثبات طويل جداً')
+    expect(shown).toContain('١٢ ساعة، ثبات طويل جداً')
+    expect(shown).not.toContain('·')
     expect(shown).not.toMatch(/[0-9]/)
   })
 })
@@ -141,7 +142,8 @@ describe('ScentProfile', () => {
       ['3', '4', '3/4 · Strong'],
     ])
     const shown = text(html)
-    expect(shown).toContain('Oud & Musk 60% Amber 20% Rose & Florals 20%')
+    // The family rows use the families' short labels (docs/redesign.md §7).
+    expect(shown).toContain('Oud & Musk 60% Amber 20% Rose 20%')
     expect(shown).toContain('3/5 · Holds up in mild heat')
     expect(shown).toContain('Season Winter nights Occasions Diwaniya · Weddings & occasions')
   })
@@ -154,8 +156,10 @@ describe('ScentProfile', () => {
 
   it('reads in Arabic with Arabic-Indic digits throughout', () => {
     const shown = text(render('ar', <ScentProfile product={PRODUCTS_BY_ID['dehn-al-oud']} />))
-    expect(shown).toContain('١٨ ساعة · يدوم نهاراً وليلاً')
+    expect(shown).toContain('١٨ ساعة، يدوم نهاراً وليلاً')
     expect(shown).toContain('طوال العام')
+    expect(shown).toContain('المناسبات الديوانية، الأعراس والمناسبات')
+    expect(shown).not.toContain('·')
     expect(shown).not.toMatch(/[0-9]/)
   })
 
@@ -242,6 +246,33 @@ describe('ProductModal', () => {
       expect(checkedFormat(html)).toContain('Full Bottle')
       expect(text(html)).toContain('Full Bottle, 100 ml KWD 119.000')
     }
+  })
+
+  it('speaks the house language: an arch plate on tint, lozenge eyebrows, ink and outline actions (docs/redesign.md §7)', () => {
+    const html = modal('en')
+    // The vial plate is an ArchVial on tint, with the glass inside it.
+    const [plate] = tags(html, /<div class="arch relative block arch-frame bg-snow-100[^"]*"[^>]*>/g)
+    expect(plate).toBeTruthy()
+    expect(html.indexOf(plate)).toBeLessThan(html.indexOf('id="product-modal-title"'))
+    // Every section heading is an eyebrow with its lozenge.
+    for (const id of ['product-format-heading', 'product-about', 'product-pyramid', 'product-profile', 'product-layering']) {
+      const heading = html.match(new RegExp(`<h3 class="t-eyebrow[^"]*" id="${id}">(.*?)</h3>`, 's'))
+      expect(heading, id).toBeTruthy()
+      expect(heading[1]).toMatch(/^<span aria-hidden="true" class="inline-block shrink-0 rotate-45/)
+    }
+    // The plate names the family by its short label: Oud & Musk, Rose — not Rose & Florals.
+    expect(text(modal('en', { product: PRODUCTS_BY_ID['rose-imperiale'] }))).toMatch(/ Rose Introduced \d{4} /)
+    // The purchase: ink to add (in the block and in the bar that keeps it in reach), outline to gift.
+    const actions = [...html.matchAll(/<button\b([^>]*)>(.*?)<\/button>/gs)]
+      .filter(([, , inner]) => /^(Add to Cart|Send as a gift)/.test(text(inner)))
+      .map(([, attrs]) => attr(attrs, 'class').match(/btn-\w+/)[0])
+    expect(actions).toEqual(['btn-ink', 'btn-outline', 'btn-ink'])
+  })
+
+  it('separates Arabic with Arabic punctuation, never a middle dot', () => {
+    const shown = text(modal('ar'))
+    expect(shown).not.toContain('·')
+    expect(shown).toContain(`${translateValue('ar', oudNoir.name)}، الزجاجة الكاملة`)
   })
 
   it('keys the reviews by fragrance, so a swap to a layering partner starts a fresh form', () => {

@@ -3,14 +3,18 @@ import { Search, X } from 'lucide-react'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
 
-/** The catalogue's free-text search, in either language, on a hairline. */
-const SearchField = forwardRef(function SearchField({ value, onChange, className }, ref) {
+/**
+ * The catalogue's free-text search, in either language, on a hairline.
+ * `hideLabel` keeps its label for screen readers only (a one-line toolbar,
+ * where the icon and the placeholder say it).
+ */
+const SearchField = forwardRef(function SearchField({ value, onChange, hideLabel = false, className }, ref) {
   const { t } = useLocale()
   const id = useId()
 
   return (
     <div className={classNames('relative', className)}>
-      <label htmlFor={id} className="ticket mb-2 block text-snow-600">
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 't-eyebrow mb-2 block text-snow-600'}>
         {t('search')}
       </label>
       <div className="relative">
@@ -34,7 +38,7 @@ const SearchField = forwardRef(function SearchField({ value, onChange, className
           }}
           placeholder={t('searchShort')}
           enterKeyHint="search"
-          className="h-10 w-full border-b border-snow-300 bg-transparent pe-8 ps-6 font-sans text-[16px] font-normal text-ink-950 placeholder:text-snow-600 focus:border-green-600 focus:outline-none focus:ring-0 rtl:font-sans-ar"
+          className="h-10 w-full border-b border-snow-300 bg-transparent pe-8 ps-6 font-sans text-[16px] font-normal text-ink-950 placeholder:text-snow-600 transition-colors duration-400 ease-house hover:border-snow-600 focus:border-green-600 focus:outline-none focus:ring-0 focus:shadow-[0_1px_0_0_theme(colors.green.600)] rtl:font-sans-ar"
         />
         {value && (
           <button

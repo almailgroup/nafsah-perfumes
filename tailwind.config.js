@@ -64,7 +64,13 @@ export default {
         label: '0.16em',
         wide2: '0.1em',
       },
-      transitionDuration: { 400: '400ms' },
+      transitionDuration: { 400: '400ms', 600: '600ms', 800: '800ms' },
+      // The house easing: a long, soft landing. Every reveal, lift and wipe
+      // uses it, so the site moves with one hand.
+      transitionTimingFunction: { house: 'cubic-bezier(.22,1,.36,1)' },
+      // The page measure (Wrap, .wrap): wide enough for a seven-arch arcade,
+      // never so wide that a line of copy loses its row.
+      maxWidth: { page: '1560px' },
       keyframes: {
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(14px)' },
@@ -79,12 +85,36 @@ export default {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
         },
+        // An entrance: up from just below its place, opacity and transform only.
+        rise: {
+          '0%': { opacity: '0', transform: 'translateY(22px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        // One wisp of bukhoor smoke: it leaves the coal faint, swells and
+        // thins out as it climbs, leaning toward the reading end (--smoke-lean,
+        // mirrored for Arabic in index.css). The element's own unanimated
+        // style is the still frame shown under reduced motion.
+        smoke: {
+          '0%': { opacity: '0', transform: 'translateY(10%) scale(0.82, 0.9)' },
+          '22%': { opacity: '0.7' },
+          '62%': { opacity: '0.42' },
+          '100%': { opacity: '0', transform: 'translateY(-58%) translateX(var(--smoke-lean, 6%)) scale(1.3, 1.12)' },
+        },
+        // Light through a lattice: opacity only, slow enough to be felt
+        // rather than watched.
+        breathe: {
+          '0%, 100%': { opacity: '0.62' },
+          '50%': { opacity: '1' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-in': 'fade-in 0.5s ease-out both',
         'scale-in': 'scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
         float: 'float 7s ease-in-out infinite',
+        rise: 'rise 0.8s cubic-bezier(.22,1,.36,1) both',
+        smoke: 'smoke 7s cubic-bezier(.45,.05,.55,.95) infinite',
+        breathe: 'breathe 12s ease-in-out infinite',
       },
     },
   },

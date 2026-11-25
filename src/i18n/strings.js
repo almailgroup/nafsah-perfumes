@@ -19,8 +19,11 @@ import checkout from './dict/checkout.js'
 import delivery from './dict/delivery.js'
 import finder from './dict/finder.js'
 import gifting from './dict/gifting.js'
+import home from './dict/home.js'
+import nav from './dict/nav.js'
 import product from './dict/product.js'
 import reviews from './dict/reviews.js'
+import shop from './dict/shop.js'
 import trust from './dict/trust.js'
 
 export const CORE = {
@@ -181,6 +184,7 @@ export const CORE = {
     closeDetails: 'Close details',
     titleHome: 'Nafsah Perfumes In Kuwait',
     titleContact: 'Contact — Nafsah',
+    titleShop: 'All Perfumes — Nafsah',
     titlePrivacy: 'Privacy Policy — Nafsah',
     titleTerms: 'Terms of Sale — Nafsah',
     titleShipping: 'Shipping & Returns — Nafsah',
@@ -236,7 +240,7 @@ export const CORE = {
     switchTo: 'English',
     announce: [
       'توصيل مجاني للطلبات من {threshold} فأكثر',
-      'توصيل في اليوم نفسه للطلبات قبل {cutoff} · ما عدا {restDays} والمناطق البعيدة',
+      'توصيل في اليوم نفسه للطلبات قبل {cutoff}، ما عدا {restDays} والمناطق البعيدة',
       'جرّب أولاً: عيّنة تجربة مجانية بحجم {vial} مع كلٍّ من {tryFirstFormats}',
     ],
     announceLabel: 'إعلانات الدار',
@@ -290,7 +294,7 @@ export const CORE = {
     complimentary: 'مجاني',
     total: 'الإجمالي',
     checkout: 'إتمام الطلب',
-    securePayment: 'دفع آمن · كي نت أو بطاقة أو آبل باي أو نقداً',
+    securePayment: 'دفع آمن — كي نت أو بطاقة أو آبل باي أو نقداً',
     remove: 'إزالة',
     orderSummary: 'ملخص الطلب',
     processing: 'جارٍ المعالجة',
@@ -321,7 +325,7 @@ export const CORE = {
     heroSignatureEyebrow: 'توقيع الدار',
     heroSignatureHeadline: ['العطر', 'آخر ما', 'يُنسى'],
     heroSignatureBody: 'زعفران وهيل فوق اللادن والفانيلا المدغشقرية — خلاصة عطر لليالي الشتاء وقاعات الأعراس.',
-    heroOilEyebrow: 'جديد · دهن عطري',
+    heroOilEyebrow: 'جديد — دهن عطري',
     heroOilHeadline: ['ورد طائفي', 'يُقطف قبل', 'الشروق'],
     heroOilBody: 'دهن ورد طائفي بلا كحول، بالتولة وربع التولة. قطرة على النبض تبقى معك حتى الليل.',
     heroHeatEyebrow: 'صُنع للحرّ',
@@ -375,6 +379,7 @@ export const CORE = {
     closeDetails: 'إغلاق التفاصيل',
     titleHome: 'Nafsah Perfumes In Kuwait',
     titleContact: 'اتصل بنا — نَفْسَة',
+    titleShop: 'جميع العطور — نَفْسَة',
     titlePrivacy: 'سياسة الخصوصية — نَفْسَة',
     titleTerms: 'شروط البيع — نَفْسَة',
     titleShipping: 'الشحن والإرجاع — نَفْسَة',
@@ -416,8 +421,8 @@ export const CORE = {
     boutiqueTitle: 'بوتيك الكويت',
     atelierTitle: 'معمل غراس',
     hoursLabel: 'ساعات العمل',
-    boutiqueHours: 'الأحد–الخميس ١٠:٠٠–٢١:٠٠ · السبت ١٤:٠٠–٢١:٠٠',
-    atelierHours: 'الإثنين–الجمعة ٠٩:٠٠–١٧:٠٠ بتوقيت وسط أوروبا · بموعد مسبق',
+    boutiqueHours: 'الأحد–الخميس ١٠:٠٠–٢١:٠٠، السبت ١٤:٠٠–٢١:٠٠',
+    atelierHours: 'الإثنين–الجمعة ٠٩:٠٠–١٧:٠٠ بتوقيت وسط أوروبا، بموعد مسبق',
     emailLabel: 'البريد الإلكتروني',
     phoneLabel: 'الهاتف',
     whatsappLabel: 'واتساب',
@@ -425,7 +430,19 @@ export const CORE = {
 }
 
 /** Feature dictionaries by namespace; every key in dict/<name>.js starts with '<name>.'. */
-export const DICTIONARIES = { catalogue, product, reviews, trust, finder, checkout, gifting, delivery }
+export const DICTIONARIES = {
+  catalogue,
+  product,
+  reviews,
+  trust,
+  finder,
+  checkout,
+  gifting,
+  delivery,
+  nav,
+  home,
+  shop,
+}
 
 export const LANGUAGES = ['en', 'ar']
 

@@ -1,8 +1,8 @@
-import { ArrowRight, Droplet, Flame, SprayCan } from 'lucide-react'
-import BottleVisual from '../BottleVisual'
+import { Droplet, Flame, SprayCan } from 'lucide-react'
 import { layeringPairs } from './derive'
-import { concentrationFor } from '../../data/products'
-import { CONCENTRATION_BY_ID, LAYERING_KIND_BY_ID } from '../../data/taxonomy'
+import { ArchVial } from '../ui/Arch'
+import { LinkCta } from '../ui/Ornament'
+import { LAYERING_KIND_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 
 const KIND_ICON = { bukhoor: Flame, attar: Droplet, spray: SprayCan }
@@ -44,31 +44,31 @@ export default function LayeringGuide({ product, onOpenProduct }) {
                 <h4 className="t-title mt-1.5 text-[1.25rem]">{title}</h4>
                 <p className="t-body mt-2 text-[15px]">{tr(how)}</p>
                 {partner && onOpenProduct && (
-                  <button
-                    type="button"
+                  <LinkCta
                     onClick={() => onOpenProduct(partner)}
                     aria-label={t('product.layering.viewAria', { name: title })}
-                    className="group/view mt-4 inline-flex items-center gap-2 py-1 font-sans text-[11px] font-medium uppercase tracking-wide2 text-green-600 transition-colors duration-300 hover:text-green-700 rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal"
+                    className="mt-5"
                   >
-                    <span className="underline decoration-green-600/30 underline-offset-[5px] transition-colors duration-300 group-hover/view:decoration-green-700">
-                      {t('product.layering.view')}
-                    </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover/view:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover/view:-translate-x-0.5"
-                      strokeWidth={1.5}
-                    />
-                  </button>
+                    {t('product.layering.view')}
+                  </LinkCta>
                 )}
               </div>
 
+              {/* The partner's vial, in the house arch the page's plate uses. */}
               {partner && (
-                <div aria-hidden="true" className="hidden h-24 w-16 shrink-0 border border-snow-200 bg-snow-100 sm:block">
-                  <BottleVisual
-                    palette={partner.palette}
-                    label={CONCENTRATION_BY_ID[concentrationFor(partner, partner.formats[0]?.id)]?.abbr}
-                  />
-                </div>
+                <ArchVial
+                  aria-hidden="true"
+                  product={partner}
+                  tone="tint"
+                  catalogue={false}
+                  label={null}
+                  vial={0.62}
+                  floor={0.82}
+                  frameInset={5}
+                  shadow={false}
+                  ratio="2 / 3"
+                  className="hidden w-16 shrink-0 self-start sm:block"
+                />
               )}
             </li>
           )

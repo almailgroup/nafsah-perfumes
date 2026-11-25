@@ -72,7 +72,7 @@ const Filters = forwardRef(function Filters({ catalogue }, searchRef) {
 
   const {
     filters, counts, results, total, sort, sorts, setSort, setQuery, setPriceRange, toggle, toggleNote,
-    activeChips, removeChip, reset, activeCount,
+    activeChips, removeChip, reset, activeCount, bounds,
   } = catalogue
 
   const popover = (facet) => ({
@@ -102,20 +102,20 @@ const Filters = forwardRef(function Filters({ catalogue }, searchRef) {
   return (
     <>
       {/* Desktop */}
-      <div className="hidden border-y border-snow-200 py-7 lg:block">
+      <div className="hidden border-y border-snow-200 py-8 lg:block">
         <div className="flex items-end justify-between gap-10 xl:gap-16">
           <SearchField ref={searchRef} value={filters.query} onChange={setQuery} className="max-w-sm flex-1" />
-          <PriceRange range={filters.priceRange} onChange={setPriceRange} className="max-w-[20rem] flex-1" />
+          <PriceRange range={filters.priceRange} bounds={bounds} onChange={setPriceRange} className="max-w-[20rem] flex-1" />
           <SortSelect value={sort} options={sorts} onChange={setSort} className="w-56 shrink-0" />
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="-ms-3 mt-7 flex flex-wrap items-center gap-1">
           {facetPanel(families)}
           <FacetPopover label={t('catalogue.facet.notes')} count={filters.notes.length} wide {...popover('notes')}>
             <NotePicker selected={filters.notes} counts={counts.notes} onToggle={toggleNote} />
           </FacetPopover>
           {rest.map(facetPanel)}
-          <ResultCount ref={deskCountRef} shown={results.length} total={total} className="ticket ms-auto text-snow-600" />
+          <ResultCount ref={deskCountRef} shown={results.length} total={total} className="t-eyebrow ms-auto text-snow-600" />
         </div>
 
         {/* With nothing found, the empty state lists the filters instead. */}
@@ -137,7 +137,7 @@ const Filters = forwardRef(function Filters({ catalogue }, searchRef) {
           type="button"
           onClick={() => setSheetOpen(true)}
           aria-haspopup="dialog"
-          className="inline-flex h-10 shrink-0 items-center gap-2.5 border border-snow-300 px-4 font-sans text-[11px] font-medium uppercase tracking-wide2 text-ink-950 transition-colors hover:border-green-600 hover:text-green-600 rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal"
+          className="t-eyebrow inline-flex h-10 shrink-0 items-center gap-2.5 border border-ink-950 px-4 text-ink-950 transition-colors duration-400 ease-house hover:bg-ink-950 hover:text-snow-50"
         >
           <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
           {t('catalogue.filters')}
@@ -153,7 +153,7 @@ const Filters = forwardRef(function Filters({ catalogue }, searchRef) {
           ref={barCountRef}
           shown={results.length}
           total={total}
-          className="ticket min-w-0 truncate text-snow-600"
+          className="t-eyebrow min-w-0 truncate text-snow-600"
         />
         <SortSelect value={sort} options={sorts} onChange={setSort} compact className="ms-auto min-w-0 max-w-[11.5rem] flex-1" />
       </div>

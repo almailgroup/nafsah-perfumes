@@ -17,7 +17,7 @@ function Section({ title, children }) {
     <div className="border-t border-snow-200 py-6 first:border-t-0 first:pt-2">
       {title ? (
         <fieldset className="min-w-0">
-          <legend className="ticket mb-3 text-snow-600">{title}</legend>
+          <legend className="t-eyebrow mb-3 text-snow-600">{title}</legend>
           {children}
         </fieldset>
       ) : (
@@ -31,8 +31,24 @@ function Section({ title, children }) {
  * Phones and tablets: every filter in one bottom sheet. Filters apply as they
  * are chosen; the footer button says how many fragrances that leaves and
  * closes the sheet onto them. Escape and the scrim close it too.
+ *
+ * catalogue     useCatalogue()
+ * showFamilies  false leaves the Family group out (/shop: its tabs are the families)
+ * facets        the checkbox facets to offer (default: all of CHECKBOX_FACETS, families first)
+ * bounds        the price slider's [minFils, maxFils] (default: the catalogue's view, else the bottles')
+ * onClear       what "Clear all" does (default: catalogue.reset())
+ * canClear      whether "Clear all" is offered (default: catalogue.isFiltered)
  */
-export default function FilterSheet({ open, onClose, catalogue }) {
+export default function FilterSheet({
+  open,
+  onClose,
+  catalogue,
+  showFamilies = true,
+  facets,
+  bounds,
+  onClear,
+  canClear,
+}) {
   const { t, tc } = useLocale()
   const titleId = useId()
   const panelRef = useRef(null)
@@ -42,7 +58,10 @@ export default function FilterSheet({ open, onClose, catalogue }) {
   if (!open) return null
 
   const { filters, counts, results, toggle, toggleNote, setQuery, setPriceRange, reset, isFiltered } = catalogue
-  const [families, ...rest] = CHECKBOX_FACETS
+  const groups = (facets ?? CHECKBOX_FACETS).filter((config) => config.facet !== 'families')
+  const families = CHECKBOX_FACETS.find((config) => config.facet === 'families')
+  const clear = onClear ?? reset
+  const clearable = canClear ?? isFiltered
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
@@ -56,7 +75,7 @@ export default function FilterSheet({ open, onClose, catalogue }) {
         className="absolute inset-x-0 bottom-0 flex max-h-[min(92dvh,52rem)] animate-fade-up flex-col border-t border-gold-500/60 bg-snow-50 shadow-[0_-24px_60px_-30px_rgba(8,20,15,0.6)] focus:outline-none sm:inset-x-auto sm:end-0 sm:top-0 sm:max-h-none sm:w-[26rem] sm:border-s sm:border-t-0"
       >
         <header className="flex items-center justify-between gap-4 border-b border-snow-200 px-5 py-4 sm:px-7">
-          <h2 id={titleId} className="t-title">
+          <h2 id={titleId} className="t-h3 text-ink-950">
             {t('catalogue.sheetTitle')}
           </h2>
           <button
@@ -64,7 +83,7 @@ export default function FilterSheet({ open, onClose, catalogue }) {
             onClick={onClose}
             data-autofocus
             aria-label={t('catalogue.closeFilters')}
-            className="grid h-10 w-10 place-items-center rounded-full text-snow-600 transition-colors hover:bg-snow-100 hover:text-ink-950"
+            className="grid h-11 w-11 place-items-center text-snow-600 transition-colors hover:text-ink-950"
           >
             <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -75,21 +94,23 @@ export default function FilterSheet({ open, onClose, catalogue }) {
             <SearchField value={filters.query} onChange={setQuery} />
           </Section>
           <Section>
-            <PriceRange range={filters.priceRange} onChange={setPriceRange} />
+            <PriceRange range={filters.priceRange} bounds={bounds ?? catalogue.bounds} onChange={setPriceRange} />
           </Section>
-          <Section title={t(families.labelKey)}>
-            <CheckboxList
-              name={`${titleId}-families`}
-              options={families.options}
-              selected={filters.families}
-              counts={counts.families}
-              onToggle={(id) => toggle('families', id)}
-            />
-          </Section>
+          {showFamilies && families && (
+            <Section title={t(families.labelKey)}>
+              <CheckboxList
+                name={`${titleId}-families`}
+                options={families.options}
+                selected={filters.families}
+                counts={counts.families}
+                onToggle={(id) => toggle('families', id)}
+              />
+            </Section>
+          )}
           <Section title={t('catalogue.facet.notes')}>
             <NotePicker selected={filters.notes} counts={counts.notes} onToggle={toggleNote} hideLabel />
           </Section>
-          {rest.map((config) => (
+          {groups.map((config) => (
             <Section key={config.facet} title={t(config.labelKey)}>
               <CheckboxList
                 name={`${titleId}-${config.facet}`}
@@ -103,22 +124,22 @@ export default function FilterSheet({ open, onClose, catalogue }) {
           ))}
         </div>
 
-        <footer className="flex items-center gap-4 border-t border-snow-200 bg-snow-50 px-5 py-4 sm:px-7">
+        <footer className="flex items-center gap-5 border-t border-snow-200 bg-snow-50 px-5 py-4 sm:px-7">
           {/* "Clear all" goes once it has cleared; focus moves to the button
               beside it first, so it stays inside the sheet. */}
-          {isFiltered && (
+          {clearable && (
             <button
               type="button"
               onClick={() => {
                 showRef.current?.focus()
-                reset()
+                clear()
               }}
-              className="ticket shrink-0 text-green-600 underline underline-offset-4 transition-colors hover:text-ink-950"
+              className="t-eyebrow min-h-11 shrink-0 border-b border-gold-500/70 text-ink-950 transition-colors hover:border-green-600 hover:text-green-600"
             >
               {t('catalogue.clearAll')}
             </button>
           )}
-          <button ref={showRef} type="button" onClick={onClose} className="btn-green flex-1">
+          <button ref={showRef} type="button" onClick={onClose} className="btn-ink flex-1">
             {tc('catalogue.showResults', results.length)}
           </button>
         </footer>

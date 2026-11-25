@@ -29,10 +29,12 @@ export default function ScentProfile({ product }) {
 
   const heat = HEAT_SCALE.find((step) => step.value === product.heatResistance)
   const sillage = SILLAGE_BY_ID[product.projectionSillage]
+  // ' · ' in English; an Arabic comma in Arabic, where a middle dot is foreign.
+  const sep = t('product.sep')
   const season = isAllYear(product)
     ? t('product.profile.allYear')
-    : product.seasons.map((id) => tr(SEASON_BY_ID[id])).join(' · ')
-  const occasions = product.occasions.map((id) => tr(OCCASION_BY_ID[id])).join(' · ')
+    : product.seasons.map((id) => tr(SEASON_BY_ID[id])).join(sep)
+  const occasions = product.occasions.map((id) => tr(OCCASION_BY_ID[id])).join(sep)
 
   return (
     <div>
@@ -46,7 +48,7 @@ export default function ScentProfile({ product }) {
             className="grid items-center gap-x-5 gap-y-1.5 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]"
           >
             <span className="font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar">
-              {tr(FAMILY_BY_ID[id])}
+              {tr(FAMILY_BY_ID[id]?.short ?? FAMILY_BY_ID[id])}
             </span>
             {/* The track is the whole 0–100 scale. The value rides the tip of
                 its bar on a paper ground that parts the track around it; a
