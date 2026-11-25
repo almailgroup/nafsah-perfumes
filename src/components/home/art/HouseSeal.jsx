@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { HOUSE_FOUNDED } from '../../../data/help'
+import { HOUSE_FOUNDED } from '../../../data/policy'
 import { useLocale } from '../../../i18n/locale-context'
 import { STRINGS } from '../../../i18n/strings'
 import { classNames, formatNumber } from '../../../lib/format'

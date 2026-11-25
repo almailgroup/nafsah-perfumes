@@ -93,8 +93,12 @@ const PREFIXES = [
   ['و', 1],
 ]
 
-/** The ways a single folded word can be met: itself, and its Arabic stem. */
-function wordForms(word) {
+/**
+ * The ways a single folded word can be met: itself, and its Arabic stem.
+ * Spread over a text's words (flatMap) before matching, so "الياسمين" is also
+ * met as "ياسمين".
+ */
+export function wordForms(word) {
   const forms = [word]
   if (!ARABIC.test(word)) return forms
   for (const [prefix, length] of PREFIXES) {
@@ -113,8 +117,11 @@ const queryForms = (token) =>
     (form) => form === token || (form.length >= 2 && !(form.startsWith('ال') && form.length < 5)),
   )
 
-/** Whether some form of the query word begins one of `words`. */
-const tokenFound = (token, words) =>
+/**
+ * Whether some form of the query word (from tokenize) begins one of `words`
+ * (already spread through wordForms): the search's own rule for one word.
+ */
+export const tokenFound = (token, words) =>
   queryForms(token).some((form) => words.some((word) => word.startsWith(form)))
 
 // "oud and rose", "عود و ورد": the joining word is not something to find,

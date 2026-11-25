@@ -52,8 +52,24 @@
     }
   }
 
+  /* Keyboard focus and in-page jumps stop below what is pinned to the top:
+     the header (60px; 76px from lg) and, on /shop below lg, its filter bar
+     (61px more), with air. A section's scroll-margin adds to this. */
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 72px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 92px;
+    }
+  }
+
+  @media (max-width: 1023.98px) {
+    html:has([data-shop-bar]) {
+      scroll-padding-top: 136px;
+    }
   }
 
   body {
@@ -109,24 +125,6 @@
 @layer components {
   /* ---- Display. Cormorant never appears below 24px on this ground. ---- */
 
-  .t-display {
-    @apply font-display text-ink-950;
-    font-size: clamp(2.25rem, 5.6vw, 4.75rem);
-    font-weight: 400;
-    line-height: 1.12;
-    /* Geometric capitals have open counters already; at 76px they close up
-       rather than crowd. */
-    letter-spacing: -0.02em;
-  }
-
-  [dir='rtl'] .t-display {
-    @apply font-display-ar;
-    font-size: clamp(2.1rem, 5.4vw, 4.5rem);
-    font-weight: 500;
-    line-height: 1.32;
-    letter-spacing: 0;
-  }
-
   .t-h2 {
     @apply font-display text-ink-950;
     font-size: clamp(1.7rem, 3vw, 2.4rem);
@@ -173,21 +171,6 @@
     @apply font-sans-ar;
     font-size: 0.9375rem;
     line-height: 1.95;
-  }
-
-  .t-label {
-    @apply font-sans uppercase;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-  }
-
-  /* Arabic has no case, so uppercase and wide tracking are meaningless and
-     actively break joined letterforms. */
-  [dir='rtl'] .t-label {
-    @apply font-sans-ar normal-case;
-    font-size: 0.8125rem;
-    letter-spacing: 0;
   }
 
   .ticket {
@@ -250,7 +233,7 @@
    * ink, which is what makes the gap look equal across the site.
    */
   .nav-link-label {
-    --nav-rule-bottom: 10px; /* t-label 11px + py-3, header row */
+    --nav-rule-bottom: 10px; /* 11px label + py-3, header row */
   }
   [dir='rtl'] .nav-link-label {
     --nav-rule-bottom: 8px;
@@ -270,13 +253,6 @@
   }
   [dir='rtl'] .nav-link-body {
     --nav-rule-bottom: 0px;
-  }
-
-  .nav-link-ticket {
-    --nav-rule-bottom: -2px; /* ticket 11px, footer policy row */
-  }
-  [dir='rtl'] .nav-link-ticket {
-    --nav-rule-bottom: -4px;
   }
 
   .nav-link::after {
@@ -588,7 +564,6 @@
   [dir='rtl'] .t-h2x,
   [dir='rtl'] .t-h3,
   [dir='rtl'] .t-quote,
-  [dir='rtl'] .t-display,
   [dir='rtl'] .t-h2,
   [dir='rtl'] .t-title {
     word-spacing: 0.14em;

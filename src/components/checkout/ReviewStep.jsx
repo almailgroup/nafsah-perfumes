@@ -20,12 +20,12 @@ function ReviewRow({ title, onEdit, children }) {
   return (
     <section className="border-b border-snow-200 py-6">
       <div className="flex items-baseline justify-between gap-4">
-        <h4 className="ticket text-snow-600">{title}</h4>
+        <h4 className="t-eyebrow text-snow-600">{title}</h4>
         <button
           type="button"
           onClick={onEdit}
           aria-label={t('checkout.review.changeLabel', { section: title })}
-          className="ticket shrink-0 text-green-600 underline decoration-green-600/40 underline-offset-4 transition-colors duration-300 hover:text-ink-950 hover:decoration-ink-950"
+          className="t-eyebrow shrink-0 border-b border-gold-500/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
         >
           {t('checkout.review.change')}
         </button>
@@ -72,7 +72,7 @@ export default function ReviewStep({ form, errors, onChange, onEdit, headingRef,
             <Typed>{(recipient ? form.recipientName : form.name).trim()}</Typed>
             {recipient && (
               <span className="text-snow-600">
-                {' · '}
+                {t('product.sep')}
                 <bdi dir="ltr">{formatMobile(form.recipientMobile)}</bdi>
               </span>
             )}

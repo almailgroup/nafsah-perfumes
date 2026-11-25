@@ -184,7 +184,7 @@ export default function SearchSheet({ open, onClose, onOpenProduct }) {
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => moveFocus(event, listRef.current, inputRef.current)}
                 placeholder={t('nav.search.hint')}
-                className="min-w-0 flex-1 bg-transparent py-1 font-display text-[1.5rem] font-light leading-tight tracking-[-0.02em] text-ink-950 placeholder:text-snow-600/75 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:text-[1.875rem] lg:text-[2.625rem] rtl:font-sans-ar rtl:text-[1.375rem] rtl:font-light rtl:tracking-normal sm:rtl:text-[1.75rem] lg:rtl:text-[2.375rem]"
+                className="min-w-0 flex-1 bg-transparent py-1 font-display text-[1.5rem] font-light leading-tight tracking-[-0.02em] text-ink-950 placeholder:text-snow-600/90 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:text-[1.875rem] lg:text-[2.625rem] rtl:font-sans-ar rtl:text-[1.375rem] rtl:font-light rtl:tracking-normal sm:rtl:text-[1.75rem] lg:rtl:text-[2.375rem]"
               />
               <button
                 type="button"

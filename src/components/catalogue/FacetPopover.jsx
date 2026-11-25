@@ -32,8 +32,15 @@ export default function FacetPopover({ label, count = 0, open, onOpenChange, wid
     buttonRef.current?.focus()
   }
 
+  // Focus moving on to another control — Tab past the last choice, a click
+  // on the sort — closes the panel. Focus that lands on a region holding the
+  // popover (a <main> the router or the skip link focused) does not: it is
+  // a press on the panel's own plain ground, a label or its padding, handed
+  // to the nearest focusable ancestor. A press truly outside is caught by
+  // the pointerdown above.
   const onBlur = (event) => {
-    if (open && event.relatedTarget && !rootRef.current?.contains(event.relatedTarget)) onOpenChange(false)
+    const to = event.relatedTarget
+    if (open && to && !rootRef.current?.contains(to) && !to.contains(rootRef.current)) onOpenChange(false)
   }
 
   return (

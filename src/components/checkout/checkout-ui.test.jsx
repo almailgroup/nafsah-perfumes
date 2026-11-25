@@ -1,13 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
-import { cartTotals, detailLines, EMPTY_GIFT } from '../../context/cart-context'
+import { CartContext, cartTotals, detailLines, EMPTY_GIFT } from '../../context/cart-context'
 import { EMPTY_ADDRESS } from '../../lib/address'
 import AddressFields from './AddressFields'
 import Confirmation from './Confirmation'
 import { GiftCard } from './GiftSummary'
 import OrderSummary from './OrderSummary'
+import ReviewStep from './ReviewStep'
 import StepRail from './StepRail'
+import { AddressLine } from './fields'
 import { buildReceipt, EMPTY_FORM } from './checkout-logic'
 
 function render(lang, element) {
@@ -69,6 +71,16 @@ describe('Confirmation', () => {
     // The driver calls the recipient, not the buyer.
     expect(html).toContain('⁦+965 5555 1234⁩')
     expect(arabicText(html)).not.toMatch(/[0-9]/)
+  })
+
+  // A middle dot beside Arabic-Indic digits reads as a zero; Arabic joins with a comma.
+  it('joins the receiver and the gift lines with an Arabic comma, never a middle dot', () => {
+    const html = render('ar', <Confirmation receipt={receipt} onClose={() => {}} />)
+    expect(html).not.toContain('·')
+    expect(html).toMatch(/<\/bdi><span class="text-snow-600">، <bdi dir="ltr">\+965 5555 1234<\/bdi>/)
+    expect(html).toMatch(/علبة السدو التذكارية<span class="text-snow-600">، د\.ك\. /)
+    const en = render('en', <Confirmation receipt={receipt} onClose={() => {}} />)
+    expect(en).toMatch(/ · <bdi dir="ltr">\+965 5555 1234<\/bdi>/)
   })
 
   it('reads it back in English', () => {
@@ -161,6 +173,41 @@ describe('AddressFields', () => {
   })
 })
 
+describe('AddressLine', () => {
+  // Auto direction skips nested bdis, and every part of the line is one: left
+  // to auto, the wrapper would find no letter of its own and run left to
+  // right, printing an Arabic address backwards with its commas misplaced.
+  it('runs the line in the page’s direction, each part isolated within it', () => {
+    const ar = render('ar', <AddressLine address={form.address} />)
+    expect(ar).toMatch(/^<bdi dir="rtl" class="[^"]*Jost_Variable/)
+    expect(ar).toContain('<bdi>قطعة ٣</bdi>، <bdi>شارع ١٢</bdi>، <bdi>مبنى ١٨</bdi> — <bdi>الخيران</bdi>، <bdi>')
+    const en = render('en', <AddressLine address={form.address} />)
+    expect(en).toMatch(/^<bdi dir="ltr" /)
+    expect(en).toContain('<bdi>Block 3</bdi>, <bdi>Street 12</bdi>, <bdi>Building 18</bdi> — <bdi>Al Khiran</bdi>, <bdi>')
+  })
+
+  it('carries the direction into the review and the confirmation', () => {
+    const receipt = buildReceipt({
+      form,
+      gift: EMPTY_GIFT,
+      lines,
+      totals: cartTotals(lines, EMPTY_GIFT, 'khiran'),
+      now: new Date('2026-10-11T10:00:00+03:00'),
+      reference: 'NFS-7K3Q9M',
+    })
+    const done = render('ar', <Confirmation receipt={receipt} onClose={() => {}} />)
+    expect(done).toMatch(/<bdi dir="rtl"[^>]*><bdi>قطعة ٣<\/bdi>/)
+    const cart = { gift: EMPTY_GIFT, totals: cartTotals(lines) }
+    const review = render(
+      'ar',
+      <CartContext.Provider value={cart}>
+        <ReviewStep form={form} errors={{}} onChange={() => {}} onEdit={() => {}} />
+      </CartContext.Provider>,
+    )
+    expect(review).toMatch(/<bdi dir="rtl"[^>]*><bdi>قطعة ٣<\/bdi>/)
+  })
+})
+
 describe('StepRail', () => {
   it('marks the current step and offers the finished ones', () => {
     const steps = [
@@ -172,5 +219,16 @@ describe('StepRail', () => {
     expect(html.match(/aria-current="step"/g)).toHaveLength(1)
     expect(html).toContain('aria-label="Back to Details"')
     expect(html).toContain('Step 2 of 3')
+  })
+
+  it('names the current step after an Arabic comma on phones, not a middle dot', () => {
+    const steps = [
+      { id: 'details', label: 'البيانات' },
+      { id: 'delivery', label: 'التوصيل' },
+      { id: 'review', label: 'المراجعة' },
+    ]
+    const html = render('ar', <StepRail steps={steps} current={1} onSelect={() => {}} />)
+    expect(html).not.toContain('·')
+    expect(html).toMatch(/الخطوة ٢ من ٣<span class="text-snow-600">، <\/span><span class="text-ink-950">التوصيل<\/span>/)
   })
 })

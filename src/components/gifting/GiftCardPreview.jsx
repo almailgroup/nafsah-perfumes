@@ -2,8 +2,11 @@ import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
 
 // Typed by the shopper in either script, whatever the page's language: Jost
-// for Latin, Plex for Arabic (Arabic mode's own face already carries Latin).
-export const TYPED_FONT = "font-['Jost','IBM_Plex_Sans_Arabic','Futura',system-ui,sans-serif] rtl:font-sans-ar"
+// for Latin, Plex for Arabic (Arabic mode's own stack falls back to Jost for
+// Latin). Jost is registered as 'Jost Variable' (src/fonts.js); a bare 'Jost'
+// matches nothing and would hand the message to the system sans.
+export const TYPED_FONT =
+  "font-['Jost_Variable','Jost','IBM_Plex_Sans_Arabic','Futura',system-ui,sans-serif] rtl:font-sans-ar"
 
 /** The house seal in gold: a ring around the eight-point khatim of the mashrabiya. */
 export function GiftSeal({ className }) {

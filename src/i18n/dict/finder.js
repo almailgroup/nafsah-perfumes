@@ -7,7 +7,7 @@
 //                   recommend(). {family} and {note} arrive as labels in the
 //                   active language, {hours} as formatHours(), {temp} as
 //                   formatNumber().
-// finder.footer.*   the footer; finder.row.* the merchandised rows;
+// finder.footer.*   the footer;
 //                   finder.contact.* and finder.site.* the contact page and
 //                   the addresses it shares with the footer.
 //
@@ -83,26 +83,14 @@ export default {
     'finder.teaser.cta': 'Start the Scent Finder',
     'finder.teaser.duration': 'About a minute',
 
-    // Merchandised rows
-    'finder.row.allTitle': 'The whole catalogue',
-    'finder.row.count.one': '{count} fragrance',
-    'finder.row.count.other': '{count} fragrances',
-
     // Footer
     'finder.footer.tagline':
       'Maison de parfum, founded {year}. Sprays composed in Grasse, perfume oils in the Gulf tradition, delivered across Kuwait.',
-    'finder.footer.col.catalogue': 'Catalogue',
     'finder.footer.col.house': 'The House',
     'finder.footer.col.care': 'Client Care',
-    'finder.footer.link.catalogue': 'The catalogue',
     'finder.footer.link.allPerfumes': 'All perfumes',
     'finder.footer.link.newArrivals': 'New arrivals',
-    'finder.footer.link.bestsellers': 'Bestsellers',
-    'finder.footer.link.scentFinder': 'Scent Finder',
-    'finder.footer.link.gifting': 'Gifting',
     'finder.footer.link.story': 'Our story',
-    'finder.footer.link.sourcing': 'Sourcing',
-    'finder.footer.link.reading': 'Reading a fragrance',
     'finder.footer.link.shipping': 'Shipping & Returns',
     'finder.footer.link.faq': 'FAQ',
     'finder.footer.link.track': 'Track an order',
@@ -182,28 +170,14 @@ export default {
     'finder.teaser.cta': 'ابدأ اكتشاف عطرك',
     'finder.teaser.duration': 'دقيقة تقريباً',
 
-    'finder.row.allTitle': 'الفهرس كاملاً',
-    'finder.row.count.zero': 'لا عطور',
-    'finder.row.count.one': 'عطر واحد',
-    'finder.row.count.two': 'عطران',
-    'finder.row.count.few': '{count} عطور',
-    'finder.row.count.many': '{count} عطراً',
-    'finder.row.count.other': '{count} عطر',
 
     'finder.footer.tagline':
       'دار عطور تأسست عام {year}. بخاخات تُركَّب في غراس، ودهون عطرية على الطريقة الخليجية، تصلك في أنحاء الكويت.',
-    'finder.footer.col.catalogue': 'الفهرس',
     'finder.footer.col.house': 'الدار',
     'finder.footer.col.care': 'خدمة العملاء',
-    'finder.footer.link.catalogue': 'الفهرس الكامل',
     'finder.footer.link.allPerfumes': 'جميع العطور',
     'finder.footer.link.newArrivals': 'وصل حديثاً',
-    'finder.footer.link.bestsellers': 'الأكثر مبيعاً',
-    'finder.footer.link.scentFinder': 'اكتشف عطرك',
-    'finder.footer.link.gifting': 'الهدايا',
     'finder.footer.link.story': 'قصتنا',
-    'finder.footer.link.sourcing': 'مصادر المواد',
-    'finder.footer.link.reading': 'كيف تقرأ العطر',
     'finder.footer.link.shipping': 'الشحن والإرجاع',
     'finder.footer.link.faq': 'الأسئلة الشائعة',
     'finder.footer.link.track': 'تتبّع الطلب',

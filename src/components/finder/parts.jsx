@@ -17,7 +17,7 @@ export function MatchMeter({ score, text, label, className }) {
       aria-valuemax={100}
       aria-valuenow={share}
       aria-valuetext={text}
-      className={classNames('relative h-2 bg-green-600/10', className)}
+      className={classNames('relative h-1 bg-green-600/10', className)}
     >
       <div
         className={classNames('absolute inset-y-0 start-0 bg-green-600', share < 100 && 'rounded-e-[4px]')}
@@ -28,29 +28,30 @@ export function MatchMeter({ score, text, label, className }) {
 }
 
 /**
- * The five questions as a numbered list — the intro screen and the homepage
- * teaser both show what is about to be asked. `tone` is the ground it sits on.
+ * The five questions as a numbered list, so the intro shows what is about to
+ * be asked: the number, the question, and its answers joined by the house
+ * separator (an Arabic comma in Arabic). `tone` is the ground it sits on.
  */
 export function QuestionList({ tone = 'paper', className }) {
-  const { lang, tr } = useLocale()
+  const { lang, t, tr } = useLocale()
   const onGreen = tone === 'green'
   return (
-    <ol className={classNames('border-t', onGreen ? 'border-snow-50/25' : 'border-gold-500/60', className)}>
+    <ol className={classNames('border-t', onGreen ? 'border-gold-300/45' : 'border-gold-500/45', className)}>
       {QUESTIONS.map((question, index) => (
         <li
           key={question.id}
           className={classNames(
-            'grid grid-cols-[2.75rem_1fr] gap-4 border-b py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-6',
+            'grid grid-cols-[2.5rem_1fr] gap-4 border-b py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-6 sm:py-6',
             onGreen ? 'border-snow-50/15' : 'border-snow-200',
           )}
         >
-          <span className={classNames('ticket pt-1.5', onGreen ? 'text-gold-300' : 'text-green-600')}>
+          <span className={classNames('t-eyebrow pt-2', onGreen ? 'text-gold-300' : 'text-green-600')}>
             {formatOrdinal(index + 1, lang)}
           </span>
           <div className="min-w-0">
-            <p className={classNames('t-title text-[1.2rem]', onGreen && 'text-snow-50')}>{tr(question.title)}</p>
-            <p className={classNames('t-body mt-1 text-[14px]', onGreen ? 'text-snow-200' : 'text-snow-600')}>
-              {question.options.map((option) => tr(option)).join(' · ')}
+            <p className={classNames('t-h3', onGreen ? 'text-snow-50' : 'text-ink-950')}>{tr(question.title)}</p>
+            <p className={classNames('t-small mt-1.5', onGreen ? 'text-snow-200' : 'text-snow-600')}>
+              {question.options.map((option) => tr(option)).join(t('product.sep'))}
             </p>
           </div>
         </li>

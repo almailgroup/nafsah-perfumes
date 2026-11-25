@@ -114,6 +114,8 @@ function FeaturePlate({ product, onOpen, className }) {
 /**
  * The fifth tile: every perfume. md and up, a green-700 tile with the count
  * standing in an arch of gold hairline; on a phone, a full-width row.
+ * Its focus ring is the paper ground's (not .on-green): the ring is drawn
+ * outside the tile, on paper, where a paper ring would not show.
  */
 function AllTile() {
   const { lang, t, isRtl } = useLocale()
@@ -124,21 +126,21 @@ function AllTile() {
       to={SHOP}
       aria-label={t('home.allCount', { count })}
       className={classNames(
-        'on-green group relative flex items-center gap-5 overflow-hidden bg-green-700 px-5 py-5 text-snow-50 sm:gap-8 sm:px-8 sm:py-6 lg:px-10',
+        'group relative flex items-center gap-5 overflow-hidden bg-green-700 px-5 py-4 text-snow-50 sm:gap-8 sm:px-8 sm:py-6 lg:px-10',
         'transition-colors duration-600 ease-house hover:bg-green-600',
       )}
     >
       {/* The count in a slim arch. */}
       <span
         aria-hidden="true"
-        className="arch relative grid h-[4.5rem] w-12 shrink-0 place-items-center border border-gold-300/60 pt-3 sm:h-28 sm:w-[4.5rem]"
+        className="arch relative grid h-16 w-11 shrink-0 place-items-center border border-gold-300/60 pt-3 sm:h-28 sm:w-[4.5rem]"
       >
         <span className="font-display text-[1.5rem] font-light leading-none text-gold-300 rtl:font-display-ar sm:text-[2.25rem]">
           {count}
         </span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="t-h3 block text-snow-50">{t('allPerfumes')}</span>
+        <span className="t-h3 block text-snow-50">{t('shop.title.all')}</span>
       </span>
       <span className="t-eyebrow hidden items-center gap-3 border-b border-gold-300/60 pb-2 text-snow-50 sm:inline-flex">
         {t('viewAll')}
@@ -175,14 +177,14 @@ export default function Edit({ onOpenProduct }) {
   const pin = usePinTop()
 
   return (
-    <section id="edit" aria-labelledby={titleId} className="bg-snow-50 py-12 sm:py-24 lg:py-28">
+    <section id="edit" aria-labelledby={titleId} className="bg-snow-50 py-12 sm:py-24">
       {/* lg and up the head sits over the cards, beside the top of the plate. */}
-      <Wrap className="grid gap-y-10 sm:gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16 xl:gap-x-16">
+      <Wrap className="grid gap-y-8 sm:gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-12 xl:gap-x-16">
         <SectionHead
           id={titleId}
           eyebrow={t('home.edit.eyebrow')}
           title={t('home.edit.title')}
-          className="lg:col-span-7 lg:col-start-6 lg:row-start-1"
+          className="lg:col-span-7 lg:col-start-6 lg:row-start-1 xl:col-span-6 xl:col-start-7"
         />
 
         <div className="hidden md:block lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
@@ -193,15 +195,15 @@ export default function Edit({ onOpenProduct }) {
           </div>
         </div>
 
-        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2">
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-6 sm:gap-y-14 xl:gap-x-8">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2 xl:col-span-6 xl:col-start-7">
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-14 xl:gap-x-8">
             {cards.map((product, index) => (
               <Reveal as="li" key={product.id} delay={(index % 2) * 90} className="min-w-0">
                 <ProductCard product={product} onOpen={onOpenProduct} />
               </Reveal>
             ))}
           </ul>
-          <div className="mt-8 sm:mt-14">
+          <div className="mt-7 sm:mt-14 lg:mt-12">
             <AllTile />
           </div>
         </div>

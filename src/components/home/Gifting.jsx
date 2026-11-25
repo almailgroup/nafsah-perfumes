@@ -26,8 +26,8 @@ export default function Gifting() {
   const Forward = isRtl ? ArrowLeft : ArrowRight
 
   return (
-    <section id="gifting" aria-labelledby={titleId} className="panel pb-10 pt-12 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
-      <Wrap className="grid gap-y-10 sm:gap-y-14 md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-10 xl:gap-x-16">
+    <section id="gifting" aria-labelledby={titleId} className="panel pb-10 pt-12 sm:pb-16 sm:pt-24 lg:pb-20">
+      <Wrap className="grid gap-y-8 sm:gap-y-14 md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-10 xl:gap-x-16">
         <Reveal className="md:col-span-5 lg:col-span-6">
           <ArchSlot
             tone="paper"
@@ -35,7 +35,7 @@ export default function Gifting() {
             light="start"
             lattice
             frameInset={12}
-            className="mx-auto w-full max-w-[19.5rem] max-sm:!aspect-[1/1] sm:max-w-[34rem] md:mx-0 md:max-w-none"
+            className="mx-auto w-full max-w-[19.5rem] max-sm:!aspect-[1/1] sm:max-w-[34rem] md:mx-0 md:max-w-none lg:max-w-[32rem] xl:max-w-[34rem]"
           >
             <GiftStill />
           </ArchSlot>
@@ -52,7 +52,7 @@ export default function Gifting() {
             {GIFT_BOXES.map((box) => (
               <li
                 key={box.id}
-                className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-snow-300/70 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-5 sm:py-5"
+                className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-snow-300/70 py-3.5 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-5 sm:py-5"
               >
                 <BoxSwatch boxId={box.id} className="h-10 w-10 sm:h-12 sm:w-12" />
                 <div className="min-w-0">
@@ -70,7 +70,7 @@ export default function Gifting() {
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 sm:mt-10">
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 sm:mt-10">
             <Link to={shopHref({ gift: true })} className="btn-ink group">
               {t('home.gift.cta')}
               <Forward

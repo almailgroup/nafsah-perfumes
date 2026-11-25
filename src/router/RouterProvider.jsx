@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { CONTACT, HOME, ROUTES, RouterContext, normalise, parseLocation, useRouter } from './router-context'
+import { focusQuietly, scrollBehavior } from './focus'
+import { HOME, ROUTES, RouterContext, normalise, parseLocation, useRouter } from './router-context'
+import { LEGACY_HASHES } from './routes'
 
 const here = () => ({
   path: normalise(window.location.pathname),
@@ -40,10 +42,32 @@ function scrollToHash(hash) {
   return target
 }
 
-/** Focus without moving the view, making the element focusable first if it is not. */
-function focusQuietly(element) {
-  if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1')
-  element.focus({ preventScroll: true })
+// How long a page that has just loaded on a '#hash' may still shift under it.
+const SETTLE_MS = 2000
+const SHOPPER_INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+
+/**
+ * On a fresh load the first scroll to a '#hash' sets off before the house
+ * fonts have arrived; when they do, the text above the target reflows and
+ * the (smooth) scroll would end short of, or past, the section. Aim again
+ * whenever the page changes size, until it has settled or the shopper
+ * takes over. Returns a cancel function.
+ */
+function reaimWhileSettling(hash) {
+  if (typeof ResizeObserver === 'undefined') return () => {}
+  let timer = null
+  const observer = new ResizeObserver(() => {
+    if (window.location.hash === hash) scrollToHash(hash)
+  })
+  const stop = () => {
+    observer.disconnect()
+    clearTimeout(timer)
+    SHOPPER_INPUT.forEach((type) => window.removeEventListener(type, stop, true))
+  }
+  observer.observe(document.body)
+  SHOPPER_INPUT.forEach((type) => window.addEventListener(type, stop, { capture: true, passive: true }))
+  timer = setTimeout(stop, SETTLE_MS)
+  return stop
 }
 
 /**
@@ -99,29 +123,42 @@ export function RouterProvider({ children }) {
     setLocation((state) => ({ ...state, path: HOME }))
   }, [])
 
-  // Links shared before the site had real paths still point at #contact and
-  // #top. Translate those two once on load so an old address lands on the
-  // right page instead of on the homepage with a stray hash. Every other hash
-  // is a real in-page destination; it is scrolled to once the page exists,
-  // because the browser looked for it before React had rendered it.
+  // Links shared before the site had real paths still point at the old
+  // hashes (LEGACY_HASHES). Translate those once on load so an old address
+  // lands on the right page instead of on the homepage with a stray hash.
+  // Every other hash is a real in-page destination; it is scrolled to once
+  // the page exists, because the browser looked for it before React had
+  // rendered it.
   useEffect(() => {
-    const migrate = () => {
-      const legacy = { '#contact': CONTACT, '#top': HOME }[window.location.hash]
+    const migrate = ({ followed = false } = {}) => {
+      const legacy = LEGACY_HASHES[window.location.hash]
       if (!legacy) return false
-      window.history.replaceState(null, '', legacy + window.location.search)
-      setLocation((state) => ({ path: legacy, search: window.location.search, hash: '', key: state.key + 1 }))
+      const target = parseLocation(legacy, window.location.href)
+      // A destination with its own query (new arrivals) keeps it; otherwise
+      // the old address's query rides along.
+      const search = target.search || window.location.search
+      window.history.replaceState(null, '', target.path + search)
+      // Followed from inside the site, the new page starts at its top, as
+      // any other link's does; on load the browser is there already.
+      if (followed) pendingScroll.current = 'top'
+      setLocation((state) => ({ path: target.path, search, hash: '', key: state.key + 1 }))
       return true
     }
     let cancel = null
     if (!migrate() && window.location.hash) {
       const hash = window.location.hash
-      cancel = whenFound(() => scrollToHash(hash))
+      const found = whenFound(() => scrollToHash(hash))
+      const settled = reaimWhileSettling(hash)
+      cancel = () => {
+        found()
+        settled()
+      }
     }
     // Following an old link from inside the site changes only the hash, which
     // is a same-document navigation: nothing remounts, so the listener is what
     // catches it. Any other hash change (a contents link) is recorded quietly.
     const onHashChange = () => {
-      if (migrate()) return
+      if (migrate({ followed: true })) return
       setLocation((state) => (state.hash === window.location.hash ? state : { ...state, hash: window.location.hash }))
     }
     window.addEventListener('hashchange', onHashChange)
@@ -165,8 +202,10 @@ export function RouterProvider({ children }) {
     const target = next.path + next.search + next.hash
     const current = normalise(window.location.pathname) + window.location.search + window.location.hash
     if (target === current) {
+      // The page already on show: back to its top, gliding unless the
+      // shopper asked for less motion.
       if (next.hash) scrollToHash(next.hash)
-      else if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' })
+      else if (scroll) window.scrollTo({ top: 0, behavior: scrollBehavior() })
       return
     }
     window.history[replace ? 'replaceState' : 'pushState'](null, '', target)

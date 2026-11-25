@@ -2,24 +2,17 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import ROUTE_META from 'virtual:route-meta'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
-import CategoryTiles from './components/CategoryTiles'
-import Collection from './components/Collection'
-import Footer from './components/Footer'
-import HeroSlider from './components/HeroSlider'
-import FinderTeaser from './components/finder/FinderTeaser'
-import Navbar from './components/Navbar'
-import NotesGuide from './components/NotesGuide'
-import ProductModal from './components/ProductModal'
-import ProductRow from './components/ProductRow'
-import Story from './components/Story'
-import TrustBadges from './components/TrustBadges'
+import Footer from './components/footer/Footer'
+import Header from './components/header/Header'
+import Home from './components/home/Home'
 import { CartProvider } from './context/CartProvider'
 import { useCart } from './context/cart-context'
 import { LocaleProvider } from './i18n/LocaleProvider'
 import { useLocale } from './i18n/locale-context'
-import { PRODUCTS } from './data/products'
 import { useCatalogue } from './hooks/useCatalogue'
+import { shopHref } from './lib/shop-url'
 import { RouterProvider } from './router/RouterProvider'
+import { focusQuietly, scrollBehavior } from './router/focus'
 import {
   CONTACT,
   FAQ,
@@ -27,59 +20,33 @@ import {
   PRIVACY,
   SCENT_FINDER,
   SHIPPING,
+  SHOP,
   TERMS,
   TITLE_KEY,
   useRouter,
 } from './router/router-context'
 
-// The storefront ships in the first load; every other page, and the checkout,
+// The homepage ships in the first load; every other page, and the checkout,
 // is fetched when it is first needed.
 const ContactPage = lazy(() => import('./components/ContactPage'))
 const FaqPage = lazy(() => import('./components/FaqPage'))
 const ScentFinderPage = lazy(() => import('./components/finder/ScentFinderPage'))
 const LegalPage = lazy(() => import('./pages/LegalPage'))
 const ShippingPage = lazy(() => import('./pages/ShippingPage'))
+const ShopPage = lazy(() => import('./pages/ShopPage'))
+const loadProductPage = () => import('./components/ProductModal')
+const ProductModal = lazy(loadProductPage)
 const loadCheckout = () => import('./components/CheckoutModal')
 const CheckoutModal = lazy(loadCheckout)
 
-// The rows show only what carries the flag: with no real sales or review
-// data, topping a "Bestsellers" row up with unflagged fragrances would
-// present a guess as a fact.
-const BESTSELLERS = PRODUCTS.filter((p) => p.bestseller)
-
-// Newest first; the sort is stable, so a year's releases keep catalogue order.
-const NEW_ARRIVALS = PRODUCTS.filter((p) => p.isNew).sort((a, b) => b.year - a.year)
-
-function Storefront({ catalogue, searchRef, onSelectFamily, onViewAll, onOpenProduct }) {
-  const { t } = useLocale()
-  return (
-    <main id="main">
-      <HeroSlider onShopNow={() => onViewAll(null)} />
-      <CategoryTiles onSelectFamily={onSelectFamily} />
-      <FinderTeaser />
-      <ProductRow
-        id="bestsellers"
-        title={t('bestsellers')}
-        caption={t('bestsellersCaption')}
-        products={BESTSELLERS}
-        onViewAll={() => onViewAll('featured')}
-        onOpenProduct={onOpenProduct}
-        tone="tint"
-      />
-      <ProductRow
-        id="new-arrivals"
-        title={t('newArrivals')}
-        caption={t('newArrivalsCaption')}
-        products={NEW_ARRIVALS}
-        onViewAll={() => onViewAll('newest')}
-        onOpenProduct={onOpenProduct}
-      />
-      <TrustBadges />
-      <Collection catalogue={catalogue} searchRef={searchRef} onOpenProduct={onOpenProduct} />
-      <Story />
-      <NotesGuide />
-    </main>
-  )
+/** Run `task` when the browser is next idle (or after a short wait); returns a cancel function. */
+function whenIdle(task, timeout = 3000) {
+  if (typeof window.requestIdleCallback === 'function') {
+    const id = window.requestIdleCallback(task, { timeout })
+    return () => window.cancelIdleCallback(id)
+  }
+  const id = window.setTimeout(task, 1200)
+  return () => window.clearTimeout(id)
 }
 
 /**
@@ -102,47 +69,70 @@ function LazyCheckout() {
   ) : null
 }
 
-/** Move focus to a section without moving the view; the caller scrolls. */
-function focusSection(section) {
-  if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1')
-  section.focus({ preventScroll: true })
+/**
+ * The product page, out of the first download. Its code is fetched once the
+ * page is idle and it is mounted closed as soon as it arrives, so by the time
+ * a card is clicked it opens exactly as a built-in dialog would; a click that
+ * comes first mounts it on demand.
+ */
+function LazyProductModal({ opened, onClose, onOpenProduct }) {
+  const [wanted, setWanted] = useState(false)
+  if (opened && !wanted) setWanted(true)
+  useEffect(
+    () =>
+      whenIdle(() => {
+        loadProductPage().then(
+          () => setWanted(true),
+          () => {},
+        )
+      }),
+    [],
+  )
+  return wanted ? (
+    <Suspense fallback={null}>
+      <ProductModal
+        product={opened?.product ?? null}
+        initialFormatId={opened?.formatId ?? null}
+        onClose={onClose}
+        onOpenProduct={onOpenProduct}
+      />
+    </Suspense>
+  ) : null
 }
 
 /**
- * Glide to a section of the homepage and continue from there: focus goes
- * first, so the next Tab starts inside the section and the smooth scroll is
- * not cut short.
+ * Glide to a section of the homepage (a jump under reduced motion) and
+ * continue from there: focus goes first, so the next Tab starts inside the
+ * section and the smooth scroll is not cut short.
  */
 function revealSection(id) {
   const section = document.getElementById(id)
   if (!section) return
-  focusSection(section)
-  section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  focusQuietly(section)
+  section.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
 }
 
 /**
- * The skip link. It moves focus as well as the view — to the catalogue on the
- * homepage, to <main id="main"> everywhere else — so the next Tab continues
- * from there, in either direction of reading.
+ * The skip link. It moves focus as well as the view, to the page's
+ * <main id="main">, so the next Tab continues from there, in either
+ * direction of reading.
  */
-function SkipLink({ onHome }) {
+function SkipLink() {
   const { t } = useLocale()
-  const target = onHome ? 'collection' : 'main'
   const skip = (event) => {
-    const element = document.getElementById(target) ?? document.querySelector('main')
+    const element = document.getElementById('main') ?? document.querySelector('main')
     if (!element) return
     event.preventDefault()
-    if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1')
-    element.focus({ preventScroll: true })
+    focusQuietly(element)
     element.scrollIntoView({ block: 'start' })
   }
   return (
     <a
-      href={`#${target}`}
+      href="#main"
       onClick={skip}
       className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:bg-green-600 focus:px-6 focus:py-3 focus:font-sans focus:text-[10px] focus:uppercase focus:tracking-label focus:text-snow-50 rtl:focus:font-sans-ar rtl:focus:text-[13px] rtl:focus:normal-case rtl:focus:tracking-normal"
     >
-      {t(onHome ? 'skipToCatalogue' : 'skipToContent')}
+      {t('skipToContent')}
     </a>
   )
 }
@@ -150,21 +140,21 @@ function SkipLink({ onHome }) {
 /**
  * Everything outside <main> is shared by every page, so the header, footer and
  * the three overlays live here and only the page body swaps. The cart and the
- * catalogue filters survive navigation because they never unmount.
+ * catalogue filters survive navigation because they never unmount: /shop
+ * keeps the one catalogue in step with its address.
  */
 function Shell() {
   const { t } = useLocale()
   const { path, key, navigate } = useRouter()
   const catalogue = useCatalogue()
-  const { selectFamily: focusFamily, reset, setSort, applyFilters } = catalogue
-  const searchRef = useRef(null)
   // The product page on show, with the format its card was showing.
   const [opened, setOpened] = useState(null)
   const openProduct = useCallback(
     (product, formatId = null) => setOpened(product ? { product, formatId } : null),
     [],
   )
-  // Holds a section id when a jump fires from another page: the storefront is
+  const closeProduct = useCallback(() => setOpened(null), [])
+  // Holds a section id when a jump fires from another page: the homepage is
   // not mounted yet, so the scroll has to wait for it.
   const pendingScroll = useRef(null)
 
@@ -181,6 +171,8 @@ function Shell() {
     if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description)
   }, [path])
 
+  // The footer's "Our story" (#house) and "Wear it the Gulf way" (#ritual):
+  // a glide on the homepage, the homepage and then the glide from anywhere else.
   const goToSection = useCallback(
     (id) => {
       if (onHome) {
@@ -193,64 +185,31 @@ function Shell() {
     [onHome, navigate],
   )
 
-  const goToCatalogue = useCallback(() => goToSection('collection'), [goToSection])
-
   useEffect(() => {
     if (!onHome || !pendingScroll.current) return
     const id = pendingScroll.current
     pendingScroll.current = null
-    // One frame for the storefront to mount and the section to exist.
+    // One frame for the homepage to mount and the section to exist.
     const frame = requestAnimationFrame(() => revealSection(id))
     return () => cancelAnimationFrame(frame)
   }, [onHome])
 
-  // Category tiles and the nav both focus one family, then drop the shopper
-  // into the catalogue already filtered — from any page.
-  const selectFamily = useCallback(
-    (family) => {
-      focusFamily(family)
-      goToCatalogue()
-    },
-    [focusFamily, goToCatalogue],
-  )
-
-  const viewAll = useCallback(
-    (predicate) => {
-      reset()
-      if (predicate) setSort(predicate)
-      goToCatalogue()
-    },
-    [reset, setSort, goToCatalogue],
-  )
-
-  // The Scent Finder's "see your top matches": the catalogue on the families
-  // its answers point at plus those of its three closest matches, so every
-  // fragrance it just showed is there.
-  const seeFinderMatches = useCallback(
-    (families) => {
-      applyFilters({ families })
-      goToCatalogue()
-    },
-    [applyFilters, goToCatalogue],
-  )
+  // The Scent Finder's "see all matches": /shop on the families its answers
+  // point at plus those of its three closest matches, so every fragrance it
+  // just showed is there.
+  const seeFinderMatches = useCallback((families) => navigate(shopHref({ families })), [navigate])
 
   return (
     <CartProvider>
-      <SkipLink onHome={onHome} />
+      <SkipLink />
 
       <AnnouncementBar />
-      <Navbar
-        query={catalogue.query}
-        onQueryChange={catalogue.setQuery}
-        families={catalogue.families}
-        isFiltered={catalogue.isFiltered}
-        onSelectFamily={selectFamily}
-        onSubmitSearch={goToCatalogue}
-      />
+      <Header onOpenProduct={openProduct} />
 
       {/* No id="main" on the placeholder: the router waits for the page's own
           <main> to move focus to it. */}
       <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
+        {path === SHOP && <ShopPage catalogue={catalogue} onOpenProduct={openProduct} />}
         {path === CONTACT && <ContactPage />}
         {path === PRIVACY && <LegalPage doc="privacy" />}
         {path === TERMS && <LegalPage doc="terms" />}
@@ -259,25 +218,12 @@ function Shell() {
         {path === SCENT_FINDER && (
           <ScentFinderPage key={key} onOpenProduct={openProduct} onSeeAll={seeFinderMatches} />
         )}
-        {onHome && (
-          <Storefront
-            catalogue={catalogue}
-            searchRef={searchRef}
-            onSelectFamily={selectFamily}
-            onViewAll={viewAll}
-            onOpenProduct={openProduct}
-          />
-        )}
+        {onHome && <Home onOpenProduct={openProduct} />}
       </Suspense>
 
       <Footer onGoToSection={goToSection} />
 
-      <ProductModal
-        product={opened?.product ?? null}
-        initialFormatId={opened?.formatId ?? null}
-        onClose={() => setOpened(null)}
-        onOpenProduct={openProduct}
-      />
+      <LazyProductModal opened={opened} onClose={closeProduct} onOpenProduct={openProduct} />
       <CartDrawer />
       <LazyCheckout />
     </CartProvider>

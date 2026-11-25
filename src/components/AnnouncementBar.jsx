@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Clock, Pause, Play, TestTube, Truck } from 'lucide-react'
-import { fillPolicy } from '../data/help'
+import { fillPolicy } from '../data/policy'
 import { useLocale } from '../i18n/locale-context'
 import { classNames } from '../lib/format'
 

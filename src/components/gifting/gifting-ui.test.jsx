@@ -5,6 +5,7 @@ import GiftPanel from './GiftPanel'
 import GiftCardPreview from './GiftCardPreview'
 import { CartContext, cartTotals, detailLines, EMPTY_GIFT, MAX_QTY } from '../../context/cart-context'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
+import { RouterContext } from '../../router/router-context'
 
 const noop = () => {}
 
@@ -35,9 +36,12 @@ function render(lang, element, cart = {}) {
     cartSection: cart.cartSection ?? null,
     lastAddedAt: 0,
   }
+  const router = { path: cart.path ?? '/', search: '', hash: '', key: 0, navigate: noop, replaceSearch: noop }
   return renderToStaticMarkup(
     <LocaleContext.Provider value={locale}>
-      <CartContext.Provider value={value}>{element}</CartContext.Provider>
+      <RouterContext.Provider value={router}>
+        <CartContext.Provider value={value}>{element}</CartContext.Provider>
+      </RouterContext.Provider>
     </LocaleContext.Provider>,
   )
 }
@@ -126,6 +130,13 @@ describe('GiftCardPreview', () => {
     expect(html).toContain('Your message will appear here.')
     expect(html.startsWith('<div aria-hidden="true"')).toBe(true)
     expect(html).not.toContain('From')
+  })
+
+  // The site registers Jost as 'Jost Variable' (src/fonts.js): a bare 'Jost' matches nothing.
+  it('sets the message in the registered Jost, then Plex for Arabic', () => {
+    const html = render('en', <GiftCardPreview message="Eid Mubarak" from="Noura" />).replace(/&#x27;/g, "'")
+    expect(html).toContain("font-['Jost_Variable','Jost','IBM_Plex_Sans_Arabic'")
+    expect(html).not.toContain("font-['Jost',")
   })
 })
 

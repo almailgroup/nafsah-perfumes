@@ -215,6 +215,24 @@ describe('header counts', () => {
     expect(searchCatalogue('عود').total).toBeGreaterThan(0)
   })
 
+  it('puts a fragrance named by an Arabic query first, its article or clitics notwithstanding', () => {
+    const ids = (query) => searchCatalogue(query, TOTAL).results.map((product) => product.id)
+    // ليلة الياسمين, المسك الأبيض: the name carries the article the query lacks.
+    expect(ids('ياسمين')[0]).toBe('nuit-de-jasmin')
+    expect(ids('مسك')[0]).toBe('musc-blanc')
+    // ...or the query carries a clitic the name lacks.
+    expect(ids('والياسمين')[0]).toBe('nuit-de-jasmin')
+    // الوردة الإمبراطورية is named by "ورد"; Oud Noir only carries rose.
+    expect(ids('ورد').indexOf('rose-imperiale')).toBeLessThan(ids('ورد').indexOf('oud-noir'))
+    expect(ids('ورد').slice(0, 2).sort()).toEqual(['rose-imperiale', 'ward-taifi'])
+    // دهن العود ranks with Oud Noir, as "oud" ranks them in English.
+    expect(ids('عود').slice(0, 2)).toEqual(ids('oud').slice(0, 2))
+    // Ranking only reorders: every total is still the one /shop?q= lists.
+    for (const query of ['ياسمين', 'مسك', 'والياسمين', 'ورد', 'عود']) {
+      expect(searchCatalogue(query).total, query).toBe(filterProducts(PRODUCTS, { ...DEFAULT_FILTERS, query }).length)
+    }
+  })
+
   it('builds the header ways into /shop', () => {
     expect(shopHref(SHOP_LINKS.all)).toBe('/shop')
     expect(shopHref(SHOP_LINKS.new)).toBe('/shop?sort=newest')

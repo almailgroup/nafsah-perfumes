@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import FacetPopover from '../catalogue/FacetPopover'
 import FilterSheet from '../catalogue/FilterSheet'
 import ShopPage from '../../pages/ShopPage'
+import GiftBanner from './GiftBanner'
 import ShopToolbar from './ShopToolbar'
 import { EMPTY_KEEPS, INTERLUDE_AFTER, SAMPLE_FROM_FILS, TOOLBAR_FACETS, TOOLBAR_KEEPS, interludeIndex, shopHeading } from './shop-logic'
 import { addressFor } from './useShopUrlSync'
@@ -71,6 +73,34 @@ const cards = (html) => html.match(/<article /g)?.length ?? 0
 const priceLines = (html) => [...html.matchAll(/<p class="mt-auto[^"]*">(.*?)<\/p>/g)].map((match) => text(match[1]))
 const addLabels = (html) =>
   [...html.matchAll(/<button[^>]*aria-label="(Add [^"]*|أضف [^"]*)"/g)].map((match) => match[1])
+
+// What a component returned on its last render here, its own handlers and
+// refs on it. With no DOM in this run, a handler is called by hand, on
+// stand-ins for the nodes it would see.
+let probed = null
+function Probe({ component: Component, ...props }) {
+  probed = Component(props)
+  return probed
+}
+
+/** The first element of a returned tree that `test` accepts. */
+function findElement(node, test) {
+  if (!node || typeof node !== 'object') return null
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const found = findElement(child, test)
+      if (found) return found
+    }
+    return null
+  }
+  return test(node) ? node : findElement(node.props?.children, test)
+}
+
+/** A stand-in for a DOM node: it contains itself and whatever its children contain. */
+const stand = (...children) => {
+  const self = { contains: (other) => other === self || children.some((child) => child.contains(other)) }
+  return self
+}
 
 /** The address the page writes back after reading `search`: read, applied, written. */
 const written = (search) => {
@@ -209,6 +239,30 @@ describe('/shop', () => {
     expect(page('')).not.toContain('Send as a gift')
   })
 
+  it('hands focus to the results when "Shop without gifting" takes its own banner away', () => {
+    const calls = []
+    render(
+      <AtAddress search="?gift=1">
+        {(catalogue) => (
+          <Probe
+            component={ShopPage}
+            catalogue={{ ...catalogue, setGiftLanding: (value) => calls.push(['gift', value]) }}
+            onOpenProduct={noop}
+          />
+        )}
+      </AtAddress>,
+      { search: '?gift=1' },
+    )
+    const banner = findElement(probed, (node) => node.type === GiftBanner)
+    const results = findElement(probed, (node) => node.type === 'h2' && node.props.tabIndex === -1)
+    results.ref.current = { focus: (options) => calls.push(['focus', options]) }
+    banner.props.onLeave()
+    expect(calls).toEqual([
+      ['gift', false],
+      ['focus', { preventScroll: true }],
+    ])
+  })
+
   it('names every filter in the empty state, with "Clear all" and the Scent Finder', () => {
     const html = page('?family=amber&q=zzzz&format=oil')
     expect(cards(html)).toBe(0)
@@ -276,6 +330,29 @@ describe('the /shop filters', () => {
     expect(addressFor(toShop(kept))).toBe('?family=amber&sort=newest&format=oil&heat=1&gift=1')
     const emptied = catalogueReducer(busy, { type: 'reset', keep: EMPTY_KEEPS })
     expect(addressFor(toShop(emptied))).toBe('?sort=newest&gift=1')
+  })
+})
+
+describe('a facet popover inside a focused <main>', () => {
+  it('stays open when a press on its own ground hands focus to <main>, and closes when focus moves on', () => {
+    const changes = []
+    render(<Probe component={FacetPopover} label="Concentration" open onOpenChange={(open) => changes.push(open)} />)
+    const popover = probed
+    const checkbox = stand()
+    const root = stand(stand(stand(checkbox))) // the popover, its panel, a label
+    const sort = stand()
+    // <main tabindex="-1">, as the router or the skip link leave it while it has focus.
+    const main = stand(root, sort)
+    popover.ref.current = root
+    const blur = (relatedTarget) => popover.props.onBlur({ relatedTarget })
+
+    blur(main) // a press on a label: the browser hands focus to the region holding it
+    blur(checkbox) // into the panel
+    blur(null) // to nothing focusable, or out of the window
+    expect(changes).toEqual([])
+
+    blur(sort) // on to another control
+    expect(changes).toEqual([false])
   })
 })
 

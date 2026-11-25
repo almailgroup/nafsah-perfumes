@@ -57,8 +57,13 @@ export default {
         // Jost has no Arabic, so the Arabic side keeps its own pair. Reem Kufi
         // is geometric Kufi, which now sits closer to the Latin than the
         // inscriptional serif it replaced.
-        'display-ar': ['"Reem Kufi"', '"Noto Kufi Arabic"', 'sans-serif'],
-        'sans-ar': ['"IBM Plex Sans Arabic"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+        // Both are served in their Arabic subset only, so a Latin run inside
+        // Arabic text (an email, a name, «», a full stop) needs a face of its
+        // own: Jost, straight after the Arabic one, rather than the system's
+        // sans. What the Arabic face has (letters, digits, the space) stays
+        // with it; only what it lacks falls through.
+        'display-ar': ['"Reem Kufi"', '"Jost Variable"', '"Noto Kufi Arabic"', 'sans-serif'],
+        'sans-ar': ['"IBM Plex Sans Arabic"', '"Jost Variable"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         label: '0.16em',

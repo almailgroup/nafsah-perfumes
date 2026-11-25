@@ -5,6 +5,8 @@ import { COLUMNS, EMAIL, PAYMENTS, PHONE } from './links'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
 import { parseShop } from '../../lib/shop-url'
 import { RouterContext } from '../../router/router-context'
+import { contrast, mix } from '../../lib/palette'
+import config from '../../../tailwind.config.js'
 
 const noop = () => {}
 
@@ -125,6 +127,16 @@ describe('Footer', () => {
     expect(text(en)).toContain('Email address')
     expect(en).toMatch(/<p role="status"[^>]*><\/p>/)
     expect(text(en)).toContain('Join')
+  })
+
+  // 17px is body text, not large: its placeholder needs 4.5:1 on the footer's green.
+  it('sets the email placeholder at AA contrast on green-700', () => {
+    const { snow, green } = config.theme.extend.colors
+    const [input] = tags(en, /<input[^>]*>/g)
+    const [, step, opacity] = attr(input, 'class').match(/(?:^|\s)placeholder:text-snow-(\d+)\/(\d+)(?:\s|$)/)
+    expect(en).toMatch(/<footer[^>]*\bbg-green-700\b/)
+    const shown = mix(green[700], snow[step], Number(opacity) / 100)
+    expect(contrast(shown, green[700])).toBeGreaterThanOrEqual(4.5)
   })
 
   it('names the boutique, its hours and how to reach it', () => {

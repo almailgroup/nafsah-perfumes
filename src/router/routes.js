@@ -19,10 +19,13 @@ export const TERMS = '/terms'
 export const SHIPPING = '/shipping'
 export const FAQ = '/faq'
 export const SCENT_FINDER = '/scent-finder'
+/** All perfumes: the full catalogue, its filters kept in the address (src/lib/shop-url.js). */
+export const SHOP = '/shop'
 
 /** path → the HTML entry that serves it, its Rollup input name and its title key. */
 export const ROUTE_TABLE = [
   { path: HOME, entry: 'index.html', input: 'main', titleKey: 'titleHome' },
+  { path: SHOP, entry: 'shop/index.html', input: 'shop', titleKey: 'titleShop' },
   { path: CONTACT, entry: 'contact/index.html', input: 'contact', titleKey: 'titleContact' },
   { path: PRIVACY, entry: 'privacy/index.html', input: 'privacy', titleKey: 'titlePrivacy' },
   { path: TERMS, entry: 'terms/index.html', input: 'terms', titleKey: 'titleTerms' },
@@ -30,6 +33,21 @@ export const ROUTE_TABLE = [
   { path: FAQ, entry: 'faq/index.html', input: 'faq', titleKey: 'titleFaq' },
   { path: SCENT_FINDER, entry: 'scent-finder/index.html', input: 'scentFinder', titleKey: 'finder.pageTitle' },
 ]
+
+/**
+ * Hashes from before the site had real pages, and the address each names
+ * now. #contact and #top predate /contact; #collection and the homepage's
+ * two rows predate /shop, which took the catalogue over (docs/redesign.md
+ * §1). The old catalogue never wrote its filters into the address, so there
+ * are no old homepage queries to carry across.
+ */
+export const LEGACY_HASHES = {
+  '#contact': CONTACT,
+  '#top': HOME,
+  '#collection': SHOP,
+  '#bestsellers': SHOP,
+  '#new-arrivals': `${SHOP}?sort=newest`,
+}
 
 /** Every address the site claims. Anything else resolves to the homepage. */
 export const ROUTES = ROUTE_TABLE.map((route) => route.path)

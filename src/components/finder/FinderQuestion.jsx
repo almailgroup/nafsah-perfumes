@@ -60,12 +60,13 @@ export default function FinderQuestion({
       <div className="flex items-baseline justify-between gap-6">
         {/* Not a live region: the screen is remounted per question, so the
             step is read as the description of the heading that takes focus. */}
-        <p id={stepId} className="ticket text-green-600">
+        <p id={stepId} className="t-eyebrow text-green-600">
           {stepText}
         </p>
-        <p className="ticket text-end text-snow-600">{tr(question.label)}</p>
+        <p className="t-eyebrow text-end text-snow-600">{tr(question.label)}</p>
       </div>
-      {/* Progress as steps: each one parted from the next by a 2px gap of paper. */}
+      {/* Progress as steps, the homepage's hairlines: green where answered,
+          gold ahead, each parted from the next by a 2px gap of paper. */}
       <div
         role="progressbar"
         aria-label={t('finder.progress')}
@@ -77,7 +78,7 @@ export default function FinderQuestion({
         style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
       >
         {Array.from({ length: total }, (_, step) => (
-          <span key={step} className={classNames('h-1', step <= index ? 'bg-green-600' : 'bg-green-600/10')} />
+          <span key={step} className={classNames(step <= index ? 'h-[2px] bg-green-600' : 'mt-px h-px bg-gold-500/40')} />
         ))}
       </div>
 
@@ -86,11 +87,11 @@ export default function FinderQuestion({
         ref={headingRef}
         tabIndex={-1}
         aria-describedby={stepId}
-        className="t-h2 mt-10 max-w-3xl outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:mt-14"
+        className="t-h2x mt-10 max-w-[20ch] text-balance text-ink-950 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:mt-14"
       >
         {tr(question.title)}
       </h1>
-      <p id={hintId} className="t-body mt-4 max-w-xl text-snow-600">
+      <p id={hintId} className="t-lede mt-5 max-w-[52ch] text-snow-600">
         {tr(question.hint)}
       </p>
 
@@ -99,7 +100,7 @@ export default function FinderQuestion({
         aria-labelledby={titleId}
         aria-describedby={hintId}
         className={classNames(
-          'mt-8 grid gap-3 sm:mt-10 sm:gap-5',
+          'mt-8 grid gap-3 sm:mt-12 sm:gap-4 lg:gap-5',
           options.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3',
         )}
       >
@@ -119,26 +120,29 @@ export default function FinderQuestion({
               onClick={() => onChoose(option.id, { advance: true })}
               onKeyDown={(event) => onKeyDown(event, at)}
               className={classNames(
-                'group relative flex h-full w-full items-start gap-4 border p-5 text-start transition-[border-color,background-color,box-shadow] duration-300 sm:flex-col sm:gap-6 sm:p-6',
+                'group relative flex h-full w-full items-start gap-4 border p-4 text-start transition-[border-color,background-color,box-shadow,transform] duration-600 ease-house sm:flex-col sm:gap-0 sm:p-6',
                 selected
                   ? 'border-green-600 bg-snow-100 shadow-[inset_0_0_0_1px_#006039]'
-                  : 'border-snow-200 bg-snow-50 hover:border-green-600/50 hover:shadow-[0_14px_34px_-24px_rgba(8,20,15,0.45)]',
+                  : 'border-snow-200 bg-snow-50 hover:-translate-y-0.5 hover:border-green-600/50 hover:shadow-[0_18px_40px_-30px_rgba(8,20,15,0.55)]',
               )}
             >
+              {/* The answer's mark in a small arch, as on the homepage's first question. */}
               <span
                 aria-hidden="true"
                 className={classNames(
-                  'grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-colors duration-300 sm:h-12 sm:w-12',
+                  'arch relative grid h-12 w-9 shrink-0 place-items-end justify-center border pb-2 transition-colors duration-600 ease-house sm:h-14 sm:w-10 sm:pb-2.5',
                   selected
                     ? 'border-green-600 bg-green-600 text-snow-50'
-                    : 'border-snow-300 text-green-600 group-hover:border-green-600/60',
+                    : 'border-gold-500/60 text-green-600 group-hover:border-green-600',
                 )}
               >
-                {Icon && <Icon className="h-5 w-5" strokeWidth={1.25} />}
+                {Icon && <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.25} />}
               </span>
-              <span className="min-w-0 pe-6 sm:pe-0">
-                <span className="t-title block text-[1.2rem]">{tr(option)}</span>
-                <span className="t-body mt-1.5 block text-[14px] leading-relaxed text-snow-600">{tr(option.hint)}</span>
+              <span className="min-w-0 pe-6 sm:mt-8 sm:pe-0">
+                <span className="t-h3 block text-[1.1875rem] leading-snug text-ink-950 sm:text-[1.375rem] [[dir=rtl]_&]:text-[1.1875rem] sm:[[dir=rtl]_&]:text-[1.4rem]">
+                  {tr(option)}
+                </span>
+                <span className="t-small mt-1.5 block text-snow-600 sm:mt-2">{tr(option.hint)}</span>
               </span>
               {selected && (
                 <Check
@@ -152,28 +156,26 @@ export default function FinderQuestion({
         })}
       </div>
 
-      <div className="mt-10 flex items-center justify-between gap-4 border-t border-snow-200 pt-6 sm:mt-12">
+      <div className="mt-10 flex items-center justify-between gap-4 border-t border-gold-500/45 pt-6 sm:mt-14">
         <button
           type="button"
           onClick={onBack}
-          className="group inline-flex min-h-11 items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-wide2 text-snow-600 transition-colors duration-300 hover:text-green-600 rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal"
+          className="t-eyebrow group inline-flex min-h-11 items-center gap-2 text-snow-600 transition-colors duration-400 ease-house hover:text-green-600"
         >
           <Back
             aria-hidden="true"
-            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1 rtl:group-hover:translate-x-1"
+            className="h-3.5 w-3.5 transition-transform duration-600 ease-house group-hover:-translate-x-1 rtl:group-hover:translate-x-1"
             strokeWidth={1.5}
           />
           {t('finder.back')}
         </button>
         <div className="flex items-center gap-5">
-          {!value && (
-            <p className="t-body hidden text-[14px] text-snow-600 sm:block">{t('finder.chooseOne')}</p>
-          )}
-          <button type="button" onClick={onNext} disabled={!value} className="btn-green group">
+          {!value && <p className="t-small hidden text-snow-600 sm:block">{t('finder.chooseOne')}</p>}
+          <button type="button" onClick={onNext} disabled={!value} className="btn-ink group">
             {nextLabel}
             <Forward
               aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 group-disabled:translate-x-0 rtl:group-hover:-translate-x-1"
+              className="h-3.5 w-3.5 transition-transform duration-600 ease-house group-hover:translate-x-1 group-disabled:translate-x-0 rtl:group-hover:-translate-x-1"
               strokeWidth={1.5}
             />
           </button>

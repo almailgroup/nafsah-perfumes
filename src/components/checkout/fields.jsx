@@ -55,7 +55,7 @@ export function Field({ name, label, help, error, optional = false, describedBy,
     <div className={classNames('min-w-0', className)}>
       {/* One fixed line, so fields side by side start level with or without "Optional". */}
       <label htmlFor={id} className="mb-2 flex h-5 items-end justify-between gap-3">
-        <span className="ticket truncate leading-5 text-snow-600">{label}</span>
+        <span className="t-eyebrow truncate leading-5 text-snow-600">{label}</span>
         {optional && (
           <span className="shrink-0 font-sans text-[12px] leading-5 text-snow-600 rtl:font-sans-ar">
             {t('checkout.optional')}
@@ -125,7 +125,7 @@ export function ChoiceGroup({
 
   return (
     <fieldset className={classNames('min-w-0', className)}>
-      <legend className="ticket mb-2 text-snow-600">{legend}</legend>
+      <legend className="t-eyebrow mb-2 text-snow-600">{legend}</legend>
       <div
         className={classNames(
           'grid',
@@ -311,13 +311,20 @@ export function MobileField({ name, label, help, error, value, onChange, autoCom
 /**
  * Text the shopper typed — a name, a street — in whichever script they used:
  * isolated from the sentence around it, Jost for Latin and Plex for Arabic.
+ * The same stack in both languages: the Arabic faces are served in their
+ * Arabic subset only, so a Latin name inside an Arabic sentence (or title)
+ * would otherwise fall through to the system's sans.
+ *
+ * Its direction is the first strong letter's (bdi's own `dir="auto"`) unless
+ * `dir` says otherwise: a wrapper whose text sits wholly in nested bdis has no
+ * letter of its own to go by, and needs the line's direction stated.
  */
-export function Typed({ children, className }) {
+export function Typed({ children, className, dir }) {
   return (
     <bdi
+      dir={dir}
       className={classNames(
-        // Arabic mode's own faces already carry Latin; English mode's need Plex for Arabic.
-        "font-['Jost','IBM_Plex_Sans_Arabic','Futura',system-ui,sans-serif] rtl:[font-family:inherit]",
+        "font-['Jost_Variable','Jost','IBM_Plex_Sans_Arabic','Futura',system-ui,sans-serif]",
         className,
       )}
     >
@@ -340,11 +347,11 @@ export const StepHeading = forwardRef(function StepHeading({ id, title, lede }, 
         id={id}
         tabIndex={-1}
         data-autofocus
-        className="t-title text-[1.6rem] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+        className="t-h3 text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
       >
         {title}
       </h3>
-      {lede && <p className="t-body mt-2 text-[15px] text-snow-600">{lede}</p>}
+      {lede && <p className="t-copy mt-2 text-snow-600">{lede}</p>}
     </div>
   )
 })
@@ -353,13 +360,18 @@ export const StepHeading = forwardRef(function StepHeading({ id, title, lede }, 
  * A formatted address line (formatAddress), each part isolated: a Latin
  * street inside an Arabic line, or the reverse, keeps its own order instead
  * of pulling the commas and numbers around it out of place.
+ *
+ * The line itself runs in the page's direction, stated outright: auto
+ * direction skips nested bdis, so a wrapper holding nothing but parts and
+ * separators would find no strong letter and fall back to left to right,
+ * printing an Arabic address backwards with each comma before its number.
  */
 export function AddressLine({ address }) {
   const { lang } = useLocale()
   const sep = lang === 'ar' ? '، ' : ', '
   const halves = formatAddress(address, lang).split(' — ')
   return (
-    <Typed>
+    <Typed dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {halves.map((half, h) => (
         <Fragment key={h}>
           {h > 0 && ' — '}

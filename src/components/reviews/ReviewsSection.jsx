@@ -3,6 +3,7 @@ import { ChevronDown, PenLine } from 'lucide-react'
 import RatingMeter from './RatingMeter'
 import ReviewForm from './ReviewForm'
 import Stars from './Stars'
+import { Eyebrow } from '../ui/Ornament'
 import { useReviews } from '../../hooks/useReviews'
 import { useLocale } from '../../i18n/locale-context'
 import { RATING_MAX } from '../../lib/reviews'
@@ -79,9 +80,10 @@ export default function ReviewsSection({ product, id = 'reviews' }) {
 
   return (
     <section id={id} aria-labelledby={`${uid}-title`} className="scroll-mt-8">
-      <h3 id={`${uid}-title`} className="ticket text-green-600">
+      {/* The product page's section mark (docs/redesign.md §7): lozenge first. */}
+      <Eyebrow as="h3" id={`${uid}-title`}>
         {t('reviews.title')}
-      </h3>
+      </Eyebrow>
       <p className="t-body mt-3 max-w-[36rem] text-snow-600">{t('reviews.lede')}</p>
 
       {summary.count > 0 ? (
@@ -144,7 +146,7 @@ export default function ReviewsSection({ product, id = 'reviews' }) {
               type="button"
               aria-expanded={expanded}
               onClick={() => setExpanded((value) => !value)}
-              className="ticket mt-5 text-green-600 underline underline-offset-4 transition-colors hover:text-ink-950"
+              className="t-eyebrow mt-6 border-b border-gold-500/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
             >
               {expanded ? t('reviews.showFewer') : tc('reviews.showAll', reviews.length)}
             </button>
@@ -177,12 +179,12 @@ function ReviewItem({ review }) {
           <bdi>{review.name}</bdi>
           {review.area && (
             <span className="font-normal text-snow-600">
-              {' · '}
+              {t('product.sep')}
               <bdi>{review.area}</bdi>
             </span>
           )}
         </h4>
-        <p className="ticket shrink-0 text-snow-600">
+        <p className="t-eyebrow shrink-0 text-snow-600">
           <time dateTime={review.createdAt}>{date}</time>
         </p>
       </header>
@@ -224,7 +226,7 @@ function ReviewItem({ review }) {
         ))}
       </dl>
 
-      <p className="ticket mt-4 text-snow-600">{t('reviews.pending')}</p>
+      <p className="t-eyebrow mt-4 text-snow-600">{t('reviews.pending')}</p>
     </article>
   )
 }

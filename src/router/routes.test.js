@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CORE, STRINGS } from '../i18n/strings'
-import { HOME, ROUTES, ROUTE_TABLE, SCENT_FINDER, TITLE_KEY, normalise, parseLocation } from './routes'
+import { focusQuietly, scrollBehavior } from './focus'
+import { HOME, LEGACY_HASHES, ROUTES, ROUTE_TABLE, SCENT_FINDER, SHOP, TITLE_KEY, normalise, parseLocation } from './routes'
 
 const root = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url))
 
@@ -24,6 +25,20 @@ describe('route table', () => {
       // The pre-paint script follows the charset so the charset stays first.
       expect(html.indexOf('<meta charset')).toBeLessThan(html.indexOf('<script>'))
     }
+  })
+
+  it('serves All perfumes at /shop under its own title', () => {
+    expect(ROUTES).toContain(SHOP)
+    expect(TITLE_KEY[SHOP]).toBe('titleShop')
+    expect(readFileSync(root('shop/index.html'), 'utf8')).toContain('<title>All Perfumes — Nafsah</title>')
+  })
+
+  it('sends every legacy hash to a page the site claims', () => {
+    for (const [hash, to] of Object.entries(LEGACY_HASHES)) {
+      expect(ROUTES, hash).toContain(parseLocation(to).path)
+      expect(parseLocation(to).hash, hash).toBe('')
+    }
+    expect(LEGACY_HASHES['#collection']).toBe(SHOP)
   })
 
   it('gives every route a title in both languages', () => {
@@ -55,5 +70,87 @@ describe('parseLocation', () => {
       search: '?vibe=floral',
     })
     expect(parseLocation('https://example.com/x', 'https://nafsah.com/').origin).toBe('https://example.com')
+  })
+})
+
+/**
+ * A stand-in element (no DOM in this run): its attributes, its blur
+ * listeners and the document's active element, which focus() and blur()
+ * move as a browser would. During a blur that moves focus on, the browser
+ * no longer counts the element active; when the window loses focus, it does.
+ */
+function fakeElement(attributes = {}) {
+  const attrs = new Map(Object.entries(attributes))
+  const listeners = new Set()
+  const ownerDocument = { activeElement: null }
+  const element = {
+    ownerDocument,
+    focusCalls: [],
+    listeners,
+    hasAttribute: (name) => attrs.has(name),
+    getAttribute: (name) => attrs.get(name) ?? null,
+    setAttribute: (name, value) => attrs.set(name, String(value)),
+    removeAttribute: (name) => attrs.delete(name),
+    addEventListener: (type, listener) => type === 'blur' && listeners.add(listener),
+    removeEventListener: (type, listener) => type === 'blur' && listeners.delete(listener),
+    focus: (options) => {
+      element.focusCalls.push(options)
+      ownerDocument.activeElement = element
+    },
+    blur: ({ windowOnly = false } = {}) => {
+      if (!windowOnly) ownerDocument.activeElement = null
+      for (const listener of [...listeners]) listener()
+    },
+  }
+  return element
+}
+
+describe('focusQuietly', () => {
+  it('focuses without scrolling, and makes a region focusable only while it holds focus', () => {
+    const main = fakeElement()
+    focusQuietly(main)
+    expect(main.focusCalls).toEqual([{ preventScroll: true }])
+    expect(main.getAttribute('tabindex')).toBe('-1')
+    // Focus moves on (a click on a filter, Tab): <main> is plain ground again,
+    // so a press on a label inside it no longer pulls focus onto it.
+    main.blur()
+    expect(main.hasAttribute('tabindex')).toBe(false)
+    expect(main.listeners.size).toBe(0)
+  })
+
+  it('keeps it focusable while only the window has lost focus', () => {
+    const main = fakeElement()
+    focusQuietly(main)
+    main.blur({ windowOnly: true })
+    expect(main.getAttribute('tabindex')).toBe('-1')
+    main.blur()
+    expect(main.hasAttribute('tabindex')).toBe(false)
+  })
+
+  it('leaves a tabindex the element already had, and never stacks listeners', () => {
+    const heading = fakeElement({ tabindex: '-1' })
+    focusQuietly(heading)
+    heading.blur()
+    expect(heading.getAttribute('tabindex')).toBe('-1')
+    expect(heading.listeners.size).toBe(0)
+    const section = fakeElement()
+    focusQuietly(section)
+    focusQuietly(section)
+    expect(section.listeners.size).toBe(1)
+  })
+})
+
+describe('scrollBehavior', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  const prefers = (reduce) =>
+    vi.stubGlobal('window', { matchMedia: (query) => ({ matches: reduce && query === '(prefers-reduced-motion: reduce)' }) })
+
+  it('glides, unless the shopper asks for less motion', () => {
+    prefers(false)
+    expect(scrollBehavior()).toBe('smooth')
+    prefers(true)
+    expect(scrollBehavior()).toBe('auto')
+    vi.stubGlobal('window', {})
+    expect(scrollBehavior()).toBe('smooth')
   })
 })

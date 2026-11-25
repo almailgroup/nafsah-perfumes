@@ -20,19 +20,24 @@ export default function RatingBadge({ productId, onClick, className }) {
   const count = tc('reviews.count', summary.count)
   const content = (
     <>
-      {/* Seen: stars, "4.6 · 3 reviews". Heard: "4.6 out of 5, 3 reviews". */}
+      {/* Seen: stars, "4.6 · 3 reviews" ("٤٫٦، ٣ مراجعات" — a middle dot
+          beside Arabic-Indic digits reads as a zero). Heard: "4.6 out of 5,
+          3 reviews". The figures and the separator share one inline run, so
+          the separator keeps its spaces. */}
       <span aria-hidden="true" className="inline-flex items-baseline gap-2">
         <Stars value={summary.overall} size={12} className="self-center" />
-        <span className="t-figure text-[13px] leading-none text-ink-950">{average}</span>
-        <span className="text-snow-300">·</span>
-        <span
-          className={classNames(
-            'text-snow-600',
-            interactive &&
-              'underline decoration-snow-300 underline-offset-4 transition-colors duration-300 group-hover:text-green-600 group-hover:decoration-green-600',
-          )}
-        >
-          {count}
+        <span className="whitespace-nowrap">
+          <span className="t-figure text-[13px] leading-none text-ink-950">{average}</span>
+          <span className="text-snow-600">{t('product.sep')}</span>
+          <span
+            className={classNames(
+              'text-snow-600',
+              interactive &&
+                'underline decoration-snow-300 underline-offset-4 transition-colors duration-300 group-hover:text-green-600 group-hover:decoration-green-600',
+            )}
+          >
+            {count}
+          </span>
         </span>
       </span>
       <span className="sr-only">

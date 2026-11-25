@@ -19,7 +19,7 @@ const FOOT = 268 / 300
 const SIZES = { bukhoor: 0.68, attar: 0.44, spray: 0.56 }
 
 function StepArt({ step }) {
-  const art = { ratio: '3 / 4', tone: 'green', frameInset: 9, className: 'w-full max-md:!aspect-[4/5]' }
+  const art = { ratio: '3 / 4', tone: 'green', frameInset: 9, className: 'w-full max-md:!aspect-[1/1.1] lg:!aspect-[4/4.6]' }
   if (step.kind === 'bukhoor') {
     const height = SIZES.bukhoor
     return (
@@ -69,8 +69,8 @@ export default function Ritual({ onOpenProduct }) {
   const quote = ritualQuote()
 
   return (
-    <section id="ritual" aria-labelledby={titleId} className="band-green scroll-mt-24">
-      <Wrap className="py-12 sm:py-24 lg:py-28">
+    <section id="ritual" aria-labelledby={titleId} className="band-green scroll-mt-6 lg:scroll-mt-1">
+      <Wrap className="py-12 sm:py-24">
         <div className="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-10 xl:gap-x-16">
           <div className="lg:col-span-6">
             <Eyebrow tone="green">{t('layeringEyebrow')}</Eyebrow>
@@ -84,7 +84,7 @@ export default function Ritual({ onOpenProduct }) {
         {/* Below md, one rail: the three steps, then the house's note as a fourth
             panel (the steps' list is a subgrid of the rail, so each step snaps).
             From md, the three side by side and the note centred under them. */}
-        <div className="rail rail-bleed mt-10 [--rail-gap:16px] [--rail-item:76%] sm:mt-16 sm:[--rail-item:44%] md:mx-0 md:block md:overflow-visible md:px-0">
+        <div className="rail rail-bleed -mb-1.5 mt-8 pb-1.5 [--rail-gap:16px] [--rail-item:76%] sm:mt-16 sm:[--rail-item:44%] md:mx-0 md:mb-0 md:block md:overflow-visible md:px-0 md:pb-0">
           <ol
             className={classNames(
               'col-span-3 grid grid-cols-subgrid',
@@ -148,7 +148,7 @@ export default function Ritual({ onOpenProduct }) {
               className={classNames(
                 // Below md: a panel of the rail, framed as the fourth arch.
                 'arch flex min-w-0 snap-start flex-col justify-center border border-gold-300/35 px-6 pb-8 pt-20 text-center',
-                'md:mx-auto md:mt-20 md:block md:max-w-[58rem] md:overflow-visible md:rounded-none md:border-0 md:p-0',
+                'md:mx-auto md:mt-16 md:block md:max-w-[58rem] md:overflow-visible md:rounded-none md:border-0 md:p-0',
               )}
             >
               <span aria-hidden="true" className="mx-auto flex w-full max-w-[12rem] items-center gap-4">
@@ -156,7 +156,7 @@ export default function Ritual({ onOpenProduct }) {
                 <Lozenge tone="light" size={6} />
                 <span className="h-px flex-1 bg-gold-300/45" />
               </span>
-              <blockquote className="t-quote mt-7 text-balance text-snow-50 max-md:text-[1.3125rem] max-md:leading-[1.35] max-md:[[dir=rtl]_&]:text-[1.3125rem] max-md:[[dir=rtl]_&]:leading-[1.7] md:mt-10">
+              <blockquote className="t-quote mt-7 text-balance text-snow-50 max-md:text-[1.3125rem] max-md:leading-[1.35] max-md:[[dir=rtl]_&]:text-[1.3125rem] max-md:[[dir=rtl]_&]:leading-[1.7] md:mt-8">
                 {t('home.ritual.quote', { text: tr(quote.entry.how) })}
               </blockquote>
               <figcaption className="t-eyebrow mt-5 text-gold-300 md:mt-8">

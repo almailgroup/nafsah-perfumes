@@ -21,9 +21,9 @@ export default function Samples() {
   const vial = formatMl(FORMAT_BY_ID.sample.ml, lang)
 
   return (
-    <section id="samples" aria-labelledby={titleId} className="panel pb-12 sm:pb-24 lg:pb-28">
+    <section id="samples" aria-labelledby={titleId} className="panel pb-12 sm:pb-24">
       <Wrap>
-        <div className="grid gap-y-8 border-t border-gold-500/45 pt-9 sm:pt-14 md:grid-cols-12 md:items-end md:gap-x-8 lg:gap-x-10 lg:pt-16 xl:gap-x-16">
+        <div className="grid gap-y-6 border-t border-gold-500/45 pt-8 sm:pt-14 md:grid-cols-12 md:items-end md:gap-x-8 lg:gap-x-10 lg:pt-16 xl:gap-x-16">
           <Reveal className="md:col-span-7 md:col-start-1 md:row-start-1">
             <SampleRack className="mx-auto max-w-[44rem] md:mx-0" />
           </Reveal>
@@ -34,7 +34,7 @@ export default function Samples() {
             <p className="t-copy mt-3 max-w-[42ch] text-snow-600">
               {t('home.samples.body', { price: formatPrice(SAMPLE_FROM_FILS, lang) })}
             </p>
-            <Link to={shopHref({ format: 'sample' })} className="btn-outline mt-7">
+            <Link to={shopHref({ format: 'sample' })} className="btn-outline mt-6 sm:mt-7">
               {t('home.samples.cta')}
             </Link>
           </div>

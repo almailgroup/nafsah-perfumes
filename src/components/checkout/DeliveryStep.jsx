@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import DeliveryBadge from '../trust/DeliveryBadge'
+import { Eyebrow } from '../ui/Ornament'
 import { useCart } from '../../context/cart-context'
 import { useLocale } from '../../i18n/locale-context'
 import { CONTACT } from '../../router/router-context'
@@ -42,9 +43,9 @@ export default function DeliveryStep({ form, errors, onChange, onAddress, headin
 
       {recipient && (
         <section aria-labelledby="checkout-recipient-title" className="mt-8 animate-fade-in">
-          <h4 id="checkout-recipient-title" className="ticket border-b border-snow-200 pb-3 text-green-600">
+          <Eyebrow as="h4" id="checkout-recipient-title" className="border-b border-snow-200 pb-3">
             {t('checkout.recipient.title')}
-          </h4>
+          </Eyebrow>
           <div className="mt-6 grid grid-cols-6 gap-x-4 gap-y-5">
             <Field
               name="recipientName"
@@ -78,9 +79,9 @@ export default function DeliveryStep({ form, errors, onChange, onAddress, headin
 
       <section aria-labelledby="checkout-address-title" className="mt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-b border-snow-200 pb-3">
-          <h4 id="checkout-address-title" className="ticket text-green-600">
+          <Eyebrow as="h4" id="checkout-address-title">
             {t(recipient ? 'checkout.address.titleRecipient' : 'checkout.address.title')}
-          </h4>
+          </Eyebrow>
           <p className="font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">
             {t('checkout.address.kuwaitOnly')}{' '}
             {/* A new tab, so the order in progress stays as it is. */}
@@ -108,8 +109,8 @@ export default function DeliveryStep({ form, errors, onChange, onAddress, headin
         </div>
       </section>
 
-      <section aria-labelledby="checkout-promise-title" className="mt-8 border border-snow-200 bg-snow-100 px-5 py-4">
-        <h4 id="checkout-promise-title" className="ticket mb-3 text-snow-600">
+      <section aria-labelledby="checkout-promise-title" className="panel mt-8 border-t border-gold-500/45 px-5 py-4">
+        <h4 id="checkout-promise-title" className="t-eyebrow mb-3 text-snow-600">
           {t('checkout.promise.title')}
         </h4>
         <DeliveryBadge areaId={areaIdOf(form.address)} variant="inline" />

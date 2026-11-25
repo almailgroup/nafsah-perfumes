@@ -31,16 +31,16 @@ export default function FinderStart() {
   const total = QUESTIONS.length
 
   return (
-    <section id="finder" aria-labelledby={titleId} className="panel py-16 sm:py-24 lg:py-32">
-      <Wrap className="grid gap-y-12 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-16">
+    <section id="finder" aria-labelledby={titleId} className="panel py-12 sm:py-24">
+      <Wrap className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-16">
         <div className="lg:col-span-5 lg:flex lg:flex-col">
           <Eyebrow>{t('finder.teaser.eyebrow')}</Eyebrow>
           <h2 id={titleId} className="t-h2x mt-5 max-w-[13ch] text-balance text-ink-950">
             {t('finder.teaser.title')}
           </h2>
-          <p className="t-copy mt-6 max-w-[44ch] text-snow-600">{t('finder.teaser.body')}</p>
+          <p className="t-copy mt-5 max-w-[44ch] text-snow-600 sm:mt-6">{t('finder.teaser.body')}</p>
           {/* On a wide screen the duration rests on the same line as the questions still to come. */}
-          <p className="t-eyebrow mt-8 flex items-center gap-2.5 text-snow-600 lg:mt-auto lg:max-w-[44ch] lg:border-t lg:border-gold-500/40 lg:pt-5">
+          <p className="t-eyebrow mt-6 flex items-center gap-2.5 text-snow-600 lg:mt-auto lg:max-w-[44ch] lg:border-t lg:border-gold-500/40 lg:pt-5">
             <Clock aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
             {t('finder.teaser.duration')}
           </p>
@@ -64,7 +64,7 @@ export default function FinderStart() {
             ))}
           </div>
 
-          <h3 id={questionId} className="t-h3 mt-8 text-ink-950 sm:mt-10">
+          <h3 id={questionId} className="t-h3 mt-7 text-ink-950 sm:mt-10">
             {tr(FIRST.title)}
           </h3>
 
@@ -84,7 +84,7 @@ export default function FinderStart() {
                       {/* The answer's mark, in a small arch. */}
                       <span
                         aria-hidden="true"
-                        className="arch relative grid h-12 w-9 shrink-0 place-items-end justify-center border border-gold-500/60 pb-2 text-green-600 sm:h-14 sm:w-10 sm:pb-2.5 transition-colors duration-600 ease-house group-hover:border-green-600 group-hover:bg-green-600 group-hover:text-snow-50"
+                        className="arch relative grid h-10 w-8 shrink-0 place-items-end justify-center border border-gold-500/60 pb-1.5 text-green-600 sm:h-14 sm:w-10 sm:pb-2.5 transition-colors duration-600 ease-house group-hover:border-green-600 group-hover:bg-green-600 group-hover:text-snow-50"
                       >
                         {Icon && <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.25} />}
                       </span>
@@ -94,7 +94,7 @@ export default function FinderStart() {
                         className="mt-1 h-4 w-4 text-snow-600 transition-[transform,color] duration-600 ease-house group-hover:translate-x-1 group-hover:text-green-600 rtl:group-hover:-translate-x-1"
                       />
                     </span>
-                    <span className="t-h3 mt-6 block text-[1.125rem] leading-snug text-ink-950 sm:mt-8 sm:text-[1.375rem] [[dir=rtl]_&]:text-[1.1875rem] sm:[[dir=rtl]_&]:text-[1.4rem]">
+                    <span className="t-h3 mt-4 block text-[1.125rem] leading-snug text-ink-950 sm:mt-8 sm:text-[1.375rem] [[dir=rtl]_&]:text-[1.1875rem] sm:[[dir=rtl]_&]:text-[1.4rem]">
                       {tr(option)}
                     </span>
                     <span className="t-small mt-2 hidden text-snow-600 sm:block">{tr(option.hint)}</span>
@@ -104,7 +104,7 @@ export default function FinderStart() {
             })}
           </ul>
 
-          <p className="t-small mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-snow-600 sm:mt-8">
+          <p className="t-small mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-snow-600 sm:mt-8">
             <span className="text-ink-950">{t('home.finder.then')}</span>
             {LATER.map((question) => (
               <span key={question.id} className="inline-flex items-center gap-3">

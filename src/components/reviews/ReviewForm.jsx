@@ -107,22 +107,22 @@ export default function ReviewForm({ productName, add, onDone }) {
 
   if (saved) {
     return (
-      <div className="border border-green-600/40 bg-snow-100 px-6 py-7">
-        <span className="grid h-11 w-11 place-items-center rounded-full border border-green-600/40">
+      <div className="panel border-t border-gold-500/45 px-6 py-7">
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-gold-500/60">
           <Check aria-hidden="true" className="h-5 w-5 text-green-600" strokeWidth={1.5} />
         </span>
         <h4
           ref={successRef}
           tabIndex={-1}
-          className="t-title mt-5 text-[1.25rem] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="t-h3 mt-5 text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
         >
           {t('reviews.form.successTitle', { name: saved.name })}
         </h4>
-        <p className="t-body mt-3 max-w-md text-[15px]">{t('reviews.form.successBody')}</p>
+        <p className="t-copy mt-3 max-w-md text-snow-600">{t('reviews.form.successBody')}</p>
         <button
           type="button"
           onClick={onDone}
-          className="ticket mt-6 text-green-600 underline underline-offset-4 transition-colors hover:text-ink-950"
+          className="t-eyebrow mt-6 border-b border-gold-500/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
         >
           {t('reviews.form.done')}
         </button>
@@ -132,15 +132,15 @@ export default function ReviewForm({ productName, add, onDone }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-labelledby={id('title')} className="border border-snow-200 bg-snow-50">
-      <div className="border-b border-snow-200 bg-snow-100 px-5 py-4 sm:px-6">
-        <h4 id={id('title')} className="t-title text-[1.2rem]">
+      <div className="panel border-b border-gold-500/45 px-5 py-4 sm:px-6">
+        <h4 id={id('title')} className="t-h3 text-ink-950">
           {t('reviews.form.title', { name: productName })}
         </h4>
       </div>
 
       <div className="px-5 pb-6 pt-5 sm:px-6">
         <fieldset>
-          <legend className="ticket text-green-600">{t('reviews.form.ratings')}</legend>
+          <legend className="t-eyebrow text-green-600">{t('reviews.form.ratings')}</legend>
           <p className="mt-1.5 font-sans text-[13px] text-snow-600 rtl:font-sans-ar">{t('reviews.form.allRequired')}</p>
 
           <div className="mt-3 border-t border-snow-200">
@@ -191,7 +191,7 @@ export default function ReviewForm({ productName, add, onDone }) {
         </fieldset>
 
         <div className="mt-6">
-          <label htmlFor={id('body')} className="ticket block text-snow-600">
+          <label htmlFor={id('body')} className="t-eyebrow block text-snow-600">
             {t('reviews.form.body')}
           </label>
           <textarea
@@ -237,7 +237,7 @@ export default function ReviewForm({ productName, add, onDone }) {
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <div>
-            <label htmlFor={id('name')} className="ticket block text-snow-600">
+            <label htmlFor={id('name')} className="t-eyebrow block text-snow-600">
               {t('reviews.form.name')}
             </label>
             <input
@@ -270,7 +270,7 @@ export default function ReviewForm({ productName, add, onDone }) {
           </div>
 
           <div>
-            <label htmlFor={id('area')} className="ticket block text-snow-600">
+            <label htmlFor={id('area')} className="t-eyebrow block text-snow-600">
               {t('reviews.form.area')}{' '}
               <span className="normal-case tracking-normal">({t('reviews.form.optional')})</span>
             </label>
@@ -330,7 +330,7 @@ export default function ReviewForm({ productName, add, onDone }) {
           <p className="max-w-sm font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">
             {t('reviews.form.localNote')}
           </p>
-          <button type="submit" className="btn-green shrink-0">
+          <button type="submit" className="btn-ink shrink-0">
             {t('reviews.form.submit')}
           </button>
         </div>

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowLeft, ArrowRight, Check, CircleAlert } from 'lucide-react'
 import { Eyebrow, Sep } from '../ui/Ornament'
 import { FOOTER_LOGO } from '../../brand'
-import { HOUSE_FOUNDED } from '../../data/help'
+import { HOUSE_FOUNDED } from '../../data/policy'
 import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatMl, formatNumber } from '../../lib/format'
@@ -47,6 +47,10 @@ const LINK =
 
 const SMALL_LINK =
   'nav-link t-small text-snow-300 transition-colors duration-300 hover:text-snow-50 focus-visible:text-snow-50 [--nav-rule-bottom:-3px] rtl:[--nav-rule-bottom:-2px]'
+
+// The address and the number are Latin in either language: set in Jost, not in
+// the Arabic face's fallback for Latin letters.
+const LATIN = '[[dir=rtl]_&]:font-sans'
 
 const CHIP =
   'inline-flex h-8 items-center border border-snow-50/20 px-3 font-sans text-[10px] font-medium uppercase tracking-wide2 text-snow-200'
@@ -162,10 +166,10 @@ function PrivateList() {
   }
 
   return (
-    <div className="grid gap-x-10 gap-y-10 py-16 sm:py-20 lg:grid-cols-12 lg:pb-24 lg:pt-28">
+    <div className="grid gap-x-10 gap-y-7 py-12 sm:gap-y-10 sm:py-20 lg:grid-cols-12 lg:pb-20 lg:pt-24">
       <div className="lg:col-span-6">
         <Eyebrow tone="green">{t('privateList')}</Eyebrow>
-        <h2 id={titleId} className="t-h2x mt-6 max-w-[15ch] text-balance text-snow-50 rtl:max-w-[19ch]">
+        <h2 id={titleId} className="t-h2x mt-5 max-w-[15ch] text-balance text-snow-50 rtl:max-w-[19ch]">
           {t('newsletterTitle')}
         </h2>
       </div>
@@ -173,7 +177,7 @@ function PrivateList() {
       <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
         <p className="t-copy max-w-[44ch] text-snow-300">{t('newsletterBody')}</p>
 
-        <form onSubmit={handleSubmit} noValidate aria-labelledby={titleId} className="mt-10">
+        <form onSubmit={handleSubmit} noValidate aria-labelledby={titleId} className="mt-7 sm:mt-10">
           <label htmlFor={inputId} className="t-eyebrow block text-snow-300">
             {t('emailAddress')}
           </label>
@@ -201,7 +205,7 @@ function PrivateList() {
               placeholder={t('finder.footer.emailPlaceholder')}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? errorId : undefined}
-              className="min-w-0 flex-1 bg-transparent py-3.5 font-sans text-[17px] text-snow-50 placeholder:text-snow-300/75 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 rtl:text-end rtl:placeholder:font-sans-ar"
+              className="min-w-0 flex-1 bg-transparent py-3.5 font-sans text-[17px] text-snow-50 placeholder:text-snow-300/90 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 rtl:text-end rtl:placeholder:font-sans-ar"
             />
             <button
               type="submit"
@@ -248,7 +252,7 @@ function House() {
   const { lang, t } = useLocale()
   const founded = formatNumber(HOUSE_FOUNDED, lang, { useGrouping: false })
   return (
-    <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-1">
+    <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-1">
       <div>
         {/* The plain wordmark reversed out in paper (src/brand.js). */}
         <img
@@ -258,7 +262,7 @@ function House() {
           height={FOOTER_LOGO.height}
           className="block h-8 w-auto"
         />
-        <p className="t-small mt-6 max-w-[38ch] text-snow-300">{t('finder.footer.tagline', { year: founded })}</p>
+        <p className="t-small mt-4 max-w-[38ch] text-snow-300 sm:mt-6">{t('finder.footer.tagline', { year: founded })}</p>
       </div>
       {/* One address in both languages: the Kuwait boutique. */}
       <address className="not-italic">
@@ -268,12 +272,12 @@ function House() {
           <span className="sr-only">{t('hoursLabel')}: </span>
           {t('boutiqueHours')}
         </p>
-        <p className="mt-5 flex flex-col items-start gap-2">
-          <a href={`mailto:${EMAIL}`} className={SMALL_LINK} dir="ltr">
+        <p className="mt-4 flex flex-col items-start gap-2 sm:mt-5">
+          <a href={`mailto:${EMAIL}`} className={classNames(SMALL_LINK, LATIN)} dir="ltr">
             <span className="sr-only">{t('emailLabel')}: </span>
             {EMAIL}
           </a>
-          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className={SMALL_LINK} dir="ltr">
+          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className={classNames(SMALL_LINK, LATIN)} dir="ltr">
             <span className="sr-only">{t('phoneLabel')}: </span>
             {PHONE}
           </a>
@@ -309,7 +313,7 @@ export default function Footer({ onGoToSection }) {
 
         <Sep tone="green" />
 
-        <div className="grid gap-x-10 gap-y-12 pb-4 pt-14 sm:pt-16 md:pb-16 lg:grid-cols-12 lg:pb-24 lg:pt-20">
+        <div className="grid gap-x-10 gap-y-10 pb-4 pt-10 sm:gap-y-12 sm:pt-16 md:pb-16 lg:grid-cols-12 lg:pb-20 lg:pt-16">
           <div className="lg:col-span-4">
             <House />
           </div>
@@ -328,7 +332,7 @@ export default function Footer({ onGoToSection }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-7 py-8 md:border-t md:border-snow-50/15 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex flex-col gap-6 pb-6 pt-7 sm:gap-7 sm:py-8 md:border-t md:border-snow-50/15 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <span className="t-eyebrow me-3 text-snow-300">{t('weAccept')}</span>
             <ul className="contents">
@@ -354,7 +358,7 @@ export default function Footer({ onGoToSection }) {
         </div>
 
         {/* The sign-off: the wordmark again, the width of the page, at 12%. */}
-        <div className="pb-6 pt-4 text-snow-50/[0.12] sm:pb-10 lg:pb-14">
+        <div className="pb-6 pt-4 text-snow-50/[0.12] sm:pb-10 lg:pb-12">
           <Wordmark />
         </div>
       </div>

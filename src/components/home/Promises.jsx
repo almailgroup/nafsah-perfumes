@@ -70,7 +70,7 @@ export default function Promises() {
               key={id}
               delay={index * 90}
               className={classNames(
-                'flex min-w-0 flex-col py-9 pe-7 sm:pe-9 lg:py-12 lg:pe-10 xl:pe-16',
+                'flex min-w-0 flex-col py-8 pe-7 sm:pe-9 lg:py-12 lg:pe-10 xl:pe-16',
                 index > 0 && 'border-s border-snow-200 ps-7 sm:ps-9 lg:ps-10 xl:ps-16',
               )}
             >

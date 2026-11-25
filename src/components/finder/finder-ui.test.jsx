@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import FinderQuestion from './FinderQuestion'
 import FinderResults from './FinderResults'
-import FinderTeaser from './FinderTeaser'
+import { QuestionList } from './parts'
 import { CartContext } from '../../context/cart-context'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
 import { QUESTIONS } from '../../lib/scent-finder'
@@ -70,7 +70,7 @@ describe('FinderQuestion', () => {
   it('puts the tab stop on the first card and disables Next until a choice', () => {
     const html = question('en', 0, undefined)
     expect(radios(html)[0]).toContain('tabindex="0"')
-    expect(html).toMatch(/<button[^>]*disabled=""[^>]*class="btn-green/)
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*class="btn-ink/)
     expect(text(html)).toContain('Choose one to continue.')
   })
 
@@ -141,10 +141,11 @@ describe('FinderResults', () => {
   })
 })
 
-describe('FinderTeaser', () => {
-  it('links to the finder and lists the five questions', () => {
-    const html = render('en', <FinderTeaser />)
-    expect(html).toMatch(/<a href="\/scent-finder"[^>]*>/)
-    expect([...html.matchAll(/<li /g)]).toHaveLength(5)
+describe('QuestionList', () => {
+  it('joins each question’s options with an Arabic comma in Arabic, a middle dot in English', () => {
+    const ar = text(render('ar', <QuestionList />))
+    expect(ar).not.toContain('·')
+    expect(ar).toContain('الديوانية، ')
+    expect(text(render('en', <QuestionList />))).toContain('Diwaniya · Office')
   })
 })

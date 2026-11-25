@@ -17,7 +17,9 @@ import {
   facetCounts,
   filterProducts,
   normalizeText,
+  tokenFound,
   tokenize,
+  wordForms,
 } from '../../lib/catalogue'
 import { formatNumber } from '../../lib/format'
 
@@ -80,13 +82,16 @@ export function oilShare(concentrationId, lang = 'en') {
 }
 
 // A fragrance whose own name answers the query goes ahead of one that is
-// found through a note or its family: "rose" lists Rose Impériale first.
+// found through a note or its family: "rose" lists Rose Impériale first, and
+// "ياسمين" ليلة الياسمين. Its name is read by the search's own rules — every
+// word also without its Arabic article, every query word also without its
+// clitics — so a name the search finds is never ranked as a stranger.
 const nameWords = (product) =>
-  normalizeText(`${product.name.en} ${product.name.ar}`).split(' ').filter(Boolean)
+  normalizeText(`${product.name.en} ${product.name.ar}`).split(' ').filter(Boolean).flatMap(wordForms)
 
 function namedBy(product, tokens) {
   const words = nameWords(product)
-  return tokens.length > 0 && tokens.every((token) => words.some((word) => word.startsWith(token)))
+  return tokens.length > 0 && tokens.every((token) => tokenFound(token, words))
 }
 
 /** The most results the search sheet lists before "Show every result". */

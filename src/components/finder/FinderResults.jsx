@@ -1,12 +1,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Link2, Plus, RotateCcw } from 'lucide-react'
-import BottleVisual from '../BottleVisual'
+import { PageHead } from '../DocumentPage'
 import { TryFirstBanner } from '../trust/TryFirst'
+import { ArchVial } from '../ui/Arch'
 import { MatchMeter } from './parts'
 import { useMatchText, useReasonText } from './finder-utils'
 import { useCart } from '../../context/cart-context'
-import { CATALOGUE_NUMBERS, PRODUCTS, concentrationFor, fromPriceFils } from '../../data/products'
-import { CONCENTRATION_BY_ID, FAMILY_BY_ID, FORMAT_BY_ID } from '../../data/taxonomy'
+import { PRODUCTS, fromPriceFils } from '../../data/products'
+import { FAMILY_BY_ID, FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { QUESTIONS, optionOf, recommend, seeAllFamilies } from '../../lib/scent-finder'
 import { classNames, formatMl, formatOrdinal, formatPrice } from '../../lib/format'
@@ -15,7 +16,7 @@ import { classNames, formatMl, formatOrdinal, formatPrice } from '../../lib/form
 const CONFIRM_MS = 1800
 
 const LINK_BUTTON =
-  'group inline-flex min-h-11 items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-wide2 text-green-600 transition-colors duration-300 hover:text-ink-950 rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal'
+  't-eyebrow group inline-flex min-h-11 items-center gap-2 text-green-600 transition-colors duration-400 ease-house hover:text-ink-950'
 
 const listFormats = new Map()
 const joinList = (items, lang) => {
@@ -49,15 +50,20 @@ function useAnnouncement() {
   return [message, announce]
 }
 
-/** The vial on its tinted plate: a larger mouse target for "view details", never a second tab stop. */
-function Vial({ product, formatId, onOpen, className }) {
-  const concentration = CONCENTRATION_BY_ID[concentrationFor(product, formatId)]
+/**
+ * The vial in its arch: a larger mouse target for "view details", never a
+ * second tab stop. The arch lifts with the card's hover, as the shop's do.
+ */
+function Vial({ product, formatId, onOpen, catalogue = true, className, ...arch }) {
   return (
-    <div onClick={onOpen} className={classNames('relative cursor-pointer overflow-hidden bg-snow-100', className)}>
-      <div aria-hidden="true" className="mashrabiya-band pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto h-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.035]">
-        <BottleVisual palette={product.palette} catalogue={CATALOGUE_NUMBERS[product.id]} label={concentration?.abbr} />
-      </div>
+    <div onClick={onOpen} className={classNames('cursor-pointer', className)}>
+      <ArchVial
+        product={product}
+        formatId={formatId}
+        catalogue={catalogue}
+        className="w-full transition-transform duration-600 ease-house motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1"
+        {...arch}
+      />
     </div>
   )
 }
@@ -91,17 +97,32 @@ function MatchCard({ result, rank, onOpenProduct }) {
     <li className="h-full">
       <article
         aria-labelledby={`${uid}-name`}
-        className="group flex h-full animate-fade-up flex-col border border-snow-200 bg-snow-50 transition-[border-color,box-shadow] duration-500 hover:border-green-600/50 hover:shadow-[0_18px_44px_-28px_rgba(8,20,15,0.45)]"
+        className="group flex h-full animate-fade-up flex-col"
         style={{ animationDelay: `${rank * 80}ms` }}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-snow-200 px-5 py-3">
-          <span className="ticket text-green-600">{formatOrdinal(rank, lang)}</span>
-          <span className="ticket text-end text-snow-600">{tr(FAMILY_BY_ID[product.family]?.short)}</span>
+        {/* A niche in a wall: the paper arch stands on the panel's floor. */}
+        <div className="panel relative flex justify-center px-6 pt-9 sm:pt-11">
+          <span className="t-eyebrow absolute start-4 top-4 text-green-600 sm:start-5 sm:top-5">
+            {formatOrdinal(rank, lang)}
+          </span>
+          <span className="t-eyebrow absolute end-4 top-4 max-w-[40%] truncate text-end text-snow-600 sm:end-5 sm:top-5">
+            {tr(FAMILY_BY_ID[product.family]?.short)}
+          </span>
+          <Vial
+            product={product}
+            formatId={format.id}
+            onOpen={open}
+            tone="paper"
+            ratio="3 / 4"
+            lattice
+            vial={0.58}
+            floor={0.82}
+            frameInset={7}
+            className="w-[8.5rem] sm:w-[10.5rem]"
+          />
         </div>
 
-        <Vial product={product} formatId={format.id} onOpen={open} className="h-[12rem] py-6 sm:h-[15rem] sm:py-7" />
-
-        <div className="flex flex-1 flex-col border-t border-snow-200 p-5 sm:p-6">
+        <div className="flex flex-1 flex-col border-t border-gold-500/45 pt-6">
           <p aria-hidden="true" className="font-sans text-[15px] font-medium text-green-600 rtl:font-sans-ar">
             {matchText(score)}
           </p>
@@ -112,17 +133,17 @@ function MatchCard({ result, rank, onOpenProduct }) {
             className="mt-2.5"
           />
 
-          <h3 id={`${uid}-name`} className="t-title mt-6">
+          <h3 id={`${uid}-name`} className="t-h3 mt-6 text-ink-950">
             {name}
           </h3>
-          <p className="t-body mt-2">{tr(product.tagline)}</p>
+          <p className="t-copy mt-1.5 text-snow-600">{tr(product.tagline)}</p>
 
           {reasons.length > 0 && (
             <div className="mt-5 border-t border-snow-200 pt-4">
-              <h4 className="ticket text-snow-600">{t('finder.results.why')}</h4>
+              <h4 className="t-eyebrow text-snow-600">{t('finder.results.why')}</h4>
               <ul className="mt-3 space-y-2">
                 {reasons.map((reason) => (
-                  <li key={reason.key} className="t-body flex items-start gap-2.5 text-[15px] leading-snug">
+                  <li key={reason.key} className="t-small flex items-start gap-2.5 text-ink-950">
                     <Check aria-hidden="true" className="mt-[3px] h-3.5 w-3.5 shrink-0 text-green-600" strokeWidth={1.75} />
                     <span>{reasonText(reason)}</span>
                   </li>
@@ -133,7 +154,7 @@ function MatchCard({ result, rank, onOpenProduct }) {
 
           <div className="mt-auto pt-6">
             <p className="flex items-baseline justify-between gap-4 border-t border-snow-200 pt-4">
-              <span className="ticket text-snow-600">
+              <span className="t-eyebrow text-snow-600">
                 {t('product.selection', { format: formatName, volume: formatMl(format.ml, lang) })}
               </span>
               <span className="t-figure whitespace-nowrap text-[1.2rem] text-ink-950">
@@ -141,7 +162,7 @@ function MatchCard({ result, rank, onOpenProduct }) {
               </span>
             </p>
             <div className="mt-4 grid gap-2 min-[480px]:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <button type="button" onClick={() => add(format, formatName)} className="btn-green px-4">
+              <button type="button" onClick={() => add(format, formatName)} className="btn-ink px-4">
                 {added ? (
                   <Check aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
                 ) : (
@@ -194,15 +215,28 @@ function MoreCard({ result, rank, onOpenProduct }) {
     <li className="h-full">
       <article
         aria-labelledby={`${uid}-name`}
-        className="group flex h-full gap-4 border border-snow-200 bg-snow-50 p-4 transition-[border-color] duration-500 hover:border-green-600/50 sm:gap-5"
+        className="group flex h-full gap-4 border-t border-gold-500/45 pt-5 sm:gap-5"
       >
-        <Vial product={product} formatId={product.formats[0].id} onOpen={open} className="w-20 shrink-0 py-3 sm:w-24" />
+        <Vial
+          product={product}
+          formatId={product.formats[0].id}
+          onOpen={open}
+          catalogue={false}
+          ratio="3 / 4"
+          vial={0.62}
+          floor={0.84}
+          frameInset={5}
+          className="w-20 shrink-0 self-start sm:w-24"
+        />
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="flex items-baseline justify-between gap-3">
-            <span className="ticket text-green-600">{formatOrdinal(rank, lang)}</span>
-            <span className="ticket truncate text-snow-600">{tr(FAMILY_BY_ID[product.family]?.short)}</span>
+            <span className="t-eyebrow text-green-600">{formatOrdinal(rank, lang)}</span>
+            <span className="t-eyebrow truncate text-snow-600">{tr(FAMILY_BY_ID[product.family]?.short)}</span>
           </p>
-          <h3 id={`${uid}-name`} className="t-title mt-2 text-[1.2rem]">
+          <h3
+            id={`${uid}-name`}
+            className="mt-2 font-display text-[1.1875rem] font-normal leading-snug tracking-[-0.005em] text-ink-950 rtl:font-display-ar rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]"
+          >
             {tr(product.name)}
           </h3>
           <p aria-hidden="true" className="mt-1 font-sans text-[14px] text-ink-950 rtl:font-sans-ar">
@@ -210,7 +244,7 @@ function MoreCard({ result, rank, onOpenProduct }) {
           </p>
           <MatchMeter score={score} text={matchText(score)} label={t('finder.results.matchLabel')} className="mt-2" />
           <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-4">
-            <span className="ticket text-snow-600">
+            <span className="t-eyebrow text-snow-600">
               {t('from')}{' '}
               <span className="t-figure whitespace-nowrap text-[15px] text-ink-950">
                 {formatPrice(fromPriceFils(product), lang)}
@@ -220,7 +254,7 @@ function MoreCard({ result, rank, onOpenProduct }) {
               type="button"
               onClick={open}
               aria-haspopup="dialog"
-              className="ticket text-green-600 underline decoration-green-600/40 underline-offset-4 transition-colors duration-300 hover:text-ink-950"
+              className="t-eyebrow border-b border-gold-500/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
             >
               {t('viewDetails')}
               <span className="sr-only"> — {tr(product.name)}</span>
@@ -254,22 +288,15 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
 
   return (
     <div className="animate-fade-in">
-      <header className="border-b border-gold-500/60 pb-8">
-        <div className="max-w-3xl">
-          <p className="ticket text-green-600">{t('finder.results.eyebrow')}</p>
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="t-h2 mt-4 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
-          >
-            {t('finder.results.title')}
-          </h1>
-          <p className="t-body mt-6 max-w-xl">{t('finder.results.body')}</p>
-        </div>
-      </header>
+      <PageHead
+        eyebrow={t('finder.results.eyebrow')}
+        title={t('finder.results.title')}
+        lede={t('finder.results.body')}
+        titleRef={headingRef}
+      />
 
-      <section aria-labelledby={`${uid}-answers`} className="mt-8">
-        <h2 id={`${uid}-answers`} className="ticket text-snow-600">
+      <section aria-labelledby={`${uid}-answers`} className="mt-8 sm:mt-10">
+        <h2 id={`${uid}-answers`} className="t-eyebrow text-snow-600">
           {t('finder.results.answers')}
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -282,9 +309,9 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
                   type="button"
                   onClick={() => onEdit(index)}
                   aria-label={t('finder.results.change', { question: tr(question.label), answer: tr(option) })}
-                  className="inline-flex min-h-11 items-center gap-2.5 border border-snow-300 bg-snow-50 px-3.5 py-2 transition-colors duration-300 hover:border-green-600"
+                  className="inline-flex min-h-11 items-center gap-2.5 border border-gold-500/45 bg-snow-50 px-3.5 py-2 transition-colors duration-400 ease-house hover:border-green-600"
                 >
-                  <span className="ticket text-snow-600">{tr(question.label)}</span>
+                  <span className="t-eyebrow text-snow-600">{tr(question.label)}</span>
                   <span className="font-sans text-[14px] text-ink-950 rtl:font-sans-ar">{tr(option)}</span>
                 </button>
               </li>
@@ -292,7 +319,7 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
           })}
         </ul>
         <div className="mt-3 flex flex-col items-start gap-x-6 gap-y-1 sm:flex-row sm:items-center">
-          <p className="t-body max-w-xl text-[14px] text-snow-600">{t('finder.results.shareNote')}</p>
+          <p className="t-small max-w-xl text-snow-600">{t('finder.results.shareNote')}</p>
           {canCopy && (
             <button type="button" onClick={copyLink} className={classNames(LINK_BUTTON, 'shrink-0')}>
               {copied ? (
@@ -309,24 +336,22 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
         </div>
       </section>
 
-      <ol className="mt-10 grid gap-5 lg:grid-cols-3">
+      <ol className="mt-10 grid gap-x-6 gap-y-14 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
         {top.map((result, index) => (
           <MatchCard key={result.product.id} result={result} rank={index + 1} onOpenProduct={onOpenProduct} />
         ))}
       </ol>
 
-      <div className="mt-8">
+      <div className="mt-12 sm:mt-14">
         <TryFirstBanner variant="inline" />
       </div>
 
       {more.length > 0 && (
-        <section aria-labelledby={`${uid}-more`} className="mt-16 sm:mt-20">
-          <div className="border-b border-gold-500/60 pb-5">
-            <h2 id={`${uid}-more`} className="t-h2">
-              {t('finder.results.more')}
-            </h2>
-          </div>
-          <ol className="mt-8 grid gap-5 md:grid-cols-3">
+        <section aria-labelledby={`${uid}-more`} className="mt-20 sm:mt-24">
+          <h2 id={`${uid}-more`} className="t-h2x max-w-[20ch] text-balance text-ink-950">
+            {t('finder.results.more')}
+          </h2>
+          <ol className="mt-8 grid gap-x-6 gap-y-8 sm:mt-10 md:grid-cols-3 xl:gap-x-8">
             {more.map((result, index) => (
               <MoreCard key={result.product.id} result={result} rank={index + 4} onOpenProduct={onOpenProduct} />
             ))}
@@ -334,7 +359,7 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
         </section>
       )}
 
-      <div className="mt-14 flex flex-col items-start gap-6 border-t border-snow-200 pt-9 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-16 flex flex-col items-start gap-6 border-t border-gold-500/45 pt-9 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
         {families.length > 0 && (
           <div>
             <button
@@ -350,7 +375,7 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
                 strokeWidth={1.5}
               />
             </button>
-            <p id={`${uid}-see-all`} className="t-body mt-3 text-[14px] text-snow-600">
+            <p id={`${uid}-see-all`} className="t-small mt-3 max-w-[60ch] text-snow-600">
               {t('finder.results.seeAllHint', {
                 families: joinList(families.map((id) => tr(FAMILY_BY_ID[id])), lang),
               })}

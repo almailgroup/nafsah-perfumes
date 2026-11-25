@@ -4,12 +4,16 @@ import { useCart } from '../context/cart-context'
 import { useLocale } from '../i18n/locale-context'
 import { useOverlay } from '../hooks/useOverlay'
 import { classNames, formatPrice } from '../lib/format'
+import { SHOP, useRouter } from '../router/router-context'
 import Confirmation from './checkout/Confirmation'
 import DeliveryStep from './checkout/DeliveryStep'
 import DetailsStep from './checkout/DetailsStep'
 import OrderSummary from './checkout/OrderSummary'
 import ReviewStep from './checkout/ReviewStep'
 import StepRail from './checkout/StepRail'
+import { useCloseThenNavigate } from './header/disclosure'
+import { ArchSlot } from './ui/Arch'
+import { Lozenge } from './ui/Ornament'
 import {
   areaIdOf,
   buildReceipt,
@@ -63,6 +67,8 @@ export default function CheckoutModal() {
     setDeliveryAreaId,
   } = useCart()
   const { lang, t, tc, isRtl } = useLocale()
+  const { path } = useRouter()
+  const closeThenGo = useCloseThenNavigate(closeCheckout)
   const [stepIndex, setStepIndex] = useState(0)
   const [form, setForm] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})
@@ -248,10 +254,11 @@ export default function CheckoutModal() {
           </div>
         ) : (
           <>
-            <header className="border-b border-snow-200 px-6 pb-5 pt-5 sm:px-10 sm:pt-7">
+            <header className="border-b border-gold-500/45 px-6 pb-5 pt-5 sm:px-10 sm:pt-7">
               <div className="flex items-center justify-between gap-6">
-                <h2 id="checkout-title" className="t-h2 text-[1.75rem] sm:text-[2rem]">
-                  {t('checkout.title')}
+                <h2 id="checkout-title" className="flex items-center gap-3 text-ink-950">
+                  <Lozenge size={7} />
+                  <span className="t-h3">{t('checkout.title')}</span>
                 </h2>
                 <button
                   type="button"
@@ -269,12 +276,19 @@ export default function CheckoutModal() {
 
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
-                <span className="grid h-20 w-20 place-items-center border border-snow-200">
-                  <ShoppingBag aria-hidden="true" className="h-7 w-7 text-snow-600" strokeWidth={1} />
-                </span>
-                <p className="t-title mt-6">{t('cartEmpty')}</p>
-                <p className="t-body mt-2 max-w-xs text-snow-600">{t('checkout.empty.body')}</p>
-                <button type="button" onClick={closeCheckout} className="btn-green mt-8">
+                <ArchSlot as="span" aria-hidden="true" ratio="3 / 4" frameInset={5} className="w-20">
+                  <span className="absolute inset-0 grid place-items-center pt-3">
+                    <ShoppingBag className="h-6 w-6 text-snow-600" strokeWidth={1.25} />
+                  </span>
+                </ArchSlot>
+                <p className="t-h3 mt-7 text-ink-950">{t('cartEmpty')}</p>
+                <p className="t-copy mt-3 max-w-xs text-snow-600">{t('checkout.empty.body')}</p>
+                {/* To the catalogue; on it already, closing is enough (navigating again would drop its filters). */}
+                <button
+                  type="button"
+                  onClick={() => (path === SHOP ? closeCheckout() : closeThenGo(SHOP))}
+                  className="btn-ink mt-8"
+                >
                   {t('browseCatalogue')}
                 </button>
               </div>
@@ -295,8 +309,8 @@ export default function CheckoutModal() {
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
-                              <span className="ticket whitespace-nowrap text-ink-950">{t('orderSummary')}</span>
-                              <span className="ticket sr-only whitespace-nowrap text-snow-600 sm:not-sr-only">
+                              <span className="t-eyebrow whitespace-nowrap text-ink-950">{t('orderSummary')}</span>
+                              <span className="t-eyebrow sr-only whitespace-nowrap text-snow-600 sm:not-sr-only">
                                 {tc('checkout.summary.items', totals.count)}
                               </span>
                               <ChevronDown
@@ -384,12 +398,13 @@ export default function CheckoutModal() {
                   </div>
                 </div>
 
-                <footer className="flex items-center justify-between gap-4 border-t border-snow-200 bg-snow-50 px-6 py-4 sm:px-10 sm:py-5">
+                <footer className="flex items-center justify-between gap-4 border-t border-gold-500/45 bg-snow-50 px-6 py-4 sm:px-10 sm:py-5">
+                  {/* The ticket's tighter tracking: on a phone the way on keeps one line. */}
                   <button
                     type="button"
                     onClick={handleBack}
                     disabled={processing}
-                    className="group inline-flex shrink-0 items-center gap-2 py-2 font-sans text-[11px] font-medium uppercase tracking-wide2 text-snow-600 transition-colors duration-300 hover:text-ink-950 disabled:cursor-not-allowed disabled:opacity-40 rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal"
+                    className="t-eyebrow group inline-flex min-h-11 shrink-0 items-center gap-2 tracking-wide2 text-snow-600 transition-colors duration-400 ease-house hover:text-ink-950 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Backward
                       aria-hidden="true"
@@ -403,7 +418,7 @@ export default function CheckoutModal() {
                     type="button"
                     onClick={handleNext}
                     disabled={processing}
-                    className="btn-green group min-w-0 flex-1 px-5 sm:flex-none sm:px-8"
+                    className="btn-ink group min-w-0 flex-1 px-5 sm:flex-none sm:px-8"
                   >
                     {processing ? (
                       <>

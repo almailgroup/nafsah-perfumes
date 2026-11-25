@@ -3,8 +3,10 @@ import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatNumber } from '../../lib/format'
 
 /**
- * Where the shopper is: numbered seals joined by hairlines. The current step
- * carries aria-current="step"; a finished one is a button back to it. Below
+ * Where the shopper is: numbered seals joined by hairlines — gold ahead,
+ * green once walked; the current seal is ink, like the button that moves
+ * on. The current step carries aria-current="step"; a finished one is a
+ * button back to it. Below
  * sm the names leave the row but stay in it for screen readers, and the
  * current one is spelled out underneath.
  *
@@ -25,19 +27,19 @@ export default function StepRail({ steps, current, onSelect, disabled = false })
               <span
                 aria-hidden="true"
                 className={classNames(
-                  'grid h-7 w-7 shrink-0 place-items-center rounded-full border font-sans text-[12px] font-medium transition-colors duration-300 rtl:font-sans-ar',
+                  'grid h-7 w-7 shrink-0 place-items-center rounded-full border font-sans text-[12px] font-medium tabular-nums transition-colors duration-400 ease-house rtl:font-sans-ar',
                   done && 'border-green-600 bg-snow-50 text-green-600',
-                  active && 'border-green-600 bg-green-600 text-snow-50',
-                  !done && !active && 'border-snow-300 text-snow-600',
+                  active && 'border-ink-950 bg-ink-950 text-snow-50',
+                  !done && !active && 'border-gold-500/60 text-snow-600',
                 )}
               >
                 {done ? <Check className="h-3.5 w-3.5" strokeWidth={1.75} /> : n(index + 1)}
               </span>
               <span
                 className={classNames(
-                  'sr-only font-sans text-[11px] font-medium uppercase tracking-wide2 sm:not-sr-only rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal',
+                  't-eyebrow sr-only sm:not-sr-only',
                   active ? 'text-ink-950' : 'text-snow-600',
-                  done && 'transition-colors duration-300 group-hover:text-ink-950',
+                  done && 'transition-colors duration-400 ease-house group-hover:text-green-600',
                 )}
               >
                 {step.label}
@@ -69,8 +71,8 @@ export default function StepRail({ steps, current, onSelect, disabled = false })
                 <span
                   aria-hidden="true"
                   className={classNames(
-                    'h-px min-w-4 flex-1 transition-colors duration-500',
-                    done ? 'bg-green-600' : 'bg-snow-200',
+                    'h-px min-w-4 flex-1 transition-colors duration-600 ease-house',
+                    done ? 'bg-green-600' : 'bg-gold-500/40',
                   )}
                 />
               )}
@@ -78,9 +80,10 @@ export default function StepRail({ steps, current, onSelect, disabled = false })
           )
         })}
       </ol>
-      <p aria-hidden="true" className="ticket mt-3 text-snow-600 sm:hidden">
+      <p aria-hidden="true" className="t-eyebrow mt-3 text-snow-600 sm:hidden">
         {t('checkout.stepOf', { current: n(current + 1), total: n(steps.length) })}
-        <span className="text-snow-300"> · </span>
+        {/* The Arabic comma is punctuation, not ornament: it keeps the line's own colour. */}
+        <span className="text-snow-600">{t('product.sep')}</span>
         <span className="text-ink-950">{steps[current]?.label}</span>
       </p>
     </nav>

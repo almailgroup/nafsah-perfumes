@@ -11,28 +11,37 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
-import BottleVisual from './BottleVisual'
 import GiftPanel from './gifting/GiftPanel'
 import DeliveryBadge from './trust/DeliveryBadge'
 import { TryFirstModal } from './trust/TryFirst'
+import { useCloseThenNavigate } from './header/disclosure'
+import { ArchSlot, ArchVial } from './ui/Arch'
+import { Lozenge } from './ui/Ornament'
 import { useCart } from '../context/cart-context'
 import { useLocale } from '../i18n/locale-context'
 import { FREE_SHIPPING_FILS, REMOTE_SURCHARGE_FILS } from '../data/delivery'
 import { GIFT_BOX_BY_ID } from '../data/gifting'
-import { policyVars } from '../data/help'
-import { concentrationFor } from '../data/products'
-import { CONCENTRATION_BY_ID, FORMAT_BY_ID } from '../data/taxonomy'
+import { policyVars } from '../data/policy'
+import { FORMAT_BY_ID } from '../data/taxonomy'
 import { useOverlay } from '../hooks/useOverlay'
 import { classNames, formatMl, formatNumber, formatPrice } from '../lib/format'
+import { SHOP, useRouter } from '../router/router-context'
 
 // Small square controls on paper: a tinted ground on hover, ink on focus.
 const STEP_BUTTON = 'grid h-9 w-9 place-items-center text-snow-600 transition-colors duration-300'
+// A line's name: the card's Jost 400, a step up for the drawer's single column.
+const LINE_NAME =
+  'font-display text-[1.1875rem] font-normal leading-snug tracking-[-0.005em] text-ink-950 rtl:font-display-ar rtl:text-[1.1875rem] rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]'
 
 /**
  * The cart, as a drawer from the logical end: each line with its format and
  * Try First vial, the way to complimentary delivery and when it arrives, the
  * gift (collapsed until asked for — "Send as a gift" opens the drawer on it),
  * then the totals and the way to checkout.
+ *
+ * In the redesign's hand (docs/redesign.md §4, §8): each vial stands in a
+ * small arch, the structure is drawn in gold hairlines, and the way on is
+ * the ink button.
  */
 export default function CartDrawer() {
   const {
@@ -50,6 +59,8 @@ export default function CartDrawer() {
     lastAddedAt,
   } = useCart()
   const { lang, isRtl, t, tc, tr, switching } = useLocale()
+  const { path } = useRouter()
+  const closeThenGo = useCloseThenNavigate(closeCart)
   const uid = useId()
 
   const panelRef = useRef(null)
@@ -143,19 +154,19 @@ export default function CartDrawer() {
             : 'translate-x-full rtl:-translate-x-full',
         )}
       >
-        <header className="flex items-center justify-between gap-4 border-b rule px-6 py-5">
+        <header className="flex items-center justify-between gap-4 border-b border-gold-500/45 px-6 py-5">
           <div className="flex min-w-0 items-center gap-3">
-            <ShoppingBag aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-ink-950" strokeWidth={1.5} />
+            <Lozenge size={7} />
             <h2
               ref={titleRef}
               id={`${uid}-title`}
               tabIndex={-1}
-              className="font-display text-[1.75rem] font-medium leading-none text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 rtl:font-display-ar rtl:text-[1.6rem] rtl:leading-tight"
+              className="t-h3 text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {t('yourCart')}
             </h2>
             {totals.count > 0 && (
-              <span className="ticket text-snow-600">
+              <span className="t-eyebrow pt-0.5 text-snow-600">
                 <span aria-hidden="true">{formatNumber(totals.count, lang)}</span>
                 <span className="sr-only">{tc('gifting.cart.items', totals.count)}</span>
               </span>
@@ -178,14 +189,20 @@ export default function CartDrawer() {
 
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-            <span className="grid h-20 w-20 place-items-center border rule">
-              <ShoppingBag aria-hidden="true" className="h-7 w-7 text-snow-600" strokeWidth={1.25} />
-            </span>
-            <h3 className="mt-6 font-display text-[1.75rem] font-medium leading-tight text-ink-950 rtl:font-display-ar rtl:text-[1.6rem]">
-              {t('cartEmpty')}
-            </h3>
-            <p className="t-body mt-3 max-w-xs text-snow-600">{t('cartEmptyBody', policyVars(lang))}</p>
-            <button type="button" onClick={closeCart} className="btn-green mt-8">
+            {/* An empty niche: the arch the vials stand in, waiting. */}
+            <ArchSlot as="span" aria-hidden="true" ratio="3 / 4" frameInset={5} className="w-20">
+              <span className="absolute inset-0 grid place-items-center pt-3">
+                <ShoppingBag className="h-6 w-6 text-snow-600" strokeWidth={1.25} />
+              </span>
+            </ArchSlot>
+            <h3 className="t-h3 mt-7 text-ink-950">{t('cartEmpty')}</h3>
+            <p className="t-copy mt-3 max-w-xs text-snow-600">{t('cartEmptyBody', policyVars(lang))}</p>
+            {/* To the catalogue; on it already, closing is enough (navigating again would drop its filters). */}
+            <button
+              type="button"
+              onClick={() => (path === SHOP ? closeCart() : closeThenGo(SHOP))}
+              className="btn-ink mt-8"
+            >
               {t('browseCatalogue')}
             </button>
           </div>
@@ -229,20 +246,23 @@ export default function CartDrawer() {
                   const maxNoteId = `${uid}-${line.id}-max`
                   return (
                     <li key={line.id} className="flex animate-fade-in gap-4 py-5">
-                      <div aria-hidden="true" className="h-24 w-16 shrink-0 overflow-hidden border border-snow-200 bg-snow-50">
-                        <BottleVisual
-                          palette={line.product.palette}
-                          label={CONCENTRATION_BY_ID[concentrationFor(line.product, line.formatId)]?.abbr}
-                        />
-                      </div>
+                      <ArchVial
+                        aria-hidden="true"
+                        product={line.product}
+                        formatId={line.formatId}
+                        catalogue={false}
+                        ratio="2 / 3"
+                        vial={FORMAT_BY_ID[line.formatId]?.kind === 'sample' ? 0.56 : 0.7}
+                        floor={0.84}
+                        frameInset={4}
+                        className="w-16 shrink-0 self-start"
+                      />
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <h3 className="font-display text-[1.35rem] font-medium leading-tight text-ink-950 rtl:font-display-ar rtl:text-[1.2rem]">
-                              {tr(line.product.name)}
-                            </h3>
-                            <p className="ticket mt-1.5 text-snow-600">
+                            <h3 className={LINE_NAME}>{tr(line.product.name)}</h3>
+                            <p className="t-small mt-0.5 text-snow-600">
                               {t('product.selection', { format: tr(FORMAT_BY_ID[line.formatId]), volume: formatMl(line.format.ml, lang) })}
                             </p>
                           </div>
@@ -307,7 +327,7 @@ export default function CartDrawer() {
                           </div>
 
                           <div className="min-w-0 text-end">
-                            <span className="t-figure block text-[1.3rem] leading-none text-ink-950">
+                            <span className="t-figure block text-[1.125rem] leading-none text-ink-950">
                               {price(line.subtotalFils)}
                             </span>
                             {line.qty > 1 && (
@@ -329,7 +349,7 @@ export default function CartDrawer() {
                 })}
               </ul>
 
-              <section ref={giftRef} aria-labelledby={`${uid}-gift`} className="border-t rule">
+              <section ref={giftRef} aria-labelledby={`${uid}-gift`} className="border-t border-gold-500/45">
                 <h3>
                   <button
                     id={`${uid}-gift`}
@@ -342,7 +362,7 @@ export default function CartDrawer() {
                   >
                     <Gift aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-green-600" strokeWidth={1.5} />
                     <span className="min-w-0 flex-1">
-                      <span className="ticket block text-ink-950">{t('gifting.cart.giftOptions')}</span>
+                      <span className="t-eyebrow block text-ink-950">{t('gifting.cart.giftOptions')}</span>
                       <span className="mt-1 block font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">
                         {gift.enabled
                           ? t(gift.message.trim() ? 'gifting.cart.giftOnCard' : 'gifting.cart.giftOnNoCard', { box: tr(box) })
@@ -398,13 +418,13 @@ export default function CartDrawer() {
                     <dd className="tabular-nums text-ink-950">{price(totals.remoteSurchargeFils)}</dd>
                   </div>
                 )}
-                <div className="flex items-baseline justify-between gap-4 border-t rule pt-3">
-                  <dt className="ticket text-ink-950">{t('total')}</dt>
+                <div className="flex items-baseline justify-between gap-4 border-t border-gold-500/45 pt-3">
+                  <dt className="t-eyebrow text-ink-950">{t('total')}</dt>
                   <dd className="t-figure text-[1.6rem] leading-none text-ink-950 sm:text-[1.85rem]">{price(totals.totalFils)}</dd>
                 </div>
               </dl>
 
-              <button type="button" onClick={openCheckout} className="btn-green group mt-4 w-full sm:mt-5">
+              <button type="button" onClick={openCheckout} className="btn-ink group mt-4 w-full sm:mt-5">
                 {t('checkout')}
                 <Forward
                   aria-hidden="true"

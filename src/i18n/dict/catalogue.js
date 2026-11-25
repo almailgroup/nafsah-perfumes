@@ -8,12 +8,6 @@ export default {
     // Counted nouns
     'catalogue.count.one': '{count} fragrance',
     'catalogue.count.other': '{count} fragrances',
-    'catalogue.meta.one': '{count} fragrance · sprays, oils and 2ml samples · delivered across Kuwait',
-    'catalogue.meta.other': '{count} fragrances · sprays, oils and 2ml samples · delivered across Kuwait',
-
-    // Family tiles
-    'catalogue.tiles.all': 'All fragrances',
-    'catalogue.tiles.empty': 'Not in the catalogue yet',
 
     // Filter bar
     'catalogue.filters': 'Filters',
@@ -31,7 +25,6 @@ export default {
     'catalogue.notes.hint': 'Shows fragrances that carry every note you choose.',
     'catalogue.notes.common': 'Most present in these fragrances',
     'catalogue.notes.none': 'No note by that name',
-    'catalogue.showing': '{shown} of {total}',
     'catalogue.showResults.one': 'Show {count} fragrance',
     'catalogue.showResults.other': 'Show {count} fragrances',
 
@@ -53,15 +46,7 @@ export default {
     'catalogue.count.few': '{count} عطور',
     'catalogue.count.many': '{count} عطراً',
     'catalogue.count.other': '{count} عطر',
-    'catalogue.meta.zero': 'لا عطور، بخاخات ودهون وعيّنات ٢ مل، توصيل إلى جميع مناطق الكويت',
-    'catalogue.meta.one': 'عطر واحد، بخاخات ودهون وعيّنات ٢ مل، توصيل إلى جميع مناطق الكويت',
-    'catalogue.meta.two': 'عطران، بخاخات ودهون وعيّنات ٢ مل، توصيل إلى جميع مناطق الكويت',
-    'catalogue.meta.few': '{count} عطور، بخاخات ودهون وعيّنات ٢ مل، توصيل إلى جميع مناطق الكويت',
-    'catalogue.meta.many': '{count} عطراً، بخاخات ودهون وعيّنات ٢ مل، توصيل إلى جميع مناطق الكويت',
-    'catalogue.meta.other': '{count} عطر، بخاخات ودهون وعيّنات ٢ مل، توصيل إلى جميع مناطق الكويت',
 
-    'catalogue.tiles.all': 'جميع العطور',
-    'catalogue.tiles.empty': 'لم يُضَف إلى الفهرس بعد',
 
     'catalogue.filters': 'التصفية',
     'catalogue.sheetTitle': 'تصفية الفهرس',
@@ -78,7 +63,6 @@ export default {
     'catalogue.notes.hint': 'تظهر العطور التي تجمع كل النوتات التي تختارها.',
     'catalogue.notes.common': 'الأكثر حضوراً في هذه العطور',
     'catalogue.notes.none': 'لا توجد نوتة بهذا الاسم',
-    'catalogue.showing': '{shown} من أصل {total}',
     'catalogue.showResults.zero': 'لا توجد عطور مطابقة',
     'catalogue.showResults.one': 'عرض عطر واحد',
     'catalogue.showResults.two': 'عرض عطرين',

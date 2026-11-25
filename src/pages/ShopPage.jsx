@@ -107,6 +107,14 @@ export default function ShopPage({ catalogue, onOpenProduct }) {
     if (document.activeElement === document.body) focusResults()
   }, [empty, focusResults])
 
+  // "Shop without gifting" takes its own banner away with it: focus goes on
+  // to the results it changed (their quick-adds no longer add as gifts),
+  // never down to the page itself.
+  const leaveGift = useCallback(() => {
+    setGiftLanding(false)
+    focusResults()
+  }, [setGiftLanding, focusResults])
+
   const finderAt = interludeIndex(results.length)
 
   return (
@@ -114,7 +122,7 @@ export default function ShopPage({ catalogue, onOpenProduct }) {
       <Wrap className="pt-8 sm:pt-12 lg:pt-14">
         <ShopHeader filters={filters} sort={sort} count={results.length} titleId={titleId} />
 
-        {gift && <GiftBanner onLeave={() => setGiftLanding(false)} className="mt-8 sm:mt-10" />}
+        {gift && <GiftBanner onLeave={leaveGift} className="mt-8 sm:mt-10" />}
 
         <ViewSwitch
           view={format}

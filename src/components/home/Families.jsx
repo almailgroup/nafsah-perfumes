@@ -38,7 +38,7 @@ export default function Families() {
   const Chevron = isRtl ? ChevronLeft : ChevronRight
 
   return (
-    <section id="families" aria-labelledby={titleId} className="bg-snow-50 py-16 sm:py-24 lg:py-36">
+    <section id="families" aria-labelledby={titleId} className="bg-snow-50 py-12 sm:py-24">
       <Wrap>
         <SectionHead
           id={titleId}
@@ -50,7 +50,7 @@ export default function Families() {
         {/* The arcade. */}
         {/* One subgrid per arch, so names, counts and blurbs share their rows
             across all seven however a name wraps. */}
-        <ul className="mt-16 hidden grid-cols-7 grid-rows-[repeat(5,auto)] gap-x-4 lg:grid xl:mt-20 xl:gap-x-6 2xl:gap-x-8">
+        <ul className="mt-14 hidden grid-cols-7 grid-rows-[repeat(5,auto)] gap-x-4 lg:grid xl:mt-16 xl:gap-x-6 2xl:gap-x-8">
           {FAMILIES.map((family, index) => (
             <Reveal as="li" key={family.id} delay={index * 70} className="group relative row-span-5 grid grid-rows-subgrid content-start">
               <ArchSlot
@@ -77,11 +77,11 @@ export default function Families() {
         </ul>
 
         {/* The index. */}
-        <ol className="mt-10 border-t border-gold-500/50 sm:mt-14 lg:hidden">
+        <ol className="mt-8 border-t border-gold-500/50 sm:mt-14 lg:hidden">
           {FAMILIES.map((family, index) => (
             <li
               key={family.id}
-              className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-snow-200 py-[18px] sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:py-6"
+              className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-snow-200 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:py-6"
             >
               <span aria-hidden="true" className="t-eyebrow self-start pt-[0.6em] text-green-600">
                 {formatOrdinal(index + 1, lang)}
@@ -95,7 +95,7 @@ export default function Families() {
                   </h3>
                   <p className="t-small text-snow-600">{tc('catalogue.count', COUNTS[family.id])}</p>
                 </div>
-                <p className="t-small mt-1.5 text-snow-600 sm:mt-0">{tr(family.blurb)}</p>
+                <p className="t-small mt-1 text-snow-600 sm:mt-0">{tr(family.blurb)}</p>
               </div>
               <span aria-hidden="true" className="flex items-center gap-3 sm:gap-5">
                 <Swatch family={family.id} shape="arch" size={16} />

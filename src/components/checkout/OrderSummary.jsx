@@ -1,9 +1,9 @@
 import { TestTube } from 'lucide-react'
-import BottleVisual from '../BottleVisual'
+import { ArchVial } from '../ui/Arch'
+import { Eyebrow } from '../ui/Ornament'
 import { REMOTE_SURCHARGE_FILS } from '../../data/delivery'
 import { GIFT_BOX_BY_ID } from '../../data/gifting'
-import { concentrationFor } from '../../data/products'
-import { CONCENTRATION_BY_ID, FORMAT_BY_ID } from '../../data/taxonomy'
+import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatMl, formatNumber, formatPrice } from '../../lib/format'
 
@@ -24,28 +24,33 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
   return (
     <section aria-labelledby={headingId} className={className}>
       {title && (
-        <h3 id={headingId} className="ticket text-green-600">
+        <Eyebrow as="h3" id={headingId}>
           {title}
-        </h3>
+        </Eyebrow>
       )}
 
-      <ul className={classNames('divide-y divide-snow-200 border-b border-snow-200', title && 'mt-4 border-t')}>
+      <ul className={classNames('divide-y divide-snow-200 border-b border-snow-200', title && 'mt-5 border-t border-t-gold-500/45')}>
         {lines.map((line) => (
           <li key={line.id} className="flex gap-4 py-4">
-            <div aria-hidden="true" className="h-[72px] w-12 shrink-0 overflow-hidden border border-snow-200 bg-snow-50">
-              <BottleVisual
-                palette={line.product.palette}
-                label={CONCENTRATION_BY_ID[concentrationFor(line.product, line.formatId)]?.abbr}
-              />
-            </div>
+            <ArchVial
+              aria-hidden="true"
+              product={line.product}
+              formatId={line.formatId}
+              catalogue={false}
+              ratio="2 / 3"
+              vial={FORMAT_BY_ID[line.formatId]?.kind === 'sample' ? 0.56 : 0.7}
+              floor={0.84}
+              frameInset={3}
+              className="w-12 shrink-0 self-start"
+            />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="min-w-0 font-display text-[1.15rem] font-medium leading-tight text-ink-950 rtl:font-display-ar rtl:text-[1.05rem]">
+                <p className="min-w-0 font-display text-[1.0625rem] font-normal leading-snug tracking-[-0.005em] text-ink-950 rtl:font-display-ar rtl:text-[1.0625rem] rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]">
                   {tr(line.product.name)}
                 </p>
                 <span className="t-figure shrink-0 text-[15px] text-ink-950">{price(line.subtotalFils)}</span>
               </div>
-              <p className="ticket mt-1.5 text-snow-600">
+              <p className="t-small mt-0.5 text-snow-600">
                 {t('product.selection', { format: tr(FORMAT_BY_ID[line.formatId]), volume: formatMl(line.format.ml, lang) })}
                 <span className="whitespace-nowrap">
                   {' × '}
@@ -99,8 +104,8 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
             <dd className="tabular-nums text-ink-950">{price(totals.remoteSurchargeFils)}</dd>
           </div>
         )}
-        <div className="flex items-baseline justify-between gap-4 border-t border-snow-200 pt-3">
-          <dt className="ticket text-ink-950">{t('total')}</dt>
+        <div className="flex items-baseline justify-between gap-4 border-t border-gold-500/45 pt-3">
+          <dt className="t-eyebrow text-ink-950">{t('total')}</dt>
           <dd className="t-figure text-[1.6rem] leading-none text-ink-950">{price(totals.totalFils)}</dd>
         </div>
       </dl>

@@ -3,6 +3,8 @@ import { Check, ChevronDown, Clock, Mail, MapPin, MessageCircle, Phone } from 'l
 import { useLocale } from '../i18n/locale-context'
 import { classNames } from '../lib/format'
 import { useRouter } from '../router/router-context'
+import { PageFrame, PageHead } from './DocumentPage'
+import { Eyebrow } from './ui/Ornament'
 
 const EMAIL = 'atelier@nafsah.example'
 const PHONE = '+965 2200 0000'
@@ -95,155 +97,151 @@ export default function ContactPage() {
     'aria-describedby': errors[key] ? errorId(key) : undefined,
   })
 
-  const label = (key) => (
-    <span className="ticket block text-snow-600">{t(key)}</span>
-  )
+  const label = (key) => <span className="t-eyebrow block text-snow-600">{t(key)}</span>
 
   const error = (key) =>
     errors[key] ? (
-      <p id={errorId(key)} role="alert" className="mt-2 font-sans text-[13px] text-alert-600 rtl:font-sans-ar">
+      <p id={errorId(key)} role="alert" className="t-small mt-2 text-alert-600">
         {t(errors[key])}
       </p>
     ) : null
 
   return (
     <main id="main">
-      <section className="bg-snow-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-[1560px] px-5 sm:px-9">
-          <header className="max-w-3xl border-b border-gold-500/60 pb-8">
-            <p className="ticket text-green-600">{t('contactEyebrow')}</p>
-            <h1 className="t-h2 mt-4">{t('contactHeading')}</h1>
-            <p className="t-body mt-6 max-w-xl">{t('contactLede')}</p>
-          </header>
+      <PageFrame>
+        <PageHead eyebrow={t('contactEyebrow')} title={t('contactHeading')} lede={t('contactLede')} />
 
-          <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-            {/* ---- the form ---- */}
-            <div>
-              <h2 className="t-title">{t('contactFormTitle')}</h2>
+        <div className="mt-12 grid gap-14 sm:mt-16 lg:mt-20 lg:grid-cols-12 lg:gap-x-10">
+          {/* ---- the form ---- */}
+          <div className="min-w-0 lg:col-span-7 xl:col-span-6">
+            <h2 className="t-h3 text-ink-950">{t('contactFormTitle')}</h2>
 
-              {sentTo ? (
-                <div className="mt-7 border border-green-600/40 bg-snow-100 px-6 py-8">
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-green-600/40">
-                    <Check className="h-5 w-5 text-green-600" strokeWidth={1.5} />
-                  </span>
-                  <p className="t-title mt-5 text-[1.25rem]">{t('messageSent')}</p>
-                  <p className="t-body mt-3 max-w-sm">{t('messageSentBody', { email: sentTo })}</p>
-                  <button
-                    type="button"
-                    onClick={() => setSentTo(null)}
-                    className="ticket mt-6 text-green-600 underline underline-offset-4 transition-colors hover:text-ink-950"
+            {sentTo ? (
+              <div className="panel mt-8 border-t border-gold-500/45 px-6 py-9 sm:px-10">
+                <span className="grid h-12 w-12 place-items-center rounded-full border border-gold-500/60">
+                  <Check aria-hidden="true" className="h-5 w-5 text-green-600" strokeWidth={1.25} />
+                </span>
+                <p className="t-h3 mt-6 text-ink-950">{t('messageSent')}</p>
+                <p className="t-copy mt-3 max-w-[44ch] text-snow-600">{t('messageSentBody', { email: sentTo })}</p>
+                <button
+                  type="button"
+                  onClick={() => setSentTo(null)}
+                  className="t-eyebrow mt-7 border-b border-gold-500/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+                >
+                  {t('sendAnother')}
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2">
+                <label htmlFor={fieldId('name')} className="sm:col-span-1">
+                  {label('fieldName')}
+                  <input
+                    {...control('name')}
+                    autoComplete="name"
+                    className={classNames('field mt-2', errors.name && 'border-alert-600')}
+                  />
+                  {error('name')}
+                </label>
+
+                <label htmlFor={fieldId('email')} className="sm:col-span-1">
+                  {label('fieldEmail')}
+                  <input
+                    {...control('email')}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    className={classNames('field mt-2', errors.email && 'border-alert-600')}
+                  />
+                  {error('email')}
+                </label>
+
+                <label htmlFor={fieldId('subject')} className="relative sm:col-span-2">
+                  {label('fieldSubject')}
+                  <select
+                    id={fieldId('subject')}
+                    value={form.subject}
+                    onChange={update('subject')}
+                    className="field mt-2 cursor-pointer appearance-none pe-11"
                   >
-                    {t('sendAnother')}
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="mt-7 grid gap-5 sm:grid-cols-2">
-                  <label htmlFor={fieldId('name')} className="sm:col-span-1">
-                    {label('fieldName')}
-                    <input
-                      {...control('name')}
-                      autoComplete="name"
-                      className={classNames('field mt-2', errors.name && 'border-alert-600')}
-                    />
-                    {error('name')}
-                  </label>
+                    {SUBJECTS.map((subject) => (
+                      <option key={subject.id} value={subject.id}>
+                        {t(subject.label)}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-4 end-4 h-4 w-4 text-snow-600"
+                    strokeWidth={1.5}
+                  />
+                </label>
 
-                  <label htmlFor={fieldId('email')} className="sm:col-span-1">
-                    {label('fieldEmail')}
-                    <input
-                      {...control('email')}
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      className={classNames('field mt-2', errors.email && 'border-alert-600')}
-                    />
-                    {error('email')}
-                  </label>
+                <label htmlFor={fieldId('message')} className="sm:col-span-2">
+                  {label('fieldMessage')}
+                  <textarea
+                    {...control('message')}
+                    rows={6}
+                    dir="auto"
+                    className={classNames('field mt-2 resize-y', errors.message && 'border-alert-600')}
+                  />
+                  {error('message')}
+                </label>
 
-                  <label htmlFor={fieldId('subject')} className="relative sm:col-span-2">
-                    {label('fieldSubject')}
-                    <select
-                      id={fieldId('subject')}
-                      value={form.subject}
-                      onChange={update('subject')}
-                      className="field mt-2 cursor-pointer appearance-none pe-11"
-                    >
-                      {SUBJECTS.map((subject) => (
-                        <option key={subject.id} value={subject.id}>
-                          {t(subject.label)}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-4 end-4 h-4 w-4 text-snow-600"
-                      strokeWidth={1.5}
-                    />
-                  </label>
+                <button type="submit" className="btn-ink mt-1 sm:col-span-2 sm:justify-self-start">
+                  {t('sendMessage')}
+                </button>
+              </form>
+            )}
+          </div>
 
-                  <label htmlFor={fieldId('message')} className="sm:col-span-2">
-                    {label('fieldMessage')}
-                    <textarea
-                      {...control('message')}
-                      rows={6}
-                      dir="auto"
-                      className={classNames('field mt-2 resize-y', errors.message && 'border-alert-600')}
-                    />
-                    {error('message')}
-                  </label>
+          {/* ---- direct channels and the two addresses ---- */}
+          <aside className="panel min-w-0 px-6 py-9 sm:px-10 sm:py-11 lg:col-span-5 lg:self-start xl:col-span-5 xl:col-start-8">
+            <h2 className="t-h3 text-ink-950">{t('contactDirect')}</h2>
+            <p className="t-copy mt-4 max-w-[40ch] text-ink-950">{t('contactResponse')}</p>
+            <p className="t-small mt-3 max-w-[44ch] text-snow-600">{t('finder.contact.international')}</p>
 
-                  <button type="submit" className="btn-green sm:col-span-2 sm:justify-self-start">
-                    {t('sendMessage')}
-                  </button>
-                </form>
-              )}
-            </div>
-
-            {/* ---- direct channels and the two addresses ---- */}
-            <aside className="lg:border-s lg:border-snow-200 lg:ps-16">
-              <h2 className="t-title">{t('contactDirect')}</h2>
-              <p className="t-body mt-4 max-w-sm text-[15px]">{t('contactResponse')}</p>
-              <p className="t-body mt-3 max-w-sm text-[15px] text-snow-600">{t('finder.contact.international')}</p>
-
-              <ul className="mt-8 border-t border-gold-500/60">
-                {CHANNELS.map(({ key, icon: Icon, value, href, ltr }) => (
-                  <li key={key} className="border-b border-snow-200 last:border-b-0">
-                    <a
-                      href={href}
-                      className="group flex items-center gap-4 py-4 transition-colors duration-300 hover:text-green-600"
-                    >
-                      <Icon className="h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
-                      <span className="ticket w-24 shrink-0 text-snow-600">{t(key)}</span>
-                      <span className="t-body text-[15px] text-ink-950" dir={ltr ? 'ltr' : undefined}>
+            <ul className="mt-8 border-t border-gold-500/45">
+              {CHANNELS.map(({ key, icon: Icon, value, href, ltr }) => (
+                <li key={key} className="border-b border-snow-200 last:border-b-0">
+                  {/* On a phone the label sits over the value, so an address is
+                      never broken mid-word; from sm they share the line. */}
+                  <a href={href} className="group flex items-start gap-4 py-4 sm:items-center">
+                    <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600 sm:mt-0" strokeWidth={1.25} />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+                      <span className="t-eyebrow shrink-0 text-snow-600 sm:w-24">{t(key)}</span>
+                      <span
+                        className="t-copy min-w-0 self-start break-words text-ink-950 transition-colors duration-400 ease-house group-hover:text-green-600 sm:self-auto"
+                        dir={ltr ? 'ltr' : undefined}
+                      >
                         {value}
                       </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
 
-              <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-                {PLACES.map((place) => (
-                  <div key={place.key} className="border-t border-snow-200 pt-6">
-                    <h3 className="ticket text-green-600">{t(place.key)}</h3>
-                    <p className="t-body mt-3 flex items-start gap-3 text-[15px]">
-                      <MapPin className="mt-1 h-4 w-4 shrink-0 text-snow-600" strokeWidth={1.5} />
-                      {t(place.address)}
-                    </p>
-                    <p className="t-body mt-2 flex items-start gap-3 text-[14px] text-snow-600">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
-                      <span>
-                        <span className="sr-only">{t('hoursLabel')}: </span>
-                        {t(place.hours)}
-                      </span>
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
+              {PLACES.map((place) => (
+                <div key={place.key} className="border-t border-snow-300/70 pt-6">
+                  <Eyebrow as="h3">{t(place.key)}</Eyebrow>
+                  <p className="t-copy mt-3 flex items-start gap-3 text-ink-950">
+                    <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-snow-600" strokeWidth={1.25} />
+                    {t(place.address)}
+                  </p>
+                  <p className="t-small mt-2 flex items-start gap-3 text-snow-600">
+                    <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.25} />
+                    <span>
+                      <span className="sr-only">{t('hoursLabel')}: </span>
+                      {t(place.hours)}
+                    </span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </aside>
         </div>
-      </section>
+      </PageFrame>
     </main>
   )
 }

@@ -71,6 +71,26 @@ describe('ProductCard v3', () => {
     expect(addLabel(spray)).toContain('50ml Spray, 50 ml, KWD 89.000')
   })
 
+  it('honours the concentration facet, alone and with the price range', () => {
+    // Attar alone: a spray opens on its oil, priced alone; an attar is as it was.
+    const oil = card('oud-noir', { filters: { concentrations: ['attar'] } })
+    expect(priceLine(oil)).toBe('KWD 29.000')
+    expect(addLabel(oil)).toContain('Quarter Tola Oil, 3 ml, KWD 29.000')
+    expect(glassLabel(oil)).toBe('ATTAR')
+    expect(card('ward-taifi', { filters: { concentrations: ['attar'] } })).toBe(card('ward-taifi'))
+
+    // Extrait inside 24–100 KWD: the 50ml spray, the one bottle that fits.
+    const spray = card('ambre-royale', { filters: { concentrations: ['extrait'], priceRange: [24000, 100000] } })
+    expect(priceLine(spray)).toBe('KWD 89.000')
+    expect(addLabel(spray)).toContain('50ml Spray, 50 ml, KWD 89.000')
+    expect(glassLabel(spray)).toBe('EXTRAIT')
+
+    // More than one bottle fits: "from" the cheapest of them.
+    const both = card('ambre-royale', { filters: { concentrations: ['extrait', 'attar'], priceRange: [24000, 100000] } })
+    expect(priceLine(both)).toBe('from KWD 34.000')
+    expect(addLabel(both)).toContain('50ml Spray')
+  })
+
   it('adds an attar by the tola, and can pin a format', () => {
     expect(addLabel(card('dehn-al-oud'))).toBe('Add Dehn Al Oud, Tola Oil, 12 ml, KWD 120.000, to your bag')
     expect(addLabel(card('ward-taifi', { formatId: 'quarter-tola' }))).toContain('Quarter Tola Oil, 3 ml, KWD 24.000')

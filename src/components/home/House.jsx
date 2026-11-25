@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import HouseSeal from './art/HouseSeal'
-import { policyVars } from '../../data/help'
+import { policyVars } from '../../data/policy'
 import { PRODUCTS } from '../../data/products'
 import { useLocale } from '../../i18n/locale-context'
 import { formatNumber, formatOrdinal } from '../../lib/format'
@@ -28,7 +28,7 @@ export default function House() {
   const vars = { ...policyVars(lang), year: formatNumber(OLDEST_FORMULA, lang, { useGrouping: false }) }
 
   return (
-    <section id="house" aria-labelledby={titleId} className="scroll-mt-24 bg-snow-50 py-12 sm:py-24 lg:py-28">
+    <section id="house" aria-labelledby={titleId} className="scroll-mt-6 bg-snow-50 py-12 sm:py-24 lg:scroll-mt-1">
       <Wrap className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 sm:gap-x-10 lg:grid-cols-12 xl:gap-x-16">
         <div className="col-start-1 row-start-1 lg:col-span-6">
           <Eyebrow>{t('theHouse')}</Eyebrow>
@@ -42,7 +42,7 @@ export default function House() {
 
         <Reveal
           as="figure"
-          className="col-span-2 row-start-2 mt-10 sm:mt-14 lg:sticky lg:top-[calc(76px+3rem)] lg:col-span-6 lg:col-start-1 lg:mt-16 lg:self-start"
+          className="col-span-2 row-start-2 mt-8 sm:mt-14 lg:sticky lg:top-[calc(76px+3rem)] lg:col-span-6 lg:col-start-1 lg:mt-16 lg:self-start"
         >
           {/* The opening mark hangs into the margin, so the words align with the title. */}
           <blockquote className="t-quote max-w-[17ch] -indent-[0.42em] text-[clamp(1.75rem,1.2rem+2.4vw,3.25rem)] leading-[1.14] text-ink-950 [[dir=rtl]_&]:-indent-[0.5em] [[dir=rtl]_&]:text-[clamp(1.7rem,1.15rem+2.2vw,3rem)] [[dir=rtl]_&]:leading-[1.55]">
@@ -54,7 +54,7 @@ export default function House() {
           </figcaption>
         </Reveal>
 
-        <div className="col-span-2 row-start-3 mt-10 sm:mt-14 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-16">
+        <div className="col-span-2 row-start-3 mt-8 sm:mt-14 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-16">
           <p className="t-copy max-w-[52ch] text-snow-600">{t('houseLede', vars)}</p>
 
           <ol className="mt-10 hidden grid-cols-2 gap-x-8 gap-y-9 border-t border-gold-500/45 pt-9 sm:grid lg:gap-x-10">
@@ -69,7 +69,7 @@ export default function House() {
             ))}
           </ol>
 
-          <div className="mt-8 sm:mt-12">
+          <div className="mt-7 sm:mt-12">
             <LinkCta to={CONTACT}>{t('home.house.more')}</LinkCta>
           </div>
         </div>

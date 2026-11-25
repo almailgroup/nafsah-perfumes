@@ -192,6 +192,33 @@ describe('the homepage', () => {
     })
   }
 
+  // What the retired trust badges and Scent Finder teaser promised, kept on
+  // the sections that took their place.
+  const words = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
+
+  it('names the Try First formats from the policy data, and links each promise somewhere real', () => {
+    const en = section(renderHome('en'), 'promises')
+    expect(words(en)).toContain('A free 2 ml vial of the same scent with every Full Bottle, 50ml Spray, and Tola Oil.')
+    expect(en).toContain('href="/shop?heat=1"')
+    expect(en).toContain('href="/shipping#what-delivery-costs"')
+    expect(en).toMatch(/<button[^>]*aria-haspopup="dialog"/)
+    expect(words(en)).not.toContain('{')
+
+    const ar = words(section(renderHome('ar'), 'promises'))
+    expect(ar).toContain('عيّنة مجانية بحجم ٢ مل من العطر نفسه.')
+    expect(ar).not.toContain('{')
+  })
+
+  it('starts the Scent Finder on the page: question 1 of 5, each answer a link that keeps it', () => {
+    const finder = section(renderHome('en'), 'finder')
+    const links = [...finder.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => href)
+    expect(links).toEqual(['diwaniya', 'office', 'wedding', 'everyday'].map((id) => `/scent-finder?occasion=${id}`))
+    expect(words(finder)).toContain('Question 1 of 5')
+    // The four questions still to come, named under the answers.
+    expect(words(finder)).toMatch(/Then\s+\S/)
+    expect([...finder.matchAll(/class="inline-flex items-center gap-3"/g)]).toHaveLength(4)
+  })
+
   it('writes every figure in the reader\'s digits in Arabic', () => {
     const html = renderHome('ar')
     for (const id of ['edit', 'ritual', 'gifting', 'samples', 'house']) {

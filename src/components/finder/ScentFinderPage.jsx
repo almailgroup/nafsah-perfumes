@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import FinderIntro from './FinderIntro'
 import FinderQuestion from './FinderQuestion'
 import FinderResults from './FinderResults'
+import { Wrap } from '../ui/Ornament'
 import { useLocale } from '../../i18n/locale-context'
 import { QUESTIONS, QUESTION_IDS, answersFromSearch, isComplete, searchFromAnswers } from '../../lib/scent-finder'
 import { useRouter } from '../../router/router-context'
@@ -128,8 +129,8 @@ export default function ScentFinderPage({ onOpenProduct, onSeeAll }) {
 
   return (
     <main id="main">
-      <section ref={sectionRef} className="scroll-mt-32 bg-snow-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-[1560px] px-5 sm:px-9">
+      <section ref={sectionRef} className="scroll-mt-14 bg-snow-50 pb-20 pt-10 sm:pb-28 sm:pt-14 lg:scroll-mt-9 lg:pb-36 lg:pt-20">
+        <Wrap>
           {phase === 'intro' && <FinderIntro onStart={() => go('quiz', 0)} headingRef={headingRef} />}
 
           {phase === 'quiz' && (
@@ -157,7 +158,7 @@ export default function ScentFinderPage({ onOpenProduct, onSeeAll }) {
               headingRef={headingRef}
             />
           )}
-        </div>
+        </Wrap>
       </section>
     </main>
   )

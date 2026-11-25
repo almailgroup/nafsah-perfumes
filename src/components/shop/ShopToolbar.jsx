@@ -151,7 +151,10 @@ export default function ShopToolbar({ catalogue, className }) {
 
       {/* Phones and tablets */}
       <div ref={topRef} aria-hidden="true" className={classNames('lg:hidden', className)} />
-      <div className="sticky top-[60px] z-20 -mx-[var(--gutter)] flex items-center gap-3 border-b border-snow-200 bg-snow-50/95 px-[var(--gutter)] py-2.5 backdrop-blur-sm lg:hidden">
+      <div
+        data-shop-bar
+        className="sticky top-[60px] z-20 -mx-[var(--gutter)] flex items-center gap-3 border-b border-snow-200 bg-snow-50/95 px-[var(--gutter)] py-2.5 backdrop-blur-sm lg:hidden"
+      >
         <button
           type="button"
           onClick={() => setSheetOpen(true)}

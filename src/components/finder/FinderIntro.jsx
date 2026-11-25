@@ -1,13 +1,14 @@
 import { useId } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import BottleVisual from '../BottleVisual'
+import { PageHead } from '../DocumentPage'
+import { ArchVial } from '../ui/Arch'
+import { Eyebrow } from '../ui/Ornament'
 import { QuestionList } from './parts'
 import { PRODUCTS_BY_ID } from '../../data/products'
-import { CONCENTRATION_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { QUESTION_BY_ID } from '../../lib/scent-finder'
 
-// One vial for each character the second question offers, so the plate
+// One vial for each character the second question offers, so the arcade
 // previews the choice rather than decorating the page.
 const CHARACTER_FACES = {
   'heavy-oud': 'oud-noir',
@@ -16,7 +17,11 @@ const CHARACTER_FACES = {
   'sweet-gourmand': 'qahwa',
 }
 
-/** The opening screen: what the finder does, what it will ask, and one way in. */
+/**
+ * The opening screen: what the finder does and one way in (the page head),
+ * then the four characters it will offer as a small arcade of arches beside
+ * the five questions it will ask.
+ */
 export default function FinderIntro({ onStart, headingRef }) {
   const { t, tr, isRtl } = useLocale()
   const questionsId = useId()
@@ -24,60 +29,58 @@ export default function FinderIntro({ onStart, headingRef }) {
 
   return (
     <div className="animate-fade-in">
-      <header className="grid gap-8 border-b border-gold-500/60 pb-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
-        <div className="max-w-3xl">
-          <p className="ticket text-green-600">{t('finder.name')}</p>
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="t-h2 mt-4 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
-          >
-            {t('finder.intro.title')}
-          </h1>
-          <p className="t-body mt-6 max-w-xl">{t('finder.intro.body')}</p>
-        </div>
-        <div className="flex flex-col items-start gap-4 lg:max-w-xs lg:items-stretch">
-          <button type="button" onClick={onStart} className="btn-green group">
+      <PageHead
+        eyebrow={t('finder.name')}
+        title={t('finder.intro.title')}
+        lede={t('finder.intro.body')}
+        titleRef={headingRef}
+      >
+        <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-9">
+          <button type="button" onClick={onStart} className="btn-ink group w-full sm:w-auto">
             {t('finder.intro.start')}
             <Forward
               aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+              className="h-3.5 w-3.5 transition-transform duration-600 ease-house group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               strokeWidth={1.5}
             />
           </button>
-          <p className="t-body text-[14px] text-snow-600">{t('finder.intro.note')}</p>
+          <p className="t-small max-w-[34ch] text-snow-600">{t('finder.intro.note')}</p>
         </div>
-      </header>
+      </PageHead>
 
-      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <div aria-hidden="true" className="relative overflow-hidden border border-snow-200 bg-snow-100 lg:self-start">
-          <div className="mashrabiya-band pointer-events-none absolute inset-0" />
-          <ul className="relative grid grid-cols-4 gap-2 px-4 pb-6 pt-10 sm:gap-4 sm:px-8 sm:pt-14">
-            {Object.entries(CHARACTER_FACES).map(([character, productId]) => {
-              const product = PRODUCTS_BY_ID[productId]
-              return (
-                <li key={character} className="flex flex-col items-center text-center">
-                  <span className="block h-28 w-full sm:h-40">
-                    <BottleVisual
-                      palette={product.palette}
-                      fillLevel={0.86}
-                      label={CONCENTRATION_BY_ID[product.concentration]?.abbr}
-                    />
-                  </span>
-                  <span className="ticket mt-4 block text-snow-600">
-                    {tr(QUESTION_BY_ID.vibe.options.find((option) => option.id === character))}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+      <div className="mt-12 grid gap-12 sm:mt-16 lg:mt-20 lg:grid-cols-12 lg:gap-x-10">
+        {/* The four characters, each in its arch: decorative, the second question names them. */}
+        <ul
+          aria-hidden="true"
+          className="grid grid-cols-4 gap-2.5 self-start sm:gap-5 lg:sticky lg:top-32 lg:col-span-5 lg:gap-4 xl:gap-6"
+        >
+          {Object.entries(CHARACTER_FACES).map(([character, productId]) => {
+            const product = PRODUCTS_BY_ID[productId]
+            return (
+              <li key={character} className="flex min-w-0 flex-col items-center text-center">
+                <ArchVial
+                  product={product}
+                  ratio="1 / 1.9"
+                  vial={0.54}
+                  floor={0.85}
+                  lattice
+                  frameInset={5}
+                  catalogue={false}
+                  className="w-full"
+                />
+                <span className="t-eyebrow mt-4 block text-snow-600 [[dir=rtl]_&]:text-[0.75rem] sm:[[dir=rtl]_&]:text-[0.8125rem]">
+                  {tr(QUESTION_BY_ID.vibe.options.find((option) => option.id === character))}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
 
-        <section aria-labelledby={questionsId}>
-          <h2 id={questionsId} className="ticket text-snow-600">
+        <section aria-labelledby={questionsId} className="lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+          <Eyebrow as="h2" id={questionsId}>
             {t('finder.intro.questions')}
-          </h2>
-          <QuestionList className="mt-5" />
+          </Eyebrow>
+          <QuestionList className="mt-6" />
         </section>
       </div>
     </div>

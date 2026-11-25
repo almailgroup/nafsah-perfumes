@@ -61,7 +61,7 @@ export default function GiftSummary() {
       aria-expanded={editing}
       aria-controls={panelId}
       onClick={() => setEditing((open) => !open)}
-      className="ticket shrink-0 text-green-600 underline decoration-green-600/40 underline-offset-4 transition-colors duration-300 hover:text-ink-950 hover:decoration-ink-950"
+      className="t-eyebrow shrink-0 border-b border-gold-500/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
     >
       {editing ? t('checkout.gift.done') : t(gift.enabled ? 'checkout.gift.edit' : 'checkout.gift.add')}
     </button>
@@ -70,7 +70,7 @@ export default function GiftSummary() {
   return (
     <section aria-labelledby={headingId} className="border-b border-snow-200 py-6">
       <div className="flex items-center justify-between gap-4">
-        <h4 id={headingId} className="ticket flex items-center gap-2 text-snow-600">
+        <h4 id={headingId} className="t-eyebrow flex items-center gap-2 text-snow-600">
           <Gift aria-hidden="true" className="h-3.5 w-3.5 text-green-600" strokeWidth={1.5} />
           {t('checkout.gift.title')}
         </h4>
@@ -87,7 +87,7 @@ export default function GiftSummary() {
             <ul className="space-y-2 font-sans text-[14px] leading-snug text-snow-600 rtl:font-sans-ar">
               <li>
                 <span className="text-ink-950">{tr(box)}</span>
-                {' · '}
+                {t('product.sep')}
                 {totals.giftFils > 0 ? formatPrice(totals.giftFils, lang) : t('complimentary')}
               </li>
               <li>{t(gift.hidePrices ? 'checkout.gift.slipHidden' : 'checkout.gift.slipShown')}</li>

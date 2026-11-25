@@ -52,11 +52,19 @@ from the Actions tab via `workflow_dispatch`.
 
 ## What the site does
 
-- **Catalogue.** Seven families — Oud & Musk, Amber, Rose & Florals, French-Arabic Hybrids,
-  Bukhoor & Oils, Gourmand 2.0, Fresh & Aquatic Beast Mode — in the navigation, the category
-  tiles and the filters. Search reads English and Arabic (diacritics, tashkeel and letter
-  variants folded), and filters cover family, notes, concentration, projection, gender and
-  price, with live counts.
+- **Homepage** at `/`: an editorial page in which each fragrance appears at most once —
+  the cover niche, three promises (same-day delivery, Try First, made for the heat), the
+  seven families, the Scent Finder's first question, the house edit, the layering ritual,
+  gifting with samples, and the house note (`docs/redesign.md` §3).
+- **All perfumes** at `/shop`: the whole catalogue. Seven families — Oud & Musk, Amber,
+  Rose & Florals, French-Arabic Hybrids, Bukhoor & Oils, Gourmand 2.0, Fresh & Aquatic Beast
+  Mode — as tabs; views by format (all, sprays, perfume oils, 2ml samples, which reprice the
+  cards) and "For the heat"; search in English and Arabic (diacritics, tashkeel and letter
+  variants folded); filters for notes, concentration, projection, gender and price, with live
+  counts; a gift landing. Every choice lives in the address, so a view can be shared.
+- **Header.** A Perfumes panel (shop links, families and strengths with counts, a Scent
+  Finder card), a search sheet with live results, and on phones a full-height menu; the
+  language switch sits directly before Contact.
 - **Product page.** The vial, a format toggle (Full Bottle, 50ml Spray, Tola Oil, Quarter Tola
   Oil, 2ml Sample Vial) with its price, the facts strip, a visual olfactory pyramid, the scent
   profile (family shares, heat resistance, longevity, projection — every meter with its value
@@ -80,38 +88,87 @@ from the Actions tab via `workflow_dispatch`.
 ## Architecture
 
 ```
-index.html, contact/, faq/, privacy/, shipping/, terms/, scent-finder/
+index.html, shop/, contact/, faq/, privacy/, shipping/, terms/, scent-finder/
                          # one HTML entry per route (GitHub Pages has no server routing);
                          # each carries its own <title>, description and a pre-paint
                          # script that sets lang/dir before the first frame
 src/
-├── main.jsx, App.jsx    # providers, layout, the page for each route
-├── router/              # routes.js (the route table, shared with vite.config.js),
-│                        # a small pushState router with query and hash support
+├── main.jsx, App.jsx    # providers; the shell (announcement bar, header, footer and
+│                        # the three overlays) and the page for each route
+├── router/              # routes.js (the route table, shared with vite.config.js, and
+│                        # the legacy hashes), a small pushState router with query and
+│                        # hash support
 ├── data/                # the catalogue and every policy figure — see "Data model"
 ├── lib/                 # pure logic, unit-tested: format, delivery, address,
-│                        # catalogue (search, filters, sorts), reviews, scent-finder
+│                        # catalogue (search, filters, sorts, card offers), reviews,
+│                        # scent-finder, shop-url (the /shop address), palette (tints
+│                        # for the drawn art, from the products' palettes and the tokens)
 ├── context/             # the cart: reducer, persistence, totals, gift options
-├── hooks/               # useCatalogue, useReviews, useOverlay (dialog stack,
-│                        # focus trap, Escape, scroll lock), useReveal
+├── hooks/               # useCatalogue (the one catalogue state, lifted into the shell),
+│                        # useReviews, useOverlay (dialog stack, focus trap, Escape,
+│                        # scroll lock), useAmbient (pauses an ambient loop off screen)
 ├── i18n/                # strings.js (core copy) + dict/<feature>.js, LocaleProvider
-├── components/          # page sections, plus feature folders:
+├── pages/               # ShopPage (/shop, lazy), LegalPage, ShippingPage
+├── components/          # the overlays and inner pages, plus feature folders:
+│   ├── header/          #   Header, PerfumesPanel, SearchSheet, MobileMenu, BagButton,
+│   │                    #   LanguageSwitch; counts.js (panel counts and shop links)
+│   ├── home/            #   the homepage: Home and its sections (Hero, Promises,
+│   │                    #   Families, FinderStart, Edit, Ritual, Gifting, Samples,
+│   │                    #   House), picks.js (who appears where), art/ (drawn SVG)
+│   ├── shop/            #   ShopHeader, ViewSwitch, FamilyTabs, ShopToolbar,
+│   │                    #   GiftBanner, FinderInterlude, useShopUrlSync
+│   ├── product-card/    #   ProductCard v3 (arch plate, flag, price) and QuickAdd
+│   ├── footer/          #   Footer (private list, house block, link columns that fold
+│   │                    #   into accordions on phones, small print), links.js, Wordmark
+│   ├── ui/              #   the primitives: Arch (ArchSlot, ArchVial), Ornament
+│   │                    #   (Lozenge, Eyebrow, SectionHead, Sep, Swatch, LinkCta, Wrap),
+│   │                    #   Reveal (fade-up on enter)
 │   ├── product/         #   format toggle, pyramid, scent profile, layering
-│   ├── catalogue/       #   search, facets, price range, filter sheet
+│   ├── catalogue/       #   search, facet popovers, price range, filter sheet
 │   ├── reviews/         #   reviews section, form, star input, rating badge
 │   ├── trust/           #   Try First banner and modal, delivery badge
 │   ├── gifting/         #   gift panel, box swatches, card preview
 │   ├── checkout/        #   steps, Kuwaiti address fields, order summary
-│   └── finder/          #   Scent Finder page and homepage teaser
-└── index.css            # Tailwind layers and the house type and button classes
+│   └── finder/          #   the Scent Finder page
+└── index.css            # Tailwind layers, the house type classes, buttons and bands
 db/                      # PostgreSQL schema for a future backend (see db/README.md)
 scripts/check-i18n.mjs   # the dictionary audit behind npm run check:i18n
 ```
 
-State is small and local: a cart context (lines, totals, gift options, which overlay is open)
-and a locale context (language, direction, `t`, `tc`, `tr`). Everything a shopper sets that
+The homepage ships in the first download; every other page, the product page and the
+checkout are fetched when first needed (the product page as soon as the browser is idle, the
+checkout as soon as the bag opens).
+
+State is small and local: a cart context (lines, totals, gift options, which overlay is open),
+a locale context (language, direction, `t`, `tc`, `tr`) and one catalogue state
+(`useCatalogue`) held by the shell, which `/shop` keeps in step with its address. Everything a shopper sets that
 must survive a refresh is in `localStorage`: `nafsah.cart.v2` (a v1 cart migrates once),
 `nafsah.gift.v1`, `nafsah.lang.v1` and `nafsah.reviews.v1`.
+
+## Pages and addresses
+
+| Path | Page |
+| --- | --- |
+| `/` | the homepage (`components/home/Home.jsx`) |
+| `/shop` | All perfumes (`pages/ShopPage.jsx`) |
+| `/scent-finder` | the Scent Finder; `?occasion=<id>` opens on question 2 with the answer kept |
+| `/contact`, `/faq`, `/shipping`, `/privacy`, `/terms` | help and legal pages |
+
+Any other path shows the homepage. The route table is `src/router/routes.js`; `vite.config.js`
+reads it to build one HTML entry per path, each with its own title and description.
+
+**The `/shop` address** is a contract, read and written only by `src/lib/shop-url.js`
+(`parseShop(search)`, `shopHref(filters)`; round-trip tested): `family` (comma list of family
+ids), `q`, `sort` (`featured`, `price-asc`, `price-desc`, `newest`, `rating`), `format`
+(`spray`, `oil`, `sample` — the view), `heat=1` (heat resistance 4 or more), `notes`, `conc`,
+`sillage`, `gender` (comma lists), `min` / `max` (whole KWD) and `gift=1` (the gift landing).
+Unknown values are dropped and the address is rewritten in canonical order. Every way in —
+the header panel and search, the homepage families and buttons, the Scent Finder's "see your
+top matches", the footer — builds its link with `shopHref`.
+
+**Old links** still land: `#contact` → `/contact`, `#top` → `/`, `#collection` and
+`#bestsellers` → `/shop`, `#new-arrivals` → `/shop?sort=newest` (`LEGACY_HASHES`). `/#house`
+and `/#ritual` are sections of the homepage, which the footer links to.
 
 ## Data model
 
@@ -154,6 +211,10 @@ All in `src/data`, plain modules with no React, validated by `src/data/schema.js
   bilingual prose. No figure is typed into a sentence: `{threshold}`, `{cutoff}`,
   `{returnPeriod}`, `{remoteFee}`, `{vial}` and the rest are filled by `fillPolicy()` from the
   modules above, so the pages cannot promise anything the checkout does not apply.
+- **`policy.js`** — those figures, formatted per language (`policyVars`, `fillPolicy`), and
+  `HOUSE_FOUNDED`. Kept apart from the prose so the announcement bar, the bag, the homepage
+  and the footer can quote a figure without the help pages in the first download;
+  `help.js` re-exports them.
 
 Reviews are not data: `src/lib/reviews.js` keeps them in the browser behind a small store
 (`createLocalReviewStore`) that a real review service can replace.
@@ -194,9 +255,13 @@ Latin digits if the house prefers.
 - **Areas.** `src/data/kuwait.js`: add a row under its governorate as `[id, English, Arabic]`,
   with `REMOTE` as a fourth value for an outlying area.
 - **Gift boxes.** `src/data/gifting.js`: name, blurb and price in fils; the FAQ quotes them.
-- **Copy.** Core interface copy and the homepage's house story, hero and reading guide are in
-  `src/i18n/strings.js`; feature copy is in `src/i18n/dict/`; policy prose in
+- **Copy.** Core interface copy and the house story, hero and layering text are in
+  `src/i18n/strings.js`; feature copy is in `src/i18n/dict/` (`home.js` for the homepage's
+  own lines, `nav.js` for the header, `shop.js` for `/shop`); policy prose in
   `src/data/help.js` and `src/data/legal.js`; meta descriptions in each `*/index.html`.
+- **Who appears on the homepage.** `src/components/home/picks.js` names the cover vial, the
+  edit's feature and four cards, and the ritual's pairings; its test keeps every fragrance on
+  the page at most once.
 
 ## Design system
 
@@ -216,11 +281,22 @@ Paper, ink, Arab Green and a little gold. Square corners, hairline rules, genero
 | `alert-600` | `#b0452f` | errors |
 
 Type: **Jost** for Latin display and interface, **Reem Kufi** for Arabic display and **IBM Plex
-Sans Arabic** for Arabic text. The classes `.t-display .t-h2 .t-title .t-body .t-label
-.ticket .t-figure` and the buttons `.btn-green .btn-ink .btn-outline .btn-paper` re-tune size,
-leading and tracking for Arabic under `[dir="rtl"]`. Icons are lucide-react at a 1.25–1.75
-stroke. The mashrabiya star is the house motif, used as a faint watermark behind the vials
-and the green bands, never behind copy.
+Sans Arabic** for Arabic text, all served from the site (`src/fonts.js`). The redesign's scale
+is `.t-hero .t-h2x .t-h3 .t-lede .t-copy .t-small .t-eyebrow .t-quote` (they set no colour);
+the older `.t-display .t-h2 .t-title .t-body .t-label .ticket .t-figure` and the buttons
+`.btn-green .btn-ink .btn-outline .btn-paper` remain. All re-tune size, leading and tracking for
+Arabic under `[dir="rtl"]`, so an Arabic override of a `.t-*` class needs the
+`[[dir=rtl]_&]:` variant (Tailwind's `rtl:` loses to it). Icons are lucide-react at a
+1.25–1.75 stroke.
+
+The motif is the **round-headed arch** of Kuwaiti doors and majlis windows: vials stand in
+`ArchVial` plates, the families in an arcade, the ritual's steps in green niches
+(`src/components/ui/Arch.jsx`). The mashrabiya star is a faint lattice inside the arches and
+on the one green band (`.band-green`); Al Sadu weave appears as a band (`.sadu`) at the foot
+of the ritual and the head of the footer; `.panel` is the `snow-100` ground. Motion is
+transform and opacity only; the two ambient loops (the cover's lattice light, the ritual's
+bukhoor smoke) run only while on screen (`useAmbient`), and nothing moves under reduced
+motion.
 
 Bottles are drawn, not photographed: `BottleVisual` renders each as an SVG tinted from the
 product's `palette` with its concentration on the label. To use photography, replace it
@@ -228,19 +304,22 @@ with an `<img>` and add an image field to each product.
 
 ## Accessibility
 
-Landmarks and a skip link on every route; real buttons and labels; radio groups (the format
-toggle, star ratings, Scent Finder answers) with arrow keys and a single tab stop, mirrored in
-Arabic; every meter has its value in text; dialogs trap focus, close on Escape from the top
-of a stack and restore focus and scroll; the hero carousel and the announcement strip stop on
-hover and focus and have a pause control; reduced-motion preferences are honoured; visible
-green focus rings throughout.
+Landmarks and a skip link to `#main` on every route; one `h1` per page; real buttons and
+labels; radio groups (the format toggle, star ratings, Scent Finder answers) with arrow keys
+and a single tab stop, mirrored in Arabic; every meter has its value in text; the Perfumes
+panel closes on Escape with focus back on its button; dialogs (the search sheet, the phone
+menu, the product page, the bag, checkout) trap focus, close on Escape from the top of a
+stack and restore focus and scroll; the announcement strip stops on hover and focus and has
+a pause control; reduced-motion preferences are honoured; visible focus rings throughout,
+green on paper and paper on green.
 
 ## Tests
 
 `npm test` runs Vitest over the catalogue validator, Kuwait data, formatting, the delivery
-promise (on fixed Kuwait clocks), address validation, search and filters, reviews, the Scent
-Finder ranking, the cart reducer and migration, the dictionaries, and the main interactive
-components.
+promise (on fixed Kuwait clocks), address validation, search and filters, the `/shop` address
+round trip, the homepage picks, the route table and legacy hashes, reviews, the Scent Finder
+ranking, the cart reducer and migration, the dictionaries, and the main interactive
+components (header, cards and quick-add, footer, the `/shop` controls, checkout).
 
 ## Placeholders the owner must replace
 
@@ -250,12 +329,12 @@ This storefront is a working template. Before trading on it, replace or confirm:
   maceration, the named material sources (Al Hada, Tamil Nadu, Florence), "never
   reformulated", and the Kuwait boutique decanting oils and vials (`src/i18n/strings.js`,
   the terms' "Who you are dealing with"). The founding year, 1974, is `HOUSE_FOUNDED` in
-  `src/data/help.js`, which the story, footer and terms read; it is also written out as
+  `src/data/policy.js`, which the story, the house seal, the footer and the terms read; it is also written out as
   "since 1974" in `index.html`'s meta description, as `FIRST_YEAR` in `src/data/schema.js`
   and in the `year` check in `db/schema.sql`.
 - **Contact details** — the boutique address, `+965 2200 0000`, `atelier@nafsah.example`,
-  WhatsApp, opening hours and the Grasse atelier (`ContactPage.jsx`, `Footer.jsx`,
-  `strings.js`).
+  WhatsApp, opening hours and the Grasse atelier (`ContactPage.jsx`,
+  `components/footer/links.js`, `strings.js`).
 - **Prices** — every format price and the gift box prices (`products.js`, `gifting.js`).
 - **Product facts** — notes, longevity, projection, heat resistance, seasons, occasions,
   layering pairings and the descriptions' claims ("rested in glass for a year", "distilled
