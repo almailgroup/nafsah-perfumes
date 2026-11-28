@@ -10,9 +10,9 @@ import { formatNumber } from '../../lib/format'
  */
 const APEX = 50
 const TIERS = [
-  { key: 'top', field: 'topNotes', base: 66, tint: 'bg-green-600/[0.05]' },
-  { key: 'heart', field: 'heartNotes', base: 83, tint: 'bg-green-600/[0.09]' },
-  { key: 'base', field: 'baseNotes', base: 100, tint: 'bg-green-600/[0.14]' },
+  { key: 'top', field: 'topNotes', base: 66, tint: 'bg-ink-950/[0.05]' },
+  { key: 'heart', field: 'heartNotes', base: 83, tint: 'bg-ink-950/[0.09]' },
+  { key: 'base', field: 'baseNotes', base: 100, tint: 'bg-ink-950/[0.14]' },
 ]
 
 // How far in, as a share of a tier's own width, its top corners sit.
@@ -67,7 +67,7 @@ export default function OlfactoryPyramid({ product, labelledBy }) {
                 {product[tier.field].map((note) => (
                   <li
                     key={note.id}
-                    className="border border-green-600/20 bg-snow-50 px-2.5 py-1 font-sans text-[13px] leading-snug text-ink-950 rtl:font-sans-ar"
+                    className="border border-ink-950/20 bg-snow-50 px-2.5 py-1 font-sans text-[13px] leading-snug text-ink-950 rtl:font-sans-ar"
                   >
                     {tr(note)}
                   </li>

@@ -54,10 +54,10 @@ export default function ScentProfile({ product }) {
                 its bar on a paper ground that parts the track around it; a
                 share too near the end to fit turns its figure inward. */}
             <span className="relative block h-5">
-              <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 bg-green-600/10" />
+              <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 bg-ink-950/10" />
               <span
                 aria-hidden="true"
-                className="absolute start-0 top-1/2 h-2 -translate-y-1/2 rounded-e-[4px] bg-green-600"
+                className="absolute start-0 top-1/2 h-2 -translate-y-1/2 rounded-e-[4px] bg-ink-950"
                 style={{ width: `${share}%` }}
               />
               <span

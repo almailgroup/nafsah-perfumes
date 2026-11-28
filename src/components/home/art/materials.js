@@ -1,31 +1,57 @@
 import { TOKENS, alpha, mix, shade, tint } from '../../../lib/palette'
 
 /*
- * The materials the homepage's drawings share, mixed from the house tokens
- * so every piece of wood and brass on the page is the same wood and brass —
- * and the same as the gift-box swatches in the bag (gifting/BoxSwatch.jsx):
- * walnut is the house bronze warmed with the alert red and darkened with ink.
+ * The materials the homepage's drawings share, so every piece of wood and
+ * metal on the page is the same wood and metal — and the same as the
+ * gift-box swatches in the bag (gifting/BoxSwatch.jsx).
+ *
+ * The house is monochrome, its drawings included: every material here is
+ * mixed from the house's white, fog and black (tailwind.config.js), and the
+ * objects differ by tone, never by hue. Three values keep them apart, as
+ * hue did before: black is the house's own (the signature box's linen, the
+ * vials' caps), the wood is a mid grey — limed, so the chest stands back
+ * behind the black box and the mabkhara reads on the black band — and the
+ * fittings are polished metal in fog and white. The Al Sadu weave is black,
+ * white and fog.
  */
 
-// alert-600 in tailwind.config.js; the red of the Al Sadu weave on the keepsake box.
-export const SADU_RED = '#b0452f'
+const { ink: INK, inkRaised: RAISED, paper: PAPER, panel: FOG, hairlineStrong: PALE, ornament: STONE, muted: SLATE } = TOKENS
 
-const { ink: INK, gold: GOLD, goldLight: GOLD_LIGHT, paper: PAPER } = TOKENS
+/** The Al Sadu weave's ground (the keepsake box, its swatch): the ornament fog. */
+export const SADU_GROUND = STONE
 
-const WALNUT_BASE = mix(GOLD, SADU_RED, 0.5)
-
-export const WOOD = {
-  base: mix(WALNUT_BASE, INK, 0.4),
-  lit: mix(WALNUT_BASE, INK, 0.2),
-  deep: mix(WALNUT_BASE, INK, 0.62),
-  top: tint(mix(WALNUT_BASE, INK, 0.2), 0.12),
-  grain: alpha(INK, 0.16),
+/** The signature gift box's black linen (data/gifting.js), and its seam. */
+export const LINEN = {
+  base: RAISED,
+  seam: INK,
 }
 
-export const BRASS = {
-  base: GOLD,
-  lit: GOLD_LIGHT,
-  deep: shade(GOLD, 0.4),
+/** The house seal that closes it: white, its rim and N in fog. */
+export const SEAL = {
+  lit: PAPER,
+  base: FOG,
+  deep: PALE,
+  mark: SLATE,
+}
+
+// Wood: limed, a mid grey between the ornament and the muted steps — a
+// clear step lighter than the black linen in front of it, and light enough
+// to hold its shape on black. Lit at the ornament step, deep at the muted
+// step darkened with ink.
+export const WOOD = {
+  base: mix(STONE, SLATE, 0.55),
+  lit: STONE,
+  deep: mix(SLATE, INK, 0.3),
+  top: tint(STONE, 0.2),
+  grain: alpha(INK, 0.2),
+}
+
+// Metal: what was brass, now polished and grey — fog lit to white, deepening
+// to the ornament step.
+export const METAL = {
+  base: PALE,
+  lit: mix(PALE, PAPER, 0.6),
+  deep: shade(STONE, 0.2),
 }
 
 /** The outline every drawn object takes, as BottleVisual's glass does. */

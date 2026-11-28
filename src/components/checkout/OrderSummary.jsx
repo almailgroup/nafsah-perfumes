@@ -29,7 +29,7 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
         </Eyebrow>
       )}
 
-      <ul className={classNames('divide-y divide-snow-200 border-b border-snow-200', title && 'mt-5 border-t border-t-gold-500/45')}>
+      <ul className={classNames('divide-y divide-snow-200 border-b border-snow-200', title && 'mt-5 border-t border-t-snow-400/45')}>
         {lines.map((line) => (
           <li key={line.id} className="flex gap-4 py-4">
             <ArchVial
@@ -59,7 +59,7 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
               </p>
               {line.includesTestVial && (
                 <p className="mt-1.5 flex items-center gap-1.5 font-sans text-[12px] leading-snug text-snow-600 rtl:font-sans-ar">
-                  <TestTube aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-green-600" strokeWidth={1.5} />
+                  <TestTube aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-ink-950" strokeWidth={1.5} />
                   {t('checkout.summary.vial', { volume: formatMl(FORMAT_BY_ID.sample.ml, lang) })}
                 </p>
               )}
@@ -104,7 +104,7 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
             <dd className="tabular-nums text-ink-950">{price(totals.remoteSurchargeFils)}</dd>
           </div>
         )}
-        <div className="flex items-baseline justify-between gap-4 border-t border-gold-500/45 pt-3">
+        <div className="flex items-baseline justify-between gap-4 border-t border-snow-400/45 pt-3">
           <dt className="t-eyebrow text-ink-950">{t('total')}</dt>
           <dd className="t-figure text-[1.6rem] leading-none text-ink-950">{price(totals.totalFils)}</dd>
         </div>

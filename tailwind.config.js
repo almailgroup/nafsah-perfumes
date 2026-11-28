@@ -1,51 +1,62 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  // The local design lab (gitignored, never shipped) is not scanned, so its
+  // mock-ups cannot put a class into the site's stylesheet.
+  content: ['./index.html', './src/**/*.{js,jsx}', '!./src/design-lab/**'],
   theme: {
-    extend: {
-      colors: {
-        /*
-         * PRIMARY — paper. The header's warm white, promoted to the whole
-         * site. Never pure #fff: against ink it reads as paper rather than
-         * as a hole, and it is the ground everything else is measured on.
-         */
-        snow: {
-          50: '#fbfaf7', // the page
-          100: '#f3f1ea', // tinted panel — vial plates, raised blocks
-          200: '#e6e2d8', // hairline
-          300: '#cfcabb', // strong hairline on paper; muted text on green
-          600: '#4a5550', // muted text on paper — 7.34:1
-        },
-        // Ink. Near-black carrying the brand green's hue (155.6deg), so type
-        // sits in the same family as the greens rather than reading as grey.
-        ink: {
-          950: '#08140f', // 18.0:1 on paper
-        },
-        /*
-         * SECONDARY — Rolex "Arab Green". 600 is the exact brand value and,
-         * unlike on the old dark ground, it carries text here: 7.36:1 on
-         * paper. 700 is the deep ground for the bands that break up the
-         * white; 300 is the only accent allowed on top of those bands.
-         */
-        green: {
-          300: '#79c3a5', // 4.84:1 on green-700
-          600: '#006039', // BRAND
-          700: '#004d2e', // deep ground — the mid-page band and the footer
-        },
-        /*
-         * Rolex "Boy Gold". The header's discipline, applied everywhere: gold
-         * is a hairline, a seal and a rule — never text on paper, where the
-         * brand value manages only 3.61:1 and no lighter tint can pass. 300
-         * is for gold text on a green ground only (5.37:1 on green-700).
-         */
-        gold: {
-          300: '#dabb77',
-          500: '#a37e2c', // BRAND
-        },
-        alert: {
-          600: '#b0452f', // 5.42:1 on paper
-        },
+    // The whole palette, in place of Tailwind's rather than added to it: no
+    // green, gold, red or blue exists to be reached for, even by accident.
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      inherit: 'inherit',
+      /*
+       * The house is strictly monochrome: white, fog and black, and nothing
+       * else on any page. There is no accent hue and no error red; a
+       * fragrance's liquid (its `palette` in src/data/products.js) is drawn
+       * in grey through displayPalette (src/lib/palette.js, MONOCHROME),
+       * and the drawn gift boxes, chest and mabkhara are mixed from these
+       * steps (components/home/art/materials.js). Rhythm comes from white
+       * and fog grounds alternating and from a few black masses (the
+       * announcement bar, the hero niche, the ritual band, the footer).
+       * An error is black text behind an alert icon, never a colour.
+       *
+       * WHITE and FOG. 50 is the page, pure white. The fog steps are soft
+       * neutral greys with the faintest warmth (blue a hair under red and
+       * green), so a fog panel reads as stone rather than as a screen grey.
+       */
+      snow: {
+        50: '#ffffff', // the page — white
+        100: '#efefed', // fog — panels, plates, alternating grounds, the arches' tint (1.15:1 on white)
+        200: '#e2e2df', // hairline
+        300: '#c6c6c2', // strong hairline on white; muted text on black — 11.5:1 on ink-950, 8.8:1 on ink-800
+        // Ornament: section rules, arch frames, seals, the lozenge outline
+        // (what gold drew before). 3.3:1 on white at full strength, so it
+        // holds as a rule; usually set at 40–70%. Never text.
+        400: '#8e8e8a',
+        // Control line: the resting outline of a text field or select, the
+        // one thing that identifies it (WCAG 1.4.11) — 4.6:1 on white, 4.0:1
+        // on fog. Focus and the invalid state take ink-950. Never text.
+        500: '#767672',
+        600: '#5a5a58', // muted text — 6.9:1 on white, 6.0:1 on fog, 5.3:1 on snow-200
       },
+      /*
+       * BLACK. 950 is all type, the primary buttons, every accent and every
+       * dark ground — 19.7:1 on white, 17.1:1 on fog. 800 is the lift on
+       * black: hover and pressed states of black buttons and tiles, and
+       * raised surfaces on a black ground (white text 15.1:1 on it).
+       */
+      ink: {
+        800: '#262626',
+        950: '#0b0b0b',
+      },
+    },
+    extend: {
+      // Tailwind's own defaults for a bare `border`, `divide` or `ring` (and
+      // the placeholder, index.css) are a blue-grey and a blue: the house's
+      // hairline and black instead.
+      borderColor: ({ theme }) => ({ DEFAULT: theme('colors.snow.200') }),
+      ringColor: ({ theme }) => ({ DEFAULT: theme('colors.ink.950') }),
       fontFamily: {
         // Jost carries the whole Latin side, display and UI alike. Measured at
         // 100px: cap 0.700 against Marcellus' 0.710, so it takes over the

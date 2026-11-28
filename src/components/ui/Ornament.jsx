@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
-import { familyPalette, liquidGradient, tint } from '../../lib/palette'
+import { MONOCHROME, displayPalette, familyPalette, liquidGradient, tint } from '../../lib/palette'
 import { Link } from '../../router/RouterProvider'
 
 /*
@@ -11,64 +11,63 @@ import { Link } from '../../router/RouterProvider'
  */
 
 const LOZENGE_TONES = {
-  green: 'bg-green-600', // on paper: the section mark
-  gold: 'bg-gold-500', // on paper: ornament only, never beside text as a bullet
-  light: 'bg-gold-300', // on green-700
-  paper: 'bg-snow-50', // on green, a quiet alternative
-  outline: 'border border-gold-500 bg-transparent', // the Sep's centre
+  ink: 'bg-ink-950', // on white and fog: the section mark
+  ornament: 'bg-snow-400', // on white: ornament only, never beside text as a bullet
+  light: 'bg-snow-300', // on black: the section mark
+  paper: 'bg-snow-50', // on black, a brighter alternative
+  outline: 'border border-snow-400 bg-transparent', // the Sep's centre
 }
 
 /**
  * ◆ drawn in CSS: a square turned 45°, so it is the same in either
  * direction. `size` is the square's side in px (its diagonal is ×1.41).
  */
-export function Lozenge({ tone = 'green', size = 7, className }) {
+export function Lozenge({ tone = 'ink', size = 7, className }) {
   return (
     <span
       aria-hidden="true"
-      className={classNames('inline-block shrink-0 rotate-45', LOZENGE_TONES[tone] ?? LOZENGE_TONES.green, className)}
+      className={classNames('inline-block shrink-0 rotate-45', LOZENGE_TONES[tone] ?? LOZENGE_TONES.ink, className)}
       style={{ width: size, height: size }}
     />
   )
 }
 
 /**
- * A section's eyebrow: the lozenge and a ticket line. On paper both are
- * green-600 (7.4:1); on green-700 (tone="green") both are gold-300.
+ * A section's eyebrow: the lozenge and a ticket line. On white and fog both
+ * are ink-950; on black (tone="dark") both are snow-300 (11.5:1).
  */
 export function Eyebrow({ children, tone = 'paper', lozenge = true, as: Tag = 'p', className, ...rest }) {
-  const onGreen = tone === 'green'
+  const onDark = tone === 'dark'
   return (
     <Tag
       className={classNames(
         't-eyebrow flex items-center gap-3',
-        onGreen ? 'text-gold-300' : 'text-green-600',
+        onDark ? 'text-snow-300' : 'text-ink-950',
         className,
       )}
       {...rest}
     >
-      {lozenge && <Lozenge tone={onGreen ? 'light' : 'green'} size={6} className="-mt-px" />}
+      {lozenge && <Lozenge tone={onDark ? 'light' : 'ink'} size={6} className="-mt-px" />}
       <span>{children}</span>
     </Tag>
   )
 }
 
 /**
- * A text link on a gold hairline, with an arrow that points the way of
- * reading and steps toward it on hover and focus. `to` renders a router
- * Link (an in-site address), `href` a plain anchor, neither a button
- * (give it `onClick`). tone="green" for the green bands.
+ * A text link on an ornament hairline, with an arrow that points the way of
+ * reading and steps toward it on hover and focus, while the hairline turns
+ * solid from the reading start. `to` renders a router Link (an in-site
+ * address), `href` a plain anchor, neither a button (give it `onClick`).
+ * tone="dark" for the black grounds.
  */
 export function LinkCta({ to, href, onClick, children, tone = 'paper', arrow = true, className, ...rest }) {
   const { isRtl } = useLocale()
   const Arrow = isRtl ? ArrowLeft : ArrowRight
-  const onGreen = tone === 'green'
+  const onDark = tone === 'dark'
   const classes = classNames(
     'group relative inline-flex items-center gap-3 pb-2 t-eyebrow transition-colors duration-400 ease-house',
     'border-b',
-    onGreen
-      ? 'border-gold-300/60 text-snow-50 hover:text-gold-300'
-      : 'border-gold-500/70 text-ink-950 hover:text-green-600',
+    onDark ? 'border-snow-300/50 text-snow-50' : 'border-snow-400/70 text-ink-950',
     className,
   )
   const body = (
@@ -81,12 +80,12 @@ export function LinkCta({ to, href, onClick, children, tone = 'paper', arrow = t
           className="h-3.5 w-3.5 shrink-0 transition-transform duration-600 ease-house group-hover:translate-x-1 group-focus-visible:translate-x-1 rtl:group-hover:-translate-x-1 rtl:group-focus-visible:-translate-x-1"
         />
       )}
-      {/* The hairline turns green (or paper, on green) from the reading start. */}
+      {/* The hairline turns black (white, on black) from the reading start. */}
       <span
         aria-hidden="true"
         className={classNames(
           'pointer-events-none absolute -bottom-px start-0 h-px w-full origin-left scale-x-0 transition-transform duration-600 ease-house group-hover:scale-x-100 group-focus-visible:scale-x-100 rtl:origin-right',
-          onGreen ? 'bg-snow-50' : 'bg-green-600',
+          onDark ? 'bg-snow-50' : 'bg-ink-950',
         )}
       />
     </>
@@ -130,7 +129,7 @@ export function SectionHead({
   className,
   titleClassName,
 }) {
-  const onGreen = tone === 'green'
+  const onDark = tone === 'dark'
   return (
     <div
       className={classNames(
@@ -146,14 +145,14 @@ export function SectionHead({
             size === 'h3' ? 't-h3' : 't-h2x',
             'max-w-[20ch] text-balance',
             eyebrow && (size === 'h3' ? 'mt-3' : 'mt-5'),
-            onGreen ? 'text-snow-50' : 'text-ink-950',
+            onDark ? 'text-snow-50' : 'text-ink-950',
             titleClassName,
           )}
         >
           {title}
         </Title>
         {lede && (
-          <p className={classNames('t-lede mt-5 max-w-[56ch]', onGreen ? 'text-snow-300' : 'text-snow-600')}>
+          <p className={classNames('t-lede mt-5 max-w-[56ch]', onDark ? 'text-snow-300' : 'text-snow-600')}>
             {lede}
           </p>
         )}
@@ -164,11 +163,11 @@ export function SectionHead({
 }
 
 /**
- * A gold hairline with a lozenge at its centre, between movements of a
- * page. Decorative. tone="green" draws it in gold-300.
+ * An ornament hairline with a lozenge at its centre, between movements of a
+ * page. Decorative. tone="dark" draws it in snow-300, for the black grounds.
  */
 export function Sep({ tone = 'paper', lozenge = true, className }) {
-  const line = tone === 'green' ? 'bg-gold-300/45' : 'bg-gold-500/50'
+  const line = tone === 'dark' ? 'bg-snow-300/40' : 'bg-snow-400/50'
   return (
     <div aria-hidden="true" className={classNames('flex items-center gap-4', className)}>
       <span className={classNames('h-px flex-1', line)} />
@@ -176,7 +175,7 @@ export function Sep({ tone = 'paper', lozenge = true, className }) {
         <span
           className={classNames(
             'h-[7px] w-[7px] shrink-0 rotate-45 border',
-            tone === 'green' ? 'border-gold-300' : 'border-gold-500',
+            tone === 'dark' ? 'border-snow-300' : 'border-snow-400',
           )}
         />
       )}
@@ -186,28 +185,35 @@ export function Sep({ tone = 'paper', lozenge = true, className }) {
 }
 
 /**
- * A family's liquid, from its lead fragrance's palette (or any `palette`):
+ * A family's liquid, from its lead fragrance's palette (or any `palette`),
+ * drawn through displayPalette — in grey while the house is monochrome:
  *   shape="dot"   a round drop — the header panel, the menu, chips
- *   shape="arch"  a slim arch filled to two thirds — the family index rows
+ *   shape="arch"  a slim fog arch filled to two thirds — the family index rows
  * `size` is the dot's diameter or the arch's width in px; the arch stands
  * at 1.9× its width. Decorative: the family's name is always beside it.
  */
 export function Swatch({ family, palette, shape = 'dot', size, className }) {
-  const colours = palette ?? familyPalette(family)
+  const colours = displayPalette(palette ?? familyPalette(family))
   if (!colours) return null
   if (shape === 'arch') {
     const width = size ?? 16
     return (
       <span
         aria-hidden="true"
-        className={classNames('arch relative inline-block shrink-0 border border-gold-500/45 bg-snow-50', className)}
+        className={classNames('arch relative inline-block shrink-0 border border-snow-400/45 bg-snow-100', className)}
         style={{ width, height: Math.round(width * 1.9) }}
       >
         <span
           className="absolute inset-x-0 bottom-0 block h-[64%]"
-          style={{ backgroundImage: liquidGradient(colours, { tint: 0.12 }) }}
+          style={{ backgroundImage: liquidGradient(colours, { tint: MONOCHROME ? 0.06 : 0.12 }) }}
         />
-        <span className="absolute inset-x-0 bottom-[64%] block h-px bg-snow-50/70" />
+        {/* The level: in grey a fine dark edge draws it, as on the arcade's pools. */}
+        <span
+          className={classNames(
+            'absolute inset-x-0 bottom-[64%] block h-px',
+            MONOCHROME ? 'bg-ink-950/20' : 'bg-snow-50/70',
+          )}
+        />
       </span>
     )
   }

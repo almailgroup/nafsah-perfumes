@@ -1,15 +1,16 @@
 import { forwardRef, Fragment, useLayoutEffect, useRef } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, CircleAlert } from 'lucide-react'
 import { useLocale } from '../../i18n/locale-context'
 import { formatAddress } from '../../lib/address'
 import { classNames, toLatinDigits } from '../../lib/format'
 import { caretAfterDigits, fieldId, groupMobile, mobileDigits } from './checkout-logic'
 
-// The house field, bordered in alert red while it holds an error. Focus
-// takes the green frame back, doubled to 2px so it reads at a glance; the
-// message underneath keeps saying what is wrong.
+// The house field, bordered in black while it holds an error (its rest
+// border is fog), with the message and its icon underneath saying what is
+// wrong: never colour alone. Focus doubles the black frame to 2px so it reads
+// at a glance.
 const inputClass = (invalid, extra) =>
-  classNames('field focus:shadow-[inset_0_0_0_1px_#006039]', invalid && 'border-alert-600', extra)
+  classNames('field focus:shadow-[inset_0_0_0_1px_theme(colors.ink.950)]', invalid && 'border-ink-950', extra)
 
 export function TextInput({ invalid, className, ...props }) {
   return <input {...props} className={inputClass(invalid, className)} />
@@ -19,16 +20,19 @@ export function TextArea({ invalid, className, rows = 2, ...props }) {
   return <textarea rows={rows} {...props} className={inputClass(invalid, classNames('resize-y', className))} />
 }
 
+// Help in muted grey; an error in black behind the alert icon.
 function Message({ id, tone, children }) {
+  const error = tone === 'error'
   return (
     <p
       id={id}
       className={classNames(
         'mt-2 font-sans text-[13px] leading-snug rtl:font-sans-ar',
-        tone === 'error' ? 'text-alert-600' : 'text-snow-600',
+        error ? 'flex items-start gap-1.5 text-ink-950' : 'text-snow-600',
       )}
     >
-      {children}
+      {error && <CircleAlert aria-hidden="true" strokeWidth={1.5} className="mt-[2px] h-3.5 w-3.5 shrink-0" />}
+      {error ? <span>{children}</span> : children}
     </p>
   )
 }
@@ -95,10 +99,10 @@ export function Select({ invalid, className, children, ...props }) {
   )
 }
 
-// The selected choice: a green frame and green type, as on the format toggle.
-const CHECKED_CARD = 'border-green-600 bg-snow-100 shadow-[inset_0_0_0_1px_#006039]'
+// The selected choice: a black frame and black type, as on the format toggle.
+const CHECKED_CARD = 'border-ink-950 bg-snow-100 shadow-[inset_0_0_0_1px_theme(colors.ink.950)]'
 const FOCUS_RING =
-  'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-green-600 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-snow-50'
+  'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink-950 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-snow-50'
 
 /**
  * A group of native radios: one Tab stop, arrow keys move and select (the
@@ -159,7 +163,7 @@ export function ChoiceGroup({
                   FOCUS_RING,
                   'has-[:focus-visible]:z-10',
                   checked
-                    ? 'bg-snow-50 font-medium text-green-600 shadow-[inset_0_0_0_2px_#006039]'
+                    ? 'bg-snow-50 font-medium text-ink-950 shadow-[inset_0_0_0_2px_theme(colors.ink.950)]'
                     : 'bg-snow-50 text-snow-600 hover:text-ink-950',
                 )}
               >
@@ -186,10 +190,10 @@ export function ChoiceGroup({
                 aria-hidden="true"
                 className={classNames(
                   'mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full border',
-                  checked ? 'border-green-600' : option.disabled ? 'border-snow-300' : 'border-snow-600',
+                  checked ? 'border-ink-950' : option.disabled ? 'border-snow-300' : 'border-snow-600',
                 )}
               >
-                {checked && <span className="h-2 w-2 rounded-full bg-green-600" />}
+                {checked && <span className="h-2 w-2 rounded-full bg-ink-950" />}
               </span>
               <span className="min-w-0 flex-1">
                 <span
@@ -217,7 +221,7 @@ export function ChoiceGroup({
               {Icon && (
                 <Icon
                   aria-hidden="true"
-                  className={classNames('mt-0.5 h-5 w-5 shrink-0', option.disabled ? 'text-snow-300' : 'text-green-600')}
+                  className={classNames('mt-0.5 h-5 w-5 shrink-0', option.disabled ? 'text-snow-300' : 'text-ink-950')}
                   strokeWidth={1.25}
                 />
               )}
@@ -278,8 +282,8 @@ export function MobileField({ name, label, help, error, value, onChange, autoCom
           dir="ltr"
           className={classNames(
             'flex items-stretch border bg-snow-100 transition-colors duration-200',
-            'focus-within:border-green-600 focus-within:shadow-[inset_0_0_0_1px_#006039]',
-            invalid ? 'border-alert-600' : 'border-snow-300',
+            'focus-within:border-ink-950 focus-within:shadow-[inset_0_0_0_1px_theme(colors.ink.950)]',
+            invalid ? 'border-ink-950' : 'border-snow-500',
           )}
         >
           <span

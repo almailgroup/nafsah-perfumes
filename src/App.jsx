@@ -130,7 +130,7 @@ function SkipLink() {
     <a
       href="#main"
       onClick={skip}
-      className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:bg-green-600 focus:px-6 focus:py-3 focus:font-sans focus:text-[10px] focus:uppercase focus:tracking-label focus:text-snow-50 rtl:focus:font-sans-ar rtl:focus:text-[13px] rtl:focus:normal-case rtl:focus:tracking-normal"
+      className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:bg-ink-950 focus:px-6 focus:py-3 focus:font-sans focus:text-[10px] focus:uppercase focus:tracking-label focus:text-snow-50 rtl:focus:font-sans-ar rtl:focus:text-[13px] rtl:focus:normal-case rtl:focus:tracking-normal"
     >
       {t('skipToContent')}
     </a>

@@ -9,7 +9,7 @@ import { Eyebrow, LinkCta, Wrap } from '../ui/Ornament'
 /**
  * The cover — "the niche" (docs/redesign.md §3.1). The house signature's
  * existing copy (heroSignature*) on the start side, set large; on the end
- * side a green-700 arch niche holding Ambre Royale, No. 04.
+ * side a black arch niche holding Ambre Royale, No. 04.
  *
  * Desktop: a 7 / 5 split, the headline resting on the same line as the
  * niche's caption. Phone: a poster — eyebrow, headline, the niche, its

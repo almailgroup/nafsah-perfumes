@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { PRODUCTS_BY_ID } from '../../data/products'
+import { MONOCHROME } from '../../lib/palette'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
 import { RouterContext } from '../../router/router-context'
 import { ArchSlot, ArchVial } from './Arch'
@@ -26,15 +27,15 @@ function render(node, lang = 'en') {
 }
 
 describe('ArchSlot', () => {
-  it('is an arch of the given ratio with the gold frame, and shows its art', () => {
+  it('is an arch of the given ratio with the fog frame on black, and shows its art', () => {
     const html = render(
-      <ArchSlot ratio="3 / 4.2" tone="green">
+      <ArchSlot ratio="3 / 4.2" tone="dark">
         <b>art</b>
       </ArchSlot>,
     )
-    expect(html).toMatch(/^<div class="arch relative block arch-frame bg-green-700/)
+    expect(html).toMatch(/^<div class="arch relative block arch-frame bg-ink-950/)
     expect(html).toContain('aspect-ratio:3 / 4.2')
-    expect(html).toContain('--arch-line:rgb(218 187 119 / 0.5)')
+    expect(html).toContain('--arch-line:rgb(198 198 194 / 0.45)')
     expect(html).toContain('<b>art</b>')
     expect(html).not.toContain('role="img"')
   })
@@ -76,6 +77,18 @@ describe('ArchSlot', () => {
     expect(html).toContain('linear-gradient(180deg, #')
     expect(html).toContain('mashrabiya')
   })
+
+  // In grey a pool cannot be told from the light above it by hue, so while
+  // the house is monochrome its level is drawn: a fine black edge, then the
+  // bright meniscus under it. The mini arch of the family index does the same.
+  it.runIf(MONOCHROME)('draws the level of a grey pool with a dark edge over the meniscus', () => {
+    const html = render(<ArchSlot pool={PRODUCTS_BY_ID['ambre-royale'].palette} />)
+    const edge = html.indexOf('background:rgb(11 11 11 / 0.2)')
+    const meniscus = html.indexOf('background:rgb(255 255 255 / 0.85)')
+    expect(edge).toBeGreaterThan(-1)
+    expect(edge).toBeLessThan(meniscus)
+    expect(render(<Swatch family="rose" shape="arch" />)).toContain('bg-ink-950/20')
+  })
 })
 
 describe('ArchVial', () => {
@@ -103,13 +116,13 @@ describe('ArchVial', () => {
 
 describe('Ornament', () => {
   it('Lozenge and Sep are decorative', () => {
-    expect(render(<Lozenge />)).toMatch(/^<span aria-hidden="true" class="inline-block shrink-0 rotate-45 bg-green-600"/)
+    expect(render(<Lozenge />)).toMatch(/^<span aria-hidden="true" class="inline-block shrink-0 rotate-45 bg-ink-950"/)
     expect(render(<Sep />)).toMatch(/^<div aria-hidden="true"/)
   })
 
-  it('Eyebrow is green on paper and gold-300 on green', () => {
-    expect(render(<Eyebrow>The families</Eyebrow>)).toMatch(/^<p class="t-eyebrow[^"]*text-green-600/)
-    expect(render(<Eyebrow tone="green">Layering</Eyebrow>)).toContain('text-gold-300')
+  it('Eyebrow is black on white and snow-300 on black', () => {
+    expect(render(<Eyebrow>The families</Eyebrow>)).toMatch(/^<p class="t-eyebrow[^"]*text-ink-950/)
+    expect(render(<Eyebrow tone="dark">Layering</Eyebrow>)).toContain('text-snow-300')
   })
 
   it('SectionHead puts the id on its title and the action at the end', () => {

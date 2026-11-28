@@ -162,6 +162,21 @@ describe('the header markup', () => {
     expect(panel).toMatch(/<a href="\/shop\?family=amber" aria-current="page"/)
     expect(panel.match(/aria-current="page"/g)).toHaveLength(1)
   })
+
+  // Monochrome: the view on show keeps a rule under its label, as the bar's
+  // current label keeps its underline; it is never greyed, which would read
+  // as unavailable.
+  it('marks the current view and the pointer with a rule, never by dimming', () => {
+    const panel = render(<PerfumesPanel id="p" open current={parseShop('?family=amber')} />)
+    const menu = render(<MobileMenu id="m" open onClose={noop} isCurrent={(to) => to === '/shop?family=amber'} />)
+    for (const html of [panel, menu]) {
+      expect(html).not.toMatch(/aria-\[current=page\]:text-snow-600/)
+      expect(html).not.toMatch(/<a [^>]*hover:text-snow-600/)
+      const [current] = html.match(/<a href="\/shop\?family=amber" aria-current="page"[^>]*>[\s\S]*?<\/a>/)
+      expect(current).toMatch(/group-aria-\[current=page\]:decoration-current/)
+      expect(current).toMatch(/group-hover:decoration-current/)
+    }
+  })
 })
 
 describe('header counts', () => {

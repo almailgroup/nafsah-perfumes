@@ -57,10 +57,10 @@ const Confirmation = forwardRef(function Confirmation({ receipt, onClose }, head
   return (
     <div className="mx-auto w-full max-w-2xl px-6 py-12 sm:px-10 sm:py-14">
       <div className="text-center">
-        {/* The house seal: a gold hairline ring round the mark. */}
-        <span className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-gold-500/60 p-1.5">
-          <span className="grid h-full w-full place-items-center rounded-full bg-green-700/[0.06]">
-            <BadgeCheck aria-hidden="true" className="h-8 w-8 text-green-600" strokeWidth={1.25} />
+        {/* The house seal: an ornament hairline ring round the mark. */}
+        <span className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-snow-400/60 p-1.5">
+          <span className="grid h-full w-full place-items-center rounded-full bg-ink-950/[0.06]">
+            <BadgeCheck aria-hidden="true" className="h-8 w-8 text-ink-950" strokeWidth={1.25} />
           </span>
         </span>
         <Eyebrow className="mt-8 justify-center">{t('checkout.done.eyebrow')}</Eyebrow>
@@ -77,7 +77,7 @@ const Confirmation = forwardRef(function Confirmation({ receipt, onClose }, head
         <p className="t-copy mx-auto mt-5 max-w-md text-snow-600">{body}</p>
       </div>
 
-      <dl className="mt-12 border-t border-gold-500/45">
+      <dl className="mt-12 border-t border-snow-400/45">
         <Row label={t('checkout.done.reference')}>
           <span dir="ltr" className="t-figure text-[1.15rem] tracking-[0.06em]">
             {receipt.reference}
@@ -124,7 +124,7 @@ const Confirmation = forwardRef(function Confirmation({ receipt, onClose }, head
       />
 
       <p className="panel t-small mt-8 flex items-start gap-3 px-5 py-4 text-snow-600">
-        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
+        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950" strokeWidth={1.5} />
         {t('checkout.done.demo')}
       </p>
 

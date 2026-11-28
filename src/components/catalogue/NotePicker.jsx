@@ -77,7 +77,7 @@ export default function NotePicker({ selected, counts, onToggle, hideLabel = fal
                   type="button"
                   onClick={() => onToggle(noteId)}
                   aria-label={t('catalogue.remove', { label })}
-                  className="inline-flex min-h-9 items-center gap-2 border border-ink-950 bg-ink-950 px-3 py-1 font-sans text-[13px] text-snow-50 transition-colors duration-400 ease-house hover:border-green-600 hover:bg-green-600 rtl:font-sans-ar"
+                  className="inline-flex min-h-9 items-center gap-2 border border-ink-950 bg-ink-950 px-3 py-1 font-sans text-[13px] text-snow-50 transition-colors duration-400 ease-house hover:border-ink-800 hover:bg-ink-800 rtl:font-sans-ar"
                 >
                   {label}
                   <X aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
@@ -115,7 +115,7 @@ export default function NotePicker({ selected, counts, onToggle, hideLabel = fal
           }}
           onKeyDown={onKeyDown}
           placeholder={t('catalogue.notes.placeholder')}
-          className="h-10 w-full border-b border-snow-300 bg-transparent pe-2 ps-6 font-sans text-[16px] font-normal text-ink-950 placeholder:text-snow-600 transition-colors duration-400 ease-house hover:border-snow-600 focus:border-green-600 focus:outline-none focus:ring-0 focus:shadow-[0_1px_0_0_theme(colors.green.600)] rtl:font-sans-ar"
+          className="h-10 w-full border-b border-snow-500 bg-transparent pe-2 ps-6 font-sans text-[16px] font-normal text-ink-950 placeholder:text-snow-600 transition-colors duration-400 ease-house hover:border-ink-950 focus:border-ink-950 focus:outline-none focus:ring-0 focus:shadow-[0_1px_0_0_theme(colors.ink.950)] rtl:font-sans-ar"
         />
       </div>
       <p id={hintId} className="mt-2 font-sans text-[12px] leading-relaxed text-snow-600 rtl:font-sans-ar">

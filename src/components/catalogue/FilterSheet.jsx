@@ -72,7 +72,7 @@ export default function FilterSheet({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="absolute inset-x-0 bottom-0 flex max-h-[min(92dvh,52rem)] animate-fade-up flex-col border-t border-gold-500/60 bg-snow-50 shadow-[0_-24px_60px_-30px_rgba(8,20,15,0.6)] focus:outline-none sm:inset-x-auto sm:end-0 sm:top-0 sm:max-h-none sm:w-[26rem] sm:border-s sm:border-t-0"
+        className="absolute inset-x-0 bottom-0 flex max-h-[min(92dvh,52rem)] animate-fade-up flex-col border-t border-snow-400/60 bg-snow-50 shadow-[0_-24px_60px_-30px_rgba(11,11,11,0.6)] focus:outline-none sm:inset-x-auto sm:end-0 sm:top-0 sm:max-h-none sm:w-[26rem] sm:border-s sm:border-t-0"
       >
         <header className="flex items-center justify-between gap-4 border-b border-snow-200 px-5 py-4 sm:px-7">
           <h2 id={titleId} className="t-h3 text-ink-950">
@@ -134,7 +134,7 @@ export default function FilterSheet({
                 showRef.current?.focus()
                 clear()
               }}
-              className="t-eyebrow min-h-11 shrink-0 border-b border-gold-500/70 text-ink-950 transition-colors hover:border-green-600 hover:text-green-600"
+              className="t-eyebrow min-h-11 shrink-0 border-b border-snow-400/70 text-ink-950 transition-colors hover:border-ink-950"
             >
               {t('catalogue.clearAll')}
             </button>

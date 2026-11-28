@@ -53,7 +53,7 @@ function useMinuteClock(fixed) {
  * which would be noise read aloud.
  *
  * now        a fixed Date instead of the ticking clock (tests)
- * tone       'paper' (ink and snow-600) or 'green' (paper and snow-300)
+ * tone       'paper' (ink and snow-600) or 'dark' (white and snow-300)
  * className  on the wrapper
  */
 export default function DeliveryLine({ now: fixed, caveat = true, tone = 'paper', className }) {
@@ -75,7 +75,7 @@ export default function DeliveryLine({ now: fixed, caveat = true, tone = 'paper'
     headline = t('delivery.later', { day: formatWeekday(promise.dateISO, lang) })
   }
 
-  const onGreen = tone === 'green'
+  const onDark = tone === 'dark'
   const detail = caveat
     ? tc('delivery.remoteNote', deliveryPromise({ now, areaId: A_REMOTE_AREA }).daysAway, {
         fee: formatPrice(REMOTE_SURCHARGE_FILS, lang),
@@ -84,19 +84,19 @@ export default function DeliveryLine({ now: fixed, caveat = true, tone = 'paper'
 
   return (
     <div className={className} data-delivery={promise.type}>
-      <p className={classNames('t-small flex items-baseline gap-2.5', onGreen ? 'text-snow-50' : 'text-ink-950')}>
+      <p className={classNames('t-small flex items-baseline gap-2.5', onDark ? 'text-snow-50' : 'text-ink-950')}>
         {/* A still mark for "this line is live", never a pulse: the page allows one ambient loop. */}
         <span
           aria-hidden="true"
           className={classNames(
             'inline-block h-1.5 w-1.5 shrink-0 -translate-y-px rounded-full',
-            onGreen ? 'bg-gold-300' : 'bg-green-600',
+            onDark ? 'bg-snow-300' : 'bg-ink-950',
           )}
         />
         <span>{headline}</span>
       </p>
       {detail && (
-        <p className={classNames('t-small mt-2 ps-4', onGreen ? 'text-snow-300' : 'text-snow-600')}>{detail}</p>
+        <p className={classNames('t-small mt-2 ps-4', onDark ? 'text-snow-300' : 'text-snow-600')}>{detail}</p>
       )}
     </div>
   )

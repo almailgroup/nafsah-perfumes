@@ -12,7 +12,7 @@ import { Swatch } from '../ui/Ornament'
 import { FAMILY_COUNTS, SHOP_LINKS, STOCKED_FAMILIES, TOTAL } from './counts'
 import { useCloseThenNavigate } from './disclosure'
 import LanguageSwitch from './LanguageSwitch'
-import { Count, OverlayLink } from './parts'
+import { Count, OverlayLink, UNDERLINE } from './parts'
 
 const WIDE = '(min-width: 1024px)'
 
@@ -89,13 +89,13 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
             : '-translate-x-full rtl:translate-x-full',
         )}
       >
-        <div className="wrap grid h-[60px] shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-gold-500/40">
+        <div className="wrap grid h-[60px] shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-snow-400/40">
           <button
             type="button"
             data-autofocus
             onClick={onClose}
             aria-label={t('closeMenu')}
-            className="-ms-2.5 grid h-11 w-11 place-items-center text-ink-950 transition-colors duration-300 hover:text-green-600"
+            className="-ms-2.5 grid h-11 w-11 place-items-center text-ink-950 transition-colors duration-300 hover:text-snow-600"
           >
             <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.25} />
           </button>
@@ -122,9 +122,14 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
                     to={item.to}
                     go={go}
                     aria-current={current(item.to)}
-                    className="flex items-baseline gap-3 py-[15px] text-ink-950 transition-colors duration-300 hover:text-green-600 aria-[current=page]:text-green-600"
+                    className="group flex items-baseline gap-3 py-[15px] text-ink-950"
                   >
-                    <span className="font-display text-[1.5rem] font-light leading-tight tracking-[-0.015em] rtl:font-display-ar rtl:text-[1.4rem] rtl:font-normal rtl:leading-snug rtl:tracking-normal">
+                    <span
+                      className={classNames(
+                        'font-display text-[1.5rem] font-light leading-tight tracking-[-0.015em] rtl:font-display-ar rtl:text-[1.4rem] rtl:font-normal rtl:leading-snug rtl:tracking-normal',
+                        UNDERLINE,
+                      )}
+                    >
                       {item.label}
                     </span>
                     {item.count != null && (
@@ -147,10 +152,12 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
                       to={to}
                       go={go}
                       aria-current={current(to)}
-                      className="flex items-center gap-3.5 py-[11px] text-ink-950 transition-colors duration-300 hover:text-green-600 aria-[current=page]:text-green-600"
+                      className="group flex items-center gap-3.5 py-[11px] text-ink-950"
                     >
                       <Swatch family={family.id} size={12} />
-                      <span className="font-sans text-[16px] leading-snug rtl:font-sans-ar">{tr(family.short)}</span>
+                      <span className={classNames('font-sans text-[16px] leading-snug rtl:font-sans-ar', UNDERLINE)}>
+                        {tr(family.short)}
+                      </span>
                       <Count
                         n={FAMILY_COUNTS[family.id]}
                         className="ms-auto font-sans text-[13px] text-snow-600 [font-feature-settings:'tnum'] rtl:font-sans-ar"
@@ -162,15 +169,15 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
             </ul>
 
             {/* The language switch, then Contact: the same order as the desktop bar. */}
-            <div className="mt-8 border-t border-gold-500/40">
+            <div className="mt-8 border-t border-snow-400/40">
               <LanguageSwitch variant="menu" onSwitch={onClose} className="border-b border-snow-200" />
               <OverlayLink
                 to={CONTACT}
                 go={go}
                 aria-current={current(CONTACT)}
-                className="flex items-center py-4 font-sans text-[12px] font-medium uppercase tracking-label text-ink-950 transition-colors duration-300 hover:text-green-600 aria-[current=page]:text-green-600 rtl:font-sans-ar rtl:text-[15px] rtl:normal-case rtl:tracking-normal"
+                className="group flex items-center py-4 font-sans text-[12px] font-medium uppercase tracking-label text-ink-950 rtl:font-sans-ar rtl:text-[15px] rtl:normal-case rtl:tracking-normal"
               >
-                {t('contact')}
+                <span className={UNDERLINE}>{t('contact')}</span>
               </OverlayLink>
             </div>
 

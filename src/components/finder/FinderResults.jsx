@@ -16,7 +16,7 @@ import { classNames, formatMl, formatOrdinal, formatPrice } from '../../lib/form
 const CONFIRM_MS = 1800
 
 const LINK_BUTTON =
-  't-eyebrow group inline-flex min-h-11 items-center gap-2 text-green-600 transition-colors duration-400 ease-house hover:text-ink-950'
+  't-eyebrow group inline-flex min-h-11 items-center gap-2 text-ink-950 transition-colors duration-400 ease-house hover:text-snow-600'
 
 const listFormats = new Map()
 const joinList = (items, lang) => {
@@ -102,7 +102,7 @@ function MatchCard({ result, rank, onOpenProduct }) {
       >
         {/* A niche in a wall: the paper arch stands on the panel's floor. */}
         <div className="panel relative flex justify-center px-6 pt-9 sm:pt-11">
-          <span className="t-eyebrow absolute start-4 top-4 text-green-600 sm:start-5 sm:top-5">
+          <span className="t-eyebrow absolute start-4 top-4 text-ink-950 sm:start-5 sm:top-5">
             {formatOrdinal(rank, lang)}
           </span>
           <span className="t-eyebrow absolute end-4 top-4 max-w-[40%] truncate text-end text-snow-600 sm:end-5 sm:top-5">
@@ -122,8 +122,8 @@ function MatchCard({ result, rank, onOpenProduct }) {
           />
         </div>
 
-        <div className="flex flex-1 flex-col border-t border-gold-500/45 pt-6">
-          <p aria-hidden="true" className="font-sans text-[15px] font-medium text-green-600 rtl:font-sans-ar">
+        <div className="flex flex-1 flex-col border-t border-snow-400/45 pt-6">
+          <p aria-hidden="true" className="font-sans text-[15px] font-medium text-ink-950 rtl:font-sans-ar">
             {matchText(score)}
           </p>
           <MatchMeter
@@ -144,7 +144,7 @@ function MatchCard({ result, rank, onOpenProduct }) {
               <ul className="mt-3 space-y-2">
                 {reasons.map((reason) => (
                   <li key={reason.key} className="t-small flex items-start gap-2.5 text-ink-950">
-                    <Check aria-hidden="true" className="mt-[3px] h-3.5 w-3.5 shrink-0 text-green-600" strokeWidth={1.75} />
+                    <Check aria-hidden="true" className="mt-[3px] h-3.5 w-3.5 shrink-0 text-ink-950" strokeWidth={1.75} />
                     <span>{reasonText(reason)}</span>
                   </li>
                 ))}
@@ -183,7 +183,7 @@ function MatchCard({ result, rank, onOpenProduct }) {
               <button
                 type="button"
                 onClick={() => add(sample, sampleName)}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 text-start font-sans text-[14px] text-green-600 underline decoration-green-600/40 underline-offset-4 transition-colors duration-300 hover:text-ink-950 hover:decoration-ink-950 rtl:font-sans-ar"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 text-start font-sans text-[14px] text-ink-950 underline decoration-ink-950/40 underline-offset-4 transition-colors duration-300 hover:decoration-ink-950 rtl:font-sans-ar"
               >
                 <span>
                   {t('finder.results.sample', { format: sampleName })}
@@ -215,7 +215,7 @@ function MoreCard({ result, rank, onOpenProduct }) {
     <li className="h-full">
       <article
         aria-labelledby={`${uid}-name`}
-        className="group flex h-full gap-4 border-t border-gold-500/45 pt-5 sm:gap-5"
+        className="group flex h-full gap-4 border-t border-snow-400/45 pt-5 sm:gap-5"
       >
         <Vial
           product={product}
@@ -230,7 +230,7 @@ function MoreCard({ result, rank, onOpenProduct }) {
         />
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="flex items-baseline justify-between gap-3">
-            <span className="t-eyebrow text-green-600">{formatOrdinal(rank, lang)}</span>
+            <span className="t-eyebrow text-ink-950">{formatOrdinal(rank, lang)}</span>
             <span className="t-eyebrow truncate text-snow-600">{tr(FAMILY_BY_ID[product.family]?.short)}</span>
           </p>
           <h3
@@ -254,7 +254,7 @@ function MoreCard({ result, rank, onOpenProduct }) {
               type="button"
               onClick={open}
               aria-haspopup="dialog"
-              className="t-eyebrow border-b border-gold-500/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+              className="t-eyebrow border-b border-snow-400/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
             >
               {t('viewDetails')}
               <span className="sr-only"> — {tr(product.name)}</span>
@@ -309,7 +309,7 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
                   type="button"
                   onClick={() => onEdit(index)}
                   aria-label={t('finder.results.change', { question: tr(question.label), answer: tr(option) })}
-                  className="inline-flex min-h-11 items-center gap-2.5 border border-gold-500/45 bg-snow-50 px-3.5 py-2 transition-colors duration-400 ease-house hover:border-green-600"
+                  className="inline-flex min-h-11 items-center gap-2.5 border border-snow-400/45 bg-snow-50 px-3.5 py-2 transition-colors duration-400 ease-house hover:border-ink-950"
                 >
                   <span className="t-eyebrow text-snow-600">{tr(question.label)}</span>
                   <span className="font-sans text-[14px] text-ink-950 rtl:font-sans-ar">{tr(option)}</span>
@@ -359,7 +359,7 @@ export default function FinderResults({ answers, onEdit, onRestart, onSeeAll, on
         </section>
       )}
 
-      <div className="mt-16 flex flex-col items-start gap-6 border-t border-gold-500/45 pt-9 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-16 flex flex-col items-start gap-6 border-t border-snow-400/45 pt-9 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
         {families.length > 0 && (
           <div>
             <button

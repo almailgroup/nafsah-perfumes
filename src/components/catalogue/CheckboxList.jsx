@@ -9,7 +9,7 @@ function StepMeter({ level, steps }) {
       {Array.from({ length: steps }, (_, index) => (
         <span
           key={index}
-          className={classNames('w-[3px]', index < level ? 'bg-green-600' : 'bg-snow-300')}
+          className={classNames('w-[3px]', index < level ? 'bg-ink-950' : 'bg-snow-300')}
           style={{ height: `${5 + index * 3}px` }}
         />
       ))}
@@ -47,8 +47,8 @@ export default function CheckboxList({ name, options, selected, counts, onToggle
                 aria-hidden="true"
                 className={classNames(
                   'grid h-[18px] w-[18px] shrink-0 place-items-center border transition-colors duration-200',
-                  'peer-focus-visible:ring-2 peer-focus-visible:ring-green-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-snow-50',
-                  checked ? 'border-green-600 bg-green-600 text-snow-50' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
+                  'peer-focus-visible:ring-2 peer-focus-visible:ring-ink-950 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-snow-50',
+                  checked ? 'border-ink-950 bg-ink-950 text-snow-50' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
                 )}
               >
                 {checked && <Check className="h-3 w-3" strokeWidth={2} />}

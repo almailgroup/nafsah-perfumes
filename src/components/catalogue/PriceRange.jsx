@@ -122,7 +122,7 @@ export default function PriceRange({ range, bounds = FULL_RANGE, onChange, class
         className="relative mt-1 h-10 cursor-pointer touch-pan-y select-none"
       >
         <div className="pointer-events-none absolute inset-x-5 top-1/2 h-px -translate-y-1/2 bg-snow-300" />
-        <div className="pointer-events-none absolute top-1/2 h-[1.5px] -translate-y-1/2 bg-green-600" style={fill} />
+        <div className="pointer-events-none absolute top-1/2 h-[1.5px] -translate-y-1/2 bg-ink-950" style={fill} />
         <input
           type="range" min={floor} max={ceiling} step={STEP} value={low} data-thumb="min"
           aria-label={t('catalogue.priceMin')} aria-valuetext={formatPrice(low, lang)}

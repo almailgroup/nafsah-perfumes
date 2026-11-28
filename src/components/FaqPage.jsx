@@ -35,23 +35,23 @@ export default function FaqPage() {
               className="mt-14 grid scroll-mt-14 gap-y-5 first:mt-0 sm:mt-16 lg:scroll-mt-9 lg:grid-cols-12 lg:gap-x-10"
             >
               <h2 id={`faq-${group.id}`} className="lg:col-span-4 xl:col-span-3">
-                <span aria-hidden="true" className="t-eyebrow block text-green-600">
+                <span aria-hidden="true" className="t-eyebrow block text-ink-950">
                   {formatOrdinal(groupIndex + 1, lang)}
                 </span>
                 <span className="t-h3 mt-2 block text-ink-950">{tr(group.group)}</span>
               </h2>
 
-              <div className="border-t border-gold-500/45 lg:col-span-8 xl:col-span-7 xl:col-start-5">
+              <div className="border-t border-snow-400/45 lg:col-span-8 xl:col-span-7 xl:col-start-5">
                 {group.items.map((item) => (
                   <details key={item.q.en} className="group border-b border-snow-200">
                     <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 sm:py-6 [&::-webkit-details-marker]:hidden">
-                      <h3 className="t-lede text-ink-950 transition-colors duration-400 ease-house group-hover:text-green-600">
+                      <h3 className="t-lede text-ink-950 transition-colors duration-400 ease-house group-hover:text-snow-600">
                         {tr(item.q)}
                       </h3>
                       {/* A plus that turns to a cross: open and close in one mark. */}
                       <span
                         aria-hidden="true"
-                        className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gold-500/60 text-green-600 transition-colors duration-400 ease-house group-hover:border-green-600 group-open:border-green-600 group-open:bg-green-600 group-open:text-snow-50"
+                        className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-snow-400/60 text-ink-950 transition-colors duration-400 ease-house group-hover:border-ink-950 group-open:border-ink-950 group-open:bg-ink-950 group-open:text-snow-50"
                       >
                         <Plus
                           className="h-3.5 w-3.5 transition-transform duration-400 ease-house group-open:rotate-45"

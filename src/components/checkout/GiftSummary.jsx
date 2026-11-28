@@ -9,7 +9,7 @@ import { classNames, formatPrice } from '../../lib/format'
 
 /**
  * The message card as it will sit in the box, drawn as the cart's preview
- * draws it: paper, the green rule, the gold seal, the house's name, the
+ * draws it: white, the black rule, the grey seal, the house's name, the
  * message and who it is from. Read-only; the gift panel edits it. Unlike the
  * preview it is read aloud: here it is the only place the message appears.
  */
@@ -19,10 +19,10 @@ export function GiftCard({ message, from }) {
   // an English line (or the reverse) cannot pull the words around it.
   const [before, after] = t('gifting.preview.from').split('{name}')
   return (
-    <figure className="relative max-w-sm border border-snow-200 bg-snow-50 px-6 pb-6 pt-7 shadow-[0_24px_48px_-36px_rgba(8,20,15,0.55)]">
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-green-600" />
+    <figure className="relative max-w-sm border border-snow-200 bg-snow-50 px-6 pb-6 pt-7 shadow-[0_24px_48px_-36px_rgba(11,11,11,0.55)]">
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-ink-950" />
       <GiftSeal className="absolute end-4 top-4 h-10 w-10" />
-      <p aria-hidden="true" className="ticket pe-12 text-green-600">
+      <p aria-hidden="true" className="ticket pe-12 text-ink-950">
         {t('brand')}
       </p>
       <blockquote
@@ -61,7 +61,7 @@ export default function GiftSummary() {
       aria-expanded={editing}
       aria-controls={panelId}
       onClick={() => setEditing((open) => !open)}
-      className="t-eyebrow shrink-0 border-b border-gold-500/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+      className="t-eyebrow shrink-0 border-b border-snow-400/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
     >
       {editing ? t('checkout.gift.done') : t(gift.enabled ? 'checkout.gift.edit' : 'checkout.gift.add')}
     </button>
@@ -71,7 +71,7 @@ export default function GiftSummary() {
     <section aria-labelledby={headingId} className="border-b border-snow-200 py-6">
       <div className="flex items-center justify-between gap-4">
         <h4 id={headingId} className="t-eyebrow flex items-center gap-2 text-snow-600">
-          <Gift aria-hidden="true" className="h-3.5 w-3.5 text-green-600" strokeWidth={1.5} />
+          <Gift aria-hidden="true" className="h-3.5 w-3.5 text-ink-950" strokeWidth={1.5} />
           {t('checkout.gift.title')}
         </h4>
         {toggle}

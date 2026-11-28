@@ -52,9 +52,11 @@ export default function ViewSwitch({ view, counts, heat, heatCount, onView, onHe
                   <span
                     className={classNames(
                       'inline-flex items-baseline gap-1.5 whitespace-nowrap font-sans text-[15px] leading-none transition-colors duration-400 ease-house rtl:font-sans-ar sm:text-[16px]',
-                      'peer-focus-visible:ring-2 peer-focus-visible:ring-green-600 peer-focus-visible:ring-offset-4 peer-focus-visible:ring-offset-snow-50',
+                      'peer-focus-visible:ring-2 peer-focus-visible:ring-ink-950 peer-focus-visible:ring-offset-4 peer-focus-visible:ring-offset-snow-50',
+                      // Unchosen views are muted (snow-600, 6.9:1); one that
+                      // would show nothing says so by its 0, not by fading
+                      // below AA.
                       on ? 'text-ink-950' : 'text-snow-600 group-hover:text-ink-950',
-                      count === 0 && !on && 'opacity-60',
                     )}
                   >
                     {t(`shop.view.${id}`, { vial })}
@@ -67,7 +69,7 @@ export default function ViewSwitch({ view, counts, heat, heatCount, onView, onHe
                   <span
                     aria-hidden="true"
                     className={classNames(
-                      'absolute inset-x-0 -bottom-px h-[2px] origin-left bg-green-600 transition-transform duration-600 ease-house motion-reduce:transition-none rtl:origin-right',
+                      'absolute inset-x-0 -bottom-px h-[2px] origin-left bg-ink-950 transition-transform duration-600 ease-house motion-reduce:transition-none rtl:origin-right',
                       on ? 'scale-x-100' : 'scale-x-0',
                     )}
                   />
@@ -79,12 +81,7 @@ export default function ViewSwitch({ view, counts, heat, heatCount, onView, onHe
 
         <span aria-hidden="true" className="my-auto h-5 w-px shrink-0 bg-snow-300 md:hidden" />
 
-        <label
-          className={classNames(
-            'group relative flex shrink-0 cursor-pointer items-center gap-3 transition-opacity duration-400',
-            !heat && !heatCount && 'opacity-60',
-          )}
-        >
+        <label className="group relative flex shrink-0 cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             checked={heat}
@@ -95,13 +92,19 @@ export default function ViewSwitch({ view, counts, heat, heatCount, onView, onHe
             aria-hidden="true"
             className={classNames(
               'grid h-[18px] w-[18px] shrink-0 place-items-center border transition-colors duration-300',
-              'peer-focus-visible:ring-2 peer-focus-visible:ring-green-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-snow-50',
-              heat ? 'border-green-600 bg-green-600 text-snow-50' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-ink-950 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-snow-50',
+              heat ? 'border-ink-950 bg-ink-950 text-snow-50' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
             )}
           >
             {heat && <Check className="h-3 w-3" strokeWidth={2} />}
           </span>
-          <span className="whitespace-nowrap font-sans text-[15px] leading-none text-ink-950 rtl:font-sans-ar sm:text-[16px]">
+          {/* With nothing to show it steps down to the muted text, still AA. */}
+          <span
+            className={classNames(
+              'whitespace-nowrap font-sans text-[15px] leading-none transition-colors duration-400 ease-house rtl:font-sans-ar sm:text-[16px]',
+              !heat && !heatCount ? 'text-snow-600 group-hover:text-ink-950' : 'text-ink-950',
+            )}
+          >
             {t('shop.flag.heat')}
           </span>
           <span aria-hidden="true" className="t-figure text-[11px] font-normal leading-none text-snow-600">

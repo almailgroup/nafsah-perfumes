@@ -80,10 +80,10 @@ export default function ProductCard({
           className="w-full transition-transform duration-600 ease-house motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1"
         >
           {flag && (
-            <span className="absolute inset-x-0 top-[19%] z-[4] flex items-center justify-center gap-2 text-green-600">
-              <span aria-hidden="true" className="h-px w-3 bg-gold-500/70" />
+            <span className="absolute inset-x-0 top-[19%] z-[4] flex items-center justify-center gap-2 text-ink-950">
+              <span aria-hidden="true" className="h-px w-3 bg-snow-400/70" />
               <span className="t-eyebrow text-[10px] leading-none rtl:text-[12px]">{flag}</span>
-              <span aria-hidden="true" className="h-px w-3 bg-gold-500/70" />
+              <span aria-hidden="true" className="h-px w-3 bg-snow-400/70" />
             </span>
           )}
         </ArchVial>
@@ -98,7 +98,7 @@ export default function ProductCard({
             type="button"
             onClick={open}
             aria-haspopup="dialog"
-            className="text-start transition-colors duration-400 ease-house hover:text-green-600 group-hover:text-green-600"
+            className="text-start transition-colors duration-400 ease-house hover:text-snow-600 group-hover:text-snow-600"
           >
             {name}
             <span className="sr-only"> — {t('viewDetails')}</span>

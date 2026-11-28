@@ -17,20 +17,25 @@ const COUNTS = Object.fromEntries(
   FAMILIES.map((family) => [family.id, PRODUCTS.filter((product) => product.family === family.id).length]),
 )
 
+// The name takes a fine rule while its card is pointed at or focused: a mark
+// that keeps it black, where a dimmed name would read as unavailable.
+const NAME_RULE =
+  'underline decoration-transparent decoration-1 underline-offset-[0.28em] transition-[text-decoration-color] duration-400 ease-house group-hover:decoration-current group-focus-within:decoration-current'
+
 // The whole card answers the pointer; the name alone is the link's accessible
 // name, and the ring is drawn round the card it stands for.
 const STRETCHED =
   'outline-none after:absolute after:inset-0 after:content-[""] focus-visible:ring-0 focus-visible:ring-offset-0 ' +
-  'focus-visible:after:ring-2 focus-visible:after:ring-green-600 focus-visible:after:ring-offset-4 focus-visible:after:ring-offset-snow-50'
+  'focus-visible:after:ring-2 focus-visible:after:ring-ink-950 focus-visible:after:ring-offset-4 focus-visible:after:ring-offset-snow-50'
 
 /**
  * The seven families (docs/redesign.md §3.3), each a way into /shop?family=id.
  *
- * lg and up, an arcade of seven arches: a paper head with a faint lattice and
+ * lg and up, an arcade of seven arches: a fog niche with a faint lattice and
  * a pool of the family's lead fragrance at the foot, then the short name, the
- * count and the family's blurb. Hover or focus lifts the arch 4px and turns
- * the name green. Below lg, an index: numbered rows with the short name
- * large, the count, the blurb and a slim arch swatch.
+ * count and the family's blurb. Hover or focus lifts the arch 4px and draws a
+ * fine rule under the name. Below lg, an index: numbered rows with the short
+ * name large, the count, the blurb and a slim arch swatch.
  */
 export default function Families() {
   const { lang, t, tc, tr, isRtl } = useLocale()
@@ -54,7 +59,7 @@ export default function Families() {
           {FAMILIES.map((family, index) => (
             <Reveal as="li" key={family.id} delay={index * 70} className="group relative row-span-5 grid grid-rows-subgrid content-start">
               <ArchSlot
-                tone="paper"
+                tone="tint"
                 ratio="1 / 1.9"
                 lattice
                 pool={familyPalette(family.id)}
@@ -65,7 +70,12 @@ export default function Families() {
               <p className="t-eyebrow mt-6 text-snow-600" aria-hidden="true">
                 {formatOrdinal(index + 1, lang)}
               </p>
-              <h3 className="t-h3 mt-2 text-[1.1875rem] leading-tight text-ink-950 transition-colors duration-400 ease-house group-hover:text-green-600 xl:text-[1.3125rem] [[dir=rtl]_&]:text-[1.25rem] xl:[[dir=rtl]_&]:text-[1.375rem]">
+              <h3
+                className={classNames(
+                  't-h3 mt-2 text-[1.1875rem] leading-tight text-ink-950 xl:text-[1.3125rem] [[dir=rtl]_&]:text-[1.25rem] xl:[[dir=rtl]_&]:text-[1.375rem]',
+                  NAME_RULE,
+                )}
+              >
                 <Link to={shopHref({ families: [family.id] })} className={STRETCHED}>
                   {tr(family.short)}
                 </Link>
@@ -77,18 +87,18 @@ export default function Families() {
         </ul>
 
         {/* The index. */}
-        <ol className="mt-8 border-t border-gold-500/50 sm:mt-14 lg:hidden">
+        <ol className="mt-8 border-t border-snow-400/50 sm:mt-14 lg:hidden">
           {FAMILIES.map((family, index) => (
             <li
               key={family.id}
               className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-snow-200 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:py-6"
             >
-              <span aria-hidden="true" className="t-eyebrow self-start pt-[0.6em] text-green-600">
+              <span aria-hidden="true" className="t-eyebrow self-start pt-[0.6em] text-ink-950">
                 {formatOrdinal(index + 1, lang)}
               </span>
               <div className="min-w-0 sm:grid sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-10">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <h3 className="t-h3 text-ink-950 transition-colors duration-400 ease-house group-hover:text-green-600">
+                  <h3 className={classNames('t-h3 text-ink-950', NAME_RULE)}>
                     <Link to={shopHref({ families: [family.id] })} className={STRETCHED}>
                       {tr(family.short)}
                     </Link>
@@ -102,7 +112,7 @@ export default function Families() {
                 <Chevron
                   strokeWidth={1.25}
                   className={classNames(
-                    'h-4 w-4 text-snow-600 transition-transform duration-600 ease-house group-hover:text-green-600',
+                    'h-4 w-4 text-snow-600 transition-transform duration-600 ease-house group-hover:text-ink-950',
                     'group-hover:translate-x-1 rtl:group-hover:-translate-x-1',
                   )}
                 />

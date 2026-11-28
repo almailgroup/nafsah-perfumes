@@ -36,7 +36,7 @@ export function useTryFirstVars() {
 }
 
 /** "How it works", with the policy's name for a screen reader that lists buttons. */
-function HowItWorks({ onClick, className, onGreen = false }) {
+function HowItWorks({ onClick, className, onDark = false }) {
   const { t } = useLocale()
   return (
     <button
@@ -45,9 +45,9 @@ function HowItWorks({ onClick, className, onGreen = false }) {
       onClick={onClick}
       className={classNames(
         'ticket shrink-0 underline underline-offset-4 transition-colors duration-300',
-        onGreen
-          ? 'text-snow-50 decoration-gold-300 hover:decoration-snow-50'
-          : 'text-green-600 decoration-green-600/40 hover:text-ink-950 hover:decoration-ink-950',
+        onDark
+          ? 'text-snow-50 decoration-snow-300 hover:decoration-snow-50'
+          : 'text-ink-950 decoration-ink-950/40 hover:decoration-ink-950',
         className,
       )}
     >
@@ -77,7 +77,7 @@ export function TryFirstBanner({ variant = 'inline' }) {
   if (variant === 'compact') {
     return (
       <div className="flex items-start gap-3 border-y border-snow-200 py-3.5">
-        <TestTube aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
+        <TestTube aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950" strokeWidth={1.5} />
         <p className="min-w-0 flex-1 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar">
           <span className="font-medium">{t('trust.tryFirst')}</span>
           <span className="text-snow-600">{' — '}</span>
@@ -95,7 +95,7 @@ export function TryFirstBanner({ variant = 'inline' }) {
       <section aria-labelledby={titleId} className="border-y border-snow-200 bg-snow-100">
         <div className="mx-auto grid max-w-[1560px] gap-10 px-5 py-14 sm:px-9 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
           <div>
-            <p className="ticket flex items-center gap-2.5 text-green-600">
+            <p className="ticket flex items-center gap-2.5 text-ink-950">
               <TestTube aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
               {t('trust.tryFirst')}
             </p>
@@ -108,17 +108,17 @@ export function TryFirstBanner({ variant = 'inline' }) {
               <span className="sr-only"> — {t('trust.tryFirst')}</span>
             </button>
           </div>
-          <ol className="grid border-t border-gold-500/60 sm:grid-cols-3 sm:border-t-0">
+          <ol className="grid border-t border-snow-400/60 sm:grid-cols-3 sm:border-t-0">
             {steps.map((key, index) => (
               <li
                 key={key}
                 className={classNames(
-                  'flex items-baseline gap-4 border-b border-snow-200 py-5 sm:block sm:border-b-0 sm:border-t sm:border-gold-500/60 sm:py-0 sm:pt-6',
+                  'flex items-baseline gap-4 border-b border-snow-200 py-5 sm:block sm:border-b-0 sm:border-t sm:border-snow-400/60 sm:py-0 sm:pt-6',
                   index > 0 && 'sm:border-s sm:border-s-snow-200 sm:ps-6',
                   index < steps.length - 1 && 'sm:pe-6',
                 )}
               >
-                <span className="ticket text-green-600">{formatNumber(index + 1, lang, { minimumIntegerDigits: 2 })}</span>
+                <span className="ticket text-ink-950">{formatNumber(index + 1, lang, { minimumIntegerDigits: 2 })}</span>
                 <p className="t-title text-[1.15rem] sm:mt-4">{t(key)}</p>
               </li>
             ))}
@@ -131,7 +131,7 @@ export function TryFirstBanner({ variant = 'inline' }) {
 
   return (
     <div className="flex items-start gap-4 border border-snow-200 bg-snow-100 px-5 py-4">
-      <TestTube aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-green-600" strokeWidth={1.5} />
+      <TestTube aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-ink-950" strokeWidth={1.5} />
       <div className="min-w-0">
         <p className="font-sans text-[14px] font-medium leading-snug text-ink-950 rtl:font-sans-ar">
           {t('trust.inlineTitle')}
@@ -183,7 +183,7 @@ function TryFirstDialog({ onClose }) {
       >
         <header className="flex items-start justify-between gap-6 border-b border-snow-200 px-6 pb-5 pt-6 sm:px-9 sm:pt-8">
           <div className="min-w-0">
-            <p className="ticket flex items-center gap-2.5 text-green-600">
+            <p className="ticket flex items-center gap-2.5 text-ink-950">
               <TestTube aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
               {t('trust.modal.eyebrow')}
             </p>
@@ -208,7 +208,7 @@ function TryFirstDialog({ onClose }) {
           </p>
 
           <section aria-labelledby={`${uid}-included`} className="mt-8">
-            <h3 id={`${uid}-included`} className="ticket text-green-600">
+            <h3 id={`${uid}-included`} className="ticket text-ink-950">
               {t('trust.modal.includedTitle')}
             </h3>
             <ul className="mt-3 border-t border-snow-200">
@@ -217,7 +217,7 @@ function TryFirstDialog({ onClose }) {
                   key={key}
                   className="flex gap-3 border-b border-snow-200 py-3 font-sans text-[15px] leading-snug text-ink-950 rtl:font-sans-ar"
                 >
-                  <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-gold-500" />
+                  <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-snow-400" />
                   {t(key, vars)}
                 </li>
               ))}
@@ -225,13 +225,13 @@ function TryFirstDialog({ onClose }) {
           </section>
 
           <section aria-labelledby={`${uid}-how`} className="mt-8">
-            <h3 id={`${uid}-how`} className="ticket text-green-600">
+            <h3 id={`${uid}-how`} className="ticket text-ink-950">
               {t('trust.modal.howTitle')}
             </h3>
             <ol className="mt-3 border-t border-snow-200">
               {steps.map((n) => (
                 <li key={n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-b border-snow-200 py-4">
-                  <span aria-hidden="true" className="t-figure pt-0.5 text-[15px] text-green-600">
+                  <span aria-hidden="true" className="t-figure pt-0.5 text-[15px] text-ink-950">
                     {formatNumber(n, lang, { minimumIntegerDigits: 2 })}
                   </span>
                   <div>
@@ -248,7 +248,7 @@ function TryFirstDialog({ onClose }) {
           </section>
 
           <section aria-labelledby={`${uid}-conditions`} className="mt-8">
-            <h3 id={`${uid}-conditions`} className="ticket text-green-600">
+            <h3 id={`${uid}-conditions`} className="ticket text-ink-950">
               {t('trust.modal.conditionsTitle')}
             </h3>
             <ul className="mt-3 border-t border-snow-200">
@@ -257,7 +257,7 @@ function TryFirstDialog({ onClose }) {
                   key={key}
                   className="flex gap-3 border-b border-snow-200 py-3 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar"
                 >
-                  <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-gold-500" />
+                  <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-snow-400" />
                   {t(key)}
                 </li>
               ))}
@@ -271,13 +271,13 @@ function TryFirstDialog({ onClose }) {
             href={`${SHIPPING}/#try-first`}
             target="_blank"
             rel="noopener noreferrer"
-            className="ticket inline-flex items-center gap-1.5 self-start text-green-600 underline underline-offset-4 transition-colors hover:text-ink-950 sm:self-auto"
+            className="ticket inline-flex items-center gap-1.5 self-start text-ink-950 underline underline-offset-4 transition-colors hover:text-snow-600 sm:self-auto"
           >
             {t('trust.modal.policyLink')}
             <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />
             <span className="sr-only"> {t('trust.newTab')}</span>
           </a>
-          <button type="button" onClick={onClose} className="btn-green">
+          <button type="button" onClick={onClose} className="btn-ink">
             {t('trust.modal.close')}
           </button>
         </footer>

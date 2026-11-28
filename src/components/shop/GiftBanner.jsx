@@ -24,7 +24,7 @@ export default function GiftBanner({ onLeave, className }) {
     <aside
       aria-label={t('nav.gifting')}
       className={classNames(
-        'panel grid gap-x-10 gap-y-3 border-t border-gold-500/60 px-5 py-5 sm:gap-y-5 sm:px-8 sm:py-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:py-7',
+        'panel grid gap-x-10 gap-y-3 border-t border-snow-400/60 px-5 py-5 sm:gap-y-5 sm:px-8 sm:py-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:py-7',
         className,
       )}
     >

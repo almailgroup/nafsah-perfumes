@@ -60,13 +60,13 @@ export default function FinderQuestion({
       <div className="flex items-baseline justify-between gap-6">
         {/* Not a live region: the screen is remounted per question, so the
             step is read as the description of the heading that takes focus. */}
-        <p id={stepId} className="t-eyebrow text-green-600">
+        <p id={stepId} className="t-eyebrow text-ink-950">
           {stepText}
         </p>
         <p className="t-eyebrow text-end text-snow-600">{tr(question.label)}</p>
       </div>
-      {/* Progress as steps, the homepage's hairlines: green where answered,
-          gold ahead, each parted from the next by a 2px gap of paper. */}
+      {/* Progress as steps, the homepage's hairlines: black where answered,
+          a fog hairline ahead, each parted from the next by a 2px gap of white. */}
       <div
         role="progressbar"
         aria-label={t('finder.progress')}
@@ -78,7 +78,7 @@ export default function FinderQuestion({
         style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
       >
         {Array.from({ length: total }, (_, step) => (
-          <span key={step} className={classNames(step <= index ? 'h-[2px] bg-green-600' : 'mt-px h-px bg-gold-500/40')} />
+          <span key={step} className={classNames(step <= index ? 'h-[2px] bg-ink-950' : 'mt-px h-px bg-snow-400/40')} />
         ))}
       </div>
 
@@ -122,8 +122,8 @@ export default function FinderQuestion({
               className={classNames(
                 'group relative flex h-full w-full items-start gap-4 border p-4 text-start transition-[border-color,background-color,box-shadow,transform] duration-600 ease-house sm:flex-col sm:gap-0 sm:p-6',
                 selected
-                  ? 'border-green-600 bg-snow-100 shadow-[inset_0_0_0_1px_#006039]'
-                  : 'border-snow-200 bg-snow-50 hover:-translate-y-0.5 hover:border-green-600/50 hover:shadow-[0_18px_40px_-30px_rgba(8,20,15,0.55)]',
+                  ? 'border-ink-950 bg-snow-100 shadow-[inset_0_0_0_1px_theme(colors.ink.950)]'
+                  : 'border-snow-200 bg-snow-50 hover:-translate-y-0.5 hover:border-ink-950/50 hover:shadow-[0_18px_40px_-30px_rgba(11,11,11,0.55)]',
               )}
             >
               {/* The answer's mark in a small arch, as on the homepage's first question. */}
@@ -132,8 +132,8 @@ export default function FinderQuestion({
                 className={classNames(
                   'arch relative grid h-12 w-9 shrink-0 place-items-end justify-center border pb-2 transition-colors duration-600 ease-house sm:h-14 sm:w-10 sm:pb-2.5',
                   selected
-                    ? 'border-green-600 bg-green-600 text-snow-50'
-                    : 'border-gold-500/60 text-green-600 group-hover:border-green-600',
+                    ? 'border-ink-950 bg-ink-950 text-snow-50'
+                    : 'border-snow-400/60 text-ink-950 group-hover:border-ink-950',
                 )}
               >
                 {Icon && <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.25} />}
@@ -147,7 +147,7 @@ export default function FinderQuestion({
               {selected && (
                 <Check
                   aria-hidden="true"
-                  className="absolute end-4 top-4 h-4 w-4 text-green-600 sm:end-5 sm:top-5"
+                  className="absolute end-4 top-4 h-4 w-4 text-ink-950 sm:end-5 sm:top-5"
                   strokeWidth={1.75}
                 />
               )}
@@ -156,11 +156,11 @@ export default function FinderQuestion({
         })}
       </div>
 
-      <div className="mt-10 flex items-center justify-between gap-4 border-t border-gold-500/45 pt-6 sm:mt-14">
+      <div className="mt-10 flex items-center justify-between gap-4 border-t border-snow-400/45 pt-6 sm:mt-14">
         <button
           type="button"
           onClick={onBack}
-          className="t-eyebrow group inline-flex min-h-11 items-center gap-2 text-snow-600 transition-colors duration-400 ease-house hover:text-green-600"
+          className="t-eyebrow group inline-flex min-h-11 items-center gap-2 text-snow-600 transition-colors duration-400 ease-house hover:text-ink-950"
         >
           <Back
             aria-hidden="true"

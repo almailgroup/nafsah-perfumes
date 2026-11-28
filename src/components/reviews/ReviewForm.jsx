@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, CircleAlert } from 'lucide-react'
 import StarInput from './StarInput'
 import { useLocale } from '../../i18n/locale-context'
 import {
@@ -25,6 +25,27 @@ const EMPTY = {
 // Where focus goes after a failed submit: the first problem in reading order.
 const FIELD_ORDER = [...RATING_KEYS, 'body', 'name', 'area']
 const SCALE = [1, 2, 3, 4, 5]
+
+// The failed-submit summary: a black rule at the start, the alert icon and
+// the words in black.
+const SUMMARY =
+  'mt-6 flex items-start gap-2 border-s-2 border-ink-950 ps-4 font-sans text-[14px] text-ink-950 rtl:font-sans-ar'
+
+/** A field's error: black behind the alert icon, never colour alone. */
+function ErrorText({ id, className, children }) {
+  return (
+    <p
+      id={id}
+      className={classNames(
+        'flex items-start gap-1.5 font-sans text-[13px] leading-snug text-ink-950 rtl:font-sans-ar',
+        className,
+      )}
+    >
+      <CircleAlert aria-hidden="true" strokeWidth={1.5} className="mt-[2px] h-3.5 w-3.5 shrink-0" />
+      <span>{children}</span>
+    </p>
+  )
+}
 
 /**
  * Write a review: the four ratings (all required), the text with a live
@@ -107,9 +128,9 @@ export default function ReviewForm({ productName, add, onDone }) {
 
   if (saved) {
     return (
-      <div className="panel border-t border-gold-500/45 px-6 py-7">
-        <span className="grid h-11 w-11 place-items-center rounded-full border border-gold-500/60">
-          <Check aria-hidden="true" className="h-5 w-5 text-green-600" strokeWidth={1.5} />
+      <div className="panel border-t border-snow-400/45 px-6 py-7">
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-snow-400/60">
+          <Check aria-hidden="true" className="h-5 w-5 text-ink-950" strokeWidth={1.5} />
         </span>
         <h4
           ref={successRef}
@@ -122,7 +143,7 @@ export default function ReviewForm({ productName, add, onDone }) {
         <button
           type="button"
           onClick={onDone}
-          className="t-eyebrow mt-6 border-b border-gold-500/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+          className="t-eyebrow mt-6 border-b border-snow-400/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
         >
           {t('reviews.form.done')}
         </button>
@@ -132,7 +153,7 @@ export default function ReviewForm({ productName, add, onDone }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-labelledby={id('title')} className="border border-snow-200 bg-snow-50">
-      <div className="panel border-b border-gold-500/45 px-5 py-4 sm:px-6">
+      <div className="panel border-b border-snow-400/45 px-5 py-4 sm:px-6">
         <h4 id={id('title')} className="t-h3 text-ink-950">
           {t('reviews.form.title', { name: productName })}
         </h4>
@@ -140,7 +161,7 @@ export default function ReviewForm({ productName, add, onDone }) {
 
       <div className="px-5 pb-6 pt-5 sm:px-6">
         <fieldset>
-          <legend className="t-eyebrow text-green-600">{t('reviews.form.ratings')}</legend>
+          <legend className="t-eyebrow text-ink-950">{t('reviews.form.ratings')}</legend>
           <p className="mt-1.5 font-sans text-[13px] text-snow-600 rtl:font-sans-ar">{t('reviews.form.allRequired')}</p>
 
           <div className="mt-3 border-t border-snow-200">
@@ -177,12 +198,9 @@ export default function ReviewForm({ productName, add, onDone }) {
                     invalid={Boolean(error)}
                   />
                   {error && (
-                    <p
-                      id={id(`${key}-error`)}
-                      className="font-sans text-[13px] text-alert-600 rtl:font-sans-ar sm:col-span-2"
-                    >
+                    <ErrorText id={id(`${key}-error`)} className="sm:col-span-2">
                       {error}
-                    </p>
+                    </ErrorText>
                   )}
                 </div>
               )
@@ -207,8 +225,8 @@ export default function ReviewForm({ productName, add, onDone }) {
             aria-invalid={Boolean(errors.body) || undefined}
             aria-describedby={describedBy(id('body-help'), id('body-count'), errors.body && id('body-error'))}
             className={classNames(
-              'field mt-2 resize-y focus:shadow-[inset_0_0_0_1px_#006039]',
-              errors.body && 'border-alert-600',
+              'field mt-2 resize-y focus:shadow-[inset_0_0_0_1px_theme(colors.ink.950)]',
+              errors.body && 'border-ink-950',
             )}
           />
           <div className="mt-2 flex items-start justify-between gap-4">
@@ -219,7 +237,7 @@ export default function ReviewForm({ productName, add, onDone }) {
               id={id('body-count')}
               className={classNames(
                 't-figure shrink-0 text-[12px] font-normal',
-                bodyLength > BODY_MAX ? 'text-alert-600' : 'text-snow-600',
+                bodyLength > BODY_MAX ? 'text-ink-950' : 'text-snow-600',
               )}
             >
               {t('reviews.form.counter', {
@@ -229,9 +247,9 @@ export default function ReviewForm({ productName, add, onDone }) {
             </p>
           </div>
           {errors.body && (
-            <p id={id('body-error')} className="mt-2 font-sans text-[13px] text-alert-600 rtl:font-sans-ar">
+            <ErrorText id={id('body-error')} className="mt-2">
               {message('body')}
-            </p>
+            </ErrorText>
           )}
         </div>
 
@@ -255,17 +273,17 @@ export default function ReviewForm({ productName, add, onDone }) {
               aria-invalid={Boolean(errors.name) || undefined}
               aria-describedby={describedBy(id('name-help'), errors.name && id('name-error'))}
               className={classNames(
-                'field mt-2 focus:shadow-[inset_0_0_0_1px_#006039]',
-                errors.name && 'border-alert-600',
+                'field mt-2 focus:shadow-[inset_0_0_0_1px_theme(colors.ink.950)]',
+                errors.name && 'border-ink-950',
               )}
             />
             <p id={id('name-help')} className="mt-2 font-sans text-[13px] text-snow-600 rtl:font-sans-ar">
               {t('reviews.form.nameHelp')}
             </p>
             {errors.name && (
-              <p id={id('name-error')} className="mt-1 font-sans text-[13px] text-alert-600 rtl:font-sans-ar">
+              <ErrorText id={id('name-error')} className="mt-1">
                 {message('name')}
-              </p>
+              </ErrorText>
             )}
           </div>
 
@@ -288,17 +306,17 @@ export default function ReviewForm({ productName, add, onDone }) {
               aria-invalid={Boolean(errors.area) || undefined}
               aria-describedby={describedBy(id('area-help'), errors.area && id('area-error'))}
               className={classNames(
-                'field mt-2 focus:shadow-[inset_0_0_0_1px_#006039]',
-                errors.area && 'border-alert-600',
+                'field mt-2 focus:shadow-[inset_0_0_0_1px_theme(colors.ink.950)]',
+                errors.area && 'border-ink-950',
               )}
             />
             <p id={id('area-help')} className="mt-2 font-sans text-[13px] text-snow-600 rtl:font-sans-ar">
               {t('reviews.form.areaHelp')}
             </p>
             {errors.area && (
-              <p id={id('area-error')} className="mt-1 font-sans text-[13px] text-alert-600 rtl:font-sans-ar">
+              <ErrorText id={id('area-error')} className="mt-1">
                 {message('area')}
-              </p>
+              </ErrorText>
             )}
           </div>
         </div>
@@ -307,20 +325,16 @@ export default function ReviewForm({ productName, add, onDone }) {
             details, and the summary goes once they are all put right. */}
         <div role="alert">
           {storageError ? (
-            <p
-              key={failure?.n}
-              className="mt-6 border-s-2 border-alert-600 ps-4 font-sans text-[14px] text-alert-600 rtl:font-sans-ar"
-            >
-              {t(storageError)}
+            <p key={failure?.n} className={SUMMARY}>
+              <CircleAlert aria-hidden="true" strokeWidth={1.5} className="mt-[3px] h-4 w-4 shrink-0" />
+              <span>{t(storageError)}</span>
             </p>
           ) : (
             failure?.count > 0 &&
             invalid.length > 0 && (
-              <p
-                key={failure.n}
-                className="mt-6 border-s-2 border-alert-600 ps-4 font-sans text-[14px] text-alert-600 rtl:font-sans-ar"
-              >
-                {tc('reviews.form.errorSummary', failure.count)}
+              <p key={failure.n} className={SUMMARY}>
+                <CircleAlert aria-hidden="true" strokeWidth={1.5} className="mt-[3px] h-4 w-4 shrink-0" />
+                <span>{tc('reviews.form.errorSummary', failure.count)}</span>
               </p>
             )
           )}

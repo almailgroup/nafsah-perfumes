@@ -35,7 +35,7 @@ export default function Stars({ value = 0, size = 12, className }) {
     <span aria-hidden="true" className={classNames('relative inline-flex shrink-0', className)} style={{ width }}>
       {row('text-snow-300')}
       <span className="absolute inset-y-0 start-0 overflow-hidden" style={{ width: filled }}>
-        {row('text-green-600')}
+        {row('text-ink-950')}
       </span>
     </span>
   )

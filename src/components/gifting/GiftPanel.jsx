@@ -12,14 +12,14 @@ const FROM_MAX = 60
 // The counter speaks up only near the end, not on every keystroke.
 const NEAR_LIMIT = 20
 
-// The selected choice: a green frame and green-ringed dot, as on the format
+// The selected choice: a black frame and black-ringed dot, as on the format
 // toggle and the checkout's radio cards (7.4:1 against the page).
-const CHECKED_CARD = 'border-green-600 bg-snow-100 shadow-[inset_0_0_0_1px_#006039]'
+const CHECKED_CARD = 'border-ink-950 bg-snow-100 shadow-[inset_0_0_0_1px_theme(colors.ink.950)]'
 const IDLE_CARD = 'border-snow-300 bg-snow-50 hover:border-snow-600'
 const FOCUS_WITHIN =
-  'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-green-600 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-snow-50'
+  'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink-950 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-snow-50'
 // The house field, its focus frame doubled to 2px, in a face for either script.
-const FIELD = classNames('field focus:shadow-[inset_0_0_0_1px_#006039]', TYPED_FONT)
+const FIELD = classNames('field focus:shadow-[inset_0_0_0_1px_theme(colors.ink.950)]', TYPED_FONT)
 
 /** "Send as a gift": a switch the size of its whole row, square like everything else in the house. */
 function GiftSwitch({ id, checked, onChange, compact }) {
@@ -50,12 +50,12 @@ function GiftSwitch({ id, checked, onChange, compact }) {
           </span>
         )}
       </span>
-      {/* Off: an ink-grey frame and thumb at the start. On: Arab Green, the thumb at the end. */}
+      {/* Off: an ink-grey frame and thumb at the start. On: black, the thumb at the end. */}
       <span
         aria-hidden="true"
         className={classNames(
           'relative mt-0.5 h-[22px] w-10 shrink-0 border transition-colors duration-300',
-          checked ? 'border-green-600 bg-green-600' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
+          checked ? 'border-ink-950 bg-ink-950' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
         )}
       >
         <span
@@ -78,10 +78,10 @@ function Dot({ checked }) {
       aria-hidden="true"
       className={classNames(
         'grid h-4 w-4 shrink-0 place-items-center rounded-full border',
-        checked ? 'border-green-600' : 'border-snow-600',
+        checked ? 'border-ink-950' : 'border-snow-600',
       )}
     >
-      {checked && <span className="h-2 w-2 rounded-full bg-green-600" />}
+      {checked && <span className="h-2 w-2 rounded-full bg-ink-950" />}
     </span>
   )
 }
@@ -108,7 +108,7 @@ function BoxChoice({ id, value, onChange, compact }) {
               id={`${optionId}-price`}
               className={classNames(
                 'shrink-0 leading-snug',
-                free ? 'font-sans text-[13px] text-green-600 rtl:font-sans-ar' : 't-figure text-[14px] text-ink-950',
+                free ? 'font-sans text-[13px] text-ink-950 rtl:font-sans-ar' : 't-figure text-[14px] text-ink-950',
               )}
             >
               {free ? t('complimentary') : formatPrice(box.priceFils, lang)}
@@ -284,8 +284,8 @@ function CheckRow({ id, checked, onChange, label, hint }) {
         aria-hidden="true"
         className={classNames(
           'mt-[2px] grid h-[18px] w-[18px] shrink-0 place-items-center border transition-colors duration-300',
-          'peer-focus-visible:ring-2 peer-focus-visible:ring-green-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-snow-50',
-          checked ? 'border-green-600 bg-green-600 text-snow-50' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
+          'peer-focus-visible:ring-2 peer-focus-visible:ring-ink-950 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-snow-50',
+          checked ? 'border-ink-950 bg-ink-950 text-snow-50' : 'border-snow-600 bg-snow-50 group-hover:border-ink-950',
         )}
       >
         {checked && <Check className="h-3 w-3" strokeWidth={1.75} />}

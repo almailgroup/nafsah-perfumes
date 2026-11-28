@@ -45,8 +45,8 @@ describe('Footer', () => {
   const en = render(<Footer />)
   const ar = render(<Footer />, 'ar')
 
-  it('is the contentinfo landmark on green, with one Al Sadu band at its top, hidden from assistive tech', () => {
-    expect(en.startsWith('<footer class="on-green relative bg-green-700')).toBe(true)
+  it('is the contentinfo landmark on black, with one Al Sadu band at its top, hidden from assistive tech', () => {
+    expect(en.startsWith('<footer class="on-dark relative bg-ink-950')).toBe(true)
     const bands = tags(en, /<div class="sadu[^"]*"[^>]*>/g)
     expect(bands).toHaveLength(1)
     expect(attr(bands[0], 'aria-hidden')).toBe('true')
@@ -129,14 +129,14 @@ describe('Footer', () => {
     expect(text(en)).toContain('Join')
   })
 
-  // 17px is body text, not large: its placeholder needs 4.5:1 on the footer's green.
-  it('sets the email placeholder at AA contrast on green-700', () => {
-    const { snow, green } = config.theme.extend.colors
+  // 17px is body text, not large: its placeholder needs 4.5:1 on the footer's black.
+  it('sets the email placeholder at AA contrast on ink-950', () => {
+    const { snow, ink } = config.theme.colors
     const [input] = tags(en, /<input[^>]*>/g)
     const [, step, opacity] = attr(input, 'class').match(/(?:^|\s)placeholder:text-snow-(\d+)\/(\d+)(?:\s|$)/)
-    expect(en).toMatch(/<footer[^>]*\bbg-green-700\b/)
-    const shown = mix(green[700], snow[step], Number(opacity) / 100)
-    expect(contrast(shown, green[700])).toBeGreaterThanOrEqual(4.5)
+    expect(en).toMatch(/<footer[^>]*\bbg-ink-950\b/)
+    const shown = mix(ink[950], snow[step], Number(opacity) / 100)
+    expect(contrast(shown, ink[950])).toBeGreaterThanOrEqual(4.5)
   })
 
   it('names the boutique, its hours and how to reach it', () => {

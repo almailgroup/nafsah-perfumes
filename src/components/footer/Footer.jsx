@@ -12,7 +12,7 @@ import { COLUMNS, EMAIL, PAYMENTS, PHONE } from './links'
 import Wordmark from './Wordmark'
 
 /*
- * The footer (docs/redesign.md §6): green-700 under one Al Sadu band. The
+ * The footer (docs/redesign.md §6): black (ink-950) under one Al Sadu band. The
  * private list, the house (wordmark, boutique, hours, email, telephone),
  * three columns of links, the small print, and the wordmark again, full
  * width at 12%, as the page's sign-off.
@@ -40,7 +40,7 @@ const readWide = () => (typeof window === 'undefined' ? true : (window.matchMedi
 // no accordion controls — the links are there for whoever reads the markup.
 const readWideOnServer = () => true
 
-// Links on green: paper text, the owner's thick close rule (.nav-link) in
+// Links on black: fog and white text, the owner's thick close rule (.nav-link) in
 // currentColor on hover and focus. The rule offset is measured per script.
 const LINK =
   'nav-link font-sans text-[15px] leading-[1.45] text-snow-200 transition-colors duration-300 hover:text-snow-50 focus-visible:text-snow-50 [--nav-rule-bottom:-5px] rtl:font-sans-ar rtl:text-[14.5px] rtl:[--nav-rule-bottom:-3px]'
@@ -88,7 +88,7 @@ export function Column({ column, wide, open, onToggle, onGoToSection, vial }) {
 
   return (
     <nav aria-labelledby={headingId} className="border-b border-snow-50/15 md:border-0">
-      <h2 className="t-eyebrow text-gold-300">
+      <h2 className="t-eyebrow text-snow-300">
         {wide ? (
           <span id={headingId}>{t(column.title)}</span>
         ) : (
@@ -133,7 +133,7 @@ export function Column({ column, wide, open, onToggle, onGoToSection, vial }) {
   )
 }
 
-/** The private list: an email on a single gold line, and an honest answer. */
+/** The private list: an email on a single fog line, and an honest answer. */
 function PrivateList() {
   const { t, isRtl } = useLocale()
   const uid = useId()
@@ -168,7 +168,7 @@ function PrivateList() {
   return (
     <div className="grid gap-x-10 gap-y-7 py-12 sm:gap-y-10 sm:py-20 lg:grid-cols-12 lg:pb-20 lg:pt-24">
       <div className="lg:col-span-6">
-        <Eyebrow tone="green">{t('privateList')}</Eyebrow>
+        <Eyebrow tone="dark">{t('privateList')}</Eyebrow>
         <h2 id={titleId} className="t-h2x mt-5 max-w-[15ch] text-balance text-snow-50 rtl:max-w-[19ch]">
           {t('newsletterTitle')}
         </h2>
@@ -181,12 +181,12 @@ function PrivateList() {
           <label htmlFor={inputId} className="t-eyebrow block text-snow-300">
             {t('emailAddress')}
           </label>
-          {/* The field is one line: gold at 40%, paper and doubled on focus,
+          {/* The field is one line: fog at 60% (4.6:1 on black), white and doubled on focus,
               so the focus is seen without a box drawn round the line. */}
           <div
             className={classNames(
-              'mt-2 flex items-center gap-5 border-b transition-[border-color,box-shadow] duration-400 ease-house focus-within:border-snow-50 focus-within:shadow-[0_1px_0_0_#fbfaf7]',
-              error ? 'border-gold-300' : 'border-gold-300/40',
+              'mt-2 flex items-center gap-5 border-b transition-[border-color,box-shadow] duration-400 ease-house focus-within:border-snow-50 focus-within:shadow-[0_1px_0_0_theme(colors.snow.50)]',
+              error ? 'border-snow-300' : 'border-snow-300/60',
             )}
           >
             <input
@@ -209,7 +209,7 @@ function PrivateList() {
             />
             <button
               type="submit"
-              className="group -me-1 inline-flex shrink-0 items-center gap-3 px-1 py-3 t-eyebrow text-snow-50 transition-colors duration-300 hover:text-gold-300"
+              className="group -me-1 inline-flex shrink-0 items-center gap-3 px-1 py-3 t-eyebrow text-snow-50 transition-colors duration-300 hover:text-snow-300"
             >
               {subscribed ? (
                 <>
@@ -228,10 +228,10 @@ function PrivateList() {
               )}
             </button>
           </div>
-          {/* The house's alert red cannot be read on green, so an error is
-              gold-300 with an icon: never colour alone. */}
+          {/* An error on black is fog text behind the alert icon, as it is
+              black behind the icon on white: never colour alone. */}
           {error && (
-            <p id={errorId} role="alert" className="t-small mt-3 flex items-center gap-2 text-gold-300">
+            <p id={errorId} role="alert" className="t-small mt-3 flex items-center gap-2 text-snow-300">
               <CircleAlert aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
               {t(error)}
             </p>
@@ -266,7 +266,7 @@ function House() {
       </div>
       {/* One address in both languages: the Kuwait boutique. */}
       <address className="not-italic">
-        <p className="t-eyebrow text-gold-300">{t('boutiqueTitle')}</p>
+        <p className="t-eyebrow text-snow-300">{t('boutiqueTitle')}</p>
         <p className="t-small mt-3 text-snow-200">{t('finder.site.boutiqueAddress')}</p>
         <p className="t-small text-snow-300">
           <span className="sr-only">{t('hoursLabel')}: </span>
@@ -304,14 +304,14 @@ export default function Footer({ onGoToSection }) {
   const year = formatNumber(new Date().getFullYear(), lang, { useGrouping: false })
 
   return (
-    <footer className="on-green relative bg-green-700 text-snow-50">
+    <footer className="on-dark relative bg-ink-950 text-snow-50">
       {/* The one Al Sadu band of the footer, a little finer on a phone. */}
       <div className="sadu sadu-sm sm:[--u:2px]" aria-hidden="true" />
 
       <div className="wrap">
         <PrivateList />
 
-        <Sep tone="green" />
+        <Sep tone="dark" />
 
         <div className="grid gap-x-10 gap-y-10 pb-4 pt-10 sm:gap-y-12 sm:pt-16 md:pb-16 lg:grid-cols-12 lg:pb-20 lg:pt-16">
           <div className="lg:col-span-4">

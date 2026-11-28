@@ -86,9 +86,9 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
               {...common}
               className={classNames(
                 'relative flex min-w-0 flex-col items-center justify-center gap-0.5 px-2 py-2 text-center transition-colors duration-300 focus-visible:z-10',
-                // Selected: a 2px Arab Green frame and green type, 7.4:1 on paper.
+                // Selected: a 2px black frame and black type, 19.7:1 on white.
                 checked
-                  ? 'bg-snow-50 text-green-600 shadow-[inset_0_0_0_2px_#006039]'
+                  ? 'bg-snow-50 text-ink-950 shadow-[inset_0_0_0_2px_theme(colors.ink.950)]'
                   : 'bg-snow-50 text-snow-600 hover:text-ink-950',
               )}
             >
@@ -106,7 +106,7 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
             className={classNames(
               'flex w-full items-center justify-between gap-4 border px-4 py-3 text-start transition-colors duration-300',
               checked
-                ? 'border-green-600 bg-snow-100 shadow-[inset_0_0_0_1px_#006039]'
+                ? 'border-ink-950 bg-snow-100 shadow-[inset_0_0_0_1px_theme(colors.ink.950)]'
                 : 'border-snow-300 bg-snow-50 hover:border-snow-600',
             )}
           >
@@ -116,10 +116,10 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
                 aria-hidden="true"
                 className={classNames(
                   'grid h-4 w-4 shrink-0 place-items-center rounded-full border',
-                  checked ? 'border-green-600' : 'border-snow-600',
+                  checked ? 'border-ink-950' : 'border-snow-600',
                 )}
               >
-                {checked && <span className="h-2 w-2 rounded-full bg-green-600" />}
+                {checked && <span className="h-2 w-2 rounded-full bg-ink-950" />}
               </span>
               <span className="min-w-0">
                 <span className="block font-sans text-[14px] font-medium leading-snug text-ink-950 rtl:font-sans-ar">

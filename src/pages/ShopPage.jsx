@@ -28,7 +28,7 @@ function EmptyState({ catalogue, onSettled }) {
   const Forward = isRtl ? ArrowLeft : ArrowRight
 
   return (
-    <div className="flex animate-fade-in flex-col items-center border-y border-gold-500/45 px-6 py-16 text-center sm:py-24">
+    <div className="flex animate-fade-in flex-col items-center border-y border-snow-400/45 px-6 py-16 text-center sm:py-24">
       <Lozenge tone="outline" size={9} />
       <h3 className="t-h3 mt-7 text-ink-950">{t('noMatch')}</h3>
       <p className="t-copy mt-3 max-w-[40ch] text-snow-600">{t('catalogue.empty.body')}</p>
@@ -51,7 +51,7 @@ function EmptyState({ catalogue, onSettled }) {
       </button>
       <Link
         to={SCENT_FINDER}
-        className="group t-small mt-7 inline-flex max-w-sm items-center gap-2 text-green-600 underline decoration-gold-500/60 underline-offset-[6px] transition-colors hover:decoration-green-600"
+        className="group t-small mt-7 inline-flex max-w-sm items-center gap-2 text-ink-950 underline decoration-snow-400/60 underline-offset-[6px] transition-colors hover:decoration-ink-950"
       >
         {t('catalogue.empty.finder')}
         <Forward
@@ -145,7 +145,7 @@ export default function ShopPage({ catalogue, onOpenProduct }) {
       {/* One container for the filter bar and the grid, so the phone bar
           stays under the header for the whole length of the results. */}
       <Wrap className="mt-6 lg:mt-8">
-        <ShopToolbar catalogue={catalogue} className="lg:border-t lg:border-gold-500/45 lg:pt-6" />
+        <ShopToolbar catalogue={catalogue} className="lg:border-t lg:border-snow-400/45 lg:pt-6" />
 
         <section aria-labelledby={resultsId} className="mt-6 lg:mt-10">
           <h2 id={resultsId} ref={resultsRef} tabIndex={-1} className="sr-only">

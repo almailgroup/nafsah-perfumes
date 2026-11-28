@@ -6,16 +6,16 @@ import { classNames, formatNumber } from '../../../lib/format'
 import { TOKENS, alpha } from '../../../lib/palette'
 
 /*
- * The house seal (docs/redesign.md §3.8): a round blind stamp in gold
- * hairline — the Arabic name نَفْسَة at its centre under a small khatim star,
- * the Latin name round the top of the ring and the founding year round the
- * bottom, with a lozenge at either side. Both names are the dictionaries'
- * own `brand`, the year is HOUSE_FOUNDED (in the reader's digits). Gold is
- * ornament only here; the letters are green-600 and ink, as on paper they
- * must be. Decorative: the house text beside it carries the same facts.
+ * The house seal (docs/redesign.md §3.8): a round blind stamp on fog in
+ * ornament hairline — the Arabic name نَفْسَة at its centre under a small
+ * khatim star, the Latin name round the top of the ring and the founding
+ * year round the bottom, with a lozenge at either side. Both names are the
+ * dictionaries' own `brand`, the year is HOUSE_FOUNDED (in the reader's
+ * digits). The rings, star and lozenges are the ornament grey; every letter
+ * is black. Decorative: the house text beside it carries the same facts.
  */
 
-const { gold: GOLD, green: GREEN, ink: INK, panel: PANEL } = TOKENS
+const { ornament: RULE, ink: INK, panel: PANEL } = TOKENS
 
 const C = 120
 const R_OUTER = 116
@@ -51,10 +51,10 @@ export default function HouseSeal({ className }) {
       </defs>
 
       <circle cx={C} cy={C} r={R_OUTER} fill={PANEL} />
-      <circle cx={C} cy={C} r={R_OUTER} fill="none" stroke={GOLD} strokeOpacity="0.85" strokeWidth="0.9" />
-      <circle cx={C} cy={C} r={R_RING_OUT} fill="none" stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.6" />
-      <circle cx={C} cy={C} r={R_RING_IN} fill="none" stroke={GOLD} strokeOpacity="0.85" strokeWidth="0.9" />
-      <circle cx={C} cy={C} r={R_RING_IN - 5} fill="none" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.5" />
+      <circle cx={C} cy={C} r={R_OUTER} fill="none" stroke={RULE} strokeOpacity="0.85" strokeWidth="0.9" />
+      <circle cx={C} cy={C} r={R_RING_OUT} fill="none" stroke={RULE} strokeOpacity="0.55" strokeWidth="0.6" />
+      <circle cx={C} cy={C} r={R_RING_IN} fill="none" stroke={RULE} strokeOpacity="0.85" strokeWidth="0.9" />
+      <circle cx={C} cy={C} r={R_RING_IN - 5} fill="none" stroke={RULE} strokeOpacity="0.4" strokeWidth="0.5" />
 
       {/* The ring: the Latin name over the top, the year under the bottom, a lozenge each side. */}
       <text
@@ -84,12 +84,12 @@ export default function HouseSeal({ className }) {
         </textPath>
       </text>
       {[C - (R_RING_OUT + R_RING_IN) / 2, C + (R_RING_OUT + R_RING_IN) / 2].map((x) => (
-        <path key={x} d={`M${x} ${C - 4} L${x + 4} ${C} L${x} ${C + 4} L${x - 4} ${C} Z`} fill={GOLD} />
+        <path key={x} d={`M${x} ${C - 4} L${x + 4} ${C} L${x} ${C + 4} L${x - 4} ${C} Z`} fill={RULE} />
       ))}
 
       {/* The centre: a khatim, the Arabic name, a short rule. */}
-      <path d={khatim(C, 78, 13)} fill="none" stroke={GOLD} strokeWidth="0.9" />
-      <circle cx={C} cy={78} r="1.6" fill={GOLD} />
+      <path d={khatim(C, 78, 13)} fill="none" stroke={RULE} strokeWidth="0.9" />
+      <circle cx={C} cy={78} r="1.6" fill={RULE} />
       <text
         x={C}
         y={C + 16}
@@ -97,13 +97,13 @@ export default function HouseSeal({ className }) {
         direction="rtl"
         fontFamily="'Reem Kufi', 'Noto Kufi Arabic', sans-serif"
         fontSize="42"
-        fill={GREEN}
+        fill={INK}
       >
         {arabic}
       </text>
-      <line x1={C - 22} x2={C - 6} y1={C + 34} y2={C + 34} stroke={GOLD} strokeOpacity="0.8" strokeWidth="0.8" />
-      <line x1={C + 6} x2={C + 22} y1={C + 34} y2={C + 34} stroke={GOLD} strokeOpacity="0.8" strokeWidth="0.8" />
-      <path d={`M${C} ${C + 31} L${C + 3} ${C + 34} L${C} ${C + 37} L${C - 3} ${C + 34} Z`} fill={alpha(GOLD, 0.9)} />
+      <line x1={C - 22} x2={C - 6} y1={C + 34} y2={C + 34} stroke={RULE} strokeOpacity="0.8" strokeWidth="0.8" />
+      <line x1={C + 6} x2={C + 22} y1={C + 34} y2={C + 34} stroke={RULE} strokeOpacity="0.8" strokeWidth="0.8" />
+      <path d={`M${C} ${C + 31} L${C + 3} ${C + 34} L${C} ${C + 37} L${C - 3} ${C + 34} Z`} fill={alpha(RULE, 0.9)} />
     </svg>
   )
 }

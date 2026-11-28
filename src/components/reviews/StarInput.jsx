@@ -86,10 +86,10 @@ const StarInput = forwardRef(function StarInput(
                   'transition-colors duration-200',
                   lit
                     ? preview && !(n <= value)
-                      ? 'text-green-600/60'
-                      : 'text-green-600'
+                      ? 'text-ink-950/60'
+                      : 'text-ink-950'
                     : invalid
-                      ? 'text-alert-600'
+                      ? 'text-ink-950'
                       : 'text-snow-600',
                 )}
               />

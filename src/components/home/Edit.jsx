@@ -77,7 +77,7 @@ function FeaturePlate({ product, onOpen, className }) {
       </div>
 
       <div className="flex flex-col md:justify-end lg:mt-7">
-        <div className="flex items-end justify-between gap-6 border-b border-gold-500/45 pb-4">
+        <div className="flex items-end justify-between gap-6 border-b border-snow-400/45 pb-4">
           <div className="min-w-0">
             <p className="t-eyebrow flex items-center gap-2.5 text-snow-600">
               <span>{t('trust.card.number', { number: formatOrdinal(CATALOGUE_NUMBERS[product.id], lang) })}</span>
@@ -112,10 +112,11 @@ function FeaturePlate({ product, onOpen, className }) {
 }
 
 /**
- * The fifth tile: every perfume. md and up, a green-700 tile with the count
- * standing in an arch of gold hairline; on a phone, a full-width row.
- * Its focus ring is the paper ground's (not .on-green): the ring is drawn
- * outside the tile, on paper, where a paper ring would not show.
+ * The fifth tile: every perfume. md and up, a black tile with the count
+ * standing in an arch of fog hairline, lifting to ink-800 under the pointer;
+ * on a phone, a full-width row. Its focus ring is the white ground's (not
+ * .on-dark): the ring is drawn outside the tile, on white, where a white
+ * ring would not show.
  */
 function AllTile() {
   const { lang, t, isRtl } = useLocale()
@@ -126,23 +127,23 @@ function AllTile() {
       to={SHOP}
       aria-label={t('home.allCount', { count })}
       className={classNames(
-        'group relative flex items-center gap-5 overflow-hidden bg-green-700 px-5 py-4 text-snow-50 sm:gap-8 sm:px-8 sm:py-6 lg:px-10',
-        'transition-colors duration-600 ease-house hover:bg-green-600',
+        'group relative flex items-center gap-5 overflow-hidden bg-ink-950 px-5 py-4 text-snow-50 sm:gap-8 sm:px-8 sm:py-6 lg:px-10',
+        'transition-colors duration-600 ease-house hover:bg-ink-800',
       )}
     >
       {/* The count in a slim arch. */}
       <span
         aria-hidden="true"
-        className="arch relative grid h-16 w-11 shrink-0 place-items-center border border-gold-300/60 pt-3 sm:h-28 sm:w-[4.5rem]"
+        className="arch relative grid h-16 w-11 shrink-0 place-items-center border border-snow-300/60 pt-3 sm:h-28 sm:w-[4.5rem]"
       >
-        <span className="font-display text-[1.5rem] font-light leading-none text-gold-300 rtl:font-display-ar sm:text-[2.25rem]">
+        <span className="font-display text-[1.5rem] font-light leading-none text-snow-300 rtl:font-display-ar sm:text-[2.25rem]">
           {count}
         </span>
       </span>
       <span className="min-w-0 flex-1">
         <span className="t-h3 block text-snow-50">{t('shop.title.all')}</span>
       </span>
-      <span className="t-eyebrow hidden items-center gap-3 border-b border-gold-300/60 pb-2 text-snow-50 sm:inline-flex">
+      <span className="t-eyebrow hidden items-center gap-3 border-b border-snow-300/60 pb-2 text-snow-50 sm:inline-flex">
         {t('viewAll')}
         <Forward
           aria-hidden="true"
@@ -153,7 +154,7 @@ function AllTile() {
       <Forward
         aria-hidden="true"
         strokeWidth={1.25}
-        className="h-4 w-4 shrink-0 text-gold-300 transition-transform duration-600 ease-house group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:hidden"
+        className="h-4 w-4 shrink-0 text-snow-300 transition-transform duration-600 ease-house group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:hidden"
       />
     </Link>
   )

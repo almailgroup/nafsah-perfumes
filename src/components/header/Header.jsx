@@ -21,9 +21,11 @@ import SearchSheet from './SearchSheet'
 // Between 1024 and 1280 the four start labels have to clear the centred
 // wordmark by 24px or more, so the row tightens there: a little less
 // tracking (English only — Arabic carries none) and closer spacing.
+// Every label is black, at rest and current alike: the page on show keeps
+// its rule (.nav-link-active) rather than taking a colour of its own.
 const LABEL =
-  'nav-link nav-link-label t-eyebrow inline-flex shrink-0 items-center whitespace-nowrap py-3 transition-colors duration-300 lg:max-xl:tracking-[0.12em]'
-const tone = (active) => (active ? 'nav-link-active text-green-600' : 'text-ink-950')
+  'nav-link nav-link-label t-eyebrow inline-flex shrink-0 items-center whitespace-nowrap py-3 text-ink-950 lg:max-xl:tracking-[0.12em]'
+const tone = (active) => (active ? 'nav-link-active' : undefined)
 
 /** Two hairlines, the menu's mark: quieter than three bars. */
 function MenuGlyph() {
@@ -39,7 +41,7 @@ function MenuGlyph() {
  * The site header (docs/redesign.md §2).
  *
  * Desktop (lg+): a 76px sticky bar, paper at 95% over a backdrop blur, one
- * gold hairline below. Start: Perfumes ▾ (the panel), Perfume oils,
+ * ornament hairline below. Start: Perfumes ▾ (the panel), Perfume oils,
  * Gifting, Scent Finder. Centre: the wordmark. End: Search, the language
  * switch, Contact, the bag. Phone: a 60px bar — the menu (start), the
  * wordmark (centre), search and the bag (end).
@@ -93,7 +95,7 @@ export default function Header({ onOpenProduct }) {
             inside it, and the search sheet's scrim would stop at the bar. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 border-b border-gold-500/40 bg-snow-50/95 backdrop-blur-md"
+          className="pointer-events-none absolute inset-0 -z-10 border-b border-snow-400/40 bg-snow-50/95 backdrop-blur-md"
         />
 
         <div className="wrap grid h-[60px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 lg:h-[76px] lg:gap-6">
@@ -105,7 +107,7 @@ export default function Header({ onOpenProduct }) {
               aria-label={t('openMenu')}
               aria-expanded={menuOpen}
               aria-controls={menuId}
-              className="-ms-2.5 grid h-11 w-11 place-items-center text-ink-950 transition-colors duration-300 hover:text-green-600 lg:hidden"
+              className="-ms-2.5 grid h-11 w-11 place-items-center text-ink-950 transition-colors duration-300 hover:text-snow-600 lg:hidden"
             >
               <MenuGlyph />
             </button>
@@ -119,7 +121,7 @@ export default function Header({ onOpenProduct }) {
                     aria-expanded={panel.open}
                     aria-controls={panelId}
                     {...panel.buttonProps}
-                    className={classNames(LABEL, 'gap-1', panel.open ? 'nav-link-active text-ink-950' : tone(onPerfumes))}
+                    className={classNames(LABEL, 'gap-1', tone(panel.open || onPerfumes))}
                   >
                     {t('nav.perfumes')}
                     <ChevronDown
@@ -182,7 +184,7 @@ export default function Header({ onOpenProduct }) {
               aria-expanded={searchOpen}
               aria-haspopup="dialog"
               aria-label={t('search')}
-              className="grid h-11 w-11 place-items-center text-ink-950 transition-colors duration-300 hover:text-green-600 lg:hidden"
+              className="grid h-11 w-11 place-items-center text-ink-950 transition-colors duration-300 hover:text-snow-600 lg:hidden"
             >
               <Search aria-hidden="true" className="h-[19px] w-[19px]" strokeWidth={1.25} />
             </button>
@@ -191,7 +193,7 @@ export default function Header({ onOpenProduct }) {
               onClick={openSearch}
               aria-expanded={searchOpen}
               aria-haspopup="dialog"
-              className={classNames(LABEL, 'hidden gap-2 lg:inline-flex', searchOpen ? 'nav-link-active text-ink-950' : 'text-ink-950')}
+              className={classNames(LABEL, 'hidden gap-2 lg:inline-flex', tone(searchOpen))}
             >
               <Search aria-hidden="true" className="h-[15px] w-[15px] shrink-0" strokeWidth={1.4} />
               {t('search')}

@@ -1,17 +1,25 @@
 import { useId } from 'react'
 import { useLocale } from '../i18n/locale-context'
 import { classNames, formatOrdinal } from '../lib/format'
+import { TOKENS, displayPalette } from '../lib/palette'
 
 /**
  * Vector stand-in for product photography.
  *
- * An apothecary vial rather than a designer flacon: ground-glass stopper,
- * sloped shoulders, a wrapped paper label carrying the catalogue number, and a
- * wax seal at the neck. The glass is achromatic and the only colour is the
- * fragrance's own `palette`, so twelve of these read as one collection.
+ * An apothecary vial rather than a designer flacon: a black stopper, sloped
+ * shoulders, a wrapped white label carrying the catalogue number, and a grey
+ * wax seal at the neck — the house's black, white and ornament grey. The
+ * glass is achromatic and the liquid is the fragrance's own `palette`, drawn
+ * through displayPalette — in grey while the house is MONOCHROME, so the
+ * fifteen differ by shade alone and read as one collection.
  *
  * `label` is the concentration printed under the N ('EXTRAIT', 'EDP', 'EDT',
  * 'ATTAR' — CONCENTRATIONS[].abbr); without one that line stays blank.
+ *
+ * `ground` is what the vial stands against: 'light' (white or fog, the
+ * default) or 'dark' (a black niche). On black the glass and the black
+ * stopper take a fog edge instead of an ink one, so the stopper does not
+ * vanish into the ground; the label is printed in ink either way.
  *
  * The light comes from the reading start, as it does in every arch: the
  * glass's highlight, the stopper's glint, the seal's catch-light and the
@@ -49,7 +57,7 @@ const GLINT = [
 const STREAK_X = 57
 const STREAK_WIDTH = 7
 
-export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, label, className }) {
+export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, label, ground = 'light', className }) {
   const { lang, t, isRtl } = useLocale()
   const arabic = lang === 'ar'
   // The light falls from the reading start: from the right in Arabic.
@@ -62,11 +70,15 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
   const clip = `cl-${uid}`
 
   const surfaceY = BODY_BOTTOM - (BODY_BOTTOM - BODY_TOP) * fillLevel
+  const colours = displayPalette(palette)
 
-  const contour = '#08140f'
-  const contourOpacity = 0.5
-  const stopperFill = '#004d2e'
-  const labelFill = '#fbfaf7'
+  // The label's print, and the glass's edge: ink on light grounds, fog on black.
+  const contour = TOKENS.ink
+  const dark = ground === 'dark'
+  const edge = dark ? TOKENS.hairlineStrong : contour
+  const contourOpacity = dark ? 0.42 : 0.5
+  const stopperFill = TOKENS.ink
+  const labelFill = TOKENS.paper
 
   return (
     // Decorative: the product's name is always beside it in text.
@@ -77,9 +89,9 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
     >
       <defs>
         <linearGradient id={liquid} x1={mirrored ? 1 : 0} y1="0" x2={mirrored ? 0.15 : 0.85} y2="1">
-          <stop offset="0%" stopColor={palette.from} />
-          <stop offset="55%" stopColor={palette.via} />
-          <stop offset="100%" stopColor={palette.to} />
+          <stop offset="0%" stopColor={colours.from} />
+          <stop offset="55%" stopColor={colours.via} />
+          <stop offset="100%" stopColor={colours.to} />
         </linearGradient>
 
         <linearGradient id={glass} x1={mirrored ? 1 : 0} y1="0" x2={mirrored ? 0 : 1} y2="0">
@@ -97,7 +109,7 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
 
       {/* Ground-glass stopper */}
       <path d={STOPPER} fill={stopperFill} />
-      <path d={STOPPER} fill="none" stroke={contour} strokeOpacity={contourOpacity} strokeWidth="1.1" />
+      <path d={STOPPER} fill="none" stroke={edge} strokeOpacity={contourOpacity} strokeWidth="1.1" />
       <path d={glint} fill="#ffffff" opacity="0.2" />
       <rect x="88" y="29" width="24" height="6" fill={stopperFill} />
       <rect
@@ -106,13 +118,13 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
         width="24"
         height="6"
         fill="none"
-        stroke={contour}
+        stroke={edge}
         strokeOpacity={contourOpacity * 0.7}
         strokeWidth="1"
       />
 
       {/* Vial: glass shell, then liquid clipped inside it */}
-      <path d={SILHOUETTE} fill="#08140f" fillOpacity="0.07" />
+      <path d={SILHOUETTE} fill={edge} fillOpacity={dark ? 0.05 : 0.07} />
       <g clipPath={`url(#${clip})`}>
         <rect x="40" y={surfaceY} width="120" height={BODY_BOTTOM - surfaceY} fill={`url(#${liquid})`} />
         <rect x="40" y={surfaceY} width="120" height="1.75" fill="#ffffff" opacity="0.4" />
@@ -126,11 +138,11 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
           opacity="0.26"
         />
       </g>
-      <path d={SILHOUETTE} fill="none" stroke={contour} strokeOpacity={contourOpacity} strokeWidth="1.2" />
+      <path d={SILHOUETTE} fill="none" stroke={edge} strokeOpacity={contourOpacity} strokeWidth="1.2" />
 
-      {/* Wax seal at the neck — the only Boy Gold on the product itself */}
-      <circle cx="100" cy="80" r="7.5" fill="#a37e2c" />
-      <circle cx="100" cy="80" r="7.5" fill="none" stroke="#08140f" strokeOpacity="0.3" strokeWidth="0.8" />
+      {/* Wax seal at the neck, in the ornament grey */}
+      <circle cx="100" cy="80" r="7.5" fill={TOKENS.ornament} />
+      <circle cx="100" cy="80" r="7.5" fill="none" stroke={edge} strokeOpacity="0.3" strokeWidth="0.8" />
       <circle cx={x(97.4)} cy="77.4" r="2.1" fill="#ffffff" opacity="0.18" />
 
       {/* Wrapped paper label carrying the catalogue number */}
@@ -141,7 +153,7 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
         width="64"
         height="56"
         fill="none"
-        stroke="#08140f"
+        stroke={contour}
         strokeOpacity="0.3"
         strokeWidth="0.8"
       />
@@ -151,7 +163,7 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
         width="59"
         height="51"
         fill="none"
-        stroke="#08140f"
+        stroke={contour}
         strokeOpacity="0.18"
         strokeWidth="0.5"
       />
@@ -163,11 +175,11 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
         fontSize="20"
         letterSpacing="1"
         fontWeight="500"
-        fill="#08140f"
+        fill={contour}
       >
         N
       </text>
-      <line x1="78" y1="199" x2="122" y2="199" stroke="#08140f" strokeOpacity="0.3" strokeWidth="0.6" />
+      <line x1="78" y1="199" x2="122" y2="199" stroke={contour} strokeOpacity="0.3" strokeWidth="0.6" />
       {label && (
         <text
           x="100"
@@ -176,7 +188,7 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
           fontFamily={LATIN_FACE}
           fontSize="6"
           letterSpacing="1.5"
-          fill="#08140f"
+          fill={contour}
           fillOpacity="0.72"
         >
           {label}
@@ -190,7 +202,7 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
           fontFamily={arabic ? "'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif" : LATIN_FACE}
           fontSize="5.5"
           letterSpacing={arabic ? '0' : '1.2'}
-          fill="#08140f"
+          fill={contour}
           fillOpacity="0.55"
         >
           {/* Jost has no Arabic: in Arabic the number reads as it does on the card. */}
@@ -204,7 +216,7 @@ export default function BottleVisual({ palette, fillLevel = 0.88, catalogue, lab
         cy="271"
         rx="56"
         ry="5"
-        fill="#08140f"
+        fill={contour}
         opacity="0.14"
       />
     </svg>

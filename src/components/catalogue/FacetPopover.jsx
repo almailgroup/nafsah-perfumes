@@ -51,14 +51,13 @@ export default function FacetPopover({ label, count = 0, open, onOpenChange, wid
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => onOpenChange(!open)}
-        className={classNames(
-          't-eyebrow relative inline-flex h-10 items-center gap-2 px-3 transition-colors duration-400 ease-house',
-          count > 0 ? 'text-green-600' : 'text-ink-950 hover:text-green-600',
-        )}
+        // Black at rest, muted under the pointer; a facet in use says so
+        // with its black count, so the hover stays the same for both.
+        className="t-eyebrow relative inline-flex h-10 items-center gap-2 px-3 text-ink-950 transition-colors duration-400 ease-house hover:text-snow-600"
       >
         {label}
         {count > 0 && (
-          <span className="t-figure grid h-[18px] min-w-[18px] place-items-center rounded-full bg-green-600 px-1 text-[10px] leading-none text-snow-50">
+          <span className="t-figure grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ink-950 px-1 text-[10px] leading-none text-snow-50">
             <span className="sr-only">{' ('}</span>
             {formatNumber(count, lang)}
             <span className="sr-only">)</span>
@@ -85,7 +84,7 @@ export default function FacetPopover({ label, count = 0, open, onOpenChange, wid
           role="group"
           aria-label={label}
           className={classNames(
-            'absolute start-0 top-full z-30 mt-2 animate-scale-in border border-t-gold-500/60 border-snow-200 bg-snow-50 p-5 shadow-[0_22px_48px_-30px_rgba(8,20,15,0.55)]',
+            'absolute start-0 top-full z-30 mt-2 animate-scale-in border border-t-snow-400/60 border-snow-200 bg-snow-50 p-5 shadow-[0_22px_48px_-30px_rgba(11,11,11,0.55)]',
             wide ? 'w-[24rem]' : 'w-[19rem]',
           )}
         >

@@ -49,7 +49,7 @@ export default function House() {
             {t('houseQuote')}
           </blockquote>
           <figcaption className="t-eyebrow mt-5 flex items-center gap-4 text-snow-600 sm:mt-8">
-            <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+            <span aria-hidden="true" className="h-px w-8 bg-snow-400" />
             {t('founder')}
           </figcaption>
         </Reveal>
@@ -57,10 +57,10 @@ export default function House() {
         <div className="col-span-2 row-start-3 mt-8 sm:mt-14 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-16">
           <p className="t-copy max-w-[52ch] text-snow-600">{t('houseLede', vars)}</p>
 
-          <ol className="mt-10 hidden grid-cols-2 gap-x-8 gap-y-9 border-t border-gold-500/45 pt-9 sm:grid lg:gap-x-10">
+          <ol className="mt-10 hidden grid-cols-2 gap-x-8 gap-y-9 border-t border-snow-400/45 pt-9 sm:grid lg:gap-x-10">
             {PILLARS.map((key, index) => (
               <Reveal as="li" key={key} delay={(index % 2) * 90} className="min-w-0">
-                <span aria-hidden="true" className="t-eyebrow text-green-600">
+                <span aria-hidden="true" className="t-eyebrow text-ink-950">
                   {formatOrdinal(index + 1, lang)}
                 </span>
                 <h3 className="t-copy mt-2 font-medium text-ink-950">{t(`${key}Title`)}</h3>

@@ -2,18 +2,20 @@ import { useId } from 'react'
 import { PRODUCTS, CATALOGUE_NUMBERS } from '../../../data/products'
 import { useLocale } from '../../../i18n/locale-context'
 import { classNames, formatOrdinal } from '../../../lib/format'
-import { TOKENS, tint } from '../../../lib/palette'
-import { BRASS, CONTOUR, WOOD } from './materials'
+import { TOKENS, displayPalette, tint } from '../../../lib/palette'
+import { METAL, CONTOUR, WOOD } from './materials'
 
 /*
  * A rack of 2 ml sample vials (docs/redesign.md §3.7): one for every
  * fragrance in the catalogue, in catalogue order from the reading start,
- * each holding its own liquid (the product's palette) under a green cap,
- * standing in a wooden rack whose front rail carries the catalogue numbers.
+ * each holding its own liquid (the product's palette, through displayPalette,
+ * so in grey while the house is monochrome) under the house's
+ * black cap with a fog collar, standing in a limed grey rack with metal pins
+ * whose front rail carries the catalogue numbers in white.
  * Lit from the reading start. Decorative; the copy beside it says what it is.
  */
 
-const { ink: INK, gold: GOLD, goldLight: GOLD_LIGHT, paper: PAPER, greenDeep: GREEN_DEEP } = TOKENS
+const { ink: INK, paper: PAPER, hairlineStrong: COLLAR } = TOKENS
 
 
 const PITCH = 30
@@ -80,27 +82,28 @@ export default function SampleRack({ className }) {
         const left = cx - VIAL.w / 2
         const surface = VIAL.bottom - (VIAL.bottom - VIAL.top) * VIAL.fill
         const liquid = `rl-${uid}-${index}`
+        const colours = displayPalette(product.palette)
         return (
           <g key={product.id}>
             <defs>
               <linearGradient id={liquid} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={tint(product.palette.to, 0.1)} />
-                <stop offset="60%" stopColor={product.palette.via} />
-                <stop offset="100%" stopColor={product.palette.from} />
+                <stop offset="0%" stopColor={tint(colours.to, 0.1)} />
+                <stop offset="60%" stopColor={colours.via} />
+                <stop offset="100%" stopColor={colours.from} />
               </linearGradient>
             </defs>
             {/* Cap, and the neck ring under it. */}
-            <rect x={left + 0.5} y={VIAL.capTop} width={VIAL.w - 1} height={VIAL.capBottom - VIAL.capTop} rx="1.4" fill={GREEN_DEEP} />
+            <rect x={left + 0.5} y={VIAL.capTop} width={VIAL.w - 1} height={VIAL.capBottom - VIAL.capTop} rx="1.4" fill={INK} />
             <rect
               x={isRtl ? left + VIAL.w - 3.5 : left + 1.5}
               y={VIAL.capTop + 1.5}
               width="2"
               height={VIAL.capBottom - VIAL.capTop - 3}
               fill={PAPER}
-              opacity="0.18"
+              opacity="0.22"
             />
-            <rect x={left + 0.5} y={VIAL.capBottom} width={VIAL.w - 1} height="2.5" fill={GOLD} />
-            <rect x={left + 0.5} y={VIAL.capBottom} width={VIAL.w - 1} height="0.8" fill={GOLD_LIGHT} />
+            <rect x={left + 0.5} y={VIAL.capBottom} width={VIAL.w - 1} height="2.5" fill={COLLAR} />
+            <rect x={left + 0.5} y={VIAL.capBottom} width={VIAL.w - 1} height="0.8" fill={PAPER} />
             {/* Glass, and the liquid in it. */}
             <rect x={left} y={VIAL.top} width={VIAL.w} height={VIAL.bottom - VIAL.top} rx="0" fill={INK} opacity="0.06" />
             <rect x={left} y={surface} width={VIAL.w} height={VIAL.bottom - surface} fill={`url(#${liquid})`} />
@@ -120,12 +123,12 @@ export default function SampleRack({ className }) {
         </g>
       ))}
 
-      {/* The front rail, with a brass pin at each end. */}
+      {/* The front rail, with a metal pin at each end. */}
       <rect x="6" y={RAIL.top} width={WIDTH - 12} height={RAIL.bottom - RAIL.top} fill={`url(#${wood})`} />
       <rect x="6" y={RAIL.top} width={WIDTH - 12} height="1.2" fill={PAPER} opacity="0.2" />
       <rect x="6" y={RAIL.top} width={WIDTH - 12} height={RAIL.bottom - RAIL.top} fill="none" stroke={CONTOUR} strokeWidth="0.8" />
       {[13, WIDTH - 13].map((x) => (
-        <circle key={x} cx={x} cy={(RAIL.top + RAIL.bottom) / 2} r="2.2" fill={GOLD_LIGHT} stroke={BRASS.deep} strokeWidth="0.6" />
+        <circle key={x} cx={x} cy={(RAIL.top + RAIL.bottom) / 2} r="2.2" fill={METAL.lit} stroke={METAL.deep} strokeWidth="0.6" />
       ))}
       {PRODUCTS.map((product, index) => (
         <text
@@ -137,8 +140,8 @@ export default function SampleRack({ className }) {
           fontSize="6.5"
           fontWeight="500"
           letterSpacing={lang === 'ar' ? '0' : '0.6'}
-          fill={GOLD_LIGHT}
-          fillOpacity="0.9"
+          fill={PAPER}
+          fillOpacity="0.85"
         >
           {formatOrdinal(CATALOGUE_NUMBERS[product.id], lang)}
         </text>

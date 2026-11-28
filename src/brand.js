@@ -17,16 +17,20 @@ const HEADER_LOGOS = {
   ribbon: { src: ribbonLogo, width: 441, height: 120, className: 'h-8 sm:h-10' },
 }
 
-/** 'plain' or 'ribbon'. */
+/**
+ * 'plain' or 'ribbon'. The house is monochrome (tailwind.config.js), so the
+ * header carries the plain black wordmark: the flag edition wears the flag's
+ * green and red, and is for a time the house chooses to show colour again.
+ */
 export const ACTIVE_LOGO = 'plain'
 
 export const HEADER_LOGO = HEADER_LOGOS[ACTIVE_LOGO]
 
 /*
- * The footer is Arab Green. The flag edition cannot sit on it: its black
- * lettering drops to about 2:1 there, and the flag's own green stripe and
- * black hoist dissolve into the ground. Recolouring the letters would recolour
- * the hoist with them, since the N overlaps it. So the footer always carries
- * the plain wordmark, reversed out in paper, whichever logo the header shows.
+ * The footer is black. The flag edition cannot sit on it: its black
+ * lettering vanishes there, and the flag's own black hoist dissolves into the
+ * ground. Recolouring the letters would recolour the hoist with them, since
+ * the N overlaps it. So the footer always carries the plain wordmark,
+ * reversed out in white, whichever logo the header shows.
  */
 export const FOOTER_LOGO = { src: reversedLogo, width: 528, height: 120 }

@@ -265,41 +265,65 @@ Latin digits if the house prefers.
 
 ## Design system
 
-Paper, ink, Arab Green and a little gold. Square corners, hairline rules, generous space.
+Strictly monochrome: white, fog and black, and nothing chromatic on any page. Square corners,
+hairline rules, generous space. There is no accent hue and no error red. Rhythm comes from
+white and fog grounds alternating and from a few black masses: the announcement strip, the
+hero niche, the ritual band and the footer.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `snow-50` | `#fbfaf7` | the page |
-| `snow-100` / `200` / `300` | panels / hairlines / strong hairlines | |
-| `snow-600` | `#4a5550` | muted text on paper (7.3:1) |
-| `ink-950` | `#08140f` | type (18:1 on paper) |
-| `green-600` | `#006039` | Arab Green: actions, links, the announcement strip; carries text on paper (7.4:1) |
-| `green-700` | `#004d2e` | the deep bands and the footer |
-| `green-300` | `#79c3a5` | the only accent on green-700 |
-| `gold-500` | `#a37e2c` | Boy Gold: hairlines, rules and seals only — never text on paper |
-| `gold-300` | `#dabb77` | gold text, on green-700 only |
-| `alert-600` | `#b0452f` | errors |
+| `snow-50` | `#ffffff` | white: the page |
+| `snow-100` | `#efefed` | fog: panels, vial plates, alternating grounds, the arches' tint |
+| `snow-200` | `#e2e2df` | hairline |
+| `snow-300` | `#c6c6c2` | strong hairline on white; muted text and eyebrows on black (11.5:1) |
+| `snow-400` | `#8e8e8a` | ornament: section rules, arch frames, seals, lozenge outlines (3.3:1 on white) — never text |
+| `snow-500` | `#767672` | control line: the resting outline of text fields and selects (4.6:1 on white, 4.0:1 on fog); focus and invalid go to `ink-950` — never text |
+| `snow-600` | `#5a5a58` | muted text on white (6.9:1) and fog (6.0:1); the hover tone of black links |
+| `ink-950` | `#0b0b0b` | black: type (19.7:1 on white), buttons, accents, every dark ground |
+| `ink-800` | `#262626` | the lift on black: hover and pressed states, raised surfaces on black |
+
+`src/lib/palette.js` holds the same values as `TOKENS` (`paper`, `panel`, `hairline`,
+`hairlineStrong`, `ornament`, `muted`, `ink`, `inkRaised`) for SVG art and computed gradients;
+its test keeps the two in step and fails if a hue creeps back in.
+
+- **Fragrance liquids are grey.** The product data keeps each fragrance's real `palette`, but
+  everything that draws one — `BottleVisual`, the arch pools and caustics, the sample rack, the
+  family swatches, every thumbnail — goes through `displayPalette` / `displayColor` in
+  `src/lib/palette.js`: the grey of the same luminance, lifted a little toward fog. Set
+  `MONOCHROME = false` there to bring the colours back everywhere at once.
+- **Drawn objects** — the gift boxes, the majlis chest, the mabkhara, the sample rack — are
+  mixed from the tokens in `src/components/home/art/materials.js` (`WOOD`, `METAL`, `LINEN`,
+  `SEAL`, `SADU_GROUND`): the signature box is black linen with a white seal.
+- **Errors** are `ink-950` text behind an alert icon, and an invalid field takes an `ink-950`
+  border: never colour alone. On black, `snow-300` text with the same icon.
+- `src/components/monochrome.test.jsx` renders every drawing and fails on any colour that is
+  not a neutral grey.
 
 Type: **Jost** for Latin display and interface, **Reem Kufi** for Arabic display and **IBM Plex
 Sans Arabic** for Arabic text, all served from the site (`src/fonts.js`). The redesign's scale
 is `.t-hero .t-h2x .t-h3 .t-lede .t-copy .t-small .t-eyebrow .t-quote` (they set no colour);
-the older `.t-display .t-h2 .t-title .t-body .t-label .ticket .t-figure` and the buttons
-`.btn-green .btn-ink .btn-outline .btn-paper` remain. All re-tune size, leading and tracking for
+the older `.t-display .t-h2 .t-title .t-body .t-label .ticket .t-figure` remain. Buttons:
+`.btn-ink` (black, the primary on white and fog), `.btn-paper` (white, on black) and
+`.btn-outline` (a black outline). All re-tune size, leading and tracking for
 Arabic under `[dir="rtl"]`, so an Arabic override of a `.t-*` class needs the
 `[[dir=rtl]_&]:` variant (Tailwind's `rtl:` loses to it). Icons are lucide-react at a
 1.25–1.75 stroke.
 
 The motif is the **round-headed arch** of Kuwaiti doors and majlis windows: vials stand in
-`ArchVial` plates, the families in an arcade, the ritual's steps in green niches
-(`src/components/ui/Arch.jsx`). The mashrabiya star is a faint lattice inside the arches and
-on the one green band (`.band-green`); Al Sadu weave appears as a band (`.sadu`) at the foot
-of the ritual and the head of the footer; `.panel` is the `snow-100` ground. Motion is
+`ArchVial` plates, the families in an arcade, the ritual's steps in black niches
+(`src/components/ui/Arch.jsx`, `tone` `paper | tint | dark`). The mashrabiya star is a faint
+lattice inside the arches and on the one black band (`.band-dark`); Al Sadu weave, re-woven in
+black, white and fog, appears as a band (`.sadu`) at the foot of the ritual and the head of the
+footer; `.panel` is the `snow-100` fog ground. Components that sit on black take
+`tone="dark"` (`Eyebrow`, `LinkCta`, `SectionHead`, `Sep`, `QuickAdd`, `DeliveryLine`,
+`QuestionList`), and a black ground holding controls takes `.on-dark` for its focus ring. Motion is
 transform and opacity only; the two ambient loops (the cover's lattice light, the ritual's
 bukhoor smoke) run only while on screen (`useAmbient`), and nothing moves under reduced
 motion.
 
-Bottles are drawn, not photographed: `BottleVisual` renders each as an SVG tinted from the
-product's `palette` with its concentration on the label. To use photography, replace it
+Bottles are drawn, not photographed: `BottleVisual` renders each as an SVG whose liquid is
+the product's `palette` through `displayPalette` (grey while the house is monochrome), with its
+concentration on the label. To use photography, replace it
 with an `<img>` and add an image field to each product.
 
 ## Accessibility
@@ -311,7 +335,7 @@ panel closes on Escape with focus back on its button; dialogs (the search sheet,
 menu, the product page, the bag, checkout) trap focus, close on Escape from the top of a
 stack and restore focus and scroll; the announcement strip stops on hover and focus and has
 a pause control; reduced-motion preferences are honoured; visible focus rings throughout,
-green on paper and paper on green.
+black on white (with a white gap) and white on black (with a black gap).
 
 ## Tests
 

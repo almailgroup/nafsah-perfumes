@@ -103,8 +103,8 @@ describe('ProductCard v3', () => {
   })
 
   it('flags only what the data says: New, Bestseller, or nothing', () => {
-    // The flag sits between two gold hairlines in the arch's head.
-    const flag = (html) => html.match(/bg-gold-500\/70"><\/span><span class="t-eyebrow[^"]*">([^<]*)<\/span>/)?.[1] ?? null
+    // The flag sits between two ornament hairlines in the arch's head.
+    const flag = (html) => html.match(/bg-snow-400\/70"><\/span><span class="t-eyebrow[^"]*">([^<]*)<\/span>/)?.[1] ?? null
     expect(flag(card('nuit-de-jasmin'))).toBe('New')
     expect(flag(card('oud-noir'))).toBe('Bestseller')
     expect(flag(card('citron-de-mer'))).toBeNull()
@@ -150,7 +150,7 @@ describe('QuickAdd', () => {
     expect(render(<QuickAdd product={PRODUCTS_BY_ID['musc-blanc']} />)).toContain(
       'aria-label="Add Musc Blanc, Full Bottle, 100 ml, KWD 91.000, to your bag"',
     )
-    expect(render(<QuickAdd product={PRODUCTS_BY_ID['ward-taifi']} formatId="tola" tone="green" />)).toContain(
+    expect(render(<QuickAdd product={PRODUCTS_BY_ID['ward-taifi']} formatId="tola" tone="dark" />)).toContain(
       'aria-label="Add Ward Taifi, Tola Oil, 12 ml, KWD 85.000, to your bag"',
     )
   })

@@ -8,24 +8,24 @@ import { classNames } from '../../lib/format'
 export const TYPED_FONT =
   "font-['Jost_Variable','Jost','IBM_Plex_Sans_Arabic','Futura',system-ui,sans-serif] rtl:font-sans-ar"
 
-/** The house seal in gold: a ring around the eight-point khatim of the mashrabiya. */
+/** The house seal in ornament grey: a ring around the eight-point khatim of the mashrabiya. */
 export function GiftSeal({ className }) {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 40 40" className={className}>
-      <g fill="none" className="stroke-gold-500" strokeWidth="0.9">
+      <g fill="none" className="stroke-snow-400" strokeWidth="0.9">
         <circle cx="20" cy="20" r="18.5" />
         <circle cx="20" cy="20" r="15.5" strokeOpacity="0.6" />
         <path d="M13 13h14v14H13z" />
         <path d="M20 10.1l9.9 9.9-9.9 9.9-9.9-9.9z" />
       </g>
-      <circle cx="20" cy="20" r="1.6" className="fill-gold-500" />
+      <circle cx="20" cy="20" r="1.6" className="fill-snow-400" />
     </svg>
   )
 }
 
 /**
- * The message card as it will sit in the box: paper with the green rule, the
- * gold seal, the message and who it is from. It follows the fields as they
+ * The message card as it will sit in the box: white with the black rule, the
+ * grey seal, the message and who it is from. It follows the fields as they
  * are typed. A picture of what the fields already say, so it is hidden from
  * screen readers, which read the fields themselves.
  */
@@ -42,13 +42,13 @@ export default function GiftCardPreview({ message = '', from = '', compact = fal
       <p className="ticket text-snow-600">{t('gifting.preview.label')}</p>
       <div
         className={classNames(
-          'relative mt-4 border border-snow-200 bg-snow-50 shadow-[0_24px_48px_-36px_rgba(8,20,15,0.55)]',
+          'relative mt-4 border border-snow-200 bg-snow-50 shadow-[0_24px_48px_-36px_rgba(11,11,11,0.55)]',
           compact ? 'min-h-[9.5rem] px-5 pb-5 pt-6' : 'min-h-[12rem] px-6 pb-6 pt-7',
         )}
       >
-        <span className="absolute inset-x-0 top-0 h-[3px] bg-green-600" />
+        <span className="absolute inset-x-0 top-0 h-[3px] bg-ink-950" />
         <GiftSeal className={classNames('absolute end-4 top-4', compact ? 'h-8 w-8' : 'h-10 w-10')} />
-        <p className="ticket pe-12 text-green-600">{t('brand')}</p>
+        <p className="ticket pe-12 text-ink-950">{t('brand')}</p>
         <p
           dir="auto"
           className={classNames(

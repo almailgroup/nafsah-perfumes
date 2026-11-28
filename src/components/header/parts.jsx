@@ -3,6 +3,17 @@ import { formatNumber } from '../../lib/format'
 import { isPlainClick } from './disclosure'
 
 /**
+ * The hover and current mark of the panel's, the menu's and the search
+ * sheet's quieter links, on the label inside a `group` link: a fine black
+ * rule under the words. It draws in under the pointer or keyboard focus and
+ * stays on the page on show (aria-current="page"), so nothing is marked by
+ * colour, and nothing is dimmed to look unavailable.
+ */
+export const UNDERLINE =
+  'underline decoration-transparent decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] duration-300 ' +
+  'group-hover:decoration-current group-focus-visible:decoration-current group-aria-[current=page]:decoration-current'
+
+/**
  * A link out of a dialog (the search sheet, the phone menu). A real anchor,
  * so a modified click opens a new tab as usual; a plain click hands the
  * address to `go` — useCloseThenNavigate — which shuts the dialog before

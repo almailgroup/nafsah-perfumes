@@ -48,7 +48,7 @@ export default function Gifting() {
           </h2>
           <p className="t-copy mt-5 max-w-[46ch] text-snow-600 sm:mt-6">{t('home.gift.body')}</p>
 
-          <ul className="mt-8 border-t border-gold-500/45 sm:mt-10">
+          <ul className="mt-8 border-t border-snow-400/45 sm:mt-10">
             {GIFT_BOXES.map((box) => (
               <li
                 key={box.id}
@@ -61,7 +61,7 @@ export default function Gifting() {
                 </div>
                 <p className="t-figure whitespace-nowrap pt-0.5 text-[0.9375rem] text-ink-950">
                   {box.priceFils === 0 ? (
-                    <span className="t-eyebrow text-green-600">{t('home.gift.included')}</span>
+                    <span className="t-eyebrow text-ink-950">{t('home.gift.included')}</span>
                   ) : (
                     t('home.gift.extra', { price: formatPrice(box.priceFils, lang) })
                   )}

@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, Loader2, ShoppingBag, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, CircleAlert, Loader2, ShoppingBag, X } from 'lucide-react'
 import { useCart } from '../context/cart-context'
 import { useLocale } from '../i18n/locale-context'
 import { useOverlay } from '../hooks/useOverlay'
@@ -237,7 +237,7 @@ export default function CheckoutModal() {
         aria-modal="true"
         aria-labelledby="checkout-title"
         tabIndex={-1}
-        className="relative flex h-full w-full max-w-5xl animate-scale-in flex-col bg-snow-50 shadow-[0_40px_100px_-30px_rgba(8,20,15,0.5)] focus:outline-none sm:h-[min(92vh,920px)] sm:border sm:border-snow-200"
+        className="relative flex h-full w-full max-w-5xl animate-scale-in flex-col bg-snow-50 shadow-[0_40px_100px_-30px_rgba(11,11,11,0.5)] focus:outline-none sm:h-[min(92vh,920px)] sm:border sm:border-snow-200"
       >
         {confirmed ? (
           <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto">
@@ -254,7 +254,7 @@ export default function CheckoutModal() {
           </div>
         ) : (
           <>
-            <header className="border-b border-gold-500/45 px-6 pb-5 pt-5 sm:px-10 sm:pt-7">
+            <header className="border-b border-snow-400/45 px-6 pb-5 pt-5 sm:px-10 sm:pt-7">
               <div className="flex items-center justify-between gap-6">
                 <h2 id="checkout-title" className="flex items-center gap-3 text-ink-950">
                   <Lozenge size={7} />
@@ -308,7 +308,7 @@ export default function CheckoutModal() {
                             className="flex w-full items-center justify-between gap-4 px-6 py-4 text-start sm:px-10"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
-                              <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
+                              <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-950" strokeWidth={1.5} />
                               <span className="t-eyebrow whitespace-nowrap text-ink-950">{t('orderSummary')}</span>
                               <span className="t-eyebrow sr-only whitespace-nowrap text-snow-600 sm:not-sr-only">
                                 {tc('checkout.summary.items', totals.count)}
@@ -341,10 +341,11 @@ export default function CheckoutModal() {
                         {flagged.length > 0 && (
                           <div
                             role="alert"
-                            className="mb-7 border border-alert-600/50 border-s-2 border-s-alert-600 bg-snow-100 px-5 py-4"
+                            className="mb-7 border border-snow-300 border-s-2 border-s-ink-950 bg-snow-100 px-5 py-4"
                           >
-                            <p className="font-sans text-[14px] font-medium text-alert-600 rtl:font-sans-ar">
-                              {tc('checkout.err.summary', flagged.length)}
+                            <p className="flex items-start gap-2 font-sans text-[14px] font-medium text-ink-950 rtl:font-sans-ar">
+                              <CircleAlert aria-hidden="true" strokeWidth={1.5} className="mt-[3px] h-4 w-4 shrink-0" />
+                              <span>{tc('checkout.err.summary', flagged.length)}</span>
                             </p>
                             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                               {flagged.map((field) => (
@@ -352,7 +353,7 @@ export default function CheckoutModal() {
                                   <button
                                     type="button"
                                     onClick={() => focusField(panelRef.current, field)}
-                                    className="font-sans text-[14px] text-ink-950 underline decoration-alert-600/50 underline-offset-4 transition-colors hover:text-alert-600 rtl:font-sans-ar"
+                                    className="font-sans text-[14px] text-ink-950 underline decoration-ink-950/40 underline-offset-4 transition-colors hover:decoration-ink-950 rtl:font-sans-ar"
                                   >
                                     {t(FIELD_LABELS[field])}
                                   </button>
@@ -398,7 +399,7 @@ export default function CheckoutModal() {
                   </div>
                 </div>
 
-                <footer className="flex items-center justify-between gap-4 border-t border-gold-500/45 bg-snow-50 px-6 py-4 sm:px-10 sm:py-5">
+                <footer className="flex items-center justify-between gap-4 border-t border-snow-400/45 bg-snow-50 px-6 py-4 sm:px-10 sm:py-5">
                   {/* The ticket's tighter tracking: on a phone the way on keeps one line. */}
                   <button
                     type="button"

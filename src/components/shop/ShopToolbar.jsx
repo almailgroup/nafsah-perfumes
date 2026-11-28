@@ -164,7 +164,7 @@ export default function ShopToolbar({ catalogue, className }) {
           <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
           {t('catalogue.filters')}
           {active > 0 && (
-            <span className="t-figure grid h-[18px] min-w-[18px] place-items-center rounded-full bg-green-600 px-1 text-[10px] leading-none text-snow-50">
+            <span className="t-figure grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ink-950 px-1 text-[10px] leading-none text-snow-50">
               <span className="sr-only">{' ('}</span>
               {formatNumber(active, lang)}
               <span className="sr-only">)</span>

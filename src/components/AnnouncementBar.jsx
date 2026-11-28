@@ -40,7 +40,7 @@ export default function AnnouncementBar() {
   return (
     <section
       aria-label={t('announceLabel')}
-      className="bg-green-600"
+      className="bg-ink-950"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -64,7 +64,7 @@ export default function AnnouncementBar() {
                   i === current ? 'visible opacity-100' : 'invisible opacity-0',
                 )}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0 text-gold-300" strokeWidth={1.25} />
+                <Icon className="h-3.5 w-3.5 shrink-0 text-snow-300" strokeWidth={1.25} />
                 <span>{message}</span>
               </p>
             )
@@ -82,7 +82,7 @@ export default function AnnouncementBar() {
             type="button"
             onClick={() => setPlaying((value) => !value)}
             aria-label={playing ? t('announcePause') : t('announcePlay')}
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-snow-50/80 transition-colors duration-300 hover:bg-green-700 hover:text-snow-50 focus-visible:ring-snow-50 focus-visible:ring-offset-green-600"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-snow-50/80 transition-colors duration-300 hover:bg-ink-800 hover:text-snow-50 focus-visible:ring-snow-50 focus-visible:ring-offset-ink-950"
           >
             {playing ? (
               <Pause aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />

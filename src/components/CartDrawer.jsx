@@ -40,7 +40,7 @@ const LINE_NAME =
  * then the totals and the way to checkout.
  *
  * In the redesign's hand (docs/redesign.md §4, §8): each vial stands in a
- * small arch, the structure is drawn in gold hairlines, and the way on is
+ * small arch, the structure is drawn in ornament hairlines, and the way on is
  * the ink button.
  */
 export default function CartDrawer() {
@@ -154,7 +154,7 @@ export default function CartDrawer() {
             : 'translate-x-full rtl:-translate-x-full',
         )}
       >
-        <header className="flex items-center justify-between gap-4 border-b border-gold-500/45 px-6 py-5">
+        <header className="flex items-center justify-between gap-4 border-b border-snow-400/45 px-6 py-5">
           <div className="flex min-w-0 items-center gap-3">
             <Lozenge size={7} />
             <h2
@@ -231,7 +231,7 @@ export default function CartDrawer() {
                   })}
                   className="mt-3 h-[2px] bg-snow-200"
                 >
-                  <div className="h-full bg-green-600 transition-[width] duration-500" style={{ width: `${progress}%` }} />
+                  <div className="h-full bg-ink-950 transition-[width] duration-500" style={{ width: `${progress}%` }} />
                 </div>
                 <div className="mt-3.5">
                   <DeliveryBadge areaId={deliveryAreaId} variant="compact" />
@@ -270,7 +270,7 @@ export default function CartDrawer() {
                             type="button"
                             onClick={() => remove(line)}
                             aria-label={t('gifting.cart.remove', { item })}
-                            className="-me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-snow-600 transition-colors duration-300 hover:bg-alert-600/10 hover:text-alert-600"
+                            className="-me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-snow-600 transition-colors duration-300 hover:bg-snow-100 hover:text-ink-950"
                           >
                             <Trash2 aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                           </button>
@@ -278,14 +278,14 @@ export default function CartDrawer() {
 
                         {line.includesTestVial && (
                           <div className="mt-2 flex items-start gap-1.5 font-sans text-[12px] leading-snug text-snow-600 rtl:font-sans-ar">
-                            <TestTube aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-green-600" strokeWidth={1.5} />
+                            <TestTube aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-ink-950" strokeWidth={1.5} />
                             <div className="min-w-0">
                               <p>{t('gifting.cart.vial', { volume: formatMl(FORMAT_BY_ID.sample.ml, lang) })}</p>
                               <button
                                 type="button"
                                 aria-haspopup="dialog"
                                 onClick={() => setTryFirstOpen(true)}
-                                className="mt-0.5 text-start text-green-600 underline decoration-green-600/40 underline-offset-[3px] transition-colors duration-300 hover:text-ink-950 hover:decoration-ink-950"
+                                className="mt-0.5 text-start text-ink-950 underline decoration-ink-950/40 underline-offset-[3px] transition-colors duration-300 hover:decoration-ink-950"
                               >
                                 {t('gifting.cart.howTryFirst')}
                               </button>
@@ -349,7 +349,7 @@ export default function CartDrawer() {
                 })}
               </ul>
 
-              <section ref={giftRef} aria-labelledby={`${uid}-gift`} className="border-t border-gold-500/45">
+              <section ref={giftRef} aria-labelledby={`${uid}-gift`} className="border-t border-snow-400/45">
                 <h3>
                   <button
                     id={`${uid}-gift`}
@@ -360,7 +360,7 @@ export default function CartDrawer() {
                     data-autofocus={toGift ? true : undefined}
                     className="flex w-full items-center gap-3.5 px-6 py-5 text-start transition-colors duration-300 hover:bg-snow-100"
                   >
-                    <Gift aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-green-600" strokeWidth={1.5} />
+                    <Gift aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-ink-950" strokeWidth={1.5} />
                     <span className="min-w-0 flex-1">
                       <span className="t-eyebrow block text-ink-950">{t('gifting.cart.giftOptions')}</span>
                       <span className="mt-1 block font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">
@@ -418,7 +418,7 @@ export default function CartDrawer() {
                     <dd className="tabular-nums text-ink-950">{price(totals.remoteSurchargeFils)}</dd>
                   </div>
                 )}
-                <div className="flex items-baseline justify-between gap-4 border-t border-gold-500/45 pt-3">
+                <div className="flex items-baseline justify-between gap-4 border-t border-snow-400/45 pt-3">
                   <dt className="t-eyebrow text-ink-950">{t('total')}</dt>
                   <dd className="t-figure text-[1.6rem] leading-none text-ink-950 sm:text-[1.85rem]">{price(totals.totalFils)}</dd>
                 </div>

@@ -10,13 +10,13 @@ import { ArchVial } from '../ui/Arch'
 import { LinkCta, Swatch, Wrap } from '../ui/Ornament'
 import { NOTE_CHIPS, STOCKED_FAMILIES, searchCatalogue } from './counts'
 import { isPlainClick, useCloseThenNavigate } from './disclosure'
-import { OverlayLink } from './parts'
+import { OverlayLink, UNDERLINE } from './parts'
 
 // Measuring needs the layout; on a server render there is none to wait for.
 const useMeasureEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const CHIP =
-  'inline-flex items-center gap-2.5 border border-snow-300 bg-snow-50 px-4 py-2.5 font-sans text-[14px] leading-none text-ink-950 transition-colors duration-300 hover:border-green-600 hover:text-green-600 rtl:font-sans-ar rtl:text-[14.5px] rtl:leading-tight'
+  'inline-flex items-center gap-2.5 border border-snow-300 bg-snow-50 px-4 py-2.5 font-sans text-[14px] leading-none text-ink-950 transition-colors duration-300 hover:border-ink-950 rtl:font-sans-ar rtl:text-[14.5px] rtl:leading-tight'
 
 /** The arrow keys walk the results; up from the first goes back to the field. */
 function moveFocus(event, list, input) {
@@ -159,14 +159,14 @@ export default function SearchSheet({ open, onClose, onOpenProduct }) {
         tabIndex={-1}
         style={{ maxHeight: `calc(100dvh - ${top}px)` }}
         className={classNames(
-          'relative overflow-y-auto overscroll-contain border-b border-gold-500/40 bg-snow-50 focus:outline-none',
-          'shadow-[0_44px_70px_-52px_rgba(8,20,15,0.55)] transition-transform duration-600 ease-house',
+          'relative overflow-y-auto overscroll-contain border-b border-snow-400/40 bg-snow-50 focus:outline-none',
+          'shadow-[0_44px_70px_-52px_rgba(11,11,11,0.55)] transition-transform duration-600 ease-house',
           open ? 'translate-y-0' : '-translate-y-2',
         )}
       >
         <Wrap className="pb-10 pt-6 sm:pt-8 lg:pb-16 lg:pt-11">
           <form role="search" onSubmit={submit} className="mx-auto max-w-[68rem]">
-            <div className="flex items-center gap-3 border-b border-ink-950/70 pb-2.5 transition-[border-color,box-shadow] duration-300 focus-within:border-green-600 focus-within:shadow-[0_1px_0_0_theme(colors.green.600)] sm:gap-5 lg:pb-4">
+            <div className="flex items-center gap-3 border-b border-ink-950/70 pb-2.5 transition-[border-color,box-shadow] duration-300 focus-within:border-ink-950 focus-within:shadow-[0_1px_0_0_theme(colors.ink.950)] sm:gap-5 lg:pb-4">
               <Search aria-hidden="true" strokeWidth={1.1} className="h-5 w-5 shrink-0 text-snow-600 lg:h-7 lg:w-7" />
               <label htmlFor={`${uid}-q`} className="sr-only">
                 {t('search')}
@@ -190,7 +190,7 @@ export default function SearchSheet({ open, onClose, onOpenProduct }) {
                 type="button"
                 onClick={onClose}
                 aria-label={t('nav.search.close')}
-                className="-me-2 grid h-11 w-11 shrink-0 place-items-center text-ink-950 transition-colors duration-300 hover:text-green-600"
+                className="-me-2 grid h-11 w-11 shrink-0 place-items-center text-ink-950 transition-colors duration-300 hover:text-snow-600"
               >
                 <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.25} />
               </button>
@@ -234,8 +234,8 @@ export default function SearchSheet({ open, onClose, onOpenProduct }) {
                           className="w-[46px] shrink-0 transition-transform duration-600 ease-house group-hover:-translate-y-0.5 lg:w-[52px]"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block font-display text-[17px] font-normal leading-snug text-ink-950 transition-colors duration-300 group-hover:text-green-600 rtl:font-display-ar rtl:text-[17px]">
-                            {tr(product.name)}
+                          <span className="block font-display text-[17px] font-normal leading-snug text-ink-950 rtl:font-display-ar rtl:text-[17px]">
+                            <span className={UNDERLINE}>{tr(product.name)}</span>
                           </span>
                           <span className="t-small mt-0.5 block text-snow-600">
                             {tr(FAMILY_BY_ID[product.family]?.short)}

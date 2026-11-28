@@ -5,7 +5,7 @@ import { formatNumber } from '../../lib/format'
 
 /**
  * One averaged dimension — "Longevity in high temperature 4.4 out of 5" — in
- * the product page's own meter: an 8px green measure on a pale green track,
+ * the product page's own meter: an 8px black measure on a pale grey track,
  * the value written out above it and given to the meter as its valuetext.
  * The scale runs from 0 so a one-star average still shows as a fifth.
  */

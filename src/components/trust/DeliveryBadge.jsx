@@ -73,7 +73,7 @@ export default function DeliveryBadge({ areaId = null, variant = 'inline' }) {
     const line = !areaId && !promise.remote ? t('delivery.withCaveat', { headline }) : headline
     return (
       <p className="flex items-start gap-2 font-sans text-[13px] font-normal leading-snug text-ink-950 rtl:font-sans-ar">
-        <Icon aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-600" strokeWidth={1.5} />
+        <Icon aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-950" strokeWidth={1.5} />
         <span>{line}</span>
       </p>
     )
@@ -86,7 +86,7 @@ export default function DeliveryBadge({ areaId = null, variant = 'inline' }) {
 
   return (
     <div className="flex items-start gap-3">
-      <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
+      <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950" strokeWidth={1.5} />
       <div className="min-w-0">
         <p className="font-sans text-[14px] font-medium leading-snug text-ink-950 rtl:font-sans-ar">{headline}</p>
         <p className="mt-1 font-sans text-[13px] font-normal leading-snug text-snow-600 rtl:font-sans-ar">

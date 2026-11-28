@@ -96,8 +96,8 @@ export default function AddressFields({ address, buildingType, errors = {}, onCh
       {/* Announced when an outlying area is picked: never same-day, and its fee. */}
       <div aria-live="polite" className="col-span-6 empty:hidden">
         {remote && (
-          <p className="flex items-start gap-3 border-s-2 border-gold-500 bg-snow-100 px-4 py-3 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar">
-            <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
+          <p className="flex items-start gap-3 border-s-2 border-snow-400 bg-snow-100 px-4 py-3 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar">
+            <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950" strokeWidth={1.5} />
             {t('checkout.remote.note', {
               area: tr(AREA_BY_ID[address.area]),
               fee: formatPrice(REMOTE_SURCHARGE_FILS, lang),

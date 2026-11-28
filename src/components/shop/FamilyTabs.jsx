@@ -27,7 +27,9 @@ export default function FamilyTabs({ selected, counts, onToggle, onAll, classNam
   const tab = (pressed) =>
     classNames(
       'group inline-flex h-10 shrink-0 items-center gap-2.5 border px-3.5 font-sans text-[14px] leading-none text-ink-950 transition-colors duration-400 ease-house rtl:font-sans-ar sm:px-4',
-      pressed ? 'border-ink-950 bg-snow-50' : 'border-snow-100 bg-snow-100 hover:border-snow-300',
+      // Fog at rest, an ornament line under the pointer, white with a black
+      // line once chosen: three steps that read without a hue.
+      pressed ? 'border-ink-950 bg-snow-50' : 'border-snow-100 bg-snow-100 hover:border-snow-400',
     )
   const figure = 't-figure text-[11px] font-normal leading-none text-snow-600'
 

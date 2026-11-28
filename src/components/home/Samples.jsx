@@ -23,7 +23,7 @@ export default function Samples() {
   return (
     <section id="samples" aria-labelledby={titleId} className="panel pb-12 sm:pb-24">
       <Wrap>
-        <div className="grid gap-y-6 border-t border-gold-500/45 pt-8 sm:pt-14 md:grid-cols-12 md:items-end md:gap-x-8 lg:gap-x-10 lg:pt-16 xl:gap-x-16">
+        <div className="grid gap-y-6 border-t border-snow-400/45 pt-8 sm:pt-14 md:grid-cols-12 md:items-end md:gap-x-8 lg:gap-x-10 lg:pt-16 xl:gap-x-16">
           <Reveal className="md:col-span-7 md:col-start-1 md:row-start-1">
             <SampleRack className="mx-auto max-w-[44rem] md:mx-0" />
           </Reveal>

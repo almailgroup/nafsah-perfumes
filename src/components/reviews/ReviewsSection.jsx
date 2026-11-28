@@ -146,7 +146,7 @@ export default function ReviewsSection({ product, id = 'reviews' }) {
               type="button"
               aria-expanded={expanded}
               onClick={() => setExpanded((value) => !value)}
-              className="t-eyebrow mt-6 border-b border-gold-500/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+              className="t-eyebrow mt-6 border-b border-snow-400/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
             >
               {expanded ? t('reviews.showFewer') : tc('reviews.showAll', reviews.length)}
             </button>
@@ -216,7 +216,7 @@ function ReviewItem({ review }) {
                 {Array.from({ length: RATING_MAX }, (_, i) => (
                   <span
                     key={i}
-                    className={classNames('h-1.5 w-2.5', i < review.ratings[key] ? 'bg-green-600' : 'bg-green-600/10')}
+                    className={classNames('h-1.5 w-2.5', i < review.ratings[key] ? 'bg-ink-950' : 'bg-ink-950/10')}
                   />
                 ))}
               </span>

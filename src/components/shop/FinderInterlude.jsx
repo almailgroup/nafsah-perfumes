@@ -9,7 +9,7 @@ import { Lozenge } from '../ui/Ornament'
 /**
  * A pause in the grid (docs/redesign.md §5.6), after the sixth card: the
  * Scent Finder, laid out like a card so the grid keeps its rhythm — a
- * green-700 arch where the vial would stand, then a name, a line and a way
+ * black arch where the vial would stand, then a name, a line and a way
  * in. The whole tile is one link to /scent-finder.
  *
  * headingLevel  the title's heading, as the cards beside it ('h3')
@@ -25,15 +25,15 @@ export default function FinderInterlude({ headingLevel = 'h3', className }) {
       className={classNames('group relative grid h-full grid-rows-[auto_1fr] text-ink-950', className)}
     >
       <ArchSlot
-        tone="green"
+        tone="dark"
         ratio="3 / 4"
         lattice
         frameInset={8}
         className="w-full transition-transform duration-600 ease-house motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1"
       >
-        {/* The khatim, the eight-pointed star of the house's lattice, in gold hairline. */}
+        {/* The khatim, the eight-pointed star of the house's lattice, in fog hairline. */}
         <span aria-hidden="true" className="absolute inset-x-0 top-[30%] flex justify-center">
-          <svg viewBox="0 0 100 100" className="w-[46%] overflow-visible text-gold-300" fill="none" stroke="currentColor">
+          <svg viewBox="0 0 100 100" className="w-[46%] overflow-visible text-snow-300" fill="none" stroke="currentColor">
             <circle cx="50" cy="50" r="44" strokeOpacity="0.35" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             <rect x="21" y="21" width="58" height="58" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             <rect
@@ -54,8 +54,8 @@ export default function FinderInterlude({ headingLevel = 'h3', className }) {
         </span>
       </ArchSlot>
       <div className="flex min-w-0 flex-col pt-4 sm:pt-5">
-        <span className="t-eyebrow text-green-600">{t('finder.name')}</span>
-        <Heading className="mt-2 font-display text-[17px] font-normal leading-snug tracking-[-0.005em] transition-colors duration-400 ease-house group-hover:text-green-600 rtl:font-display-ar rtl:text-[18px] rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]">
+        <span className="t-eyebrow text-ink-950">{t('finder.name')}</span>
+        <Heading className="mt-2 font-display text-[17px] font-normal leading-snug tracking-[-0.005em] transition-colors duration-400 ease-house group-hover:text-snow-600 rtl:font-display-ar rtl:text-[18px] rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]">
           {t('shop.finder.title')}
         </Heading>
         <span className="t-small mt-1 text-snow-600">{t('finder.teaser.duration')}</span>

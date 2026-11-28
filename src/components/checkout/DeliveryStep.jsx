@@ -89,7 +89,7 @@ export default function DeliveryStep({ form, errors, onChange, onAddress, headin
               href={`${CONTACT}/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-green-600 underline decoration-green-600/40 underline-offset-4 transition-colors duration-300 hover:text-ink-950 hover:decoration-ink-950"
+              className="inline-flex items-center gap-1 text-ink-950 underline decoration-ink-950/40 underline-offset-4 transition-colors duration-300 hover:decoration-ink-950"
             >
               {t('checkout.address.abroad')}
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />
@@ -109,7 +109,7 @@ export default function DeliveryStep({ form, errors, onChange, onAddress, headin
         </div>
       </section>
 
-      <section aria-labelledby="checkout-promise-title" className="panel mt-8 border-t border-gold-500/45 px-5 py-4">
+      <section aria-labelledby="checkout-promise-title" className="panel mt-8 border-t border-snow-400/45 px-5 py-4">
         <h4 id="checkout-promise-title" className="t-eyebrow mb-3 text-snow-600">
           {t('checkout.promise.title')}
         </h4>

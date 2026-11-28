@@ -87,12 +87,12 @@
   }
 
   ::selection {
-    @apply bg-green-600 text-snow-50;
+    @apply bg-ink-950 text-snow-50;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #cfcabb transparent;
+    scrollbar-color: theme('colors.snow.300') transparent;
   }
 
   *::-webkit-scrollbar {
@@ -108,8 +108,29 @@
     background: transparent;
   }
 
+  /* Tailwind's preflight greys a placeholder blue-grey; the house's is the
+     muted step. */
+  input::placeholder,
+  textarea::placeholder {
+    color: theme('colors.snow.600');
+  }
+
+  /* Autofill paints a field pale blue, and the house has no blue: the
+     browser's ground is never transitioned to, so the field keeps its own,
+     and the type stays black. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: theme('colors.ink.950');
+    transition: background-color 600000s step-end;
+  }
+
+  /* Focus on white (and fog): a 2px black ring on a white gap. On black
+     grounds .on-dark turns it round — a white ring on a black gap. */
   :focus-visible {
-    @apply outline-none ring-2 ring-green-600 ring-offset-2 ring-offset-snow-50;
+    @apply outline-none ring-2 ring-ink-950 ring-offset-2 ring-offset-snow-50;
   }
 
   /* <main> takes focus after the skip link or a page change only so reading
@@ -331,14 +352,14 @@
    * motif — used as a low-opacity ground, never behind body copy.
    */
   .mashrabiya {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23006039' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230b0b0b' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 56px 56px;
   }
 
   /* Texture, not wallpaper: low enough to read as a watermark, and masked so
-     it fades out rather than tiling hard to every edge. Drawn in ink on paper
-     it carries further than it did in paper on ink, hence the lower opacity —
-     and it goes behind the vials and the green bands only, never behind a
+     it fades out rather than tiling hard to every edge. Drawn in black on
+     white it carries further than white on black, hence the lower opacity —
+     and it goes behind the vials and the black bands only, never behind a
      column of copy. */
   .mashrabiya-band {
     @apply mashrabiya;
@@ -347,42 +368,36 @@
     mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
   }
 
-  /* The same tile drawn in paper, for the bands that run on Arab Green. */
-  .mashrabiya-on-green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fbfaf7' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
+  /* The same tile drawn in white, for the black grounds. */
+  .mashrabiya-on-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   /* ---- Controls. Sans in both scripts, never Cormorant. ---- */
 
-  /* Arab Green #006039 as the action fill — the brand value used exactly. */
-  .btn-green {
-    @apply inline-flex items-center justify-center gap-2.5 bg-green-600 px-8 py-3.5 font-sans text-[11px]
-           font-medium uppercase tracking-wide2 text-snow-50 transition-colors duration-300
-           hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-snow-200 disabled:text-snow-600;
-  }
-
-  /* Secondary action on paper: ink fill. */
+  /* The primary action on white and fog: a black fill that lifts to ink-800
+     under the pointer. */
   .btn-ink {
     @apply inline-flex items-center justify-center gap-2.5 bg-ink-950 px-8 py-3.5 font-sans text-[11px]
            font-medium uppercase tracking-wide2 text-snow-50 transition-colors duration-300
-           hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-snow-200 disabled:text-snow-600;
+           hover:bg-ink-800 disabled:cursor-not-allowed disabled:bg-snow-200 disabled:text-snow-600;
   }
 
-  /* The same action on one of the Arab Green bands, where ink goes muddy and
-     paper is the only fill with anywhere to go. */
+  /* The same action on a black ground, where a black fill would vanish:
+     white, dimming to fog under the pointer. */
   .btn-paper {
     @apply inline-flex items-center justify-center gap-2.5 bg-snow-50 px-8 py-3.5 font-sans text-[11px]
            font-medium uppercase tracking-wide2 text-ink-950 transition-colors duration-300
-           hover:bg-snow-200 disabled:cursor-not-allowed disabled:bg-green-600 disabled:text-snow-300;
+           hover:bg-snow-200 disabled:cursor-not-allowed disabled:bg-ink-800 disabled:text-snow-300;
   }
 
+  /* The quieter action on white: a black outline that fills on hover. */
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2.5 border border-gold-500 px-8 py-3.5 font-sans
-           text-[11px] font-medium uppercase tracking-wide2 text-green-600 transition-colors duration-300
-           hover:bg-green-600 hover:text-snow-50 hover:border-green-600;
+    @apply inline-flex items-center justify-center gap-2.5 border border-ink-950 px-8 py-3.5 font-sans
+           text-[11px] font-medium uppercase tracking-wide2 text-ink-950 transition-colors duration-300
+           hover:bg-ink-950 hover:text-snow-50;
   }
 
-  [dir='rtl'] .btn-green,
   [dir='rtl'] .btn-ink,
   [dir='rtl'] .btn-paper,
   [dir='rtl'] .btn-outline {
@@ -392,8 +407,8 @@
   }
 
   .field {
-    @apply w-full border border-snow-300 bg-snow-100 px-4 py-3 font-sans text-[16px] font-normal
-           text-ink-950 placeholder:text-snow-600 transition-colors duration-200 focus:border-green-600
+    @apply w-full border border-snow-500 bg-snow-100 px-4 py-3 font-sans text-[16px] font-normal
+           text-ink-950 placeholder:text-snow-600 transition-colors duration-200 focus:border-ink-950
            focus:outline-none focus:ring-0;
   }
 
@@ -405,7 +420,7 @@
    * THE REDESIGN TYPE SCALE (docs/redesign.md §8)
    *
    * Unlike the classes above, these set no colour: they inherit it, so the
-   * same class reads ink on paper and paper on the green bands. Jost carries
+   * same class reads black on white and white on the black grounds. Jost carries
    * the Latin at 300 for display (a light weight on paper only gains);
    * Arabic takes Reem Kufi at the same steps, a little larger, with no
    * tracking, no case and a looser line.
@@ -597,7 +612,7 @@
     isolation: isolate;
   }
 
-  /* The inner gold hairline: an architrave that follows the head and runs
+  /* The inner ornament hairline: an architrave that follows the head and runs
      down to the foot, open at the bottom as a doorway is. --arch-inset sets
      its distance from the edge, --arch-line its colour. Uses ::after, so the
      element keeps ::before. */
@@ -609,7 +624,7 @@
     content: '';
     position: absolute;
     inset: var(--arch-inset, 10px) var(--arch-inset, 10px) 0;
-    border: 1px solid var(--arch-line, theme('colors.gold.500 / 55%'));
+    border: 1px solid var(--arch-line, theme('colors.snow.400 / 55%'));
     border-bottom: 0;
     border-radius: 9999px 9999px 0 0;
     pointer-events: none;
@@ -618,57 +633,61 @@
 
   /* ---- Bands ---- */
 
-  /* The panel: snow-100 raised ground. */
+  /* The panel: the snow-100 fog ground. */
   .panel {
     @apply bg-snow-100;
   }
 
-  /* The one deep-green band: green-700 with the khatim lattice faint over
-     it, faded out toward the edges. Content inside paints above the lattice. */
-  .band-green {
-    @apply bg-green-700 text-snow-50;
+  /* The one black band (the ritual): ink-950 with the khatim lattice faint
+     over it in white, faded out toward the edges. Content inside paints above
+     the lattice. Focus inside it takes the .on-dark ring. */
+  .band-dark {
+    @apply bg-ink-950 text-snow-50;
     position: relative;
     isolation: isolate;
   }
 
-  .band-green::before {
+  .band-dark::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fbfaf7' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.9' stroke-opacity='0.55'%3E%3Cpath d='M12 12h32v32H12z'/%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 56px 56px;
     background-position: 50% 0;
-    opacity: 0.075;
+    opacity: 0.055;
     -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 85%);
     mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 85%);
   }
 
-  /* Focus on green: a paper ring on a green-700 gap (on paper it is a
-     green-600 ring on a paper gap). */
-  .on-green :focus-visible,
-  .on-green:focus-visible,
-  .band-green :focus-visible {
-    @apply ring-snow-50 ring-offset-green-700;
+  /* Focus on black: a white ring on a black gap (on white it is a black
+     ring on a white gap). Put .on-dark on any black ground that holds
+     controls; .band-dark has it built in. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible,
+  .band-dark :focus-visible {
+    @apply ring-snow-50 ring-offset-ink-950;
   }
 
   /*
    * Al Sadu. The Bedouin weave of Kuwait, drawn the way it is woven: on a
    * grid of warp-faced picks (--u), so every edge is axis-aligned and
-   * crisp and the diagonals step, as they do on the loom. From the edge
-   * in: an ink selvedge, a gold pick, a row of teeth (dhurs), and the
-   * centre field of eyes (eyoun) — paper diamonds with gold hearts and an
-   * ink pupil, a small gold eye between each pair — on pine green. Symmetric about the middle of the
-   * band in both directions, so it needs no mirroring. 25 picks tall:
-   * 50px at the default --u of 2px. Decorative: aria-hidden on the element.
+   * crisp and the diagonals step, as they do on the loom. Woven in the
+   * house's three colours — black, white and fog. From the edge in: a black
+   * selvedge, a fog pick, a row of black teeth (dhurs) on white, and the
+   * centre field of eyes (eyoun) — white diamonds with fog hearts and a
+   * black pupil, a small fog eye between each pair — on black. Symmetric
+   * about the middle of the band in both directions, so it needs no
+   * mirroring. 25 picks tall: 50px at the default --u of 2px. Decorative:
+   * aria-hidden on the element.
    */
   .sadu {
     --u: 2px;
     --sadu-ink: theme('colors.ink.950');
-    --sadu-gold: theme('colors.gold.500');
+    --sadu-fog: theme('colors.snow.400');
     --sadu-paper: theme('colors.snow.50');
-    --sadu-green: theme('colors.green.700');
+    --sadu-field: theme('colors.ink.950');
     display: block;
     width: 100%;
     height: calc(var(--u) * 25);
@@ -681,14 +700,14 @@
       linear-gradient(90deg, transparent 0 calc(var(--u) * 1.5), var(--sadu-ink) calc(var(--u) * 1.5) calc(var(--u) * 6.5), transparent calc(var(--u) * 6.5) calc(var(--u) * 8)),
       linear-gradient(90deg, transparent 0 calc(var(--u) * 11.5), var(--sadu-paper) calc(var(--u) * 11.5) calc(var(--u) * 12.5), transparent calc(var(--u) * 12.5) calc(var(--u) * 24)),
       linear-gradient(90deg, transparent 0 calc(var(--u) * 10.5), var(--sadu-paper) calc(var(--u) * 10.5) calc(var(--u) * 13.5), transparent calc(var(--u) * 13.5) calc(var(--u) * 24)),
-      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 9.5), var(--sadu-paper) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-gold) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-paper) calc(var(--u) * 12.5) calc(var(--u) * 14.5), transparent calc(var(--u) * 14.5) calc(var(--u) * 23.5), var(--sadu-gold) calc(var(--u) * 23.5) calc(var(--u) * 24)),
-      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 1.5), transparent calc(var(--u) * 1.5) calc(var(--u) * 8.5), var(--sadu-paper) calc(var(--u) * 8.5) calc(var(--u) * 10.5), var(--sadu-gold) calc(var(--u) * 10.5) calc(var(--u) * 13.5), var(--sadu-paper) calc(var(--u) * 13.5) calc(var(--u) * 15.5), transparent calc(var(--u) * 15.5) calc(var(--u) * 22.5), var(--sadu-gold) calc(var(--u) * 22.5) calc(var(--u) * 24)),
-      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 2.5), transparent calc(var(--u) * 2.5) calc(var(--u) * 7.5), var(--sadu-paper) calc(var(--u) * 7.5) calc(var(--u) * 9.5), var(--sadu-gold) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-ink) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-gold) calc(var(--u) * 12.5) calc(var(--u) * 14.5), var(--sadu-paper) calc(var(--u) * 14.5) calc(var(--u) * 16.5), transparent calc(var(--u) * 16.5) calc(var(--u) * 21.5), var(--sadu-gold) calc(var(--u) * 21.5) calc(var(--u) * 24)),
-      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 1.5), transparent calc(var(--u) * 1.5) calc(var(--u) * 8.5), var(--sadu-paper) calc(var(--u) * 8.5) calc(var(--u) * 10.5), var(--sadu-gold) calc(var(--u) * 10.5) calc(var(--u) * 13.5), var(--sadu-paper) calc(var(--u) * 13.5) calc(var(--u) * 15.5), transparent calc(var(--u) * 15.5) calc(var(--u) * 22.5), var(--sadu-gold) calc(var(--u) * 22.5) calc(var(--u) * 24)),
-      linear-gradient(90deg, var(--sadu-gold) 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 9.5), var(--sadu-paper) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-gold) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-paper) calc(var(--u) * 12.5) calc(var(--u) * 14.5), transparent calc(var(--u) * 14.5) calc(var(--u) * 23.5), var(--sadu-gold) calc(var(--u) * 23.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-fog) 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 9.5), var(--sadu-paper) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-fog) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-paper) calc(var(--u) * 12.5) calc(var(--u) * 14.5), transparent calc(var(--u) * 14.5) calc(var(--u) * 23.5), var(--sadu-fog) calc(var(--u) * 23.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-fog) 0 calc(var(--u) * 1.5), transparent calc(var(--u) * 1.5) calc(var(--u) * 8.5), var(--sadu-paper) calc(var(--u) * 8.5) calc(var(--u) * 10.5), var(--sadu-fog) calc(var(--u) * 10.5) calc(var(--u) * 13.5), var(--sadu-paper) calc(var(--u) * 13.5) calc(var(--u) * 15.5), transparent calc(var(--u) * 15.5) calc(var(--u) * 22.5), var(--sadu-fog) calc(var(--u) * 22.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-fog) 0 calc(var(--u) * 2.5), transparent calc(var(--u) * 2.5) calc(var(--u) * 7.5), var(--sadu-paper) calc(var(--u) * 7.5) calc(var(--u) * 9.5), var(--sadu-fog) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-ink) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-fog) calc(var(--u) * 12.5) calc(var(--u) * 14.5), var(--sadu-paper) calc(var(--u) * 14.5) calc(var(--u) * 16.5), transparent calc(var(--u) * 16.5) calc(var(--u) * 21.5), var(--sadu-fog) calc(var(--u) * 21.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-fog) 0 calc(var(--u) * 1.5), transparent calc(var(--u) * 1.5) calc(var(--u) * 8.5), var(--sadu-paper) calc(var(--u) * 8.5) calc(var(--u) * 10.5), var(--sadu-fog) calc(var(--u) * 10.5) calc(var(--u) * 13.5), var(--sadu-paper) calc(var(--u) * 13.5) calc(var(--u) * 15.5), transparent calc(var(--u) * 15.5) calc(var(--u) * 22.5), var(--sadu-fog) calc(var(--u) * 22.5) calc(var(--u) * 24)),
+      linear-gradient(90deg, var(--sadu-fog) 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 9.5), var(--sadu-paper) calc(var(--u) * 9.5) calc(var(--u) * 11.5), var(--sadu-fog) calc(var(--u) * 11.5) calc(var(--u) * 12.5), var(--sadu-paper) calc(var(--u) * 12.5) calc(var(--u) * 14.5), transparent calc(var(--u) * 14.5) calc(var(--u) * 23.5), var(--sadu-fog) calc(var(--u) * 23.5) calc(var(--u) * 24)),
       linear-gradient(90deg, transparent 0 calc(var(--u) * 10.5), var(--sadu-paper) calc(var(--u) * 10.5) calc(var(--u) * 13.5), transparent calc(var(--u) * 13.5) calc(var(--u) * 24)),
       linear-gradient(90deg, transparent 0 calc(var(--u) * 11.5), var(--sadu-paper) calc(var(--u) * 11.5) calc(var(--u) * 12.5), transparent calc(var(--u) * 12.5) calc(var(--u) * 24)),
-      linear-gradient(180deg, var(--sadu-ink) 0 calc(var(--u) * 2), var(--sadu-paper) calc(var(--u) * 2) calc(var(--u) * 3), var(--sadu-gold) calc(var(--u) * 3) calc(var(--u) * 4), var(--sadu-paper) calc(var(--u) * 4) calc(var(--u) * 8), var(--sadu-green) calc(var(--u) * 8) calc(var(--u) * 17), var(--sadu-paper) calc(var(--u) * 17) calc(var(--u) * 21), var(--sadu-gold) calc(var(--u) * 21) calc(var(--u) * 22), var(--sadu-paper) calc(var(--u) * 22) calc(var(--u) * 23), var(--sadu-ink) calc(var(--u) * 23) calc(var(--u) * 25));
+      linear-gradient(180deg, var(--sadu-ink) 0 calc(var(--u) * 2), var(--sadu-paper) calc(var(--u) * 2) calc(var(--u) * 3), var(--sadu-fog) calc(var(--u) * 3) calc(var(--u) * 4), var(--sadu-paper) calc(var(--u) * 4) calc(var(--u) * 8), var(--sadu-field) calc(var(--u) * 8) calc(var(--u) * 17), var(--sadu-paper) calc(var(--u) * 17) calc(var(--u) * 21), var(--sadu-fog) calc(var(--u) * 21) calc(var(--u) * 22), var(--sadu-paper) calc(var(--u) * 22) calc(var(--u) * 23), var(--sadu-ink) calc(var(--u) * 23) calc(var(--u) * 25));
     background-position:
       50% calc(var(--u) * 4),
       50% calc(var(--u) * 5),
@@ -817,14 +836,14 @@
   --tw-ring-shadow: 0 0 #0000;
 }
 
-/* The thumbs' only focus cue: a solid green ring on a paper gap, drawn
+/* The thumbs' only focus cue: a solid black ring on a white gap, drawn
    outside the 40px hit box. */
 .range-input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 2px #fbfaf7, 0 0 0 4px #006039;
+  box-shadow: 0 0 0 2px theme('colors.snow.50'), 0 0 0 4px theme('colors.ink.950');
 }
 
 .range-input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 2px #fbfaf7, 0 0 0 4px #006039;
+  box-shadow: 0 0 0 2px theme('colors.snow.50'), 0 0 0 4px theme('colors.ink.950');
 }
 
 .range-input::-webkit-slider-thumb {
@@ -835,7 +854,7 @@
   width: 40px;
   border-radius: 9999px;
   border: 13px solid transparent;
-  background: #006039;
+  background: theme('colors.ink.950');
   background-clip: content-box;
   cursor: grab;
   margin-top: 0;
@@ -853,7 +872,7 @@
   width: 40px;
   border-radius: 9999px;
   border: 13px solid transparent;
-  background: #006039;
+  background: theme('colors.ink.950');
   background-clip: content-box;
   cursor: grab;
 }

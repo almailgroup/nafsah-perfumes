@@ -25,7 +25,7 @@ function ReviewRow({ title, onEdit, children }) {
           type="button"
           onClick={onEdit}
           aria-label={t('checkout.review.changeLabel', { section: title })}
-          className="t-eyebrow shrink-0 border-b border-gold-500/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+          className="t-eyebrow shrink-0 border-b border-snow-400/70 pb-1 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
         >
           {t('checkout.review.change')}
         </button>
@@ -119,7 +119,7 @@ export default function ReviewStep({ form, errors, onChange, onEdit, headingRef,
       />
 
       <p className="mt-6 flex items-start gap-3 font-sans text-[13px] leading-relaxed text-snow-600 rtl:font-sans-ar">
-        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600" strokeWidth={1.5} />
+        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950" strokeWidth={1.5} />
         {t('checkout.demo')}
       </p>
 

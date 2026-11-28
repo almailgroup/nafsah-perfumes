@@ -7,9 +7,9 @@ site is made from. It is never served to visitors as-is.
 
 | File | Size | Used for |
 |---|---|---|
-| `src/assets/logo/logo-ink.png` | 528 × 120 | Header, on the warm white |
-| `src/assets/logo/logo-paper.png` | 528 × 120 | Footer, reversed for the green |
-| `public/favicon-32.png` · `favicon-16.png` | 32 · 16 | Browser tab |
+| `src/assets/logo/logo-ink.png` | 528 × 120 | Header, on white |
+| `src/assets/logo/logo-paper.png` | 528 × 120 | Footer, reversed in white for the black |
+| `public/favicon-32.png` · `favicon-16.png` | 32 · 16 | Browser tab (a white N on black) |
 | `public/apple-touch-icon.png` | 180 | iPhone and iPad home screen |
 
 The logo files are trimmed to the ink and sized for 3× screens at the largest

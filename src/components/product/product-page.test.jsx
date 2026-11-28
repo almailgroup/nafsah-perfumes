@@ -74,8 +74,8 @@ describe('Meter', () => {
     expect(attr(meter, 'aria-valuetext')).toBe('4/5 · Warm')
     expect(html).toContain(`id="${attr(meter, 'aria-labelledby')}"`)
     expect(text(html)).toBe('Heat 4/5 · Warm')
-    expect(tags(html, /<span class="h-2 bg-green-600"/g)).toHaveLength(4)
-    expect(tags(html, /<span class="h-2 bg-green-600\/10"/g)).toHaveLength(1)
+    expect(tags(html, /<span class="h-2 bg-ink-950"/g)).toHaveLength(4)
+    expect(tags(html, /<span class="h-2 bg-ink-950\/10"/g)).toHaveLength(1)
   })
 
   it('clamps a value outside its range', () => {
@@ -150,7 +150,7 @@ describe('ScentProfile', () => {
 
   it('gives every bar its share as a width, one hue, rounded at the data end only', () => {
     const html = render('en', <ScentProfile product={oudNoir} />)
-    const bars = tags(html, /<span aria-hidden="true" class="[^"]*rounded-e-\[4px\] bg-green-600" style="width:\d+%"/g)
+    const bars = tags(html, /<span aria-hidden="true" class="[^"]*rounded-e-\[4px\] bg-ink-950" style="width:\d+%"/g)
     expect(bars.map((tag) => tag.match(/width:(\d+)%/)[1])).toEqual(['60', '20', '20'])
   })
 

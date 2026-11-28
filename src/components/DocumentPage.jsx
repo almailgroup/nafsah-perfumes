@@ -16,7 +16,7 @@ const anchor = (section) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-/** A quiet onward link under a section or an answer: the house text link on its gold hairline. */
+/** A quiet onward link under a section or an answer: the house text link on its ornament hairline. */
 export function ProseLink({ link, className }) {
   const { tr } = useLocale()
   return (
@@ -43,13 +43,13 @@ export function PageFrame({ children, className, innerRef }) {
  * An inner page's head (docs/redesign.md §0, §8), the same hand as /shop's:
  * the lozenge eyebrow and the page's one h1 on the start side, the lede (and
  * any `meta` line, such as the date) on the end side from lg, all over one
- * gold hairline. `children` sit at the foot of the end column (a button).
+ * ornament hairline. `children` sit at the foot of the end column (a button).
  */
 export function PageHead({ eyebrow, title, lede, meta, titleRef, titleId, children, className }) {
   return (
     <header
       className={classNames(
-        'grid gap-y-6 border-b border-gold-500/45 pb-10 sm:pb-14 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:pb-16',
+        'grid gap-y-6 border-b border-snow-400/45 pb-10 sm:pb-14 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:pb-16',
         className,
       )}
     >
@@ -91,7 +91,7 @@ export function HelpPanel({ title, body, children, className }) {
 /**
  * One layout for every prose page — privacy, terms, shipping. The difference
  * between them is the writing, not the design: an eyebrow, a lede, the date
- * on a gold hairline, a contents list that sticks while you read, and
+ * on an ornament hairline, a contents list that sticks while you read, and
  * numbered clauses that match it.
  *
  * `eyebrow` names the shelf the page sits on (Help for shipping, Legal for the
@@ -127,12 +127,12 @@ export default function DocumentPage({ doc, note, eyebrow }) {
                 <li key={anchor(section)} className="border-b border-snow-200">
                   <a
                     href={`#${anchor(section)}`}
-                    className="group flex gap-4 py-3 transition-colors duration-400 ease-house hover:text-green-600"
+                    className="group flex gap-4 py-3 transition-colors duration-400 ease-house hover:text-snow-600"
                   >
-                    <span aria-hidden="true" className="t-eyebrow pt-[3px] text-green-600">
+                    <span aria-hidden="true" className="t-eyebrow pt-[3px] text-ink-950">
                       {formatOrdinal(index + 1, lang)}
                     </span>
-                    <span className="t-small text-ink-950 transition-colors duration-400 ease-house group-hover:text-green-600">
+                    <span className="t-small text-ink-950 transition-colors duration-400 ease-house group-hover:text-snow-600">
                       {tr(section.heading)}
                     </span>
                   </a>
@@ -148,7 +148,7 @@ export default function DocumentPage({ doc, note, eyebrow }) {
                 id={anchor(section)}
                 className="scroll-mt-14 border-t border-snow-200 py-10 first:border-t-0 first:pt-0 sm:py-12 lg:scroll-mt-9"
               >
-                <span aria-hidden="true" className="t-eyebrow block text-green-600">
+                <span aria-hidden="true" className="t-eyebrow block text-ink-950">
                   {formatOrdinal(index + 1, lang)}
                 </span>
                 <h2 className="t-h3 mt-3 text-ink-950">{tr(section.heading)}</h2>
@@ -174,7 +174,7 @@ export default function DocumentPage({ doc, note, eyebrow }) {
                   <div className="mt-6">
                     <table className="w-full border-collapse text-start">
                       <thead className="hidden sm:table-header-group">
-                        <tr className="border-y border-gold-500/45">
+                        <tr className="border-y border-snow-400/45">
                           {section.table.head.map((cell) => (
                             <th
                               key={cell.en}
@@ -186,7 +186,7 @@ export default function DocumentPage({ doc, note, eyebrow }) {
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="block border-t border-gold-500/45 sm:table-row-group sm:border-t-0">
+                      <tbody className="block border-t border-snow-400/45 sm:table-row-group sm:border-t-0">
                         {section.table.rows.map((row) => (
                           <tr key={row[0].en} className="block border-b border-snow-200 py-4 sm:table-row sm:py-0">
                             {row.map((cell, cellIndex) => {

@@ -11,8 +11,8 @@ export const GIFT_BOXES = [
     en: 'Signature box',
     ar: 'العلبة الخاصة',
     blurb: {
-      en: 'Our green linen box, closed with the gold house seal. Included with every gift.',
-      ar: 'علبتنا من الكتّان الأخضر، مغلقة بختم الدار الذهبي. تأتي مع كل هدية دون مقابل.',
+      en: 'Our black linen box, closed with the house seal. Included with every gift.',
+      ar: 'علبتنا من الكتّان الأسود، مغلقة بختم الدار. تأتي مع كل هدية دون مقابل.',
     },
     priceFils: 0,
   },

@@ -78,7 +78,7 @@ function LatticeLight() {
 }
 
 /**
- * The hero's niche: a tall green-700 arch with a gold inner frame, a plaster
+ * The hero's niche: a tall black arch with a fog inner frame, a plaster
  * shelf, lattice light breathing over it, and the signature vial casting its
  * shadow toward the reading end. Under it, the caption: "No. 04 — Extrait"
  * and the name on the start side, "From KWD 34.000" on the end side.
@@ -98,7 +98,7 @@ export default function HeroNiche({ product = PRODUCTS_BY_ID[HERO_PRODUCT_ID], o
     <figure className={classNames('m-0', className)}>
       <ArchVial
         product={product}
-        tone="green"
+        tone="dark"
         ratio="3 / 4.2"
         style={{ aspectRatio: 'var(--niche-ratio, 3 / 4.2)' }}
         vial={0.5}
@@ -106,7 +106,7 @@ export default function HeroNiche({ product = PRODUCTS_BY_ID[HERO_PRODUCT_ID], o
         lattice
         frameInset={14}
         fillLevel={0.9}
-        // Above the lattice light, below the gold frame.
+        // Above the lattice light, below the fog frame.
         vialClassName="z-[2]"
         className={classNames('w-full', archClassName)}
       >
@@ -123,7 +123,7 @@ export default function HeroNiche({ product = PRODUCTS_BY_ID[HERO_PRODUCT_ID], o
         />
       </ArchVial>
 
-      <figcaption className="mt-3 flex items-end justify-between gap-6 border-t border-gold-500/45 pt-3 sm:mt-5 sm:pt-4">
+      <figcaption className="mt-3 flex items-end justify-between gap-6 border-t border-snow-400/45 pt-3 sm:mt-5 sm:pt-4">
         <div className="min-w-0">
           <p className="t-eyebrow flex items-center gap-2.5 text-snow-600">
             <span>{t('trust.card.number', { number: formatOrdinal(CATALOGUE_NUMBERS[product.id], lang) })}</span>
@@ -135,7 +135,7 @@ export default function HeroNiche({ product = PRODUCTS_BY_ID[HERO_PRODUCT_ID], o
               type="button"
               onClick={() => onOpenProduct(product)}
               aria-haspopup="dialog"
-              className="t-h3 mt-1 text-start text-ink-950 underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors duration-400 ease-house hover:decoration-gold-500"
+              className="t-h3 mt-1 text-start text-ink-950 underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors duration-400 ease-house hover:decoration-ink-950"
             >
               {name}
             </button>

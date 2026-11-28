@@ -5,7 +5,7 @@ import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatNumber } from '../../lib/format'
 
 /**
- * The bag: opens the cart drawer. Its count sits in a small green seal at
+ * The bag: opens the cart drawer. Its count sits in a small black seal at
  * the icon's shoulder, in the active script, and swells once when something
  * is added. The button's name carries the count as words ("Cart, 2 pieces")
  * because the seal is not read on its own.
@@ -33,7 +33,7 @@ export default function BagButton({ onOpen, className }) {
       }}
       aria-label={t('nav.bag', { items: tc('gifting.cart.items', count) })}
       className={classNames(
-        'relative grid h-11 w-11 shrink-0 place-items-center text-ink-950 transition-colors duration-300 hover:text-green-600',
+        'relative grid h-11 w-11 shrink-0 place-items-center text-ink-950 transition-colors duration-300 hover:text-snow-600',
         className,
       )}
     >
@@ -42,7 +42,7 @@ export default function BagButton({ onOpen, className }) {
         <span
           aria-hidden="true"
           className={classNames(
-            'absolute end-[3px] top-[7px] grid h-[17px] min-w-[17px] place-items-center rounded-full bg-green-600 px-[5px] font-sans text-[10px] font-medium leading-none text-snow-50 ring-2 ring-snow-50 transition-transform duration-300 ease-house [font-feature-settings:"tnum"] rtl:font-sans-ar',
+            'absolute end-[3px] top-[7px] grid h-[17px] min-w-[17px] place-items-center rounded-full bg-ink-950 px-[5px] font-sans text-[10px] font-medium leading-none text-snow-50 ring-2 ring-snow-50 transition-transform duration-300 ease-house [font-feature-settings:"tnum"] rtl:font-sans-ar',
             pulse && 'scale-125',
           )}
         >

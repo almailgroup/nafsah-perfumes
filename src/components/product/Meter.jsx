@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { classNames } from '../../lib/format'
 
 /**
- * The house meter: one hue, a green measure on a pale green track, with the
+ * The house meter: one tone, a black measure on a pale grey track, with the
  * value always written out above it — the bar illustrates the words, it never
  * replaces them.
  *
@@ -52,15 +52,15 @@ export default function Meter({ label, value, min = 0, max, valueText, segments,
             {Array.from({ length: segments }, (_, index) => (
               <span
                 key={index}
-                className={classNames('h-2', index < clamped - min ? 'bg-green-600' : 'bg-green-600/10')}
+                className={classNames('h-2', index < clamped - min ? 'bg-ink-950' : 'bg-ink-950/10')}
               />
             ))}
           </div>
         ) : (
-          <div className="relative h-2 bg-green-600/10">
+          <div className="relative h-2 bg-ink-950/10">
             <div
               className={classNames(
-                'absolute inset-y-0 start-0 bg-green-600',
+                'absolute inset-y-0 start-0 bg-ink-950',
                 share < 100 && 'rounded-e-[4px]',
               )}
               style={{ width: `${share}%` }}

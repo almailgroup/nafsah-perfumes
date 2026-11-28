@@ -33,7 +33,7 @@ export default function RatingBadge({ productId, onClick, className }) {
             className={classNames(
               'text-snow-600',
               interactive &&
-                'underline decoration-snow-300 underline-offset-4 transition-colors duration-300 group-hover:text-green-600 group-hover:decoration-green-600',
+                'underline decoration-snow-300 underline-offset-4 transition-colors duration-300 group-hover:decoration-ink-950',
             )}
           >
             {count}

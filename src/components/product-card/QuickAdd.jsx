@@ -28,7 +28,7 @@ function spokenFormat(entry, lang, t, tr) {
  *            view offers first (lib/catalogue cardOffer: the full bottle, a
  *            tola for an attar). The card passes the one its view selects.
  * gift       add as a gift: the bag opens on its gift panel with gift mode on
- * tone       'paper' (default) or 'green' — the paper outline for a green band
+ * tone       'paper' (default) or 'dark' — the white outline for a black ground
  * shelf      true: slimmer (36px) where a mouse is the pointer, to rest on a
  *            plate's shelf under the vial; touch screens keep the 44px target
  * className  on the wrapper (size it; the button fills it)
@@ -75,7 +75,7 @@ export default function QuickAdd({ product, formatId, gift = false, tone = 'pape
     }, ADDED_MS)
   }
 
-  const onGreen = tone === 'green'
+  const onDark = tone === 'dark'
   // Container steps (the wrapper's width): figures 11.5px below 170px, the
   // word "Add" and its rule from 250px.
   const size = 'text-[11.5px] rtl:text-[12px] [@container(min-width:170px)]:text-[12.5px] [@container(min-width:170px)]:rtl:text-[13px]'
@@ -90,7 +90,7 @@ export default function QuickAdd({ product, formatId, gift = false, tone = 'pape
           'group/add flex min-h-11 w-full items-center justify-between border py-2.5 transition-colors duration-400 ease-house',
           shelf && '[@media(hover:hover)_and_(pointer:fine)]:min-h-9 [@media(hover:hover)_and_(pointer:fine)]:py-2',
           'gap-2 px-2.5 [@container(min-width:170px)]:px-3 [@container(min-width:250px)]:gap-3 [@container(min-width:250px)]:px-4',
-          onGreen
+          onDark
             ? 'border-snow-50/80 text-snow-50 hover:bg-snow-50 hover:text-ink-950'
             : 'border-ink-950 bg-snow-50 text-ink-950 hover:bg-ink-950 hover:text-snow-50',
         )}

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, ChevronDown, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Check, ChevronDown, CircleAlert, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useLocale } from '../i18n/locale-context'
 import { classNames } from '../lib/format'
 import { useRouter } from '../router/router-context'
@@ -101,8 +101,9 @@ export default function ContactPage() {
 
   const error = (key) =>
     errors[key] ? (
-      <p id={errorId(key)} role="alert" className="t-small mt-2 text-alert-600">
-        {t(errors[key])}
+      <p id={errorId(key)} role="alert" className="t-small mt-2 flex items-start gap-2 text-ink-950">
+        <CircleAlert aria-hidden="true" strokeWidth={1.5} className="mt-[3px] h-3.5 w-3.5 shrink-0" />
+        <span>{t(errors[key])}</span>
       </p>
     ) : null
 
@@ -117,16 +118,16 @@ export default function ContactPage() {
             <h2 className="t-h3 text-ink-950">{t('contactFormTitle')}</h2>
 
             {sentTo ? (
-              <div className="panel mt-8 border-t border-gold-500/45 px-6 py-9 sm:px-10">
-                <span className="grid h-12 w-12 place-items-center rounded-full border border-gold-500/60">
-                  <Check aria-hidden="true" className="h-5 w-5 text-green-600" strokeWidth={1.25} />
+              <div className="panel mt-8 border-t border-snow-400/45 px-6 py-9 sm:px-10">
+                <span className="grid h-12 w-12 place-items-center rounded-full border border-snow-400/60">
+                  <Check aria-hidden="true" className="h-5 w-5 text-ink-950" strokeWidth={1.25} />
                 </span>
                 <p className="t-h3 mt-6 text-ink-950">{t('messageSent')}</p>
                 <p className="t-copy mt-3 max-w-[44ch] text-snow-600">{t('messageSentBody', { email: sentTo })}</p>
                 <button
                   type="button"
                   onClick={() => setSentTo(null)}
-                  className="t-eyebrow mt-7 border-b border-gold-500/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+                  className="t-eyebrow mt-7 border-b border-snow-400/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
                 >
                   {t('sendAnother')}
                 </button>
@@ -138,7 +139,7 @@ export default function ContactPage() {
                   <input
                     {...control('name')}
                     autoComplete="name"
-                    className={classNames('field mt-2', errors.name && 'border-alert-600')}
+                    className={classNames('field mt-2', errors.name && 'border-ink-950')}
                   />
                   {error('name')}
                 </label>
@@ -150,7 +151,7 @@ export default function ContactPage() {
                     type="email"
                     inputMode="email"
                     autoComplete="email"
-                    className={classNames('field mt-2', errors.email && 'border-alert-600')}
+                    className={classNames('field mt-2', errors.email && 'border-ink-950')}
                   />
                   {error('email')}
                 </label>
@@ -182,7 +183,7 @@ export default function ContactPage() {
                     {...control('message')}
                     rows={6}
                     dir="auto"
-                    className={classNames('field mt-2 resize-y', errors.message && 'border-alert-600')}
+                    className={classNames('field mt-2 resize-y', errors.message && 'border-ink-950')}
                   />
                   {error('message')}
                 </label>
@@ -200,17 +201,17 @@ export default function ContactPage() {
             <p className="t-copy mt-4 max-w-[40ch] text-ink-950">{t('contactResponse')}</p>
             <p className="t-small mt-3 max-w-[44ch] text-snow-600">{t('finder.contact.international')}</p>
 
-            <ul className="mt-8 border-t border-gold-500/45">
+            <ul className="mt-8 border-t border-snow-400/45">
               {CHANNELS.map(({ key, icon: Icon, value, href, ltr }) => (
                 <li key={key} className="border-b border-snow-200 last:border-b-0">
                   {/* On a phone the label sits over the value, so an address is
                       never broken mid-word; from sm they share the line. */}
                   <a href={href} className="group flex items-start gap-4 py-4 sm:items-center">
-                    <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-600 sm:mt-0" strokeWidth={1.25} />
+                    <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950 sm:mt-0" strokeWidth={1.25} />
                     <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                       <span className="t-eyebrow shrink-0 text-snow-600 sm:w-24">{t(key)}</span>
                       <span
-                        className="t-copy min-w-0 self-start break-words text-ink-950 transition-colors duration-400 ease-house group-hover:text-green-600 sm:self-auto"
+                        className="t-copy min-w-0 self-start break-words text-ink-950 transition-colors duration-400 ease-house group-hover:text-snow-600 sm:self-auto"
                         dir={ltr ? 'ltr' : undefined}
                       >
                         {value}

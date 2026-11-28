@@ -2,13 +2,13 @@ import { useId } from 'react'
 import { useLocale } from '../../../i18n/locale-context'
 import { useAmbient } from '../../../hooks/useAmbient'
 import { classNames } from '../../../lib/format'
-import { TOKENS, alpha, mix, shade } from '../../../lib/palette'
-import { CONTOUR, WOOD } from './materials'
+import { alpha, mix, shade } from '../../../lib/palette'
+import { METAL, CONTOUR, INK, PAPER, WOOD } from './materials'
 
 /*
  * A Gulf mabkhara, drawn for the ritual's first step (docs/redesign.md §3.6):
- * a stepped square foot, a tapering column with a round-headed brass inlay,
- * a flared bowl with a studded brass rim, and a mound of glowing coal with
+ * a stepped square foot, a tapering column with a round-headed metal inlay,
+ * a flared bowl with a studded metal rim, and a mound of glowing coal with
  * bukhoor on it. Three wisps of smoke climb from the coal and lean toward
  * the reading end (animate-smoke); off screen, with the tab hidden or under
  * reduced motion they hold still, and the still frame is a plume at rest.
@@ -18,11 +18,13 @@ import { CONTOUR, WOOD } from './materials'
  * cast shadow. Light comes from the reading start: the drawing is mirrored
  * for Arabic (it is symmetric, so only the light moves).
  *
- * Every colour is a house token or a mix of them (the walnut and brass of
- * ./materials). Decorative: the step's title says what it is.
+ * Like the house, it is black, white and fog: limed grey wood, polished metal and
+ * the coal's white glow (./materials), told apart by tone on the black band.
+ * Decorative: the step's title says what it is.
  */
 
-const { ink: INK, gold: GOLD, goldLight: GOLD_LIGHT, paper: PAPER } = TOKENS
+const METAL_BASE = METAL.base
+const METAL_LIT = METAL.lit
 
 const WOOD_BASE = WOOD.base
 const WOOD_LIT = WOOD.lit
@@ -34,7 +36,7 @@ const COLUMN = 'M78 195 L122 195 L129 244 L71 244 Z'
 const INLAY = 'M90.5 235 L90.5 217 A9.5 9.5 0 0 1 109.5 217 L109.5 235 Z'
 const COAL = 'M60 151 C64 138 80 131.5 100 131.5 C120 131.5 136 138 140 151 Z'
 
-// The rim's brass studs.
+// The rim's metal studs.
 const STUDS = Array.from({ length: 9 }, (_, index) => 60 + index * 10)
 // Fluting on the bowl, converging toward its foot.
 const FLUTES = [0.2, 0.4, 0.6, 0.8].map((f) => [52 + 96 * f, 75 + 50 * f])
@@ -94,15 +96,15 @@ function Wisp({ d, width, opacity, delay, duration, gradient }) {
 /**
  * className  on the box (the parent sizes it; it keeps a 2 : 3 ratio)
  * smoke      draw the rising smoke (true)
- * shadow     the cast shadow toward the reading end (true); strength its darkness (0.55, on green)
+ * shadow     the cast shadow toward the reading end (true); strength its darkness (0.55, on black)
  */
 export default function Mabkhara({ className, smoke = true, shadow = true, strength = 0.55 }) {
   const { isRtl } = useLocale()
   const uid = useId().replace(/:/g, '')
   const ids = {
     wood: `mw-${uid}`,
-    brass: `mb-${uid}`,
-    brassBand: `mbb-${uid}`,
+    metal: `mb-${uid}`,
+    metalBand: `mbb-${uid}`,
     coal: `mc-${uid}`,
     glow: `mg-${uid}`,
     smoke: `ms-${uid}`,
@@ -135,24 +137,24 @@ export default function Mabkhara({ className, smoke = true, shadow = true, stren
             <stop offset="72%" stopColor={WOOD_BASE} />
             <stop offset="100%" stopColor={WOOD_DEEP} />
           </linearGradient>
-          <linearGradient id={ids.brass} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor={GOLD_LIGHT} />
-            <stop offset="42%" stopColor={GOLD} />
-            <stop offset="100%" stopColor={shade(GOLD, 0.38)} />
+          <linearGradient id={ids.metal} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor={METAL_LIT} />
+            <stop offset="42%" stopColor={METAL_BASE} />
+            <stop offset="100%" stopColor={shade(METAL_BASE, 0.38)} />
           </linearGradient>
-          <linearGradient id={ids.brassBand} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={GOLD_LIGHT} stopOpacity="0.9" />
-            <stop offset="100%" stopColor={GOLD} stopOpacity="0" />
+          <linearGradient id={ids.metalBand} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={METAL_LIT} stopOpacity="0.9" />
+            <stop offset="100%" stopColor={METAL_BASE} stopOpacity="0" />
           </linearGradient>
           <radialGradient id={ids.coal} cx="50%" cy="78%" r="62%">
-            <stop offset="0%" stopColor={mix(GOLD_LIGHT, PAPER, 0.45)} />
-            <stop offset="45%" stopColor={GOLD_LIGHT} />
-            <stop offset="100%" stopColor={shade(GOLD, 0.35)} />
+            <stop offset="0%" stopColor={mix(METAL_LIT, PAPER, 0.45)} />
+            <stop offset="45%" stopColor={METAL_LIT} />
+            <stop offset="100%" stopColor={shade(METAL_BASE, 0.35)} />
           </radialGradient>
           <radialGradient id={ids.glow} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={GOLD_LIGHT} stopOpacity="0.34" />
-            <stop offset="55%" stopColor={GOLD_LIGHT} stopOpacity="0.08" />
-            <stop offset="100%" stopColor={GOLD_LIGHT} stopOpacity="0" />
+            <stop offset="0%" stopColor={METAL_LIT} stopOpacity="0.34" />
+            <stop offset="55%" stopColor={METAL_LIT} stopOpacity="0.08" />
+            <stop offset="100%" stopColor={METAL_LIT} stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -167,21 +169,21 @@ export default function Mabkhara({ className, smoke = true, shadow = true, stren
         <rect x="62" y="250" width="76" height="8" fill="none" stroke={CONTOUR} strokeWidth="1" />
 
         {/* Waist band. */}
-        <rect x="68" y="244" width="64" height="6" fill={`url(#${ids.brass})`} />
+        <rect x="68" y="244" width="64" height="6" fill={`url(#${ids.metal})`} />
         <rect x="68" y="244" width="64" height="6" fill="none" stroke={CONTOUR} strokeWidth="0.8" />
 
         {/* Column with a round-headed inlay and two studs. */}
         <path d={COLUMN} fill={`url(#${ids.wood})`} />
         <path d={COLUMN} fill="none" stroke={CONTOUR} strokeWidth="1" />
         <path d={INLAY} fill={alpha(INK, 0.32)} />
-        <path d={INLAY} fill="none" stroke={GOLD_LIGHT} strokeOpacity="0.85" strokeWidth="0.9" />
-        <path d="M100 221 L104 226 L100 231 L96 226 Z" fill={GOLD_LIGHT} opacity="0.9" />
-        <circle cx="84" cy="202" r="1.5" fill={GOLD_LIGHT} />
-        <circle cx="116" cy="202" r="1.5" fill={GOLD_LIGHT} />
+        <path d={INLAY} fill="none" stroke={METAL_LIT} strokeOpacity="0.85" strokeWidth="0.9" />
+        <path d="M100 221 L104 226 L100 231 L96 226 Z" fill={METAL_LIT} opacity="0.9" />
+        <circle cx="84" cy="202" r="1.5" fill={METAL_LIT} />
+        <circle cx="116" cy="202" r="1.5" fill={METAL_LIT} />
         <rect x="80.5" y="196" width="2.2" height="47" fill={alpha(PAPER, 0.1)} />
 
         {/* Collar. */}
-        <rect x="74" y="188" width="52" height="7" fill={`url(#${ids.brass})`} />
+        <rect x="74" y="188" width="52" height="7" fill={`url(#${ids.metal})`} />
         <rect x="74" y="188" width="52" height="7" fill="none" stroke={CONTOUR} strokeWidth="0.8" />
 
         {/* The coal and bukhoor, above the rim. */}
@@ -194,22 +196,22 @@ export default function Mabkhara({ className, smoke = true, shadow = true, stren
           [126, 140.8, 0.9],
           [103, 141.5, 0.8],
         ].map(([cx, cy, r]) => (
-          <circle key={cx} cx={cx} cy={cy} r={r} fill={mix(GOLD_LIGHT, PAPER, 0.55)} opacity="0.9" />
+          <circle key={cx} cx={cx} cy={cy} r={r} fill={mix(METAL_LIT, PAPER, 0.55)} opacity="0.9" />
         ))}
         <path d="M82 139 l6 -3 l4 3 l-5 2.6 Z M104 135.5 l7 -1 l2 3.2 l-6.5 1.6 Z M95 141.5 l4.5 -2 l3 2.4 l-4 1.6 Z" fill={WOOD_DEEP} opacity="0.85" />
 
-        {/* Bowl, fluted, under a studded brass rim. */}
+        {/* Bowl, fluted, under a studded metal rim. */}
         <path d={BOWL} fill={`url(#${ids.wood})`} />
         {FLUTES.map(([top, foot]) => (
           <line key={top} x1={top} y1="152" x2={foot} y2="187" stroke={INK} strokeOpacity="0.22" strokeWidth="0.8" />
         ))}
         <path d="M59.5 153 C68 159.5 74 171 77.5 186" fill="none" stroke={alpha(PAPER, 0.16)} strokeWidth="2" />
         <path d={BOWL} fill="none" stroke={CONTOUR} strokeWidth="1" />
-        <rect x="50" y="144" width="100" height="7" fill={`url(#${ids.brass})`} />
-        <rect x="50" y="144" width="100" height="2.2" fill={`url(#${ids.brassBand})`} />
+        <rect x="50" y="144" width="100" height="7" fill={`url(#${ids.metal})`} />
+        <rect x="50" y="144" width="100" height="2.2" fill={`url(#${ids.metalBand})`} />
         <rect x="50" y="144" width="100" height="7" fill="none" stroke={CONTOUR} strokeWidth="0.8" />
         {STUDS.map((x) => (
-          <circle key={x} cx={x} cy="147.5" r="1.15" fill={shade(GOLD, 0.45)} />
+          <circle key={x} cx={x} cy="147.5" r="1.15" fill={shade(METAL_BASE, 0.45)} />
         ))}
 
         {/* Contact shadow, as under a vial. */}

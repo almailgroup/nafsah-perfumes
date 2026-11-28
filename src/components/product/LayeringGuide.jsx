@@ -31,14 +31,14 @@ export default function LayeringGuide({ product, onOpenProduct }) {
               {/* On a phone the icon joins the kind's line, so the copy keeps the card's width. */}
               <span
                 aria-hidden="true"
-                className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-snow-200 text-green-600 sm:grid"
+                className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-snow-200 text-ink-950 sm:grid"
               >
                 <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
               </span>
 
               <div className="min-w-0 flex-1">
                 <p className="ticket flex items-center gap-2.5 text-snow-600">
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-green-600 sm:hidden" strokeWidth={1.5} />
+                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-950 sm:hidden" strokeWidth={1.5} />
                   {tr(LAYERING_KIND_BY_ID[kind])}
                 </p>
                 <h4 className="t-title mt-1.5 text-[1.25rem]">{title}</h4>

@@ -7,11 +7,11 @@ import { Link } from '../../router/RouterProvider'
 import { SCENT_FINDER } from '../../router/router-context'
 import { Eyebrow, Lozenge, Swatch, Wrap } from '../ui/Ornament'
 import { FAMILY_COUNTS, SHOP_LINKS, STOCKED_FAMILIES, TOTAL, oilShare } from './counts'
-import { Count } from './parts'
+import { Count, UNDERLINE } from './parts'
 
 function ColumnHead({ id, children }) {
   return (
-    <p id={id} className="t-eyebrow flex items-center gap-3 border-b border-gold-500/35 pb-4 text-snow-600">
+    <p id={id} className="t-eyebrow flex items-center gap-3 border-b border-snow-400/35 pb-4 text-snow-600">
       {children}
     </p>
   )
@@ -19,7 +19,7 @@ function ColumnHead({ id, children }) {
 
 /**
  * The Perfumes panel under the desktop bar (docs/redesign.md §2): Shop,
- * By family, By strength, and the Scent Finder on green. Every link is a
+ * By family, By strength, and the Scent Finder on black. Every link is a
  * /shop address built by shopHref, so it lands on exactly the view it names;
  * the one the shopper is on reads as current. `current` is the parsed /shop
  * address when /shop is the page, else null. `onNavigate` runs after any of
@@ -48,11 +48,11 @@ export default function PerfumesPanel({ id, open, current = null, onNavigate, ho
   ]
 
   // The quiet rows of columns two and three: a label and, at the end, a
-  // figure. The bar's thick underline would be too heavy at this size; the
-  // row turns green instead.
-  const row =
-    'group flex items-center gap-3 py-[7px] text-ink-950 transition-colors duration-300 hover:text-green-600 aria-[current=page]:text-green-600'
-  const rowLabel = 'font-sans text-[15px] font-normal leading-snug rtl:font-sans-ar rtl:text-[15px]'
+  // figure. The bar's thick underline would be too heavy at this size, and
+  // a dimmed row would read as unavailable: the label takes a fine rule
+  // under the pointer, and keeps it on the view the shopper is on (UNDERLINE).
+  const row = 'group flex items-center gap-3 py-[7px] text-ink-950'
+  const rowLabel = classNames('font-sans text-[15px] font-normal leading-snug rtl:font-sans-ar rtl:text-[15px]', UNDERLINE)
   const figure = 'ms-auto ps-4 font-sans text-[13px] text-snow-600 [font-feature-settings:"tnum"] rtl:font-sans-ar'
 
   return (
@@ -78,7 +78,7 @@ export default function PerfumesPanel({ id, open, current = null, onNavigate, ho
       <div
         {...holdProps}
         className={classNames(
-          'relative border-b border-gold-500/40 bg-snow-50 shadow-[0_44px_70px_-52px_rgba(8,20,15,0.55)]',
+          'relative border-b border-snow-400/40 bg-snow-50 shadow-[0_44px_70px_-52px_rgba(11,11,11,0.55)]',
           'transition-transform duration-600 ease-house',
           open ? 'translate-y-0' : '-translate-y-1.5',
         )}
@@ -91,9 +91,14 @@ export default function PerfumesPanel({ id, open, current = null, onNavigate, ho
                 <li key={item.key}>
                   <Link
                     {...linkProps(SHOP_LINKS[item.key])}
-                    className="group inline-flex items-baseline gap-2.5 py-1 text-ink-950 transition-colors duration-300 hover:text-green-600 aria-[current=page]:text-green-600"
+                    className="group inline-flex items-baseline gap-2.5 py-1 text-ink-950"
                   >
-                    <span className="text-balance font-display text-[clamp(1.125rem,0.6rem+0.85vw,1.375rem)] font-light leading-tight tracking-[-0.012em] rtl:font-display-ar rtl:text-[clamp(1.1rem,0.6rem+0.8vw,1.3rem)] rtl:font-normal rtl:leading-normal rtl:tracking-normal">
+                    <span
+                      className={classNames(
+                        'text-balance font-display text-[clamp(1.125rem,0.6rem+0.85vw,1.375rem)] font-light leading-tight tracking-[-0.012em] rtl:font-display-ar rtl:text-[clamp(1.1rem,0.6rem+0.8vw,1.3rem)] rtl:font-normal rtl:leading-normal rtl:tracking-normal',
+                        UNDERLINE,
+                      )}
+                    >
                       {item.label}
                     </span>
                     {item.count != null && (
@@ -142,9 +147,9 @@ export default function PerfumesPanel({ id, open, current = null, onNavigate, ho
             <Link
               to={SCENT_FINDER}
               onNavigate={onNavigate}
-              className="band-green group flex h-full min-h-[15.5rem] flex-col p-6 xl:p-8"
+              className="band-dark group flex h-full min-h-[15.5rem] flex-col p-6 xl:p-8"
             >
-              <Eyebrow tone="green" as="span">
+              <Eyebrow tone="dark" as="span">
                 {t('finder.teaser.eyebrow')}
               </Eyebrow>
               <span className="t-h3 mt-4 block max-w-[16ch] text-balance text-snow-50">{t('finder.teaser.title')}</span>

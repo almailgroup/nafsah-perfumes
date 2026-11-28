@@ -14,7 +14,7 @@ export default function SortSelect({ value, options, onChange, compact = false, 
   const id = useId()
 
   return (
-    <div className={classNames('relative', inline && 'flex items-center gap-3 border-b border-snow-300', className)}>
+    <div className={classNames('relative', inline && 'flex items-center gap-3 border-b border-snow-500', className)}>
       <label
         htmlFor={id}
         className={compact ? 'sr-only' : inline ? 't-eyebrow shrink-0 text-snow-600' : 't-eyebrow mb-2 block text-snow-600'}
@@ -27,13 +27,13 @@ export default function SortSelect({ value, options, onChange, compact = false, 
           value={value}
           onChange={(event) => onChange(event.target.value)}
           className={classNames(
-            'h-10 w-full cursor-pointer appearance-none bg-transparent pe-7 font-sans font-normal text-ink-950 transition-colors duration-400 ease-house hover:border-snow-600 focus:border-green-600 focus:outline-none focus:ring-0 rtl:font-sans-ar',
+            'h-10 w-full cursor-pointer appearance-none bg-transparent pe-7 font-sans font-normal text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950 focus:border-ink-950 focus:outline-none focus:ring-0 rtl:font-sans-ar',
             // 16px either way: smaller type makes iOS zoom the page on focus.
             compact
-              ? 'border border-snow-300 ps-3 text-[16px] focus:shadow-[0_0_0_1px_theme(colors.green.600)]'
+              ? 'border border-snow-500 ps-3 text-[16px] focus:shadow-[0_0_0_1px_theme(colors.ink.950)]'
               : inline
-                ? 'border-0 text-[15px] focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 focus-visible:ring-offset-snow-50'
-                : 'border-b border-snow-300 text-[16px] focus:shadow-[0_1px_0_0_theme(colors.green.600)]',
+                ? 'border-0 text-[15px] focus-visible:ring-2 focus-visible:ring-ink-950 focus-visible:ring-offset-2 focus-visible:ring-offset-snow-50'
+                : 'border-b border-snow-500 text-[16px] focus:shadow-[0_1px_0_0_theme(colors.ink.950)]',
           )}
         >
           {options.map((option) => (

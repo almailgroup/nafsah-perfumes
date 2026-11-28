@@ -55,7 +55,7 @@ export default function ActiveFilters({ chips, onRemove, onClear, onEmpty, showC
             onEmpty?.()
             onClear()
           }}
-          className="t-eyebrow min-h-9 border-b border-gold-500/70 text-ink-950 transition-colors duration-400 ease-house hover:border-green-600 hover:text-green-600"
+          className="t-eyebrow min-h-9 border-b border-snow-400/70 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
         >
           {t('catalogue.clearAll')}
         </button>

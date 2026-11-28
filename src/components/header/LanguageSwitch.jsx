@@ -26,11 +26,11 @@ export default function LanguageSwitch({ variant = 'bar', onSwitch, className })
   const look =
     variant === 'menu'
       ? classNames(
-          'flex w-full items-center py-4 text-start text-ink-950 transition-colors duration-300 hover:text-green-600',
+          'flex w-full items-center py-4 text-start text-ink-950 underline decoration-transparent decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] duration-300 hover:decoration-current focus-visible:decoration-current',
           toArabic ? 'text-[15px]' : 'text-[12px]',
         )
       : classNames(
-          'nav-link nav-link-swap shrink-0 py-3 text-ink-950 transition-colors duration-300 hover:text-green-600',
+          'nav-link nav-link-swap shrink-0 py-3 text-ink-950',
           toArabic ? 'text-[13px]' : 'text-[11px]',
         )
 

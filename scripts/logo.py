@@ -31,8 +31,8 @@ LOGO_OUT = ROOT / 'src' / 'assets' / 'logo'
 ICON_OUT = ROOT / 'public'
 
 INK = (0, 0, 0)  # the logo exactly as supplied
-PAPER = (251, 250, 247)  # snow-50: the reversed logo for the green footer
-GREEN = (0, 96, 57)  # green-600, Arab Green: the tab icon's ground
+PAPER = (255, 255, 255)  # snow-50, white: the reversed logo for the black footer
+GROUND = (11, 11, 11)  # ink-950, the house black: the tab icon's ground
 
 # The largest any logo is drawn is 40px tall (the flag edition, in the
 # desktop header). 120px covers that at 3x device pixel ratio, which is the
@@ -73,7 +73,7 @@ def scaled(im, height):
 
 
 def tab_icon(glyph, size, *, rounded, thicken=0):
-    """The N, in paper on Arab Green. Drawn at 8x and reduced, so the edges
+    """The N, in white on the house black. Drawn at 8x and reduced, so the edges
     are antialiased by the downscale rather than by the browser.
 
     `thicken` is a MaxFilter size applied at the 8x working size, so it is
@@ -83,7 +83,7 @@ def tab_icon(glyph, size, *, rounded, thicken=0):
     to under half a pixel and go grey, so the smallest size gets the weight
     it needs to stay an N."""
     big = size * 8
-    canvas = Image.new('RGBA', (big, big), GREEN + (255,))
+    canvas = Image.new('RGBA', (big, big), GROUND + (255,))
     mark = scaled(glyph, round(big * 0.62))
     if thicken:
         mark.putalpha(mark.getchannel('A').filter(ImageFilter.MaxFilter(thicken)))
@@ -115,7 +115,7 @@ def main():
     tab_icon(glyph, 180, rounded=False).save(ICON_OUT / 'apple-touch-icon.png', optimize=True)
 
     # The flag edition is photographic and multicoloured, so it is neither
-    # tinted nor reversed — it is only ever drawn on the warm white header.
+    # tinted nor reversed — it is only ever drawn on the white header.
     # It is stored as lossless WebP: lossy WebP subsamples colour, which
     # fringes the hard red, green and black edges where the ribbon crosses
     # the letters, and those edges are the whole design.

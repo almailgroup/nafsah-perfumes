@@ -3,8 +3,8 @@ import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatNumber } from '../../lib/format'
 
 /**
- * Where the shopper is: numbered seals joined by hairlines — gold ahead,
- * green once walked; the current seal is ink, like the button that moves
+ * Where the shopper is: numbered seals joined by hairlines — ornament grey
+ * ahead, black once walked; the current seal is ink, like the button that moves
  * on. The current step carries aria-current="step"; a finished one is a
  * button back to it. Below
  * sm the names leave the row but stay in it for screen readers, and the
@@ -28,9 +28,9 @@ export default function StepRail({ steps, current, onSelect, disabled = false })
                 aria-hidden="true"
                 className={classNames(
                   'grid h-7 w-7 shrink-0 place-items-center rounded-full border font-sans text-[12px] font-medium tabular-nums transition-colors duration-400 ease-house rtl:font-sans-ar',
-                  done && 'border-green-600 bg-snow-50 text-green-600',
+                  done && 'border-ink-950 bg-snow-50 text-ink-950',
                   active && 'border-ink-950 bg-ink-950 text-snow-50',
-                  !done && !active && 'border-gold-500/60 text-snow-600',
+                  !done && !active && 'border-snow-400/60 text-snow-600',
                 )}
               >
                 {done ? <Check className="h-3.5 w-3.5" strokeWidth={1.75} /> : n(index + 1)}
@@ -39,7 +39,7 @@ export default function StepRail({ steps, current, onSelect, disabled = false })
                 className={classNames(
                   't-eyebrow sr-only sm:not-sr-only',
                   active ? 'text-ink-950' : 'text-snow-600',
-                  done && 'transition-colors duration-400 ease-house group-hover:text-green-600',
+                  done && 'transition-colors duration-400 ease-house group-hover:text-snow-600',
                 )}
               >
                 {step.label}
@@ -72,7 +72,7 @@ export default function StepRail({ steps, current, onSelect, disabled = false })
                   aria-hidden="true"
                   className={classNames(
                     'h-px min-w-4 flex-1 transition-colors duration-600 ease-house',
-                    done ? 'bg-green-600' : 'bg-gold-500/40',
+                    done ? 'bg-ink-950' : 'bg-snow-400/40',
                   )}
                 />
               )}

@@ -12,13 +12,15 @@ import Reveal from '../ui/Reveal'
 const DELIVERY_TERMS = `${SHIPPING}#what-delivery-costs`
 
 /**
- * The house's three promises, in a strip between hairlines under the cover
- * (docs/redesign.md §3.2), with no icons: same-day delivery (its live line,
- * on Kuwait time), Try First (its "How it works" opens the full terms) and
- * the heat grading ("Shop for the heat" → /shop?heat=1). Each title has a
- * short gold rule above it. On a phone the three are a snapping rail with
- * the next one peeking in (two and a peek on a tablet); from lg up, three
- * columns.
+ * The house's three promises, on a fog band under the cover (docs/redesign.md
+ * §3.2), with no icons: same-day delivery (its live line, on Kuwait time),
+ * Try First (its "How it works" opens the full terms) and the heat grading
+ * ("Shop for the heat" → /shop?heat=1). Each title has a short ornament rule
+ * above it. The band is the first fog ground the page meets: with no hue to
+ * carry the rhythm, white and fog alternate from here down (the cover, this
+ * band, the families, the Scent Finder…). On a phone the three are a
+ * snapping rail with the next one peeking in (two and a peek on a tablet);
+ * from lg up, three columns.
  */
 export default function Promises() {
   const { t } = useLocale()
@@ -53,14 +55,14 @@ export default function Promises() {
   ]
 
   return (
-    <section id="promises" aria-labelledby={titleId} className="bg-snow-50">
+    <section id="promises" aria-labelledby={titleId} className="panel">
       <h2 id={titleId} className="sr-only">
         {t('trust.badges.heading')}
       </h2>
       <Wrap>
         <ul
           className={classNames(
-            'rail rail-bleed border-y border-gold-500/40 [--rail-gap:0px] [--rail-item:84%] sm:[--rail-item:46%]',
+            'rail rail-bleed [--rail-gap:0px] [--rail-item:84%] sm:[--rail-item:46%]',
             'lg:mx-0 lg:grid-flow-row lg:grid-cols-3 lg:overflow-visible lg:px-0',
           )}
         >
@@ -71,10 +73,10 @@ export default function Promises() {
               delay={index * 90}
               className={classNames(
                 'flex min-w-0 flex-col py-8 pe-7 sm:pe-9 lg:py-12 lg:pe-10 xl:pe-16',
-                index > 0 && 'border-s border-snow-200 ps-7 sm:ps-9 lg:ps-10 xl:ps-16',
+                index > 0 && 'border-s border-snow-300 ps-7 sm:ps-9 lg:ps-10 xl:ps-16',
               )}
             >
-              <span aria-hidden="true" className="block h-px w-8 bg-gold-500" />
+              <span aria-hidden="true" className="block h-px w-8 bg-snow-400" />
               <h3 className="t-h3 mt-5 text-ink-950">{title}</h3>
               <div className="mt-3 max-w-[40ch]">{body}</div>
               <div className="mt-auto pt-7">{action}</div>

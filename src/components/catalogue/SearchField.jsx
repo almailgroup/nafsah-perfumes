@@ -38,7 +38,7 @@ const SearchField = forwardRef(function SearchField({ value, onChange, hideLabel
           }}
           placeholder={t('searchShort')}
           enterKeyHint="search"
-          className="h-10 w-full border-b border-snow-300 bg-transparent pe-8 ps-6 font-sans text-[16px] font-normal text-ink-950 placeholder:text-snow-600 transition-colors duration-400 ease-house hover:border-snow-600 focus:border-green-600 focus:outline-none focus:ring-0 focus:shadow-[0_1px_0_0_theme(colors.green.600)] rtl:font-sans-ar"
+          className="h-10 w-full border-b border-snow-500 bg-transparent pe-8 ps-6 font-sans text-[16px] font-normal text-ink-950 placeholder:text-snow-600 transition-colors duration-400 ease-house hover:border-ink-950 focus:border-ink-950 focus:outline-none focus:ring-0 focus:shadow-[0_1px_0_0_theme(colors.ink.950)] rtl:font-sans-ar"
         />
         {value && (
           <button
