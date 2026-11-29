@@ -5,7 +5,6 @@ import { policyVars } from '../../data/policy'
 import { useLocale } from '../../i18n/locale-context'
 import { BUNDLES_ON_SALE } from '../../lib/bundles'
 import { classNames, formatNumber } from '../../lib/format'
-import CollectionLineup from './CollectionLineup'
 import { Link } from '../../router/RouterProvider'
 import { SHIPPING, collectionPath } from '../../router/router-context'
 import { ArchVial } from '../ui/Arch'
@@ -26,7 +25,12 @@ function useBanners() {
     {
       id: 'collection',
       tone: 'dark',
-      lineup: t('shop.banner.collection.alt'),
+      image: {
+        src: '/images/banners/nafsah-desert-night.jpg',
+        webp: '/images/banners/nafsah-desert-night.webp',
+        webp800: '/images/banners/nafsah-desert-night-800.webp',
+        alt: t('shop.banner.collection.alt'),
+      },
       eyebrow: t('shop.banner.collection.eyebrow'),
       title: t('shop.banner.collection.title'),
       body: t('shop.banner.collection.body'),
@@ -106,13 +110,24 @@ function Banner({ banner, headingLevel }) {
   // The collection banner: the words on the left, the picture on the right
   // (stacked, picture first, on a phone), on the same dark ground and in the
   // same frame as the drawn banners.
-  if (banner.lineup) {
+  if (banner.image) {
     return (
       <div className="on-dark grid h-full items-center overflow-hidden bg-ink-950 text-snow-50 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div className="order-2 px-6 py-8 sm:px-10 sm:py-10 lg:order-1 lg:py-12 lg:pe-6 lg:ps-16">
           <BannerCopy banner={banner} headingLevel={headingLevel} dark />
         </div>
-        <CollectionLineup label={banner.lineup} className="order-1 block aspect-[16/9] w-full lg:order-2" />
+        <picture className="order-1 block aspect-[16/9] w-full lg:order-2">
+          <source type="image/webp" srcSet={`${banner.image.webp800} 800w, ${banner.image.webp} 1600w`} sizes="(min-width: 1024px) 60vw, 100vw" />
+          <img
+            src={banner.image.src}
+            alt={banner.image.alt}
+            width={1600}
+            height={900}
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        </picture>
       </div>
     )
   }
