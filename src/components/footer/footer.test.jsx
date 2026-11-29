@@ -70,31 +70,34 @@ describe('Footer', () => {
       `mailto:${EMAIL}`,
       `tel:${PHONE.replace(/\s/g, '')}`,
       '/shop',
-      '/shop?sort=newest',
+      '/shop?category=perfume',
+      '/shop?collection=new',
+      '/shop?collection=deals',
+      '/shop?collection=bundles',
+      // The test catalogue sells every size, so the oils and samples show.
       '/shop?format=oil',
       '/shop?format=sample',
-      '/shop?gift=1',
       '/scent-finder',
       '/#house',
-      '/#ritual',
       '/contact',
       '/shipping',
       '/faq',
-      '/contact?subject=order',
+      '/track-order',
       '/contact?subject=consultation',
       '/contact?subject=international',
       '/privacy',
       '/terms',
     ])
-    expect(links(en).slice(2, 16).map(([, label]) => label)).toEqual([
-      'All perfumes',
+    expect(links(en).slice(2, 17).map(([, label]) => label)).toEqual([
+      'Shop All',
+      'All Perfumes',
       'New arrivals',
+      'Deals',
+      'Bundles & Gifts',
       'Perfume oils',
       '2 ml samples',
-      'Gifting',
       'Scent Finder',
       'Our story',
-      'Wear it the Gulf way',
       'Contact',
       'Shipping & Returns',
       'FAQ',
@@ -103,8 +106,8 @@ describe('Footer', () => {
       'GCC & international orders',
     ])
     // The /shop addresses are canonical: they read back as the view they name.
-    expect(parseShop('?format=sample').format).toBe('sample')
-    expect(parseShop('?gift=1').gift).toBe(true)
+    expect(parseShop('?collection=deals').collection).toBe('deals')
+    expect(parseShop('?category=perfume').category).toBe('perfume')
   })
 
   it('labels each column of links by its heading', () => {

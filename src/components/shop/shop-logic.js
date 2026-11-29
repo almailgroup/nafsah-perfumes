@@ -4,7 +4,7 @@
  */
 import { CHECKBOX_FACETS } from '../catalogue/facets'
 import { PRODUCTS } from '../../data/products'
-import { FAMILY_BY_ID, FORMAT_BY_ID, HEAT_SCALE } from '../../data/taxonomy'
+import { FAMILY_BY_ID, FORMAT_BY_ID, GENDER_BY_ID, HEAT_SCALE } from '../../data/taxonomy'
 import { HEAT_MIN } from '../../lib/catalogue'
 import { formatMl, formatPrice } from '../../lib/format'
 
@@ -23,10 +23,16 @@ const HEAT_LABEL = HEAT_SCALE.find((step) => step.value === HEAT_MIN)
  * other than "All formats" names it, then "For the heat", then the newest
  * first; otherwise "All perfumes". Pure strings, for the header and tests.
  */
-export function shopHeading({ families = [], format = 'all', heat = false, sort = 'featured' }, { lang, t, tr }) {
+export function shopHeading(
+  { families = [], genders = [], format = 'all', heat = false, sort = 'featured', category = 'all', collection = 'all' },
+  { lang, t, tr },
+) {
   const vial = formatMl(FORMAT_BY_ID.sample.ml, lang)
+  if (collection !== 'all') return { title: t(`shop.collection.${collection}`), lede: '' }
   const family = families.length === 1 ? FAMILY_BY_ID[families[0]] : null
   if (family) return { family, title: tr(family), lede: tr(family.blurb) }
+  if (genders.length === 1 && GENDER_BY_ID[genders[0]]) return { title: tr(GENDER_BY_ID[genders[0]]), lede: '' }
+  if (category !== 'all') return { title: t(`shop.category.${category}`), lede: '' }
   if (format === 'sample') {
     return {
       title: t('shop.view.sample', { vial }),
@@ -39,20 +45,20 @@ export function shopHeading({ families = [], format = 'all', heat = false, sort 
   }
   if (heat) return { title: t('shop.flag.heat'), lede: t('shop.lede.heat', { label: tr(HEAT_LABEL) }) }
   if (sort === 'newest') return { title: t('shop.title.new'), lede: t('shop.lede.new') }
-  return { title: t('shop.title.all'), lede: t('shop.lede.all', { vial }) }
+  return { title: t('shop.category.all'), lede: t('shop.lede.all', { vial }) }
 }
 
-/** The facets the toolbar offers: never the families — the tabs above are those. */
-export const TOOLBAR_FACETS = CHECKBOX_FACETS.filter((config) => config.facet !== 'families')
+/** The facets the toolbar offers: never the wearers — the tabs above are those. */
+export const TOOLBAR_FACETS = CHECKBOX_FACETS.filter((config) => config.facet !== 'genders')
 
-/** What "Clear all" in the toolbar leaves alone: the tabs, the view and the gift landing. */
-export const TOOLBAR_KEEPS = ['families', 'format', 'heat', 'gift', 'sort']
+/** What "Clear all" in the toolbar leaves alone: the tabs, the collection, the gift landing and the order. */
+export const TOOLBAR_KEEPS = ['genders', 'category', 'collection', 'gift', 'sort']
 
 /** The Scent Finder tile follows this many cards (docs/redesign.md §5.6). */
 export const INTERLUDE_AFTER = 6
 
 /** What "Clear all" in the empty state leaves alone: the gift landing and the order. */
-export const EMPTY_KEEPS = ['gift', 'sort']
+export const EMPTY_KEEPS = ['category', 'collection', 'gift', 'sort']
 
 /**
  * Where the Scent Finder tile goes among `count` cards: after the sixth, or

@@ -6,8 +6,7 @@ import { PRODUCTS } from '../../data/products'
 import { FAMILIES } from '../../data/taxonomy'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
 import { DEFAULT_FILTERS, NOTE_VARIETIES, filterProducts, hasNote } from '../../lib/catalogue'
-import { formatNumber } from '../../lib/format'
-import { parseShop, shopHref } from '../../lib/shop-url'
+import { shopHref } from '../../lib/shop-url'
 import { RouterContext } from '../../router/router-context'
 import {
   FAMILY_COUNTS,
@@ -18,11 +17,14 @@ import {
   TOTAL,
   oilShare,
   searchCatalogue,
+  GENDER_COUNTS,
+  MENU_ITEMS,
+  WEARERS,
 } from './counts'
 import { dismissOnEscape, isOutside, isPlainClick, modalIsOpen } from './disclosure'
 import Header from './Header'
 import MobileMenu from './MobileMenu'
-import PerfumesPanel from './PerfumesPanel'
+import { LANGUAGES } from '../../i18n/languages'
 
 const noop = () => {}
 
@@ -46,14 +48,6 @@ function render(node, { lang = 'en', path = '/', search = '', count = 0 } = {}) 
       </RouterContext.Provider>
     </LocaleContext.Provider>,
   )
-}
-
-/** The opening tag of the element that follows the language switch, among its siblings. */
-function afterSwitch(html, from = 0) {
-  const at = html.indexOf('data-header="language"', from)
-  expect(at).toBeGreaterThan(-1)
-  const close = html.indexOf('</button>', at)
-  return { tag: html.slice(close + '</button>'.length).match(/^<[a-z]+[^>]*>/)?.[0] ?? '', at }
 }
 
 describe('Escape on the Perfumes panel', () => {
@@ -103,47 +97,25 @@ describe('Escape on the Perfumes panel', () => {
   })
 })
 
-describe('the language switch sits directly before Contact', () => {
+describe('the header bar', () => {
   for (const lang of ['en', 'ar']) {
-    it(`in the desktop bar (${lang})`, () => {
+    it(`carries the menu, the wordmark, the language selector, account, search and the bag (${lang})`, () => {
       const html = render(<Header onOpenProduct={noop} />, { lang })
-      const { tag } = afterSwitch(html)
-      expect(tag).toMatch(/^<a href="\/contact"/)
-      // Exactly one switch in the bar; the phone menu has its own.
-      expect(html.match(/data-header="language"/g)).toHaveLength(2)
-    })
-
-    it(`in the phone menu (${lang})`, () => {
-      const html = render(<MobileMenu id="menu" open onClose={noop} />, { lang })
-      const { tag } = afterSwitch(html)
-      expect(tag).toMatch(/^<a href="\/contact"/)
-    })
-
-    it(`names the other language in its own script (${lang})`, () => {
-      const html = render(<Header onOpenProduct={noop} />, { lang })
-      const button = html.match(/<button[^>]*data-header="language"[^>]*>([^<]*)</)
-      expect(button[0]).toContain(`lang="${lang === 'en' ? 'ar' : 'en'}"`)
-      expect(button[1]).toBe(lang === 'en' ? 'العربية' : 'English')
+      expect(html).toMatch(/<button[^>]*aria-haspopup="dialog"[^>]*>.*?<\/button>/)
+      expect(html).toContain(`aria-label="${translate(lang, 'openMenu')}"`)
+      expect(html).toMatch(/<img[^>]*alt="(Nafsah|نَفْسَة|نفسة)[^"]*"/)
+      expect(html).toContain('data-header="language"')
+      expect(html).toMatch(/<a href="\/account"[^>]*aria-label="[^"]+"/)
+      expect(html).toContain(`aria-label="${translate(lang, 'search')}"`)
+      expect(html).toMatch(/aria-label="(Cart|السلة)/)
     })
   }
-})
 
-describe('the header markup', () => {
-  it('ties the Perfumes button to its panel and leaves the panel shut and inert', () => {
+  it('lists every configured language in its own script', () => {
     const html = render(<Header onOpenProduct={noop} />)
-    const button = html.match(/<button[^>]*aria-expanded="false"[^>]*aria-controls="([^"]+)"[^>]*>Perfumes/)
-    expect(button).not.toBeNull()
-    expect(html).toMatch(new RegExp(`<div id="${button[1]}" inert="" aria-hidden="true"`))
-  })
-
-  it('links every catalogue entry to its /shop address', () => {
-    const html = render(<Header onOpenProduct={noop} />)
-    expect(html).toContain('href="/shop?format=oil"')
-    expect(html).toContain('href="/shop?gift=1"')
-    expect(html).toContain('href="/scent-finder"')
-    expect(html).toContain('href="/shop?format=sample"')
-    expect(html).toContain('href="/shop?sort=newest"')
-    for (const family of FAMILIES) expect(html).toContain(`href="/shop?family=${family.id}"`)
+    for (const entry of LANGUAGES) expect(html).toContain(`lang="${entry.code}"`)
+    expect(html).toContain('English')
+    expect(html).toContain('العربية')
   })
 
   it('says the bag count in words and shows it in the active script', () => {
@@ -152,30 +124,42 @@ describe('the header markup', () => {
     const ar = render(<Header onOpenProduct={noop} />, { lang: 'ar', count: 2 })
     expect(ar).toContain('aria-label="السلة، قطعتان"')
     expect(ar).toMatch(/aria-hidden="true"[^>]*>٢<\/span>/)
-    expect(render(<Header onOpenProduct={noop} />)).toContain('aria-label="Cart, 0 pieces"')
   })
+})
 
-  it('marks the view on show as the current page', () => {
-    const html = render(<Header onOpenProduct={noop} />, { path: '/shop', search: '?format=oil' })
-    expect(html).toMatch(/<a href="\/shop\?format=oil" aria-current="page"/)
-    const panel = render(<PerfumesPanel id="p" open current={parseShop('?family=amber')} />)
-    expect(panel).toMatch(/<a href="\/shop\?family=amber" aria-current="page"/)
-    expect(panel.match(/aria-current="page"/g)).toHaveLength(1)
-  })
-
-  // Monochrome: the view on show keeps a rule under its label, as the bar's
-  // current label keeps its underline; it is never greyed, which would read
-  // as unavailable.
-  it('marks the current view and the pointer with a rule, never by dimming', () => {
-    const panel = render(<PerfumesPanel id="p" open current={parseShop('?family=amber')} />)
-    const menu = render(<MobileMenu id="m" open onClose={noop} isCurrent={(to) => to === '/shop?family=amber'} />)
-    for (const html of [panel, menu]) {
-      expect(html).not.toMatch(/aria-\[current=page\]:text-snow-600/)
-      expect(html).not.toMatch(/<a [^>]*hover:text-snow-600/)
-      const [current] = html.match(/<a href="\/shop\?family=amber" aria-current="page"[^>]*>[\s\S]*?<\/a>/)
-      expect(current).toMatch(/group-aria-\[current=page\]:decoration-current/)
-      expect(current).toMatch(/group-hover:decoration-current/)
+describe('the site menu', () => {
+  it('offers the ten ways in, in order, each to its collection or page', () => {
+    expect(MENU_ITEMS.map((item) => item.key)).toEqual([
+      'shopAll', 'perfumes', 'allOverSpray', 'homeSpray', 'bundles', 'deals', 'women', 'men', 'unisex', 'contact',
+    ])
+    expect(MENU_ITEMS.map((item) => item.to)).toEqual([
+      '/shop',
+      '/shop?category=perfume',
+      '/shop?category=all-over-spray',
+      '/shop?category=home-spray',
+      '/shop?collection=bundles',
+      '/shop?collection=deals',
+      '/shop?category=perfume&gender=women',
+      '/shop?category=perfume&gender=men',
+      '/shop?category=perfume&gender=unisex',
+      '/contact',
+    ])
+    const html = render(<MobileMenu id="menu" open onClose={noop} />)
+    let at = 0
+    for (const item of MENU_ITEMS) {
+      const next = html.indexOf(`href="${item.to.replace(/&/g, '&amp;')}"`, at)
+      expect(next).toBeGreaterThan(at - 1)
+      at = next
     }
+    expect(html).toContain('href="/account"')
+    expect(html).toContain('href="/track-order"')
+  })
+
+  it('marks the page on show with a rule, never by dimming', () => {
+    const html = render(<MobileMenu id="m" open onClose={noop} isCurrent={(to) => to === '/shop?collection=deals'} />)
+    const [current] = html.match(/<a href="\/shop\?collection=deals" aria-current="page"[^>]*>[\s\S]*?<\/a>/)
+    expect(current).toMatch(/group-aria-\[current=page\]:decoration-current/)
+    expect(html.match(/aria-current="page"/g)).toHaveLength(1)
   })
 })
 
@@ -192,11 +176,9 @@ describe('header counts', () => {
     expect(STOCKED_FAMILIES.every((family) => FAMILY_COUNTS[family.id] > 0)).toBe(true)
   })
 
-  it('prints the counts in the panel in the active script', () => {
-    const ar = render(<PerfumesPanel id="p" open />, { lang: 'ar' })
-    expect(ar).toContain(`>${formatNumber(TOTAL, 'ar')}</span>`)
-    expect(ar).not.toMatch(/>\d+<\/span>/)
-    expect(ar).toContain('٢٠–٣٠٪')
+  it('counts the wearers the menu and /shop browse by', () => {
+    expect(WEARERS).toEqual(['men', 'women', 'unisex'])
+    for (const id of WEARERS) expect(GENDER_COUNTS[id]).toBe(PRODUCTS.filter((p) => p.gender === id).length)
   })
 
   it('suggests the notes most fragrances carry, never a variety twice', () => {

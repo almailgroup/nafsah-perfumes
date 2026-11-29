@@ -8,6 +8,7 @@ import NotePicker from '../catalogue/NotePicker'
 import PriceRange from '../catalogue/PriceRange'
 import SearchField from '../catalogue/SearchField'
 import SortSelect from '../catalogue/SortSelect'
+import ViewOptions, { VIEWS_ON_SALE } from './ViewOptions'
 import { TOOLBAR_FACETS, TOOLBAR_KEEPS } from './shop-logic'
 import { PRODUCTS } from '../../data/products'
 import { useLocale } from '../../i18n/locale-context'
@@ -45,12 +46,17 @@ export default function ShopToolbar({ catalogue, className }) {
 
   const {
     filters, counts, results, format, bounds, sort, sorts, setSort, setQuery, setPriceRange, toggle, toggleNote,
-    activeChips, removeChip, reset,
+    activeChips, viewChips, removeChip, reset,
   } = catalogue
 
-  const chips = useMemo(() => activeChips.filter((chip) => chip.facet !== 'families'), [activeChips])
+  // The wearer is a tab above, so its chips are not repeated here; the
+  // format view and "For the heat" now live in the filters, so theirs are.
+  const chips = useMemo(
+    () => [...viewChips, ...activeChips.filter((chip) => chip.facet !== 'genders')],
+    [viewChips, activeChips],
+  )
   const shown = chips.length > 0 && results.length > 0
-  const active = activeFilterCount(filters, { exclude: ['families'] })
+  const active = activeFilterCount(filters, { exclude: ['genders'] }) + viewChips.length
   const clear = useCallback(() => reset({ keep: TOOLBAR_KEEPS }), [reset])
 
   // A view offers only some strengths (attar alone among the oils).
@@ -129,6 +135,13 @@ export default function ShopToolbar({ catalogue, className }) {
             >
               <PriceRange range={filters.priceRange} bounds={bounds} onChange={setPriceRange} />
             </FacetPopover>
+            <FacetPopover
+              label={VIEWS_ON_SALE.length ? t('shop.view.label') : t('shop.flag.heat')}
+              count={viewChips.length}
+              {...popover('view')}
+            >
+              <ViewOptions catalogue={catalogue} />
+            </FacetPopover>
           </div>
           <SortSelect value={sort} options={sorts} onChange={setSort} inline className="w-56 justify-self-end [grid-area:sort] xl:w-full" />
         </div>
@@ -197,12 +210,14 @@ export default function ShopToolbar({ catalogue, className }) {
         open={sheetOpen}
         onClose={closeSheet}
         catalogue={catalogue}
-        showFamilies={false}
+        showFamilies
         facets={facets}
         bounds={bounds}
         onClear={clear}
         canClear={active > 0}
-      />
+      >
+        <ViewOptions catalogue={catalogue} />
+      </FilterSheet>
     </>
   )
 }

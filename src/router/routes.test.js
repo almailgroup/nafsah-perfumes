@@ -3,7 +3,20 @@ import { fileURLToPath, URL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CORE, STRINGS } from '../i18n/strings'
 import { focusQuietly, scrollBehavior } from './focus'
-import { HOME, LEGACY_HASHES, ROUTES, ROUTE_TABLE, SCENT_FINDER, SHOP, TITLE_KEY, normalise, parseLocation } from './routes'
+import {
+  ACCOUNT,
+  HOME,
+  LEGACY_HASHES,
+  ROUTES,
+  ROUTE_TABLE,
+  SCENT_FINDER,
+  SHOP,
+  TITLE_KEY,
+  TRACK_ORDER,
+  normalise,
+  parseLocation,
+} from './routes'
+import * as context from './router-context'
 
 const root = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url))
 
@@ -31,6 +44,25 @@ describe('route table', () => {
     expect(ROUTES).toContain(SHOP)
     expect(TITLE_KEY[SHOP]).toBe('titleShop')
     expect(readFileSync(root('shop/index.html'), 'utf8')).toContain('<title>All Perfumes — Nafsah</title>')
+  })
+
+  it('serves My account at /account and Track your order at /track-order, each from its own entry', () => {
+    expect(ACCOUNT).toBe('/account')
+    expect(TRACK_ORDER).toBe('/track-order')
+    expect(ROUTE_TABLE).toContainEqual({ path: ACCOUNT, entry: 'account/index.html', input: 'account', titleKey: 'titleAccount' })
+    expect(ROUTE_TABLE).toContainEqual({
+      path: TRACK_ORDER,
+      entry: 'track-order/index.html',
+      input: 'trackOrder',
+      titleKey: 'titleTrackOrder',
+    })
+    expect(readFileSync(root('account/index.html'), 'utf8')).toContain('<title>My Account — Nafsah</title>')
+    expect(readFileSync(root('track-order/index.html'), 'utf8')).toContain('<title>Track Your Order — Nafsah</title>')
+    expect(STRINGS.en.titleAccount).toBe('My Account — Nafsah')
+    expect(STRINGS.en.titleTrackOrder).toBe('Track Your Order — Nafsah')
+    // Components import every route from the router context.
+    expect(context.ACCOUNT).toBe(ACCOUNT)
+    expect(context.TRACK_ORDER).toBe(TRACK_ORDER)
   })
 
   it('sends every legacy hash to a page the site claims', () => {

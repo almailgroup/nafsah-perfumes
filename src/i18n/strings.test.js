@@ -18,6 +18,7 @@ const NAMESPACES = [
   'nav',
   'home',
   'shop',
+  'account',
 ]
 
 const audit = (core, dictionaries = {}) => auditStrings({ core, dictionaries })
@@ -29,7 +30,7 @@ describe('the shipped dictionaries', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  it('merge all eleven feature dictionaries', () => {
+  it('merge all twelve feature dictionaries', () => {
     expect(Object.keys(DICTIONARIES).sort()).toEqual([...NAMESPACES].sort())
     for (const name of NAMESPACES) {
       expect(DICTIONARIES[name].en, name).toBeTypeOf('object')

@@ -1,4 +1,4 @@
-import { PRODUCTS, PRODUCTS_BY_ID, formatOf } from '../../data/products'
+import { ALL_PRODUCTS, PRODUCTS, PRODUCTS_BY_ID, formatOf } from '../../data/products'
 import { FORMAT_BY_ID } from '../../data/taxonomy'
 
 /*
@@ -43,8 +43,13 @@ export const editGrid = () => HOME_PICKS.edit.grid.map((id) => PRODUCTS_BY_ID[id
 /** The three ritual steps with their product and the format shown. */
 export const ritualSteps = () =>
   HOME_PICKS.ritual.map((step) => {
-    const product = PRODUCTS_BY_ID[step.productId]
-    return { ...step, product, format: formatOf(product, step.formatId) }
+    // A fragrance not on sale (an oil while only 50 ml sells) still lends the
+    // step its vial, but offers no link or price; a size not on sale gives
+    // way to the first one that is.
+    const onSale = PRODUCTS_BY_ID[step.productId]
+    const product = onSale ?? ALL_PRODUCTS.find((entry) => entry.id === step.productId)
+    const format = onSale ? (formatOf(onSale, step.formatId) ?? onSale.formats[0]) : formatOf(product, step.formatId)
+    return { ...step, product, format, formatId: format?.id ?? step.formatId, onSale: Boolean(onSale) }
   })
 
 /** { product, entry } — the quoted layering note, or null if the data no longer carries it. */

@@ -12,15 +12,23 @@
  */
 
 import { NOTES } from './notes'
-import { byId, FORMAT_BY_ID } from './taxonomy'
+import { byId, FAMILIES, FORMAT_BY_ID } from './taxonomy'
 
 /** Note objects from their ids. */
+import { DEALS } from './deals'
+import { SELLING_FORMATS } from './launch'
+
 const notes = (...ids) => ids.map((id) => NOTES[id])
 
 /** One entry of the size toggle, at the format's standard volume. */
 const format = (id, priceFils) => ({ id, ml: FORMAT_BY_ID[id]?.ml, priceFils })
 
-export const PRODUCTS = [
+/**
+ * Every fragrance the house makes, with every size it comes in. The shop
+ * reads PRODUCTS below: the same list cut to the sizes on sale
+ * (src/data/launch.js) and with any deal applied (src/data/deals.js).
+ */
+export const ALL_PRODUCTS = [
   {
     id: 'oud-noir',
     name: { en: 'Oud Noir', ar: 'العود الأسود' },
@@ -763,6 +771,35 @@ export const PRODUCTS = [
 ]
 
 /** Fast lookup used by the cart to re-hydrate line items. */
+const selling = (entry) => !SELLING_FORMATS || SELLING_FORMATS.includes(entry.id)
+
+// A deal replaces the price and keeps the usual one as compareAtFils.
+const withDeal = (product) => (entry) => {
+  const deal = DEALS.find((d) => d.productId === product.id && d.formatId === entry.id)
+  return deal && deal.priceFils < entry.priceFils
+    ? { ...entry, priceFils: deal.priceFils, compareAtFils: entry.priceFils }
+    : entry
+}
+
+/**
+ * The catalogue the shop sells: each fragrance with only its sizes on sale,
+ * deals applied, and none that has no size on sale (it stays in
+ * ALL_PRODUCTS for when one is added).
+ */
+export const PRODUCTS = ALL_PRODUCTS.map((product) => ({
+  ...product,
+  formats: product.formats.filter(selling).map(withDeal(product)),
+})).filter((product) => product.formats.length > 0)
+
+/** The families with at least one fragrance on sale, in FAMILIES order. */
+export const FAMILIES_ON_SALE = FAMILIES.filter((family) => PRODUCTS.some((product) => product.family === family.id))
+
+/** Whether a product carries a deal on any size on sale. */
+export const hasDeal = (product) => product.formats.some((entry) => entry.compareAtFils)
+
+/** The products on a deal, in catalogue order. */
+export const DEAL_PRODUCTS = PRODUCTS.filter(hasDeal)
+
 export const PRODUCTS_BY_ID = byId(PRODUCTS)
 
 /**
@@ -806,10 +843,13 @@ const BOTTLE_PRICES = PRODUCTS.flatMap((product) =>
 )
 
 /** { minFils, maxFils } round a list of prices, out to whole dinars. */
-const boundsOf = (prices) => ({
-  minFils: Math.floor(Math.min(...prices) / 1000) * 1000,
-  maxFils: Math.ceil(Math.max(...prices) / 1000) * 1000,
-})
+const boundsOf = (prices, fallback = null) =>
+  prices.length
+    ? {
+        minFils: Math.floor(Math.min(...prices) / 1000) * 1000,
+        maxFils: Math.ceil(Math.max(...prices) / 1000) * 1000,
+      }
+    : fallback
 
 export const PRICE_BOUNDS = boundsOf(BOTTLE_PRICES)
 
@@ -826,7 +866,16 @@ const pricesOfKind = (kind) =>
 
 export const PRICE_BOUNDS_BY_FORMAT = Object.freeze({
   all: PRICE_BOUNDS,
-  spray: Object.freeze(boundsOf(pricesOfKind('spray'))),
-  oil: Object.freeze(boundsOf(pricesOfKind('oil'))),
-  sample: Object.freeze(boundsOf(pricesOfKind('sample'))),
+  // A kind with nothing on sale keeps the whole range, so its slider still works.
+  spray: Object.freeze(boundsOf(pricesOfKind('spray'), PRICE_BOUNDS)),
+  oil: Object.freeze(boundsOf(pricesOfKind('oil'), PRICE_BOUNDS)),
+  sample: Object.freeze(boundsOf(pricesOfKind('sample'), PRICE_BOUNDS)),
 })
+
+/** Which FORMATS kinds ('spray', 'oil', 'sample') have something on sale. */
+export const KINDS_ON_SALE = new Set(
+  PRODUCTS.flatMap((product) => product.formats.map((entry) => FORMAT_BY_ID[entry.id]?.kind)).filter(Boolean),
+)
+
+/** Whether any product on sale comes in a FORMATS kind. */
+export const kindOnSale = (kind) => KINDS_ON_SALE.has(kind)

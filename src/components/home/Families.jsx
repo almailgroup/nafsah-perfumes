@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { PRODUCTS } from '../../data/products'
-import { FAMILIES } from '../../data/taxonomy'
+import { PRODUCTS, FAMILIES_ON_SALE } from '../../data/products'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatNumber, formatOrdinal } from '../../lib/format'
 import { familyPalette } from '../../lib/palette'
@@ -14,7 +13,7 @@ import Reveal from '../ui/Reveal'
 
 // How many fragrances each family holds, by each one's main family.
 const COUNTS = Object.fromEntries(
-  FAMILIES.map((family) => [family.id, PRODUCTS.filter((product) => product.family === family.id).length]),
+  FAMILIES_ON_SALE.map((family) => [family.id, PRODUCTS.filter((product) => product.family === family.id).length]),
 )
 
 // The name takes a fine rule while its card is pointed at or focused: a mark
@@ -56,7 +55,7 @@ export default function Families() {
         {/* One subgrid per arch, so names, counts and blurbs share their rows
             across all seven however a name wraps. */}
         <ul className="mt-14 hidden grid-cols-7 grid-rows-[repeat(5,auto)] gap-x-4 lg:grid xl:mt-16 xl:gap-x-6 2xl:gap-x-8">
-          {FAMILIES.map((family, index) => (
+          {FAMILIES_ON_SALE.map((family, index) => (
             <Reveal as="li" key={family.id} delay={index * 70} className="group relative row-span-5 grid grid-rows-subgrid content-start">
               <ArchSlot
                 tone="tint"
@@ -88,7 +87,7 @@ export default function Families() {
 
         {/* The index. */}
         <ol className="mt-8 border-t border-snow-400/50 sm:mt-14 lg:hidden">
-          {FAMILIES.map((family, index) => (
+          {FAMILIES_ON_SALE.map((family, index) => (
             <li
               key={family.id}
               className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-snow-200 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:py-6"

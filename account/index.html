@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Returning Arabic visitors get right-to-left before the first paint,
+      // not one English frame later when React mounts. Keep in step with
+      // STORAGE_KEY in src/i18n/LocaleProvider.jsx.
+      try {
+        if (localStorage.getItem('nafsah.lang.v1') === 'ar') {
+          document.documentElement.lang = 'ar'
+          document.documentElement.dir = 'rtl'
+        }
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="My account at Nafsah — sign in or create an account. Until accounts open, check out as a guest — no account needed. حسابي لدى دار نَفْسَة."
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>My Account — Nafsah</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

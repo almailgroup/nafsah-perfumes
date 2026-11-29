@@ -1,39 +1,63 @@
-import Edit from './Edit'
-import Families from './Families'
-import FinderStart from './FinderStart'
-import Gifting from './Gifting'
-import Hero from './Hero'
-import House from './House'
-import Promises from './Promises'
-import Ritual from './Ritual'
-import Samples from './Samples'
+import Bundles from './Bundles'
+import Information from './Information'
+import Shelf from './Shelf'
+import PromoBanners from '../promo/PromoBanners'
+import { DEAL_PRODUCTS, PRODUCTS } from '../../data/products'
+import { useLocale } from '../../i18n/locale-context'
+import { shopHref } from '../../lib/shop-url'
+import { Wrap } from '../ui/Ornament'
+
+// Newest first; the sort is stable, so a year's releases keep catalogue order.
+const NEW_ARRIVALS = PRODUCTS.filter((p) => p.isNew).sort((a, b) => b.year - a.year)
+const BEST_SELLERS = PRODUCTS.filter((p) => p.bestseller)
 
 /**
- * The editorial homepage (docs/redesign.md §3), every section in the spec's
- * order: the niche, the promises, the families, the Scent Finder started on
- * the page, the house edit, the ritual band, gifting with samples, and the
- * house note. Each fragrance appears on it at most once (picks.js).
+ * The homepage, in the client's order: two or three promotional banners,
+ * then Deals, Bundles, New Arrivals and Best Sellers — each product section
+ * with its own Perfumes / All Over Spray / Home Spray and wearer filters —
+ * and the Information block (the house, returns, shipping, ordering).
  *
- * It is the page's <main id="main">, the skip link's target. Two sections
- * carry ids the footer links to: #ritual ("Wear it the Gulf way") and #house
- * ("Our story"); the others carry #top, #promises, #families, #finder,
- * #edit, #gifting and #samples.
+ * It is the page's <main id="main">, the skip link's target. Section ids:
+ * #deals, #bundles, #new-arrivals, #best-sellers (the banners and the menu
+ * link to them) and #info, with #house inside it (the footer's "Our story").
  *
- * onOpenProduct  (product, formatId?) => void — opens the product page; the
- *                cover's caption, the edit and the ritual's pairings use it
+ * onOpenProduct  (product, formatId?) => void — opens the product page
  */
 export default function Home({ onOpenProduct }) {
+  const { t } = useLocale()
   return (
     <main id="main">
-      <Hero onOpenProduct={onOpenProduct} />
-      <Promises />
-      <Families />
-      <FinderStart />
-      <Edit onOpenProduct={onOpenProduct} />
-      <Ritual onOpenProduct={onOpenProduct} />
-      <Gifting />
-      <Samples />
-      <House />
+      <h1 className="sr-only">{t('titleHome')}</h1>
+      <Wrap className="pt-5 sm:pt-8">
+        <PromoBanners />
+      </Wrap>
+      <Shelf
+        id="deals"
+        title={t('home.sections.deals')}
+        lede={t('home.sections.dealsLede')}
+        products={DEAL_PRODUCTS}
+        to={shopHref({ collection: 'deals' })}
+        onOpenProduct={onOpenProduct}
+      />
+      <Bundles onOpenProduct={onOpenProduct} />
+      <Shelf
+        id="new-arrivals"
+        title={t('home.sections.new')}
+        lede={t('home.sections.newLede')}
+        products={NEW_ARRIVALS}
+        to={shopHref({ collection: 'new' })}
+        onOpenProduct={onOpenProduct}
+      />
+      <Shelf
+        id="best-sellers"
+        tone="fog"
+        title={t('home.sections.best')}
+        lede={t('home.sections.bestLede')}
+        products={BEST_SELLERS}
+        to={shopHref({ collection: 'best' })}
+        onOpenProduct={onOpenProduct}
+      />
+      <Information />
     </main>
   )
 }

@@ -1,23 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
 import { Check, Gift, Plus } from 'lucide-react'
-import { useCart } from '../../context/cart-context'
-import { formatOf } from '../../data/products'
-import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
-import { cardOffer } from '../../lib/catalogue'
-import { classNames, formatMl, formatNumber, formatPrice } from '../../lib/format'
-
-// How long the button reads "Added" before it offers the bottle again.
-const ADDED_MS = 1400
-
-/**
- * How a format is named to a screen reader: "Full Bottle, 100 ml" (the way
- * the bag and the product page name a line), and "2 ml sample" for the vial.
- */
-function spokenFormat(entry, lang, t, tr) {
-  if (FORMAT_BY_ID[entry.id]?.kind === 'sample') return t('shop.card.sample', { vial: formatMl(entry.ml, lang) })
-  return t('product.selection', { format: tr(FORMAT_BY_ID[entry.id]), volume: formatMl(entry.ml, lang) })
-}
+import { classNames, formatMl } from '../../lib/format'
+import { useAddToCart } from './useAddToCart'
 
 /**
  * Quick-add (docs/redesign.md §4): an ink outline button that adds one
@@ -38,42 +22,18 @@ function spokenFormat(entry, lang, t, tr) {
  * phone grid, a four-column desktop grid or a feature plate: under 250px the
  * word "Add" gives way to the + alone, and under 170px the figures step down.
  *
- * Its accessible name says what it adds, the format and the price ("Add Oud
- * Noir, Full Bottle, 100 ml, KWD 119.000, to your bag"); the add is
- * announced in a status line, and a line already at the bag's maximum says
- * so instead. It never claims stock.
+ * Its accessible name says what it adds, the format and the price ("Add to
+ * cart: Oud Noir, Full Bottle, 100 ml, KWD 119.000"); the add is announced
+ * in a status line, and a line already at the bag's maximum says so instead.
+ * It never claims stock. The add itself is useAddToCart, shared with the
+ * product card's Add to cart button (AddToCart.jsx).
  */
 export default function QuickAdd({ product, formatId, gift = false, tone = 'paper', shelf = false, className }) {
-  const { addItem, maxQty } = useCart()
-  const { lang, t, tr } = useLocale()
-  const [added, setAdded] = useState(false)
-  const [announcement, setAnnouncement] = useState('')
-  const timer = useRef(null)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const entry = (formatId && formatOf(product, formatId)) || cardOffer(product).format
+  const { lang, t } = useLocale()
+  const { entry, label, price, added, announcement, add } = useAddToCart(product, formatId, { gift })
   if (!entry) return null
 
-  const name = tr(product.name)
-  const format = spokenFormat(entry, lang, t, tr)
-  const price = formatPrice(entry.priceFils, lang)
-  const label = t(gift ? 'shop.card.addGiftLabel' : 'shop.card.addLabel', { name, format, price })
   const Icon = added ? Check : gift ? Gift : Plus
-
-  const add = () => {
-    // False when the line already holds the most a bag takes: nothing changed.
-    const done = addItem(product, entry.id, { gift }) !== false
-    setAdded(done)
-    setAnnouncement(
-      t(done ? 'trust.card.added' : 'trust.card.atMax', { name, format, max: formatNumber(maxQty ?? 10, lang) }),
-    )
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => {
-      setAdded(false)
-      setAnnouncement('')
-    }, ADDED_MS)
-  }
 
   const onDark = tone === 'dark'
   // Container steps (the wrapper's width): figures 11.5px below 170px, the

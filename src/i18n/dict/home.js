@@ -15,6 +15,35 @@
 export default {
   en: {
     'home.hero.shopAll': 'Shop all perfumes',
+    'home.sections.new': 'New Arrivals',
+    'home.sections.deals': 'Deals',
+    'home.sections.best': 'Best Sellers',
+    'home.sections.bundles': 'Bundles',
+    'home.sections.newLede': 'The newest compositions from the atelier.',
+    'home.sections.dealsLede': 'A lower price on selected 50 ml sprays.',
+    'home.sections.bestLede': 'The perfumes the house is asked for most.',
+    'home.sections.bundlesLede': 'Perfumes chosen to be worn together, for less than apart.',
+    'home.sections.viewAll': 'View all',
+    'home.sections.filter': 'Filter {section}',
+    'home.sections.wearer': 'Wearer',
+    'home.sections.soon': '{category} is coming soon.',
+    'home.info.title': 'Good to know',
+    'home.info.aboutTitle': 'About NAFSAH',
+    'home.info.aboutBody':
+      'A Kuwaiti maison de parfum, founded {year}: sprays composed in Grasse and perfume oils in the Gulf tradition, made for Kuwaiti days and nights.',
+    'home.info.returnsTitle': 'Returns',
+    'home.info.returnsBody':
+      'Return any sealed bottle within {returnPeriod} of delivery for a full refund. An opened bottle comes back only if it is faulty.',
+    'home.info.shippingTitle': 'Shipping & delivery',
+    'home.info.shippingBody':
+      'Complimentary delivery across Kuwait on orders of {threshold} or more, otherwise {shipping}. Order before {cutoff} for same-day delivery; outlying areas take {remoteDelay}.',
+    'home.info.careTitle': 'Ordering & care',
+    'home.info.careBody':
+      'Check out as a guest, no account needed. Pay by KNET, card, Apple Pay or cash on delivery, and track your order with its number.',
+    'home.info.more': 'Shipping & Returns',
+    'home.info.track': 'Track your order',
+    'home.info.faq': 'FAQ',
+    'home.info.contact': 'Contact us',
     'home.allCount': 'All {count} perfumes',
 
     'home.promises.heatTitle': 'Made for the heat',
@@ -55,6 +84,35 @@ export default {
   },
   ar: {
     'home.hero.shopAll': 'تسوّق جميع العطور',
+    'home.sections.new': 'وصل حديثاً',
+    'home.sections.deals': 'العروض',
+    'home.sections.best': 'الأكثر مبيعاً',
+    'home.sections.bundles': 'المجموعات',
+    'home.sections.newLede': 'أحدث تركيبات المشغل.',
+    'home.sections.dealsLede': 'سعر أقل على بخاخات مختارة بحجم ٥٠ مل.',
+    'home.sections.bestLede': 'العطور التي تُطلب من الدار أكثر من غيرها.',
+    'home.sections.bundlesLede': 'عطور اختيرت لتُلبس معاً، بسعر أقل من شرائها منفردة.',
+    'home.sections.viewAll': 'عرض الكل',
+    'home.sections.filter': 'تصفية {section}',
+    'home.sections.wearer': 'لمن',
+    'home.sections.soon': '{category} قريباً.',
+    'home.info.title': 'معلومات تهمّك',
+    'home.info.aboutTitle': 'عن نَفْسَة',
+    'home.info.aboutBody':
+      'دار عطور كويتية تأسست عام {year}: بخاخات تُركَّب في غراس ودهون عطرية على تقاليد الخليج، صُنعت لأيام الكويت ولياليها.',
+    'home.info.returnsTitle': 'الإرجاع',
+    'home.info.returnsBody':
+      'أعِد أي زجاجة مختومة خلال {returnPeriod} من التسليم واسترد المبلغ كاملاً. ولا تُقبل الزجاجة المفتوحة إلا إذا كانت معيبة.',
+    'home.info.shippingTitle': 'الشحن والتوصيل',
+    'home.info.shippingBody':
+      'توصيل مجاني في أنحاء الكويت للطلبات بقيمة {threshold} أو أكثر، وإلا فرسوم التوصيل {shipping}. اطلب قبل {cutoff} ليصلك في اليوم نفسه؛ وتحتاج المناطق البعيدة إلى {remoteDelay}.',
+    'home.info.careTitle': 'الطلب والخدمة',
+    'home.info.careBody':
+      'اشترِ كزائر دون الحاجة إلى حساب. ادفع عبر كي نت أو البطاقة أو Apple Pay أو نقداً عند الاستلام، وتتبّع طلبك برقمه.',
+    'home.info.more': 'الشحن والإرجاع',
+    'home.info.track': 'تتبّع طلبك',
+    'home.info.faq': 'الأسئلة الشائعة',
+    'home.info.contact': 'تواصل معنا',
     'home.allCount': 'جميع العطور ({count})',
 
     'home.promises.heatTitle': 'صُنع للحرّ',

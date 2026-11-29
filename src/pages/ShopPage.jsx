@@ -2,13 +2,14 @@ import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import ActiveFilters from '../components/catalogue/ActiveFilters'
 import ProductCard from '../components/product-card/ProductCard'
-import FamilyTabs from '../components/shop/FamilyTabs'
 import FinderInterlude from '../components/shop/FinderInterlude'
 import GiftBanner from '../components/shop/GiftBanner'
-import ShopHeader from '../components/shop/ShopHeader'
 import ShopToolbar from '../components/shop/ShopToolbar'
-import ViewSwitch from '../components/shop/ViewSwitch'
-import { EMPTY_KEEPS, interludeIndex } from '../components/shop/shop-logic'
+import WearerTabs from '../components/shop/WearerTabs'
+import CategoryTabs from '../components/shop/CategoryTabs'
+import PromoBanners from '../components/promo/PromoBanners'
+import { BundleGrid } from '../components/home/Bundles'
+import { EMPTY_KEEPS, interludeIndex, shopHeading } from '../components/shop/shop-logic'
 import { useShopUrlSync } from '../components/shop/useShopUrlSync'
 import { Lozenge, Wrap } from '../components/ui/Ornament'
 import Reveal from '../components/ui/Reveal'
@@ -84,14 +85,15 @@ function EmptyState({ catalogue, onSettled }) {
  */
 export default function ShopPage({ catalogue, onOpenProduct }) {
   useShopUrlSync(catalogue)
-  const { t } = useLocale()
+  const locale = useLocale()
+  const { t, tc } = locale
   const titleId = useId()
   const resultsId = useId()
   const resultsRef = useRef(null)
 
   const {
-    results, filters, sort, format, setFormat, heat, setHeat, viewCounts, heatCount,
-    families, toggleFamily, setFamilies, counts, gift, setGiftLanding,
+    results, filters, sort, genders, setFacet, counts, gift, setGiftLanding,
+    category, setCategory, categoryCounts, collection, setCollection,
   } = catalogue
 
   const focusResults = useCallback(() => resultsRef.current?.focus({ preventScroll: true }), [])
@@ -116,61 +118,118 @@ export default function ShopPage({ catalogue, onOpenProduct }) {
   }, [setGiftLanding, focusResults])
 
   const finderAt = interludeIndex(results.length)
+  const heading = shopHeading({ ...filters, sort }, locale)
+  // A category the house has not stocked yet says it is coming, rather than
+  // that nothing matched.
+  const soon = category !== 'all' && categoryCounts.stock[category] === 0
+  const bundles = collection === 'bundles'
+  // Wearers belong to the perfumes: offered on Shop All and All Perfumes.
+  const wearers = category === 'all' || category === 'perfume'
 
   return (
-    <main id="main" className="bg-snow-50 pb-24 sm:pb-32 lg:pb-40">
-      <Wrap className="pt-8 sm:pt-12 lg:pt-14">
-        <ShopHeader filters={filters} sort={sort} count={results.length} titleId={titleId} />
+    <main id="main" aria-labelledby={titleId} className="bg-snow-50 pb-24 sm:pb-32 lg:pb-40">
+      {/* The page's one h1, for assistive tech and search: the banners lead visually. */}
+      <h1 id={titleId} tabIndex={-1} className="sr-only">
+        {heading.title}
+      </h1>
+      <p aria-live="polite" aria-atomic="true" className="sr-only">
+        {tc('catalogue.count', results.length)}
+      </p>
+
+      <Wrap className="pt-5 sm:pt-8">
+        <PromoBanners />
+
+        <CategoryTabs
+          category={category}
+          counts={categoryCounts.shown}
+          onChange={(id) => {
+            setCategory(id)
+            if (id !== 'all' && id !== 'perfume') setFacet('genders', [])
+          }}
+          className="mt-8 sm:mt-10"
+        />
+
+        {collection !== 'all' && (
+          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 className="t-h3 text-ink-950">{t(`shop.collection.${collection}`)}</h2>
+            <button
+              type="button"
+              onClick={() => setCollection('all')}
+              className="t-small text-ink-950 underline decoration-snow-400 underline-offset-[6px] hover:decoration-ink-950"
+            >
+              {t('shop.collection.clear')}
+            </button>
+          </div>
+        )}
+
+        {!soon && !bundles && wearers && (
+          <WearerTabs
+            selected={genders}
+            counts={counts.genders}
+            onSelect={(id) => setFacet('genders', id ? [id] : [])}
+            className="mt-5 sm:mt-6"
+          />
+        )}
 
         {gift && <GiftBanner onLeave={leaveGift} className="mt-8 sm:mt-10" />}
-
-        <ViewSwitch
-          view={format}
-          counts={viewCounts}
-          heat={heat}
-          heatCount={heatCount}
-          onView={setFormat}
-          onHeat={setHeat}
-          className="mt-8 sm:mt-10 lg:mt-12"
-        />
-        <FamilyTabs
-          selected={families}
-          counts={counts.families}
-          onToggle={toggleFamily}
-          onAll={() => setFamilies([])}
-          className="mt-5 sm:mt-6"
-        />
       </Wrap>
 
-      {/* One container for the filter bar and the grid, so the phone bar
-          stays under the header for the whole length of the results. */}
-      <Wrap className="mt-6 lg:mt-8">
-        <ShopToolbar catalogue={catalogue} className="lg:border-t lg:border-snow-400/45 lg:pt-6" />
+      {soon ? (
+        <Wrap className="mt-10">
+          <ComingSoon category={category} onShopAll={() => setCategory('all')} />
+        </Wrap>
+      ) : bundles ? (
+        <Wrap className="mt-10">
+          <BundleGrid onOpenProduct={onOpenProduct} />
+        </Wrap>
+      ) : (
+        /* One container for the filter bar and the grid, so the phone bar
+           stays under the header for the whole length of the results. */
+        <Wrap className="mt-6 lg:mt-8">
+          <ShopToolbar catalogue={catalogue} className="lg:border-t lg:border-snow-400/45 lg:pt-6" />
 
-        <section aria-labelledby={resultsId} className="mt-6 lg:mt-10">
-          <h2 id={resultsId} ref={resultsRef} tabIndex={-1} className="sr-only">
-            {t('shop.results')}
-          </h2>
-          {empty ? (
-            <EmptyState catalogue={catalogue} onSettled={focusResults} />
-          ) : (
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 md:gap-y-14 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-16 xl:gap-x-8">
-              {results.map((product, index) => (
-                <ShopTile
-                  key={product.id}
-                  index={index}
-                  product={product}
-                  filters={filters}
-                  gift={gift}
-                  onOpen={onOpenProduct}
-                  interlude={index === finderAt}
-                />
-              ))}
-            </ul>
-          )}
-        </section>
-      </Wrap>
+          <section aria-labelledby={resultsId} className="mt-6 lg:mt-10">
+            <h2 id={resultsId} ref={resultsRef} tabIndex={-1} className="sr-only">
+              {t('shop.results')}
+            </h2>
+            {empty ? (
+              <EmptyState catalogue={catalogue} onSettled={focusResults} />
+            ) : (
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 md:gap-y-14 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-16 xl:gap-x-8">
+                {results.map((product, index) => (
+                  <ShopTile
+                    key={product.id}
+                    index={index}
+                    product={product}
+                    filters={filters}
+                    gift={gift}
+                    onOpen={onOpenProduct}
+                    interlude={index === finderAt}
+                  />
+                ))}
+              </ul>
+            )}
+          </section>
+        </Wrap>
+      )}
     </main>
+  )
+}
+
+/** A category the house has not stocked yet: it is coming, and every perfume is here meanwhile. */
+function ComingSoon({ category, onShopAll }) {
+  const { t } = useLocale()
+  return (
+    <div className="flex flex-col items-center border-y border-snow-400/45 px-6 py-16 text-center sm:py-24">
+      <Lozenge tone="outline" size={9} />
+      <h2 className="t-h3 mt-7 text-ink-950">{t('shop.soon.title')}</h2>
+      <p className="t-copy mt-3 max-w-[44ch] text-snow-600">
+        {t('shop.soon.body', { category: t(`shop.category.${category}`) })}
+      </p>
+      <button type="button" onClick={onShopAll} className="btn-ink mt-9">
+        {t('shop.soon.cta')}
+      </button>
+    </div>
   )
 }
 

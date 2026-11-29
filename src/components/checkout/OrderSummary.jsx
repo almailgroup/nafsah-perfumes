@@ -1,3 +1,4 @@
+import BundleSavings from '../BundleSavings'
 import { TestTube } from 'lucide-react'
 import { ArchVial } from '../ui/Arch'
 import { Eyebrow } from '../ui/Ornament'
@@ -73,6 +74,7 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
           <dt>{t('subtotal')}</dt>
           <dd className="tabular-nums text-ink-950">{price(totals.subtotalFils)}</dd>
         </div>
+        <BundleSavings totals={totals} />
         {box && (
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 text-snow-600">
             <dt>{t('checkout.summary.giftBox')}</dt>

@@ -124,7 +124,7 @@ export default function Ritual({ onOpenProduct }) {
 
                   <h3 className="t-h3 mt-4 text-snow-50">{t(`${step.key}Title`)}</h3>
                   <p className="t-copy mt-3 max-w-[38ch] text-snow-300">{t(`${step.key}Body`)}</p>
-                  <div className="mt-auto pt-7">
+                  {step.onSale && <div className="mt-auto pt-7">
                     <LinkCta tone="dark" onClick={() => onOpenProduct?.(step.product, step.formatId)} aria-haspopup="dialog">
                       {/* Name and price on one line where there is room, two where there is not. */}
                       <span className="flex flex-col items-start gap-1.5 text-start xl:flex-row xl:items-center xl:gap-2.5">
@@ -135,7 +135,7 @@ export default function Ritual({ onOpenProduct }) {
                         <span className="tabular-nums">{formatPrice(step.format.priceFils, lang)}</span>
                       </span>
                     </LinkCta>
-                  </div>
+                  </div>}
                 </Reveal>
               )
             })}

@@ -183,6 +183,21 @@ export const LONGEVITY_BANDS = [
   { id: 'all-day', maxHours: Infinity, en: 'All day and night', ar: 'يدوم نهاراً وليلاً' },
 ]
 
+/**
+ * The catalogue's categories (the /shop tabs): every perfume the house sells
+ * sits in 'perfume' unless its product entry names another category. 'all'
+ * is the tab that shows every category at once. All Over Spray and Home
+ * Spray are open for products the house adds; until then they are empty.
+ */
+export const CATEGORIES = [
+  { id: 'perfume', en: 'Perfumes', ar: 'العطور' },
+  { id: 'all-over-spray', en: 'All Over Spray', ar: 'بخاخ الجسم' },
+  { id: 'home-spray', en: 'Home Spray', ar: 'معطّر المنزل' },
+]
+
+/** The category a product is filed under: its own, or 'perfume'. */
+export const productCategory = (product) => product?.category ?? 'perfume'
+
 /** The three ways the house layers a scent, as listed under each product. */
 export const LAYERING_KINDS = [
   { id: 'bukhoor', en: 'Bukhoor', ar: 'بخور' },
@@ -198,6 +213,7 @@ export const FORMAT_BY_ID = byId(FORMATS)
 export const OCCASION_BY_ID = byId(OCCASIONS)
 export const SEASON_BY_ID = byId(SEASONS)
 export const LAYERING_KIND_BY_ID = byId(LAYERING_KINDS)
+export const CATEGORY_BY_ID = byId(CATEGORIES)
 
 /** The longevity band for a number of hours on skin. */
 export const longevityBand = (hours) => LONGEVITY_BANDS.find((band) => hours <= band.maxHours)

@@ -14,6 +14,7 @@
  * The imports carry their .js extension so plain Node can load this file for
  * `npm run check:i18n`.
  */
+import account from './dict/account.js'
 import catalogue from './dict/catalogue.js'
 import checkout from './dict/checkout.js'
 import delivery from './dict/delivery.js'
@@ -150,6 +151,8 @@ export const CORE = {
     titleTerms: 'Terms of Sale — Nafsah',
     titleShipping: 'Shipping & Returns — Nafsah',
     titleFaq: 'Frequently Asked — Nafsah',
+    titleAccount: 'My Account — Nafsah',
+    titleTrackOrder: 'Track Your Order — Nafsah',
     helpEyebrow: 'Help',
     faqHeading: 'Frequently asked',
     faqLede: 'The questions the atelier is asked most. If yours is not here, ask it — a perfumer answers.',
@@ -308,6 +311,8 @@ export const CORE = {
     titleTerms: 'شروط البيع — نَفْسَة',
     titleShipping: 'الشحن والإرجاع — نَفْسَة',
     titleFaq: 'الأسئلة الشائعة — نَفْسَة',
+    titleAccount: 'حسابي — نَفْسَة',
+    titleTrackOrder: 'تتبّع طلبك — نَفْسَة',
     helpEyebrow: 'المساعدة',
     faqHeading: 'الأسئلة الشائعة',
     faqLede: 'أكثر ما يُسأل عنه المعمل. وإن لم يكن سؤالك هنا، فاسأله — يجيبك خبير عطور.',
@@ -366,6 +371,7 @@ export const DICTIONARIES = {
   nav,
   home,
   shop,
+  account,
 }
 
 export const LANGUAGES = ['en', 'ar']

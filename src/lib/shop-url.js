@@ -4,6 +4,8 @@
  * the header, the homepage, the Scent Finder, the footer, a shared link —
  * builds the same address for the same view.
  *
+ *   category perfume|all-over-spray|home-spray      → category ('all' when absent)
+ *   collection deals|new|best|bundles              → collection ('all' when absent)
  *   family   comma list of FAMILIES ids            → families[]
  *   q        free text                             → query
  *   sort     featured|price-asc|price-desc|newest|rating → sort
@@ -29,12 +31,22 @@
  * dinars here — priceRangeFils() turns it into the catalogue's fils range.
  */
 import { NOTE_LIST } from '../data/notes'
-import { CONCENTRATIONS, FAMILIES, GENDERS, SILLAGE } from '../data/taxonomy'
+import { CATEGORIES, CONCENTRATIONS, FAMILIES, GENDERS, SILLAGE } from '../data/taxonomy'
 import { SHOP } from '../router/router-context'
 import { toLatinDigits } from './format'
 
 /** The views, i.e. FORMATS kinds, 'all' first. */
 export const SHOP_VIEWS = Object.freeze(['all', 'spray', 'oil', 'sample'])
+
+/** The category tabs: 'all' (Shop All), then each CATEGORIES id (All Perfumes, All Over Spray, Home Spray). */
+export const SHOP_CATEGORIES = Object.freeze(['all', ...CATEGORIES.map((c) => c.id)])
+
+/**
+ * The collections the menu and the homepage link to: products on a deal,
+ * the new arrivals, the best sellers, and the bundles (which /shop shows as
+ * bundle cards rather than products). 'all' is no collection.
+ */
+export const SHOP_COLLECTIONS = Object.freeze(['all', 'deals', 'new', 'best', 'bundles'])
 
 /** The sort orders the address accepts (lib/catalogue SORTS ids). */
 export const SHOP_SORTS = Object.freeze(['featured', 'price-asc', 'price-desc', 'newest', 'rating'])
@@ -49,6 +61,8 @@ export const QUERY_MAX = 120
 const KWD_MAX = 9999
 
 export const SHOP_DEFAULTS = Object.freeze({
+  category: 'all',
+  collection: 'all',
   families: Object.freeze([]),
   query: '',
   sort: 'featured',
@@ -110,6 +124,8 @@ export function sanitizeShop(input = {}) {
   if (typeof source.query === 'string') filters.query = source.query.trim().slice(0, QUERY_MAX).trim()
   if (SHOP_SORTS.includes(source.sort)) filters.sort = source.sort
   if (SHOP_VIEWS.includes(source.format)) filters.format = source.format
+  if (SHOP_CATEGORIES.includes(source.category)) filters.category = source.category
+  if (SHOP_COLLECTIONS.includes(source.collection)) filters.collection = source.collection
   filters.heat = flag(source.heat)
   filters.gift = flag(source.gift)
   let min = wholeKwd(source.min)
@@ -138,6 +154,8 @@ export function parseShop(search) {
   for (const [field, { param }] of Object.entries(LISTS)) {
     raw[field] = params.getAll(param).flatMap((value) => value.split(','))
   }
+  raw.category = params.get('category')
+  raw.collection = params.get('collection')
   raw.query = params.get('q') ?? ''
   raw.sort = params.get('sort')
   raw.format = params.get('format')
@@ -161,6 +179,8 @@ export function shopSearch(filters) {
   const list = (field) => {
     if (f[field].length) parts.push(`${LISTS[field].param}=${f[field].map(encode).join(',')}`)
   }
+  if (f.collection !== SHOP_DEFAULTS.collection) parts.push(`collection=${f.collection}`)
+  if (f.category !== SHOP_DEFAULTS.category) parts.push(`category=${f.category}`)
   list('families')
   if (f.query) parts.push(`q=${encode(f.query)}`)
   if (f.sort !== SHOP_DEFAULTS.sort) parts.push(`sort=${f.sort}`)

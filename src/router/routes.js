@@ -21,6 +21,10 @@ export const FAQ = '/faq'
 export const SCENT_FINDER = '/scent-finder'
 /** All perfumes: the full catalogue, its filters kept in the address (src/lib/shop-url.js). */
 export const SHOP = '/shop'
+/** My account: sign in and create an account (no accounts are open yet; see AccountPage). */
+export const ACCOUNT = '/account'
+/** Track your order: order number plus the checkout email or phone (src/lib/orders.js). */
+export const TRACK_ORDER = '/track-order'
 
 /** path → the HTML entry that serves it, its Rollup input name and its title key. */
 export const ROUTE_TABLE = [
@@ -32,6 +36,8 @@ export const ROUTE_TABLE = [
   { path: SHIPPING, entry: 'shipping/index.html', input: 'shipping', titleKey: 'titleShipping' },
   { path: FAQ, entry: 'faq/index.html', input: 'faq', titleKey: 'titleFaq' },
   { path: SCENT_FINDER, entry: 'scent-finder/index.html', input: 'scentFinder', titleKey: 'finder.pageTitle' },
+  { path: ACCOUNT, entry: 'account/index.html', input: 'account', titleKey: 'titleAccount' },
+  { path: TRACK_ORDER, entry: 'track-order/index.html', input: 'trackOrder', titleKey: 'titleTrackOrder' },
 ]
 
 /**

@@ -9,7 +9,9 @@
  * page it links to.
  */
 import { NOTES } from '../../data/notes'
-import { PRODUCTS } from '../../data/products'
+import { shopHref } from '../../lib/shop-url'
+import { CONTACT } from '../../router/router-context'
+import { PRODUCTS, kindOnSale } from '../../data/products'
 import { CONCENTRATION_BY_ID, FAMILIES } from '../../data/taxonomy'
 import {
   DEFAULT_FILTERS,
@@ -38,6 +40,21 @@ export const SHOP_LINKS = Object.freeze({
 
 /** Every fragrance in the catalogue. */
 export const TOTAL = PRODUCTS.length
+
+/** Fragrances per wearer (GENDERS id: men, women, unisex). */
+export const GENDER_COUNTS = Object.freeze(facetCounts(PRODUCTS, DEFAULT_FILTERS, 'genders'))
+
+/** The wearers to browse by, in the order the house names them: Men, Women, Unisex. */
+export const WEARERS = Object.freeze(['men', 'women', 'unisex'].filter((id) => GENDER_COUNTS[id] > 0))
+
+/**
+ * Which of the header's catalogue links lead somewhere: the oils and the
+ * samples only while some size of that kind is on sale (src/data/launch.js).
+ */
+export const SHOP_LINK_ON_SALE = Object.freeze({
+  oils: kindOnSale('oil'),
+  samples: kindOnSale('sample'),
+})
 
 /** Fragrances per family, every family listed (zeros included), in FAMILIES order. */
 export const FAMILY_COUNTS = Object.freeze(facetCounts(PRODUCTS, DEFAULT_FILTERS, 'families'))
@@ -112,3 +129,21 @@ export function searchCatalogue(query, limit = SEARCH_LIMIT) {
   const ranked = [...found].sort((a, b) => Number(namedBy(b, tokens)) - Number(namedBy(a, tokens)))
   return { results: ranked.slice(0, limit), total: found.length }
 }
+
+/**
+ * The site menu's ten ways in, in the client's order: each a /shop
+ * collection (category, wearer or collection) or a page. `label` is a
+ * dictionary key.
+ */
+export const MENU_ITEMS = Object.freeze([
+  { key: 'shopAll', label: 'nav.item.shopAll', to: shopHref() },
+  { key: 'perfumes', label: 'nav.item.perfumes', to: shopHref({ category: 'perfume' }) },
+  { key: 'allOverSpray', label: 'nav.item.allOverSpray', to: shopHref({ category: 'all-over-spray' }) },
+  { key: 'homeSpray', label: 'nav.item.homeSpray', to: shopHref({ category: 'home-spray' }) },
+  { key: 'bundles', label: 'nav.item.bundles', to: shopHref({ collection: 'bundles' }) },
+  { key: 'deals', label: 'nav.item.deals', to: shopHref({ collection: 'deals' }) },
+  { key: 'women', label: 'nav.item.women', to: shopHref({ category: 'perfume', genders: ['women'] }) },
+  { key: 'men', label: 'nav.item.men', to: shopHref({ category: 'perfume', genders: ['men'] }) },
+  { key: 'unisex', label: 'nav.item.unisex', to: shopHref({ category: 'perfume', genders: ['unisex'] }) },
+  { key: 'contact', label: 'nav.item.contact', to: CONTACT },
+])

@@ -42,9 +42,10 @@ import {
   FORMAT_BY_ID,
   GENDER_BY_ID,
   SILLAGE_BY_ID,
+  productCategory,
 } from '../data/taxonomy'
 import { toLatinDigits } from './format'
-import { HEAT_MIN, SHOP_VIEWS, priceRangeFils, sanitizeShop, withPriceRange } from './shop-url'
+import { HEAT_MIN, SHOP_CATEGORIES, SHOP_COLLECTIONS, SHOP_VIEWS, priceRangeFils, sanitizeShop, withPriceRange } from './shop-url'
 
 /* ---------------------------------------------------------------------------
  * Text
@@ -297,6 +298,18 @@ export const priceBounds = (view = 'all') => {
   return [bounds.minFils, bounds.maxFils]
 }
 
+/**
+ * Whether a product belongs to a collection: 'deals' a size on a deal, 'new'
+ * the new arrivals, 'best' the best sellers. 'all' and 'bundles' (which /shop
+ * shows as bundle cards) hold every product.
+ */
+export const inCollection = (product, collection = 'all') => {
+  if (collection === 'deals') return product.formats.some((entry) => entry.compareAtFils)
+  if (collection === 'new') return Boolean(product.isNew)
+  if (collection === 'best') return Boolean(product.bestseller)
+  return true
+}
+
 /** "For the heat": a heat resistance (HEAT_SCALE value) of HEAT_MIN or more. */
 export const forTheHeat = (product) => Number(product?.heatResistance) >= HEAT_MIN
 
@@ -335,6 +348,8 @@ const FACET_IDS = {
 export const FULL_RANGE = Object.freeze(priceBounds('all'))
 
 export const DEFAULT_FILTERS = Object.freeze({
+  category: 'all',
+  collection: 'all',
   query: '',
   families: [],
   notes: [],
@@ -404,6 +419,8 @@ export function sanitizeFilters(input = {}) {
     filters[facet] = [...new Set(list.filter((id) => own(FACET_IDS[facet], id)))]
   }
   filters.format = viewOf(source.format)
+  filters.category = SHOP_CATEGORIES.includes(source.category) ? source.category : 'all'
+  filters.collection = SHOP_COLLECTIONS.includes(source.collection) ? source.collection : 'all'
   const bounds = priceBounds(filters.format)
   filters.priceRange =
     Array.isArray(source.priceRange) && source.priceRange.length === 2
@@ -467,9 +484,12 @@ export function cardOffer(product, filters = {}) {
   const view = matching.length ? matching : viewFormats(product, filters.format)
   const bottles = view.length ? view : bottleFormats(product)
   const priced = bottles.length ? bottles : product.formats
+  const cheapest = priced.reduce((low, entry) => (entry.priceFils < low.priceFils ? entry : low))
   return {
     format: priced[0],
-    priceFils: Math.min(...priced.map((entry) => entry.priceFils)),
+    priceFils: cheapest.priceFils,
+    // The usual price when the cheapest is on a deal (src/data/deals.js).
+    compareAtFils: cheapest.compareAtFils ?? null,
     from: priced.length > 1,
   }
 }
@@ -495,6 +515,8 @@ const PREDICATES = {
  * price and concentration filters, and the query.
  */
 export function matchesFilters(product, filters, { except = null } = {}) {
+  if (except !== 'category' && filters.category && filters.category !== 'all' && productCategory(product) !== filters.category) return false
+  if (filters.collection && !inCollection(product, filters.collection)) return false
   for (const facet of FACETS) {
     if (facet === except || facet === 'concentrations') continue
     const ids = filters[facet]
@@ -624,6 +646,24 @@ export function viewCounts(products, filters) {
       return [view, products.reduce((n, product) => n + Number(matchesFilters(product, next)), 0)]
     }),
   )
+}
+
+/**
+ * How many products each category tab would show with every other filter as
+ * it is — { all, 'all-over-spray', 'home-spray' } — and how many each holds
+ * at all (`stock`), so an empty category can say it is coming rather than
+ * that nothing matched.
+ */
+export function categoryCounts(products, filters) {
+  const clean = sanitizeFilters(filters)
+  const shown = {}
+  const stock = {}
+  for (const id of SHOP_CATEGORIES) {
+    const next = { ...clean, category: id }
+    shown[id] = products.reduce((n, product) => n + Number(matchesFilters(product, next)), 0)
+    stock[id] = id === 'all' ? products.length : products.filter((product) => productCategory(product) === id).length
+  }
+  return { shown, stock }
 }
 
 /** How many fragrances "For the heat" would show with every other filter as it is. */

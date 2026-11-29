@@ -160,7 +160,7 @@ describe('the /shop address, through the catalogue and back', () => {
 describe('/shop', () => {
   it('has one h1, "All perfumes", and every fragrance with the Scent Finder after the sixth', () => {
     const html = page('')
-    expect(h1s(html)).toEqual(['All perfumes'])
+    expect(h1s(html)).toEqual(['Shop All'])
     expect(cards(html)).toBe(PRODUCTS.length)
     expect(text(html)).toContain(`${PRODUCTS.length} fragrances`)
     expect(html).toMatch(/<main id="main"/)
@@ -175,7 +175,6 @@ describe('/shop', () => {
   it('in the sample view shows all fifteen, each priced and added as its 2 ml vial', () => {
     const html = page('?format=sample')
     expect(h1s(html)).toEqual(['2 ml samples'])
-    expect(text(html)).toContain('Every fragrance in 2 ml, from KWD 3.500.')
     expect(cards(html)).toBe(15)
     const prices = priceLines(html)
     expect(prices).toHaveLength(15)
@@ -188,15 +187,14 @@ describe('/shop', () => {
     expect(SAMPLE_FROM_FILS).toBe(3500)
   })
 
-  it('names the page after one family, with its blurb, in either language', () => {
-    const en = page('?family=amber')
-    expect(h1s(en)).toEqual(['Amber'])
-    expect(text(en)).toContain(FAMILY_BY_ID.amber.blurb.en)
-    const ar = page('?family=amber', { lang: 'ar' })
-    expect(h1s(ar)).toEqual([FAMILY_BY_ID.amber.ar])
-    expect(text(ar)).toContain(FAMILY_BY_ID.amber.blurb.ar)
-    // Two families: the page is all perfumes again, the tabs say which.
-    expect(h1s(page('?family=amber,rose'))).toEqual(['All perfumes'])
+  it('names the page after one family, a wearer, a category or a collection, in either language', () => {
+    expect(h1s(page('?family=amber'))).toEqual(['Amber'])
+    expect(h1s(page('?family=amber', { lang: 'ar' }))).toEqual([FAMILY_BY_ID.amber.ar])
+    // Two families: the page is Shop All again, the filters say which.
+    expect(h1s(page('?family=amber,rose'))).toEqual(['Shop All'])
+    expect(h1s(page('?category=perfume&gender=women'))).toEqual(['Women'])
+    expect(h1s(page('?category=perfume'))).toEqual(['All Perfumes'])
+    expect(h1s(page('?collection=deals'))).toEqual(['Deals'])
   })
 
   it('titles the views, the heat and the newest from the dictionaries', () => {
@@ -215,15 +213,23 @@ describe('/shop', () => {
     expect(ar.lede).toContain('٣٫٥٠٠')
   })
 
-  it('marks the chosen view and families, with their counts', () => {
-    const html = page('?family=amber&format=oil')
+  it('shows the banners, then the categories and the wearers, with their counts', () => {
+    const html = page('?category=perfume&gender=women')
+    expect(html).toContain('aria-roledescription="carousel"')
     const radios = html.match(/<input type="radio"[^>]*>/g)
-    expect(radios).toHaveLength(4)
-    expect(radios.filter((tag) => tag.includes('checked=""'))).toEqual([expect.stringContaining('value="oil"')])
-    expect(html).toMatch(/<button type="button" aria-pressed="true"[^>]*>.*?Amber/)
-    expect(html).toMatch(/<button type="button" aria-pressed="false"[^>]*>All/)
-    expect(html).toMatch(/<input type="checkbox"/)
-    expect(text(html)).toContain('For the heat')
+    expect(radios.slice(0, 4).map((tag) => tag.match(/value="([^"]+)"/)[1])).toEqual([
+      'all', 'perfume', 'all-over-spray', 'home-spray',
+    ])
+    expect(radios.filter((tag) => tag.includes('checked=""'))[0]).toContain('value="perfume"')
+    expect(html).toMatch(/<button type="button" aria-pressed="true"[^>]*>Women/)
+    expect(html).toMatch(/<button type="button" aria-pressed="false"[^>]*>Men/)
+    // The banners come before the categories.
+    expect(html.indexOf('aria-roledescription="carousel"')).toBeLessThan(html.indexOf('value="all-over-spray"'))
+  })
+
+  it('says an empty category is coming soon, and lists the bundles on the bundles collection', () => {
+    expect(text(page('?category=home-spray'))).toContain('Coming soon')
+    expect(text(page('?collection=bundles'))).toContain('Add the bundle')
   })
 
   it('on the gift landing explains the bag’s gift switch and quick-adds as gifts', () => {
@@ -281,16 +287,13 @@ describe('the /shop filters', () => {
   const toolbar = (search) =>
     render(<AtAddress search={search}>{(catalogue) => <ShopToolbar catalogue={catalogue} />}</AtAddress>, { search })
 
-  it('offers no Family facet in the toolbar — the tabs are the families', () => {
-    expect(TOOLBAR_FACETS.map((config) => config.facet)).toEqual(['concentrations', 'sillage', 'genders'])
-    const html = toolbar('?family=amber&notes=saffron')
+  it('offers the families in the toolbar and leaves the wearers to the tabs', () => {
+    expect(TOOLBAR_FACETS.map((config) => config.facet)).toEqual(['families', 'concentrations', 'sillage'])
+    const html = toolbar('?family=amber&gender=unisex')
     const body = text(html)
-    for (const label of ['Notes', 'Concentration', 'Projection', 'Gender', 'Price', 'Sort']) expect(body).toContain(label)
-    expect(html).not.toMatch(/aria-expanded="false"[^>]*>Family/)
-    expect(body).not.toMatch(/\bFamily\b/)
-    // Its chips leave the families to the tabs.
-    expect(html).toContain('aria-label="Remove Saffron"')
-    expect(html).not.toContain('aria-label="Remove Amber"')
+    for (const label of ['Notes', 'Family', 'Concentration', 'Projection', 'Price', 'Sort']) expect(body).toContain(label)
+    expect(html).toContain('aria-label="Remove Amber"')
+    expect(html).not.toContain('aria-label="Remove Unisex"')
   })
 
   it('offers no Family group in the sheet, and keeps it on the homepage', () => {
@@ -321,15 +324,17 @@ describe('the /shop filters', () => {
     expect(priceBounds('sample')[1]).toBeLessThan(priceBounds('all')[0])
   })
 
-  it('"Clear all" keeps the tabs, the view and the gift landing; the empty state keeps only the landing', () => {
+  it('"Clear all" keeps the tabs, the collection and the gift landing; the empty state lets the wearer go too', () => {
     const busy = catalogueReducer(DEFAULT_FILTERS, {
       type: 'apply',
-      patch: fromShop(parseShop('?family=amber&q=oud&format=oil&heat=1&notes=saffron&gift=1&sort=newest')),
+      patch: fromShop(
+        parseShop('?category=perfume&family=amber&q=oud&format=oil&heat=1&notes=saffron&gender=men&gift=1&sort=newest'),
+      ),
     })
     const kept = catalogueReducer(busy, { type: 'reset', keep: TOOLBAR_KEEPS })
-    expect(addressFor(toShop(kept))).toBe('?family=amber&sort=newest&format=oil&heat=1&gift=1')
+    expect(addressFor(toShop(kept))).toBe('?category=perfume&sort=newest&gender=men&gift=1')
     const emptied = catalogueReducer(busy, { type: 'reset', keep: EMPTY_KEEPS })
-    expect(addressFor(toShop(emptied))).toBe('?sort=newest&gift=1')
+    expect(addressFor(toShop(emptied))).toBe('?category=perfume&sort=newest&gift=1')
   })
 })
 

@@ -3,6 +3,7 @@ import { createContext, useContext } from 'react'
 // The route table is plain data shared with vite.config.js; it is re-exported
 // here so components keep importing every route from one place.
 export {
+  ACCOUNT,
   CONTACT,
   FAQ,
   HOME,
@@ -14,6 +15,7 @@ export {
   SHOP,
   TERMS,
   TITLE_KEY,
+  TRACK_ORDER,
   normalise,
   parseLocation,
 } from './routes'

@@ -93,4 +93,10 @@ export default defineConfig({
       input: Object.fromEntries(ROUTE_TABLE.map((route) => [route.input, here(route.entry)])),
     },
   },
+  test: {
+    // The unit tests exercise the whole catalogue — every size, no deals —
+    // so the multi-size machinery stays covered while the launch sells 50 ml
+    // only; src/data/launch.test.js checks the launch configuration itself.
+    setupFiles: ['./src/test/setup.js'],
+  },
 })

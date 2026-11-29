@@ -14,6 +14,7 @@ import { shopHref } from './lib/shop-url'
 import { RouterProvider } from './router/RouterProvider'
 import { focusQuietly, scrollBehavior } from './router/focus'
 import {
+  ACCOUNT,
   CONTACT,
   FAQ,
   HOME,
@@ -23,17 +24,20 @@ import {
   SHOP,
   TERMS,
   TITLE_KEY,
+  TRACK_ORDER,
   useRouter,
 } from './router/router-context'
 
 // The homepage ships in the first load; every other page, and the checkout,
 // is fetched when it is first needed.
+const AccountPage = lazy(() => import('./pages/AccountPage'))
 const ContactPage = lazy(() => import('./components/ContactPage'))
 const FaqPage = lazy(() => import('./components/FaqPage'))
 const ScentFinderPage = lazy(() => import('./components/finder/ScentFinderPage'))
 const LegalPage = lazy(() => import('./pages/LegalPage'))
 const ShippingPage = lazy(() => import('./pages/ShippingPage'))
 const ShopPage = lazy(() => import('./pages/ShopPage'))
+const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage'))
 const loadProductPage = () => import('./components/ProductModal')
 const ProductModal = lazy(loadProductPage)
 const loadCheckout = () => import('./components/CheckoutModal')
@@ -211,6 +215,8 @@ function Shell() {
       <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
         {path === SHOP && <ShopPage catalogue={catalogue} onOpenProduct={openProduct} />}
         {path === CONTACT && <ContactPage />}
+        {path === ACCOUNT && <AccountPage />}
+        {path === TRACK_ORDER && <TrackOrderPage />}
         {path === PRIVACY && <LegalPage doc="privacy" />}
         {path === TERMS && <LegalPage doc="terms" />}
         {path === SHIPPING && <ShippingPage />}

@@ -14,6 +14,7 @@ import {
   FACETS,
   activeFilterCount,
   availableSorts,
+  categoryCounts,
   facetCounts,
   filterProducts,
   fromShop,
@@ -38,7 +39,7 @@ const LABEL_OF = {
 }
 
 // The fields reset({ keep }) may carry over.
-const KEEPABLE = new Set([...FACETS, 'query', 'priceRange', 'sort', 'format', 'heat', 'gift'])
+const KEEPABLE = new Set([...FACETS, 'query', 'priceRange', 'sort', 'format', 'heat', 'gift', 'category', 'collection'])
 
 const NO_REVIEWS = Object.freeze({})
 
@@ -114,6 +115,10 @@ export function useCatalogue() {
   const selectFamily = useCallback((id) => dispatch({ type: 'family', id }), [])
   /** The view: 'all', 'spray', 'oil' or 'sample'. Opens the view's price range. */
   const setFormat = useCallback((value) => dispatch({ type: 'format', value }), [])
+  /** The collection: 'all', 'deals', 'new', 'best' or 'bundles'. */
+  const setCollection = useCallback((value) => dispatch({ type: 'set', key: 'collection', value }), [])
+  /** The category tab: 'all', 'perfume', 'all-over-spray' or 'home-spray'. */
+  const setCategory = useCallback((value) => dispatch({ type: 'set', key: 'category', value }), [])
   const setHeat = useCallback((value) => dispatch({ type: 'flag', key: 'heat', value: value === true }), [])
   const toggleHeat = useCallback(() => dispatch({ type: 'flag', key: 'heat' }), [])
   /** The gift landing (/shop?gift=1): cards add as gifts. Finds nothing different. */
@@ -154,6 +159,7 @@ export function useCatalogue() {
   )
   const views = useMemo(() => viewCounts(PRODUCTS, filters), [filters])
   const forHeat = useMemo(() => heatCount(PRODUCTS, filters), [filters])
+  const categories = useMemo(() => categoryCounts(PRODUCTS, filters), [filters])
 
   const activeChips = useMemo(() => {
     const chips = []
@@ -223,6 +229,11 @@ export function useCatalogue() {
       sorts,
       format: filters.format,
       setFormat,
+      category: filters.category,
+      setCategory,
+      collection: filters.collection,
+      setCollection,
+      categoryCounts: categories,
       heat: filters.heat,
       setHeat,
       toggleHeat,
@@ -245,7 +256,7 @@ export function useCatalogue() {
     }),
     [
       filters, setQuery, toggleFamily, setFamilies, selectFamily, toggleNote, toggle, setFacet, clearFacet,
-      setPriceRange, bounds, sort, setSort, sorts, setFormat, setHeat, toggleHeat, setGiftLanding,
+      setPriceRange, bounds, sort, setSort, sorts, setFormat, setCategory, setCollection, categories, setHeat, toggleHeat, setGiftLanding,
       applyFilters, applyShop, shopFilters, reset, activeCount, activeChips, viewChips, removeChip, counts,
       views, forHeat, results,
     ],

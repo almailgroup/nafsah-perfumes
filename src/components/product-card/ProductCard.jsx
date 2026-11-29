@@ -1,40 +1,50 @@
 import { useId, useMemo } from 'react'
-import QuickAdd from './QuickAdd'
+import AddToCart from './AddToCart'
+import CardMedia from './CardMedia'
 import { formatOf } from '../../data/products'
-import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { cardOffer, sanitizeFilters } from '../../lib/catalogue'
-import { classNames, formatPrice } from '../../lib/format'
-import { ArchVial } from '../ui/Arch'
+import { classNames, formatNumber, formatPrice } from '../../lib/format'
 
 const HEADINGS = new Set(['h2', 'h3', 'h4'])
 
+// The image's one movement: a slow 3% scale under a mouse, never on touch
+// and never under reduced motion.
+const ZOOM =
+  'transition-transform duration-800 ease-house will-change-transform motion-reduce:transition-none ' +
+  '[@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:group-hover:scale-[1.03]'
+
 /**
- * ProductCard v3 (docs/redesign.md §4): an arch plate on tint with the vial
- * standing on its shelf, a tiny flag in the head (Bestseller / New) where
- * the data carries one, the name, one descriptor line, the price, and a
- * quick-add for the format the view selects.
+ * ProductCard v4: a 4:5 image tile on fog with the bottle (or its
+ * photograph) large and centred, one small badge in the image's top-start
+ * corner where it means something, the name, one line of description, the
+ * price in KWD, and a full-width black Add to cart.
  *
  * product     the fragrance
  * filters     the catalogue's filters (useCatalogue().filters), or any part of
  *             them: the view (`format`), the price range and the
  *             concentrations decide the format the card adds and the price it
- *             leads with (lib/catalogue cardOffer). None: the 'all' view.
+ *             shows (lib/catalogue cardOffer). None: the 'all' view.
  * view        shorthand for filters.format: 'all' | 'spray' | 'oil' | 'sample'
- * formatId    pin the format quick-add adds (and the label on the vial), if
+ * formatId    pin the format the card adds (and the label on the bottle), if
  *             the fragrance offers it — e.g. the ritual's tola
- * gift        the gift landing: quick-add adds as a gift (the bag opens on its
+ * gift        the gift landing: the card adds as a gift (the bag opens on its
  *             gift panel)
- * quickAdd    false leaves the button off
- * onOpen      onOpen(product, formatId): the plate and the name open the
+ * quickAdd    false leaves the Add to cart button off
+ * onOpen      onOpen(product, formatId): the image and the name open the
  *             product page, on the format the card shows
  * headingLevel  'h3' (default) | 'h2' | 'h4' — the name's heading
  * className   on the <article>
  *
- * Quick-add is in the flow under the price on touch screens; with a mouse
- * it rests on the plate's shelf and comes up on hover and on keyboard focus.
- * Tab order: the name, then quick-add — the plate is a pointer target only.
- * No notes and no format toggle: the product page has those.
+ * The badge is one of, in this order: the deal ("−15%", from the usual
+ * price cardOffer returns as compareAtFils), New, Bestseller — or nothing.
+ * The price is the view's: "from" only when the view sells more than one
+ * size, and on a deal the usual price struck through beside it.
+ *
+ * Two tab stops: the name (which opens the product) and Add to cart. The
+ * image is a pointer target for the same action as the name, not a second
+ * stop. Under a mouse the image scales by 3% on hover and nothing else
+ * moves; the button is always there, on every screen.
  */
 export default function ProductCard({
   product,
@@ -56,79 +66,92 @@ export default function ProductCard({
     return cardOffer(product, clean)
   }, [product, filters, view])
   const format = (formatId && formatOf(product, formatId)) || offer.format
-  // The plate shows what the card sells: a 2 ml vial stands small on the shelf.
-  const sample = FORMAT_BY_ID[format.id]?.kind === 'sample'
+  // A pinned format shows its own price; otherwise the view's.
+  const pinned = format.id !== offer.format.id
+  const priceFils = pinned ? format.priceFils : offer.priceFils
+  const compareAtFils = pinned ? (format.compareAtFils ?? null) : offer.compareAtFils
+  const from = !pinned && offer.from
 
   const name = tr(product.name)
-  const flag = product.isNew ? t('newBadge') : product.bestseller ? t('bestsellerBadge') : null
   const open = () => onOpen?.(product, format.id)
 
   return (
     <article
       aria-labelledby={`${uid}-name`}
-      className={classNames('group relative grid h-full grid-cols-1 grid-rows-[auto_1fr_auto]', className)}
+      className={classNames('group relative flex h-full flex-col', className)}
     >
-      {/* The plate: a pointer target for the same action as the name, not a
+      {/* The image: a pointer target for the same action as the name, not a
           second tab stop. */}
-      <div onClick={open} className="col-start-1 row-start-1 cursor-pointer">
-        <ArchVial
-          product={product}
-          formatId={format.id}
-          vial={sample ? 0.4 : 0.54}
-          floor={0.78}
-          frameInset={8}
-          className="w-full transition-transform duration-600 ease-house motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1"
-        >
-          {flag && (
-            <span className="absolute inset-x-0 top-[19%] z-[4] flex items-center justify-center gap-2 text-ink-950">
-              <span aria-hidden="true" className="h-px w-3 bg-snow-400/70" />
-              <span className="t-eyebrow text-[10px] leading-none rtl:text-[12px]">{flag}</span>
-              <span aria-hidden="true" className="h-px w-3 bg-snow-400/70" />
-            </span>
-          )}
-        </ArchVial>
+      <div onClick={open} className="cursor-pointer">
+        <CardMedia product={product} formatId={format.id} zoom={ZOOM}>
+          <Badge product={product} priceFils={priceFils} compareAtFils={compareAtFils} />
+        </CardMedia>
       </div>
 
-      <div className="col-start-1 row-start-2 flex min-w-0 flex-col pt-4 sm:pt-5">
+      <div className="flex min-w-0 flex-1 flex-col pt-3.5 sm:pt-4">
         <Heading
           id={`${uid}-name`}
-          className="font-display text-[17px] font-normal leading-snug tracking-[-0.005em] text-ink-950 rtl:font-display-ar rtl:text-[18px] rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]"
+          className="font-display text-[15.5px] font-normal leading-snug tracking-[0.005em] text-ink-950 sm:text-[17px] rtl:font-display-ar rtl:text-[17px] rtl:leading-[1.45] rtl:tracking-normal rtl:[word-spacing:.12em] sm:rtl:text-[19px]"
         >
           <button
             type="button"
             onClick={open}
             aria-haspopup="dialog"
-            className="text-start transition-colors duration-400 ease-house hover:text-snow-600 group-hover:text-snow-600"
+            className="text-start decoration-1 underline-offset-[5px] hover:underline"
           >
             {name}
             <span className="sr-only"> — {t('viewDetails')}</span>
           </button>
         </Heading>
-        <p className="t-small mt-1 line-clamp-2 text-snow-600">{tr(product.tagline)}</p>
-        <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-3 text-ink-950">
-          {offer.from && <span className="t-eyebrow text-[10px] text-snow-600 rtl:text-[12px]">{t('from')}</span>}
-          <span className="t-figure text-[15px] leading-tight rtl:text-[15px]">{formatPrice(offer.priceFils, lang)}</span>
+        <p className="mt-0.5 truncate font-sans text-[13px] leading-normal text-snow-600 sm:text-[13.5px] rtl:font-sans-ar rtl:text-[13.5px] rtl:leading-relaxed sm:rtl:text-[14px]">
+          {tr(product.tagline)}
+        </p>
+        <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2 text-ink-950 sm:pt-2.5">
+          {from && <span className="font-sans text-[12px] text-snow-600 rtl:font-sans-ar">{t('from')}</span>}
+          <span className="t-figure text-[14px] leading-tight sm:text-[15px] rtl:text-[14px] sm:rtl:text-[15px]">
+            {formatPrice(priceFils, lang)}
+          </span>
+          {compareAtFils && (
+            <s className="t-figure text-[12.5px] font-normal leading-tight text-snow-600 sm:text-[13px] rtl:text-[12.5px] sm:rtl:text-[13px]">
+              <span className="sr-only">{t('shop.deal.was', { price: '' })}</span>
+              {formatPrice(compareAtFils, lang)}
+            </s>
+          )}
         </p>
       </div>
 
-      {quickAdd && (
-        <QuickAdd
-          product={product}
-          formatId={format.id}
-          gift={gift}
-          shelf
-          className={classNames(
-            'relative z-[5] col-start-1 row-start-3 mt-3.5',
-            // With a mouse: on the plate's shelf, up on hover and focus.
-            '[@media(hover:hover)_and_(pointer:fine)]:row-start-1 [@media(hover:hover)_and_(pointer:fine)]:mx-2.5 [@media(hover:hover)_and_(pointer:fine)]:mb-2 [@media(hover:hover)_and_(pointer:fine)]:mt-0 [@media(hover:hover)_and_(pointer:fine)]:self-end',
-            '[@media(hover:hover)_and_(pointer:fine)]:translate-y-1.5 [@media(hover:hover)_and_(pointer:fine)]:opacity-0',
-            '[@media(hover:hover)_and_(pointer:fine)]:transition-[opacity,transform] [@media(hover:hover)_and_(pointer:fine)]:duration-600 [@media(hover:hover)_and_(pointer:fine)]:ease-house',
-            '[@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100',
-            '[@media(hover:hover)_and_(pointer:fine)]:group-focus-within:-translate-y-1 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within:opacity-100',
-            'motion-reduce:transition-none',
-          )}
-        />
-      )}
+      {quickAdd && <AddToCart product={product} formatId={format.id} gift={gift} className="mt-3.5 sm:mt-4" />}
     </article>
   )
+}
+
+/**
+ * The one badge in the image's top-start corner: a deal as its saving
+ * ("−15%", a black chip), else New, else Bestseller (set small in ink on the
+ * ground, no chip), else nothing.
+ */
+function Badge({ product, priceFils, compareAtFils }) {
+  const { lang, t } = useLocale()
+  const place =
+    'absolute start-3 top-3 z-[1] font-sans text-[10px] font-medium uppercase leading-none tracking-[0.16em] rtl:font-sans-ar rtl:text-[12px] rtl:normal-case rtl:tracking-normal sm:start-4 sm:top-4 sm:text-[10.5px] sm:rtl:text-[12.5px]'
+
+  if (compareAtFils && compareAtFils > priceFils) {
+    const off = Math.round((1 - priceFils / compareAtFils) * 100)
+    const percent = formatNumber(off, lang)
+    return (
+      <span className={classNames(place, 'bg-ink-950 px-2 py-[5px] text-snow-50 sm:px-2.5 sm:py-1.5')}>
+        {off >= 1 ? (
+          <>
+            <span aria-hidden="true">{t('shop.card.off', { percent })}</span>
+            <span className="sr-only">{t('shop.card.offLabel', { percent })}</span>
+          </>
+        ) : (
+          t('shop.deal.flag')
+        )}
+      </span>
+    )
+  }
+  const flag = product.isNew ? t('newBadge') : product.bestseller ? t('bestsellerBadge') : null
+  if (!flag) return null
+  return <span className={classNames(place, 'py-[5px] text-ink-950 sm:py-1.5')}>{flag}</span>
 }

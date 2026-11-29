@@ -1,3 +1,4 @@
+import BundleSavings from './BundleSavings'
 import { useEffect, useId, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -391,6 +392,7 @@ export default function CartDrawer() {
                   <dt>{t('subtotal')}</dt>
                   <dd className="tabular-nums text-ink-950">{price(totals.subtotalFils)}</dd>
                 </div>
+                <BundleSavings totals={totals} />
                 {gift.enabled && (
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 text-snow-600">
                     <dt>{t('gifting.cart.giftBox')}</dt>

@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import { bundleSavings } from '../lib/bundles'
 import { GIFT_BOX_BY_ID, GIFT_MESSAGE_MAX } from '../data/gifting'
 import { formatOf, PRODUCTS_BY_ID } from '../data/products'
 import { FORMAT_BY_ID } from '../data/taxonomy'
@@ -139,14 +140,18 @@ export function detailLines(lines) {
 }
 
 /**
- * What the order costs. Free delivery is judged on the merchandise subtotal
- * alone; the gift box and the remote-area surcharge are added on top. No
+ * What the order costs. Free delivery is judged on the merchandise alone,
+ * after any bundle saving; the gift box and the remote-area surcharge are
+ * added on top. No
  * sales tax line: Kuwait has not implemented VAT, and its 2026–2030 fiscal
  * plan excludes it before 2028.
  */
 export function cartTotals(detailed, gift = EMPTY_GIFT, areaId = null) {
   const count = detailed.reduce((sum, line) => sum + line.qty, 0)
   const subtotalFils = detailed.reduce((sum, line) => sum + line.subtotalFils, 0)
+  // Every complete bundle in the bag takes its saving off the merchandise.
+  const bundles = bundleSavings(detailed)
+  const bundleDiscountFils = bundles.reduce((sum, entry) => sum + entry.savingFils, 0)
   // An empty cart has nothing to wrap.
   const giftFils = gift.enabled && count > 0 ? (own(GIFT_BOX_BY_ID, gift.boxId)?.priceFils ?? 0) : 0
   const { shippingFils, remoteSurchargeFils, freeShipping, remainingForFreeFils } = shippingFor({
@@ -156,10 +161,12 @@ export function cartTotals(detailed, gift = EMPTY_GIFT, areaId = null) {
   return {
     count,
     subtotalFils,
+    bundles,
+    bundleDiscountFils,
     giftFils,
     shippingFils,
     remoteSurchargeFils,
-    totalFils: subtotalFils + giftFils + shippingFils + remoteSurchargeFils,
+    totalFils: subtotalFils - bundleDiscountFils + giftFils + shippingFils + remoteSurchargeFils,
     freeShipping,
     remainingForFreeFils,
   }

@@ -10,6 +10,7 @@
  * first download; the prose loads with the pages that print it.
  */
 import { deliveryVars } from '../lib/delivery'
+import { SELLING_FORMATS } from './launch'
 import { formatMl, formatNumber, formatPrice, formatWeekday, pluralCategory } from '../lib/format'
 import {
   FREE_SHIPPING_FILS,
@@ -114,7 +115,9 @@ export function policyVars(lang = 'en') {
     tolaMl: formatMl(FORMAT_BY_ID.tola.ml, lang),
     quarterTolaMl: formatMl(FORMAT_BY_ID['quarter-tola'].ml, lang),
     tryFirstFormats: joinList(
-      FORMATS.filter((format) => format.tryFirst).map((format) => label(format, lang)),
+      FORMATS.filter((format) => format.tryFirst && (!SELLING_FORMATS || SELLING_FORMATS.includes(format.id))).map((format) =>
+        label(format, lang),
+      ),
       lang,
     ),
     formatFull: label(FORMAT_BY_ID.full, lang),

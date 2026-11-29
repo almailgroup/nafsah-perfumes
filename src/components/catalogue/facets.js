@@ -1,4 +1,5 @@
-import { CONCENTRATIONS, FAMILIES, GENDERS, SILLAGE } from '../../data/taxonomy'
+import { FAMILIES_ON_SALE } from '../../data/products'
+import { CONCENTRATIONS, GENDERS, SILLAGE } from '../../data/taxonomy'
 
 /**
  * The checkbox facets of the filter bar, in display order. Notes are not
@@ -9,7 +10,7 @@ export const CHECKBOX_FACETS = [
   {
     facet: 'families',
     labelKey: 'catalogue.facet.families',
-    options: FAMILIES.map(({ id, en, ar }) => ({ id, label: { en, ar } })),
+    options: FAMILIES_ON_SALE.map(({ id, en, ar }) => ({ id, label: { en, ar } })),
   },
   {
     facet: 'concentrations',

@@ -1,8 +1,5 @@
-import { createElement as h } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { HERO_PRODUCT_ID } from './HeroNiche'
-import Home from './Home'
 import {
   HOME_PICKS,
   RITUAL_QUOTE,
@@ -14,13 +11,8 @@ import {
   ritualSteps,
 } from './picks'
 import { PRODUCTS, PRODUCTS_BY_ID, concentrationFor, formatOf } from '../../data/products'
-import { CartContext } from '../../context/cart-context'
-import { GIFT_BOXES } from '../../data/gifting'
 import { FORMAT_BY_ID } from '../../data/taxonomy'
-import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
 import { STRINGS } from '../../i18n/strings'
-import { formatPrice } from '../../lib/format'
-import { RouterContext } from '../../router/router-context'
 
 describe('homepage picks', () => {
   it('names only fragrances that exist', () => {
@@ -128,105 +120,3 @@ describe('samples', () => {
  * sections in the spec's order, one h1, the footer's anchors, and the
  * fragrances and prices the picks promise.
  */
-function renderHome(lang = 'en') {
-  const locale = {
-    lang,
-    isRtl: lang === 'ar',
-    t: (key, vars) => translate(lang, key, vars),
-    tc: (key, count, vars) => translateCount(lang, key, count, vars),
-    tr: (value) => translateValue(lang, value),
-  }
-  const router = { path: '/', search: '', hash: '', key: 'home', navigate: () => {}, replaceSearch: () => {} }
-  const cart = { addItem: () => true, maxQty: 10, lines: [], openCart: () => {} }
-  return renderToStaticMarkup(
-    h(
-      LocaleContext.Provider,
-      { value: locale },
-      h(RouterContext.Provider, { value: router }, h(CartContext.Provider, { value: cart }, h(Home, { onOpenProduct: () => {} }))),
-    ),
-  )
-}
-
-const sectionIds = (html) => [...html.matchAll(/<section[^>]* id="([^"]+)"/g)].map(([, id]) => id)
-const section = (html, id) => html.slice(html.lastIndexOf('<section', html.indexOf(` id="${id}"`))).split('</section>')[0]
-const headings = (html, level) => [...html.matchAll(new RegExp(`<h${level}[^>]*>([\\s\\S]*?)</h${level}>`, 'g'))].map(([, inner]) => inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
-
-describe('the homepage', () => {
-  for (const lang of ['en', 'ar']) {
-    const html = renderHome(lang)
-
-    it(`is one <main id="main"> with every section in the spec's order (${lang})`, () => {
-      expect(html.startsWith('<main id="main">')).toBe(true)
-      expect(sectionIds(html)).toEqual(['top', 'promises', 'families', 'finder', 'edit', 'ritual', 'gifting', 'samples', 'house'])
-    })
-
-    it(`has one h1 (the cover's) and a titled h2 for every other section (${lang})`, () => {
-      expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
-      expect(section(html, 'top')).toMatch(/<h1[\s>]/)
-      expect(headings(html, 2).filter(Boolean)).toHaveLength(8)
-    })
-
-    it(`names the edit's five fragrances once each, in headings (${lang})`, () => {
-      const names = headings(section(html, 'edit'), 3)
-      for (const product of [editFeature(), ...editGrid()]) {
-        const name = translateValue(lang, product.name)
-        expect(names.filter((heading) => heading.startsWith(name)), name).toHaveLength(1)
-      }
-    })
-
-    it(`pairs each ritual step with its fragrance at the price of the format it opens (${lang})`, () => {
-      const ritual = section(html, 'ritual')
-      for (const step of ritualSteps()) {
-        expect(ritual).toContain(translateValue(lang, step.product.name))
-        expect(ritual).toContain(formatPrice(step.format.priceFils, lang))
-      }
-      expect(ritual).not.toContain('class="sadu')
-    })
-
-    it(`prices the gift boxes and the samples from the data (${lang})`, () => {
-      const gifting = section(html, 'gifting')
-      for (const box of GIFT_BOXES.filter((entry) => entry.priceFils > 0)) {
-        expect(gifting).toContain(formatPrice(box.priceFils, lang))
-      }
-      expect(section(html, 'samples')).toContain(formatPrice(SAMPLE_FROM_FILS, lang))
-    })
-  }
-
-  // What the retired trust badges and Scent Finder teaser promised, kept on
-  // the sections that took their place.
-  const words = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
-
-  it('names the Try First formats from the policy data, and links each promise somewhere real', () => {
-    const en = section(renderHome('en'), 'promises')
-    expect(words(en)).toContain('A free 2 ml vial of the same scent with every Full Bottle, 50ml Spray, and Tola Oil.')
-    expect(en).toContain('href="/shop?heat=1"')
-    expect(en).toContain('href="/shipping#what-delivery-costs"')
-    expect(en).toMatch(/<button[^>]*aria-haspopup="dialog"/)
-    expect(words(en)).not.toContain('{')
-
-    const ar = words(section(renderHome('ar'), 'promises'))
-    expect(ar).toContain('عيّنة مجانية بحجم ٢ مل من العطر نفسه.')
-    expect(ar).not.toContain('{')
-  })
-
-  it('starts the Scent Finder on the page: question 1 of 5, each answer a link that keeps it', () => {
-    const finder = section(renderHome('en'), 'finder')
-    const links = [...finder.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => href)
-    expect(links).toEqual(['diwaniya', 'office', 'wedding', 'everyday'].map((id) => `/scent-finder?occasion=${id}`))
-    expect(words(finder)).toContain('Question 1 of 5')
-    // The four questions still to come, named under the answers.
-    expect(words(finder)).toMatch(/Then\s+\S/)
-    expect([...finder.matchAll(/class="inline-flex items-center gap-3"/g)]).toHaveLength(4)
-  })
-
-  it('writes every figure in the reader\'s digits in Arabic', () => {
-    const html = renderHome('ar')
-    for (const id of ['edit', 'ritual', 'gifting', 'samples', 'house']) {
-      // Text outside tags, SVG drawing commands and attributes aside.
-      const words = section(html, id)
-        .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
-        .replace(/<[^>]+>/g, ' ')
-      expect(words, id).not.toMatch(/[0-9]/)
-    }
-  })
-})

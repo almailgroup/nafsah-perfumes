@@ -48,6 +48,7 @@ export default function FilterSheet({
   bounds,
   onClear,
   canClear,
+  children,
 }) {
   const { t, tc } = useLocale()
   const titleId = useId()
@@ -93,6 +94,7 @@ export default function FilterSheet({
           <Section>
             <SearchField value={filters.query} onChange={setQuery} />
           </Section>
+          {children && <Section>{children}</Section>}
           <Section>
             <PriceRange range={filters.priceRange} bounds={bounds ?? catalogue.bounds} onChange={setPriceRange} />
           </Section>
