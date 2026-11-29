@@ -180,7 +180,7 @@ describe('the homepage', () => {
         expect(ritual).toContain(translateValue(lang, step.product.name))
         expect(ritual).toContain(formatPrice(step.format.priceFils, lang))
       }
-      expect(ritual).toContain('class="sadu"')
+      expect(ritual).not.toContain('class="sadu')
     })
 
     it(`prices the gift boxes and the samples from the data (${lang})`, () => {

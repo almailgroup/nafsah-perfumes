@@ -12,7 +12,7 @@ import { COLUMNS, EMAIL, PAYMENTS, PHONE } from './links'
 import Wordmark from './Wordmark'
 
 /*
- * The footer (docs/redesign.md §6): black (ink-950) under one Al Sadu band. The
+ * The footer (docs/redesign.md §6): black (ink-950), with a clean edge. The
  * private list, the house (wordmark, boutique, hours, email, telephone),
  * three columns of links, the small print, and the wordmark again, full
  * width at 12%, as the page's sign-off.
@@ -305,9 +305,6 @@ export default function Footer({ onGoToSection }) {
 
   return (
     <footer className="on-dark relative bg-ink-950 text-snow-50">
-      {/* The one Al Sadu band of the footer, a little finer on a phone. */}
-      <div className="sadu sadu-sm sm:[--u:2px]" aria-hidden="true" />
-
       <div className="wrap">
         <PrivateList />
 

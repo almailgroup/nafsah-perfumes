@@ -56,9 +56,8 @@ function Dash({ className }) {
  * hairline frames, joined under their feet by a fog hairline with a
  * lozenge between each: the mabkhara with its smoke, Ward Taifi by the
  * tola, Musc Blanc. Each step pairs with a fragrance and opens it on the
- * format shown. It closes on one layering note quoted from the product data,
- * and on the band's foot the one Al Sadu weave on the page. Phone: the three
- * steps are a rail.
+ * format shown. It closes on one layering note quoted from the product data.
+ * Phone: the three steps are a rail.
  *
  * onOpenProduct  (product, formatId?) => void — opens the product page
  */
@@ -166,7 +165,6 @@ export default function Ritual({ onOpenProduct }) {
           )}
         </div>
       </Wrap>
-      <div className="sadu" aria-hidden="true" />
     </section>
   )
 }

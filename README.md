@@ -312,9 +312,7 @@ Arabic under `[dir="rtl"]`, so an Arabic override of a `.t-*` class needs the
 The motif is the **round-headed arch** of Kuwaiti doors and majlis windows: vials stand in
 `ArchVial` plates, the families in an arcade, the ritual's steps in black niches
 (`src/components/ui/Arch.jsx`, `tone` `paper | tint | dark`). The mashrabiya star is a faint
-lattice inside the arches and on the one black band (`.band-dark`); Al Sadu weave, re-woven in
-black, white and fog, appears as a band (`.sadu`) at the foot of the ritual and the head of the
-footer; `.panel` is the `snow-100` fog ground. Components that sit on black take
+lattice inside the arches and on the one black band (`.band-dark`); there are no decorative weave bands; `.panel` is the `snow-100` fog ground. Components that sit on black take
 `tone="dark"` (`Eyebrow`, `LinkCta`, `SectionHead`, `Sep`, `QuickAdd`, `DeliveryLine`,
 `QuestionList`), and a black ground holding controls takes `.on-dark` for its focus ring. Motion is
 transform and opacity only; the two ambient loops (the cover's lattice light, the ritual's

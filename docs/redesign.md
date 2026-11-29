@@ -65,7 +65,7 @@ fragrance house would do, within the rules below.
 The house as a Kuwaiti majlis: one motif — the **round-headed arch** of Kuwaiti doors and majlis
 windows — carries the vials, the families and the ritual. White is the ground, fog the
 alternate; one black niche on the cover and one black band (the ritual) are the dark masses,
-with the footer; Al Sadu weave appears once, as a band; ornament is a fog hairline only.
+with the footer; no decorative weave bands (removed at the owner's request for a simpler look); ornament is a fog hairline only.
 
 **Routes**
 
@@ -166,7 +166,7 @@ All perfumes / View all". Phone: no feature plate — a 2×2 grid then a full-wi
 15" row tile. Picks live in `picks.js` (tested: unique, exist, no repeats anywhere on the page).
 
 ### 3.6 Ritual — "Wear it the Gulf way" (the one black band)
-Black (`ink-950`) band with a faint white mashrabiya pattern; **one Al Sadu weave band** at its
+Black (`ink-950`) band with a faint white mashrabiya pattern and a clean
 bottom edge. Eyebrow "Layering" (`snow-300`), title (white, Jost 300), the existing layering
 intro. Three arches (black on black, lit with `ink-800`, fog hairline frames) joined by small fog
 lozenges on a hairline:
@@ -218,8 +218,7 @@ Homepage `scrollHeight` at 390: EN ≤ 8,600, AR ≤ 8,900 (it was ~27,600). Des
   (on black: white), `.btn-outline` (black outline, fills black); text links with arrows. Every
   `tone` prop that used to say `green` now says `dark`.
 - **Bands**: `.band-dark` (`ink-950`, white mashrabiya at low opacity, focus ring built in),
-  `.sadu` (an Al Sadu weave band drawn in CSS gradients — black, white and fog), `.panel`
-  (`snow-100` fog), `.on-dark` (the focus ring for any other black ground).
+  `.panel` (`snow-100` fog), `.on-dark` (the focus ring for any other black ground).
 
 ## 5. `/shop` — "All perfumes" (`src/pages/ShopPage.jsx`, `src/components/shop/`)
 
@@ -243,7 +242,7 @@ Everything syncs to the address (`useShopUrlSync`); back/forward work.
 
 ## 6. Footer (`src/components/footer/Footer.jsx`)
 
-Black (`ink-950`) with one Sadu band at its top edge. **Private list**: eyebrow, title "First access to
+Black (`ink-950`) with a clean top edge (no weave band). **Private list**: eyebrow, title "First access to
 every new composition", the existing body, an email field drawn as a single `snow-300/40` line,
 "Join →" (it says plainly nothing is stored yet, as today). **House block**: reversed wordmark,
 tagline, boutique address, hours, email, phone. **Columns**: Shop (All perfumes, New arrivals,

@@ -45,12 +45,9 @@ describe('Footer', () => {
   const en = render(<Footer />)
   const ar = render(<Footer />, 'ar')
 
-  it('is the contentinfo landmark on black, with one Al Sadu band at its top, hidden from assistive tech', () => {
+  it('is the contentinfo landmark on black, with no decorative weave band', () => {
     expect(en.startsWith('<footer class="on-dark relative bg-ink-950')).toBe(true)
-    const bands = tags(en, /<div class="sadu[^"]*"[^>]*>/g)
-    expect(bands).toHaveLength(1)
-    expect(attr(bands[0], 'aria-hidden')).toBe('true')
-    expect(en.indexOf('class="sadu')).toBeLessThan(en.indexOf('<h2'))
+    expect(en).not.toContain('class="sadu')
   })
 
   it('reads the wordmark once and keeps the full-width sign-off decorative', () => {
