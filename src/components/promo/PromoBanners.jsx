@@ -22,7 +22,23 @@ const NEWEST = [...PRODUCTS].filter((p) => p.isNew).sort((a, b) => b.year - a.ye
  */
 function useBanners() {
   const { lang, t, tr } = useLocale()
-  const banners = []
+  const banners = [
+    {
+      id: 'collection',
+      tone: 'dark',
+      image: {
+        src: '/images/banners/nafsah-collection.jpg',
+        webp: '/images/banners/nafsah-collection.webp',
+        webp800: '/images/banners/nafsah-collection-800.webp',
+        alt: t('shop.banner.collection.alt'),
+      },
+      eyebrow: t('shop.banner.collection.eyebrow'),
+      title: t('shop.banner.collection.title'),
+      body: t('shop.banner.collection.body'),
+      cta: t('shop.banner.collection.cta'),
+      to: shopHref(),
+    },
+  ]
   if (DEAL_PRODUCTS.length) {
     banners.push({
       id: 'deals',
@@ -69,12 +85,54 @@ function useBanners() {
     cta: t('shop.banner.delivery.cta'),
     to: `${SHIPPING}#what-delivery-costs`,
   })
-  // Two or three slides: the offers first, delivery only to make up two.
+  // Three slides: the collection, then the offers; delivery only to make up the count.
   return banners.slice(0, 3)
 }
 
-function Banner({ banner, headingLevel: Heading }) {
+/** The banner's words: eyebrow, title, one line and the button. */
+function BannerCopy({ banner, headingLevel: Heading, dark }) {
+  return (
+    <div className="min-w-0">
+      <Eyebrow tone={dark ? 'dark' : 'paper'}>{banner.eyebrow}</Eyebrow>
+      <Heading className="t-h2x mt-3 text-balance text-[clamp(1.6rem,1rem+3vw,3.4rem)] sm:mt-4">{banner.title}</Heading>
+      <p className={classNames('t-copy mt-3 max-w-[42ch] sm:mt-4', dark ? 'text-snow-300' : 'text-snow-600')}>
+        {banner.body}
+      </p>
+      <Link to={banner.to} className={classNames('mt-6 w-full sm:mt-8 sm:w-auto', dark ? 'btn-paper' : 'btn-ink')}>
+        {banner.cta}
+      </Link>
+    </div>
+  )
+}
+
+function Banner({ banner, headingLevel }) {
   const dark = banner.tone === 'dark'
+
+  // A photograph banner: the words on the left, the picture on the right
+  // (stacked, picture first, on a phone), on the same dark ground and in the
+  // same frame as the drawn banners.
+  if (banner.image) {
+    return (
+      <div className="on-dark grid h-full items-center overflow-hidden bg-ink-950 text-snow-50 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="order-2 px-6 py-8 sm:px-10 sm:py-10 lg:order-1 lg:py-12 lg:pe-6 lg:ps-16">
+          <BannerCopy banner={banner} headingLevel={headingLevel} dark />
+        </div>
+        <picture className="order-1 block aspect-[16/9] w-full lg:order-2">
+          <source type="image/webp" srcSet={`${banner.image.webp800} 800w, ${banner.image.webp} 1600w`} sizes="(min-width: 1024px) 60vw, 100vw" />
+          <img
+            src={banner.image.src}
+            alt={banner.image.alt}
+            width={1600}
+            height={900}
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        </picture>
+      </div>
+    )
+  }
+
   return (
     <div
       className={classNames(
@@ -82,19 +140,7 @@ function Banner({ banner, headingLevel: Heading }) {
         dark ? 'on-dark bg-ink-950 text-snow-50' : 'bg-snow-100 text-ink-950',
       )}
     >
-      <div className="min-w-0">
-        <Eyebrow tone={dark ? 'dark' : 'paper'}>{banner.eyebrow}</Eyebrow>
-        <Heading className="t-h2x mt-3 text-balance text-[clamp(1.6rem,1rem+3vw,3.4rem)] sm:mt-4">{banner.title}</Heading>
-        <p className={classNames('t-copy mt-3 max-w-[42ch] sm:mt-4', dark ? 'text-snow-300' : 'text-snow-600')}>
-          {banner.body}
-        </p>
-        <Link
-          to={banner.to}
-          className={classNames('mt-6 w-full sm:mt-8 sm:w-auto', dark ? 'btn-paper' : 'btn-ink')}
-        >
-          {banner.cta}
-        </Link>
-      </div>
+      <BannerCopy banner={banner} headingLevel={headingLevel} dark={dark} />
       <ArchVial
         product={banner.product}
         tone={dark ? 'dark' : 'paper'}
