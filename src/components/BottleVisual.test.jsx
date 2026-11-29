@@ -19,7 +19,7 @@ function render(lang, isRtl) {
   )
 }
 
-const catalogueText = (html) => html.match(/<text[^>]*y="204"[^>]*>([\s\S]*?)<\/text>/)
+const catalogueText = (html) => html.match(/<text[^>]*y="219"[^>]*>([\s\S]*?)<\/text>/)
 const textOf = (match) => match[1].replace(/<!-- -->/g, '')
 const decode = (html) => html.replace(/&#x27;/g, "'")
 
@@ -45,31 +45,31 @@ describe('BottleVisual', () => {
   })
 
   // The light falls from the reading start, as in the arches: left in English, right in Arabic.
-  const streak = (html) => html.match(/<rect x="([\d.]+)" y="140" width="5"/)?.[1]
+  const streak = (html) => html.match(/<rect x="([\d.]+)" y="116" width="7"/)?.[1]
   const glass = (html) => html.match(/<linearGradient id="gl-[^"]*" x1="([\d.]+)" y1="0" x2="([\d.]+)"/)?.slice(1)
   const liquid = (html) => html.match(/<linearGradient id="lq-[^"]*" x1="([\d.]+)" y1="0" x2="([\d.]+)"/)?.slice(1)
-  const glint = (html) => html.match(/<path d="(M[^"]+)" fill="#ffffff" opacity="0.5"/)?.[1]
-  const catchLight = (html) => html.match(/<rect x="([\d.]+)" y="91.5"/)?.[1]
+  const glint = (html) => html.match(/<path d="(M[^"]+)" fill="#ffffff" opacity="0.2"/)?.[1]
+  const catchLight = (html) => html.match(/<circle cx="([\d.]+)" cy="77.4"/)?.[1]
 
   it('lights the glass from the left in English', () => {
     const html = render('en')
-    expect(streak(html)).toBe('43')
+    expect(streak(html)).toBe('57')
     expect(glass(html)).toEqual(['0', '1'])
     expect(liquid(html)).toEqual(['0', '0.85'])
-    expect(glint(html)).toBe('M76 50 L80 46 L80 82 L76 80 Z')
-    expect(catchLight(html)).toBe('88')
+    expect(glint(html)).toBe('M84 9 L91 9 L89 24 L82 22 Z')
+    expect(catchLight(html)).toBe('97.4')
   })
 
   it('mirrors the highlight, the glint, the catch-light and the sheen in Arabic', () => {
     const html = render('ar')
-    expect(streak(html)).toBe('152')
+    expect(streak(html)).toBe('136')
     expect(glass(html)).toEqual(['1', '0'])
     expect(liquid(html)).toEqual(['1', '0.15'])
-    expect(glint(html)).toBe('M124 50 L120 46 L120 82 L124 80 Z')
-    expect(Number(catchLight(html))).toBe(107)
+    expect(glint(html)).toBe('M116 9 L109 9 L111 24 L118 22 Z')
+    expect(Number(catchLight(html))).toBeCloseTo(102.6, 5)
     // The direction from the provider wins over the language when it is given.
-    expect(streak(render('ar', false))).toBe('43')
-    expect(streak(render('en', true))).toBe('152')
+    expect(streak(render('ar', false))).toBe('57')
+    expect(streak(render('en', true))).toBe('136')
   })
 
   it('never mirrors the label: the text stays centred, upright and unflipped', () => {
