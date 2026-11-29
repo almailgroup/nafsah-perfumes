@@ -1,0 +1,88 @@
+{
+  "name_en": "Nuit de Jasmin",
+  "name_ar": "ليلة الياسمين",
+  "tagline_en": "Night-blooming jasmine and tuberose",
+  "tagline_ar": "ياسمين ليلي ومسك الروم",
+  "position": 6,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 125
+    },
+    {
+      "size": "spray50",
+      "price": 79
+    },
+    {
+      "size": "sample",
+      "price": 4.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "women",
+  "family": "rose",
+  "concentration": "extrait",
+  "bestseller": false,
+  "isNew": true,
+  "details": {
+    "description_en": "Jasmine picked between midnight and dawn, when the flower gives up its most indolic facets. Unapologetically nocturnal.",
+    "description_ar": "ياسمين يُقطف بين منتصف الليل والفجر، حين تمنح الزهرة أكثر أوجهها عمقاً. ليليٌّ بلا اعتذار.",
+    "topNotes": [
+      "mandarin",
+      "green-fig"
+    ],
+    "heartNotes": [
+      "jasmine-sambac",
+      "tuberose",
+      "ylang-ylang"
+    ],
+    "baseNotes": [
+      "sandalwood",
+      "vanilla-orchid"
+    ],
+    "longevity": 10,
+    "projectionSillage": "strong",
+    "heatResistance": 3,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "wedding"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "rose",
+        "share": 70
+      },
+      {
+        "family": "amber",
+        "share": 30
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Oud bukhoor",
+        "name_ar": "بخور العود",
+        "how_en": "Before a wedding, smoke the hair and abaya with oud bukhoor, then spray Nuit de Jasmin on the ends of the hair.",
+        "how_ar": "قبل العرس، بخّري الشعر والعباءة ببخور العود، ثم رُشّي «ليلة الياسمين» على أطراف الشعر."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "A drop of Dehn Al Oud behind the ears gives the jasmine a dark root that lasts until the last guest leaves.",
+        "how_ar": "قطرة من دهن العود خلف الأذنين تمنح الياسمين جذراً داكناً يدوم حتى يغادر آخر الضيوف."
+      }
+    ],
+    "palette": {
+      "from": "#2b2350",
+      "via": "#6f6bb0",
+      "to": "#e9e2f5",
+      "glass": "#161238"
+    },
+    "year": 2023
+  }
+}

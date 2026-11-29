@@ -1,0 +1,97 @@
+{
+  "name_en": "Rose Impériale",
+  "name_ar": "الوردة الإمبراطورية",
+  "tagline_en": "Damask rose at first light",
+  "tagline_ar": "وردة دمشقية عند أول الضوء",
+  "position": 2,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 105
+    },
+    {
+      "size": "spray50",
+      "price": 65
+    },
+    {
+      "size": "sample",
+      "price": 4
+    }
+  ],
+  "category": "perfume",
+  "gender": "women",
+  "family": "rose",
+  "concentration": "edp",
+  "bestseller": true,
+  "isNew": false,
+  "details": {
+    "description_en": "Three thousand Damask roses distilled for a single flacon. Dewy and translucent at the top, powdery and quiet by the fourth hour.",
+    "description_ar": "ثلاثة آلاف وردة دمشقية تُقطَّر لقارورة واحدة. نديٌّ شفيف في مطلعه، بودريٌّ هادئ عند الساعة الرابعة.",
+    "topNotes": [
+      "lychee",
+      "pink-pepper"
+    ],
+    "heartNotes": [
+      "damask-rose",
+      "peony",
+      "violet-leaf"
+    ],
+    "baseNotes": [
+      "white-musk",
+      "cashmere-wood"
+    ],
+    "longevity": 8,
+    "projectionSillage": "moderate",
+    "heatResistance": 3,
+    "seasons": [
+      "summer",
+      "winter"
+    ],
+    "occasions": [
+      "wedding",
+      "everyday",
+      "office"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "rose",
+        "share": 75
+      },
+      {
+        "family": "oud-musk",
+        "share": 25
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Rose bukhoor",
+        "name_ar": "بخور الورد",
+        "how_en": "Let the hair and shayla take in rose bukhoor smoke, then spray Rose Impériale on the ends of the hair.",
+        "how_ar": "بخّري الشعر والشيلة ببخور الورد، ثم رُشّي «الوردة الإمبراطورية» على أطراف الشعر."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "One drop of Dehn Al Oud on the pulse points underneath turns it into a classic rose and oud for the evening.",
+        "how_ar": "قطرة واحدة من دهن العود على نقاط النبض تحته تحوّله إلى ورد وعود كلاسيكي للمساء."
+      },
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Musc Blanc sprayed first keeps the rose soft and close for the office.",
+        "how_ar": "رشّة من «المسك الأبيض» أولاً تُبقي الوردة ناعمة وقريبة من البشرة في العمل."
+      }
+    ],
+    "palette": {
+      "from": "#5c2438",
+      "via": "#b06a7d",
+      "to": "#f0cdd4",
+      "glass": "#2a1520"
+    },
+    "year": 2021
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "name_en": "Ambre Royale",
+  "name_ar": "العنبر الملكي",
+  "tagline_en": "Amber, vanilla and slow-burning resin",
+  "tagline_ar": "عنبر وفانيلا وراتنج بطيء الاحتراق",
+  "position": 4,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 135
+    },
+    {
+      "size": "spray50",
+      "price": 89
+    },
+    {
+      "size": "quarter-tola",
+      "price": 34
+    },
+    {
+      "size": "sample",
+      "price": 5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "amber",
+  "concentration": "extrait",
+  "bestseller": true,
+  "isNew": false,
+  "details": {
+    "description_en": "The house signature. Saffron and cardamom open onto a bed of labdanum and vanilla that lingers on wool for days.",
+    "description_ar": "توقيع الدار. زعفران وهيل ينفتحان على فراش من اللادن والفانيلا يبقى على الصوف أياماً.",
+    "topNotes": [
+      "saffron",
+      "cardamom"
+    ],
+    "heartNotes": [
+      "amber-resin",
+      "labdanum",
+      "jasmine"
+    ],
+    "baseNotes": [
+      "madagascan-vanilla",
+      "benzoin",
+      "tonka"
+    ],
+    "longevity": 14,
+    "projectionSillage": "strong",
+    "heatResistance": 2,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "wedding",
+      "diwaniya"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "amber",
+        "share": 55
+      },
+      {
+        "family": "gourmand",
+        "share": 25
+      },
+      {
+        "family": "french-arabic",
+        "share": 20
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Amber bukhoor",
+        "name_ar": "بخور العنبر",
+        "how_en": "Perfume the bisht or abaya with amber bukhoor, then spray Ambre Royale on the wool where the smoke has been.",
+        "how_ar": "بخّر البشت أو العباءة ببخور العنبر، ثم رُشّ «العنبر الملكي» على الصوف حيث مرّ الدخان."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "A drop of Dehn Al Oud on the wrists under Ambre Royale lends the vanilla a dark edge of leather.",
+        "how_ar": "قطرة من دهن العود على المعصمين تحت «العنبر الملكي» تمنح الفانيلا حافّة داكنة من الجلد."
+      },
+      {
+        "kind": "spray",
+        "productId": "qahwa",
+        "how_en": "Qahwa on the chest and Ambre Royale on the neck for a long winter diwaniya: saffron answers saffron.",
+        "how_ar": "«قهوة» على الصدر و«العنبر الملكي» على الرقبة لديوانية شتوية طويلة، فيلتقي الزعفران بالزعفران."
+      }
+    ],
+    "palette": {
+      "from": "#5a2f10",
+      "via": "#c07c2a",
+      "to": "#f2d79a",
+      "glass": "#2c1a08"
+    },
+    "year": 2018
+  }
+}

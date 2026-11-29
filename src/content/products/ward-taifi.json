@@ -1,0 +1,94 @@
+{
+  "name_en": "Ward Taifi",
+  "name_ar": "ورد طائفي",
+  "tagline_en": "Taif rose, picked before sunrise",
+  "tagline_ar": "ورد الطائف، يُقطف قبل الشروق",
+  "position": 15,
+  "images": [],
+  "sizes": [
+    {
+      "size": "tola",
+      "price": 85
+    },
+    {
+      "size": "quarter-tola",
+      "price": 24
+    },
+    {
+      "size": "sample",
+      "price": 5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "bukhoor-oils",
+  "concentration": "attar",
+  "bestseller": false,
+  "isNew": true,
+  "details": {
+    "description_en": "Rose oil from Taif, where the thirty-petal damask rose is picked before sunrise on the terraces of Al Hada and distilled in copper the same morning. Green and peppery as the vial opens, then honeyed and full, it settles on a little sandalwood and white musk that let it sit softly on the skin.",
+    "description_ar": "دهن ورد من الطائف، حيث يُقطف الورد الدمشقي ذو الثلاثين بتلة قبل الشروق من مدرّجات الهدا، ويُقطَّر في قدور النحاس صباح اليوم نفسه. أخضر بلمسة فلفل عند فتح القارورة، ثم عسليّ ممتلئ، يستقرّ على قليل من الصندل والمسك الأبيض فيجلس ناعماً على البشرة.",
+    "topNotes": [
+      "pink-pepper",
+      "rose-leaf"
+    ],
+    "heartNotes": [
+      "taif-rose"
+    ],
+    "baseNotes": [
+      "sandalwood",
+      "white-musk"
+    ],
+    "longevity": 12,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer",
+      "winter"
+    ],
+    "occasions": [
+      "wedding",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "bukhoor-oils",
+        "share": 50
+      },
+      {
+        "family": "rose",
+        "share": 50
+      }
+    ],
+    "layering": [
+      {
+        "kind": "spray",
+        "productId": "oud-noir",
+        "how_en": "A drop on the pulse points under Oud Noir brings the rose in its heart to the front.",
+        "how_ar": "قطرة على نقاط النبض تحت «العود الأسود» تُقدّم الورد الذي في قلبه."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "With a drop of Dehn Al Oud on the same wrist: rose and oud, the pairing every Gulf wedding knows.",
+        "how_ar": "مع قطرة من دهن العود على المعصم نفسه: الورد والعود، الاقتران الذي يعرفه كل عرس خليجي."
+      },
+      {
+        "kind": "bukhoor",
+        "name_en": "Rose bukhoor",
+        "name_ar": "بخور الورد",
+        "how_en": "Perfume the hair and shayla with rose bukhoor, then touch a drop of oil to the nape.",
+        "how_ar": "بخّري الشعر والشيلة ببخور الورد، ثم ضعي قطرة من الدهن على مؤخرة العنق."
+      }
+    ],
+    "palette": {
+      "from": "#3f0f1d",
+      "via": "#b23a55",
+      "to": "#f3c9b9",
+      "glass": "#200810"
+    },
+    "year": 2025
+  }
+}

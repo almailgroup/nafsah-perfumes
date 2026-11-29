@@ -19,7 +19,7 @@ describe('the admin content', () => {
       expect(bundle.items.length, bundle.id).toBeGreaterThanOrEqual(2)
       for (const item of bundle.items) expect(sold(item.product, item.size), `${bundle.id}: ${item.product}`).toBe(true)
       expect(Number(bundle.price)).toBeGreaterThan(0)
-      expect(bundle.name.en && bundle.name.ar, bundle.id).toBeTruthy()
+      expect(bundle.name_en && bundle.name_ar, bundle.id).toBeTruthy()
     }
   })
 
@@ -41,16 +41,29 @@ describe('the admin forms', () => {
     const { readFileSync } = await import('node:fs')
     const text = readFileSync(new URL('../../public/admin/config.yml', import.meta.url), 'utf8')
     const config = JSON.parse(text.slice(text.indexOf('{')))
-    const files = Object.fromEntries(config.collections[0].files.map((file) => [file.name, file]))
-    const products = (await import('./products.json')).default.products
-    const productFields = new Set(files.products.fields[0].fields.map((field) => field.name))
-    for (const product of products) {
-      for (const key of Object.keys(product)) expect(productFields.has(key), `products: ${key}`).toBe(true)
+    const collection = Object.fromEntries(config.collections.map((c) => [c.name, c]))
+    const names = (fields) => new Set(fields.map((field) => field.name))
+
+    // Products: one file each; the essentials at the top, `details` and `advanced` folded in.
+    const top = names(collection.products.fields)
+    const nested = Object.fromEntries(collection.products.fields.filter((f) => f.fields).map((f) => [f.name, names(f.fields)]))
+    const files = import.meta.glob('./products/*.json', { eager: true, import: 'default' })
+    expect(Object.keys(files).length).toBeGreaterThan(0)
+    for (const [path, product] of Object.entries(files)) {
+      for (const [key, value] of Object.entries(product)) {
+        expect(top.has(key), `${path}: ${key}`).toBe(true)
+        if (nested[key] && value && typeof value === 'object' && !Array.isArray(value)) {
+          for (const inner of Object.keys(value)) expect(nested[key].has(inner), `${path}: ${key}.${inner}`).toBe(true)
+        }
+      }
     }
-    const bundleFields = new Set(files.bundles.fields[0].fields.map((field) => field.name))
+
+    const shopFiles = Object.fromEntries(collection.shop.files.map((file) => [file.name, file]))
+    const bundleFields = names(shopFiles.bundles.fields[0].fields)
     for (const bundle of (await import('./bundles.json')).default.bundles) {
       for (const key of Object.keys(bundle)) expect(bundleFields.has(key), `bundles: ${key}`).toBe(true)
     }
     expect(config.backend).toMatchObject({ name: 'github', repo: 'almailgroup/nafsah-perfumes', branch: 'main' })
+    expect(collection.products.folder).toBe('src/content/products')
   })
 })

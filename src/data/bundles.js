@@ -11,8 +11,8 @@ import CONTENT from '../content/bundles.json'
  */
 export const BUNDLES = CONTENT.bundles.map((bundle) => ({
   id: bundle.id,
-  name: bundle.name,
-  blurb: bundle.blurb,
+  name: { en: bundle.name_en, ar: bundle.name_ar },
+  blurb: { en: bundle.blurb_en, ar: bundle.blurb_ar },
   items: bundle.items.map((item) => ({ productId: item.product, formatId: item.size })),
   priceFils: Math.round(Number(bundle.price) * 1000),
 }))

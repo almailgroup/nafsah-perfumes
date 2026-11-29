@@ -2,14 +2,10 @@
   "bundles": [
     {
       "id": "oud-evening",
-      "name": {
-        "en": "The Oud Evening",
-        "ar": "أمسية العود"
-      },
-      "blurb": {
-        "en": "Musc Blanc on the neck, Oud Noir over it: musk under oud carries the smoke into the night.",
-        "ar": "«المسك الأبيض» على الرقبة و«العود الأسود» فوقه: المسك تحت العود يمدّ الدخان إلى آخر الليل."
-      },
+      "name_en": "The Oud Evening",
+      "name_ar": "أمسية العود",
+      "blurb_en": "Musc Blanc on the neck, Oud Noir over it: musk under oud carries the smoke into the night.",
+      "blurb_ar": "«المسك الأبيض» على الرقبة و«العود الأسود» فوقه: المسك تحت العود يمدّ الدخان إلى آخر الليل.",
       "items": [
         {
           "product": "oud-noir",
@@ -24,14 +20,10 @@
     },
     {
       "id": "his-and-hers",
-      "name": {
-        "en": "His & Hers",
-        "ar": "له ولها"
-      },
-      "blurb": {
-        "en": "Vétiver Noir for him, Rose Impériale for her: two signatures for one evening out.",
-        "ar": "«النجيل الأسود» له و«الوردة الإمبراطورية» لها: توقيعان لأمسية واحدة."
-      },
+      "name_en": "His & Hers",
+      "name_ar": "له ولها",
+      "blurb_en": "Vétiver Noir for him, Rose Impériale for her: two signatures for one evening out.",
+      "blurb_ar": "«النجيل الأسود» له و«الوردة الإمبراطورية» لها: توقيعان لأمسية واحدة.",
       "items": [
         {
           "product": "vetiver-noir",
@@ -46,14 +38,10 @@
     },
     {
       "id": "fresh-pair",
-      "name": {
-        "en": "The Fresh Pair",
-        "ar": "الثنائي المنعش"
-      },
-      "blurb": {
-        "en": "Citron de Mer and Bergamote d’Or: two bright sprays for the long Kuwaiti summer.",
-        "ar": "«ليمون البحر» و«البرغموت الذهبي»، عطران مشرقان لصيف الكويت الطويل."
-      },
+      "name_en": "The Fresh Pair",
+      "name_ar": "الثنائي المنعش",
+      "blurb_en": "Citron de Mer and Bergamote d’Or: two bright sprays for the long Kuwaiti summer.",
+      "blurb_ar": "«ليمون البحر» و«البرغموت الذهبي»، عطران مشرقان لصيف الكويت الطويل.",
       "items": [
         {
           "product": "citron-de-mer",

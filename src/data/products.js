@@ -12,10 +12,9 @@
  */
 
 import { NOTES } from './notes'
-import { byId, FAMILIES, FORMAT_BY_ID } from './taxonomy'
+import { byId, FAMILIES, FORMAT_BY_ID, FORMATS } from './taxonomy'
 
 /** Note objects from their ids. */
-import CONTENT from '../content/products.json'
 import { DEALS } from './deals'
 import { SELLING_FORMATS } from './launch'
 
@@ -27,36 +26,80 @@ const format = (id, priceFils) => ({ id, ml: FORMAT_BY_ID[id]?.ml, priceFils })
 /** Whole dinars with fils (75.5) to integer fils (75500), as the shop counts money. */
 const toFils = (kwd) => Math.round(Number(kwd) * 1000)
 
+const FORMAT_ORDER = Object.fromEntries(FORMATS.map((entry, index) => [entry.id, index]))
+
+// What a product added in the admin takes until its details are filled in.
+const DEFAULT_PALETTE = { from: '#7a7a7a', via: '#a6a6a6', to: '#d6d6d6', glass: '#4d4d4d' }
+const LATEST_YEAR = new Date().getFullYear()
+
+// The admin keeps each text as two plain fields, `<key>_en` and `<key>_ar`.
+const bilingual = (source, key) => (source?.[`${key}_en`] ? { en: source[`${key}_en`], ar: source[`${key}_ar`] ?? '' } : null)
+const textFields = (key) => [`${key}_en`, `${key}_ar`]
+
 /**
- * A product as the admin edits it (src/content/products.json) in the shape
- * the shop reads: notes resolved to note objects, sizes to formats priced in
- * fils, the family profile as an object, empty optional fields dropped.
+ * A product as the admin saves it (src/content/products/<id>.json: the
+ * essentials at the top, `details` and `advanced` beneath) in the shape the
+ * shop reads. The id is the file name. Notes resolve to note objects, sizes to
+ * formats priced in fils and in display order, the family mix to an object;
+ * anything left blank takes a quiet default, so a product added with only a
+ * name, a description line and a 50 ml price is already sellable.
  */
-function fromContent(entry) {
-  const { sizes = [], topNotes = [], heartNotes = [], baseNotes = [], familyProfile = [], images = [], layering = [], ...rest } = entry
+function fromContent(id, entry) {
+  const { position, sizes = [], images = [], details = {}, advanced = {}, ...fields } = entry
+  const rest = Object.fromEntries(
+    Object.entries(fields).filter(([key]) => ![...textFields('name'), ...textFields('tagline')].includes(key)),
+  )
+  rest.name = bilingual(entry, 'name')
+  rest.tagline = bilingual(entry, 'tagline')
+  const familyProfile = (advanced.familyProfile ?? []).filter((share) => share?.family && Number(share.share) > 0)
   return {
+    id,
     ...rest,
-    familyProfile: Object.fromEntries(familyProfile.map((share) => [share.family, Number(share.share)])),
-    topNotes: notes(...topNotes),
-    heartNotes: notes(...heartNotes),
-    baseNotes: notes(...baseNotes),
-    layering: layering.map(({ productId, name, ...pairing }) => ({
-      ...pairing,
-      ...(productId ? { productId } : {}),
-      ...(name?.en ? { name } : {}),
+    category: rest.category || 'perfume',
+    bestseller: rest.bestseller === true,
+    isNew: rest.isNew === true,
+    description: bilingual(details, 'description') ?? rest.tagline,
+    familyProfile: familyProfile.length
+      ? Object.fromEntries(familyProfile.map((share) => [share.family, Number(share.share)]))
+      : { [rest.family]: 100 },
+    topNotes: notes(...(details.topNotes ?? [])),
+    heartNotes: notes(...(details.heartNotes ?? [])),
+    baseNotes: notes(...(details.baseNotes ?? [])),
+    longevity: Number(details.longevity) || 8,
+    projectionSillage: details.projectionSillage || 'moderate',
+    heatResistance: Number(details.heatResistance) || 3,
+    seasons: details.seasons ?? [],
+    occasions: details.occasions ?? [],
+    layering: (advanced.layering ?? []).map((pairing) => ({
+      kind: pairing.kind,
+      ...(pairing.productId ? { productId: pairing.productId } : {}),
+      ...(bilingual(pairing, 'name') ? { name: bilingual(pairing, 'name') } : {}),
+      how: bilingual(pairing, 'how'),
     })),
-    formats: sizes.map((size) => format(size.size, toFils(size.price))),
+    formats: sizes
+      .filter((size) => size?.size && Number(size.price) > 0)
+      .sort((a, b) => (FORMAT_ORDER[a.size] ?? 99) - (FORMAT_ORDER[b.size] ?? 99))
+      .map((size) => format(size.size, toFils(size.price))),
+    palette: { ...DEFAULT_PALETTE, ...(advanced.palette ?? {}) },
+    year: Number(advanced.year) || LATEST_YEAR,
     ...(images.length ? { images: images.map((image) => (typeof image === 'string' ? image : image?.src)).filter(Boolean) } : {}),
+    position: Number(position) || 999,
   }
 }
 
+// One file per product, as the admin saves them; the file name is the id.
+const FILES = import.meta.glob('../content/products/*.json', { eager: true, import: 'default' })
+
 /**
  * Every fragrance the house makes, with every size it comes in, as managed
- * in the admin (nafsah.com/admin → Products, saved to
- * src/content/products.json). The shop reads PRODUCTS below: the same list
+ * in the admin (nafsah.com/admin → Products), in the order of their
+ * position number (then name). The shop reads PRODUCTS below: the same list
  * cut to the sizes on sale (Shop settings) and with any deal applied (Deals).
  */
-export const ALL_PRODUCTS = CONTENT.products.map(fromContent)
+export const ALL_PRODUCTS = Object.entries(FILES)
+  .map(([path, entry]) => fromContent(path.split('/').pop().replace(/\.json$/, ''), entry))
+  .sort((a, b) => a.position - b.position || a.name.en.localeCompare(b.name.en))
+  .map(({ position: _position, ...product }) => product)
 
 /** Fast lookup used by the cart to re-hydrate line items. */
 const selling = (entry) => !SELLING_FORMATS || SELLING_FORMATS.includes(entry.id)

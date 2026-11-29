@@ -1,0 +1,99 @@
+{
+  "name_en": "Qahwa",
+  "name_ar": "قهوة",
+  "tagline_en": "Cardamom coffee, dates and dark vanilla",
+  "tagline_ar": "قهوة بالهيل وتمر وفانيلا داكنة",
+  "position": 13,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 98
+    },
+    {
+      "size": "spray50",
+      "price": 62
+    },
+    {
+      "size": "sample",
+      "price": 4
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "gourmand",
+  "concentration": "edp",
+  "bestseller": false,
+  "isNew": true,
+  "details": {
+    "description_en": "Coffee as the diwaniya pours it: a light Arabic roast boiled with cardamom and a few threads of saffron, with a plate of dates beside it. Madagascan vanilla and tonka keep it warm rather than sweet, and a thread of Cambodi oud stops it short of dessert.",
+    "description_ar": "القهوة كما تُصبّ في الديوانية: بنّ عربي خفيف التحميص يُغلى مع الهيل وشعيرات من الزعفران، وإلى جانبه صحن تمر. الفانيلا المدغشقرية والتونكا تمنحانه دفئاً لا حلاوة، وخيط من العود الكمبودي يمنعه أن يصير حلوى.",
+    "topNotes": [
+      "cardamom",
+      "saffron"
+    ],
+    "heartNotes": [
+      "arabic-coffee",
+      "dates"
+    ],
+    "baseNotes": [
+      "madagascan-vanilla",
+      "tonka",
+      "cambodi-oud"
+    ],
+    "longevity": 10,
+    "projectionSillage": "strong",
+    "heatResistance": 2,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "diwaniya",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "gourmand",
+        "share": 60
+      },
+      {
+        "family": "amber",
+        "share": 25
+      },
+      {
+        "family": "oud-musk",
+        "share": 15
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Oud bukhoor",
+        "name_ar": "بخور العود",
+        "how_en": "Coffee and bukhoor are the two scents of the diwaniya: smoke the dishdasha first, then spray Qahwa on the chest.",
+        "how_ar": "القهوة والبخور رائحتا الديوانية: بخّر الدشداشة أولاً، ثم رُشّ «قهوة» على الصدر."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "A drop of Dehn Al Oud on the wrists turns the thread of oud in the base into a full line.",
+        "how_ar": "قطرة من دهن العود على المعصمين تحوّل خيط العود في القاعدة إلى حضور كامل."
+      },
+      {
+        "kind": "spray",
+        "productId": "ambre-royale",
+        "how_en": "Ambre Royale on the neck with Qahwa on the chest, for long winter nights.",
+        "how_ar": "«العنبر الملكي» على الرقبة و«قهوة» على الصدر، لليالي الشتاء الطويلة."
+      }
+    ],
+    "palette": {
+      "from": "#2b1611",
+      "via": "#7a3f2c",
+      "to": "#dcb48c",
+      "glass": "#160b08"
+    },
+    "year": 2025
+  }
+}

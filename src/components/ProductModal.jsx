@@ -268,9 +268,12 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                   <p className="t-body mt-3">{tr(product.description)}</p>
                 </section>
 
-                <Section id="product-pyramid" title={t('product.pyramid.title')} lede={t('product.pyramid.lede')}>
-                  <OlfactoryPyramid product={product} labelledBy="product-pyramid" />
-                </Section>
+                {/* A product added in the admin without its notes yet shows no pyramid. */}
+                {product.topNotes.length + product.heartNotes.length + product.baseNotes.length > 0 && (
+                  <Section id="product-pyramid" title={t('product.pyramid.title')} lede={t('product.pyramid.lede')}>
+                    <OlfactoryPyramid product={product} labelledBy="product-pyramid" />
+                  </Section>
+                )}
 
                 <Section id="product-profile" title={t('product.profile.title')} lede={t('product.profile.lede')}>
                   <ScentProfile product={product} />

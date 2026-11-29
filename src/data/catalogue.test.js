@@ -371,12 +371,22 @@ describe('schema', () => {
     expect(validateProduct(product).some((e) => e.includes('topNotes[0]'))).toBe(true)
   })
 
-  it('rejects an attar sold as a spray, and a missing sample', () => {
-    const product = copyOf('dehn-al-oud')
-    product.formats = [{ id: 'full', ml: 100, priceFils: 150000 }]
-    const errors = validateProduct(product)
-    expect(errors).toContain('dehn-al-oud: an attar is sold as oil only, not as full')
-    expect(errors).toContain('dehn-al-oud: formats must include a 2 ml sample')
+  it('accepts a product as the admin adds it: one 50 ml price, no notes or layering yet', () => {
+    const product = copyOf('citron-de-mer')
+    product.formats = [{ id: 'spray50', ml: 50, priceFils: 49500 }]
+    product.topNotes = []
+    product.heartNotes = []
+    product.baseNotes = []
+    product.layering = []
+    product.seasons = []
+    product.occasions = []
+    expect(validateProduct(product)).toEqual([])
+  })
+
+  it('holds a listed sample to a sample’s price', () => {
+    const product = copyOf('citron-de-mer')
+    product.formats = [{ id: 'sample', ml: 2, priceFils: 49500 }]
+    expect(validateProduct(product).some((e) => e.includes('the sample must cost'))).toBe(true)
   })
 
   it('rejects prices that are not whole fils', () => {

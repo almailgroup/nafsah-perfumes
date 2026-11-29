@@ -7,143 +7,1469 @@
   },
   "site_url": "https://www.nafsah.com",
   "display_url": "https://www.nafsah.com",
+  "app_title": "NAFSAH Admin",
   "logo": {
-    "src": "/favicon-32.png"
+    "src": "/admin/logo.png"
+  },
+  "slug": {
+    "encoding": "ascii",
+    "clean_accents": true
   },
   "media_folder": "public/images/products",
   "public_folder": "/images/products",
   "collections": [
     {
-      "name": "shop",
-      "label": "Shop",
+      "name": "products",
+      "label": "Products",
+      "label_singular": "Product",
+      "icon": "local_mall",
+      "description": "Every perfume in the shop. Click one to edit it, or “New Product” to add one.",
+      "folder": "src/content/products",
+      "extension": "json",
+      "format": "json",
+      "create": true,
+      "delete": true,
+      "slug": "{{fields.name_en}}",
+      "identifier_field": "name_en",
+      "summary": "{{name_en}}",
+      "thumbnail": "images.*",
+      "sortable_fields": {
+        "fields": [
+          "position",
+          "name_en"
+        ],
+        "default": {
+          "field": "position",
+          "direction": "ascending"
+        }
+      },
+      "view_filters": [
+        {
+          "label": "Best Sellers",
+          "field": "bestseller",
+          "pattern": true
+        },
+        {
+          "label": "New Arrivals",
+          "field": "isNew",
+          "pattern": true
+        },
+        {
+          "label": "Women",
+          "field": "gender",
+          "pattern": "women"
+        },
+        {
+          "label": "Men",
+          "field": "gender",
+          "pattern": "men"
+        },
+        {
+          "label": "Unisex",
+          "field": "gender",
+          "pattern": "unisex"
+        }
+      ],
       "editor": {
         "preview": false
       },
-      "files": [
+      "fields": [
         {
-          "name": "products",
-          "label": "Products",
-          "file": "src/content/products.json",
-          "format": "json",
+          "name": "name_en",
+          "label": "Product name (English)",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "name_ar",
+          "label": "Product name (Arabic — العربية)",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "tagline_en",
+          "label": "Short description (English)",
+          "widget": "string",
+          "required": true,
+          "hint": "One line shown under the name on the product card."
+        },
+        {
+          "name": "tagline_ar",
+          "label": "Short description (Arabic — العربية)",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "images",
+          "label": "Photos",
+          "hint": "The first photo is shown on the card and the product page. Square or 4:5, on a white or light grey background.",
+          "widget": "list",
+          "required": false,
+          "field": {
+            "name": "image",
+            "label": "Photo",
+            "widget": "image"
+          }
+        },
+        {
+          "name": "sizes",
+          "label": "Price",
+          "hint": "Add the 50 ml price. Other sizes are kept but only shown when switched on in Shop settings.",
+          "widget": "list",
+          "min": 1,
+          "summary": "{{fields.size}} — KWD {{fields.price}}",
+          "default": [
+            {
+              "size": "spray50"
+            }
+          ],
           "fields": [
             {
-              "name": "products",
-              "label": "Products",
+              "name": "size",
+              "label": "Size",
+              "widget": "select",
+              "options": [
+                {
+                  "label": "Full Bottle — 100 ml",
+                  "value": "full"
+                },
+                {
+                  "label": "50ml Spray — 50 ml",
+                  "value": "spray50"
+                },
+                {
+                  "label": "Tola Oil — 12 ml",
+                  "value": "tola"
+                },
+                {
+                  "label": "Quarter Tola Oil — 3 ml",
+                  "value": "quarter-tola"
+                },
+                {
+                  "label": "2ml Sample Vial — 2 ml",
+                  "value": "sample"
+                }
+              ],
+              "default": "spray50"
+            },
+            {
+              "name": "price",
+              "label": "Price (KWD)",
+              "widget": "number",
+              "value_type": "float",
+              "min": 0,
+              "step": 0.5,
+              "hint": "In KWD, e.g. 49.5"
+            }
+          ]
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Perfumes",
+              "value": "perfume"
+            },
+            {
+              "label": "All Over Spray",
+              "value": "all-over-spray"
+            },
+            {
+              "label": "Home Spray",
+              "value": "home-spray"
+            }
+          ],
+          "default": "perfume"
+        },
+        {
+          "name": "gender",
+          "label": "For",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Unisex",
+              "value": "unisex"
+            },
+            {
+              "label": "Men",
+              "value": "men"
+            },
+            {
+              "label": "Women",
+              "value": "women"
+            }
+          ],
+          "default": "unisex"
+        },
+        {
+          "name": "family",
+          "label": "Fragrance family",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Oud & Musk",
+              "value": "oud-musk"
+            },
+            {
+              "label": "Amber",
+              "value": "amber"
+            },
+            {
+              "label": "Rose & Florals",
+              "value": "rose"
+            },
+            {
+              "label": "French-Arabic Hybrids",
+              "value": "french-arabic"
+            },
+            {
+              "label": "Bukhoor & Oils",
+              "value": "bukhoor-oils"
+            },
+            {
+              "label": "Gourmand 2.0",
+              "value": "gourmand"
+            },
+            {
+              "label": "Fresh & Aquatic Beast Mode",
+              "value": "fresh-aquatic"
+            }
+          ]
+        },
+        {
+          "name": "concentration",
+          "label": "Concentration",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Extrait de Parfum",
+              "value": "extrait"
+            },
+            {
+              "label": "Eau de Parfum",
+              "value": "edp"
+            },
+            {
+              "label": "Eau de Toilette",
+              "value": "edt"
+            },
+            {
+              "label": "Perfume Oil · Attar",
+              "value": "attar"
+            }
+          ],
+          "default": "edp"
+        },
+        {
+          "name": "bestseller",
+          "label": "Show in Best Sellers",
+          "widget": "boolean",
+          "default": false
+        },
+        {
+          "name": "isNew",
+          "label": "Show in New Arrivals",
+          "widget": "boolean",
+          "default": false
+        },
+        {
+          "name": "position",
+          "label": "Order in the shop",
+          "widget": "number",
+          "value_type": "int",
+          "min": 1,
+          "required": false,
+          "hint": "Lower numbers come first. Leave empty to place it at the end."
+        },
+        {
+          "name": "details",
+          "label": "Description & fragrance details",
+          "widget": "object",
+          "collapsed": true,
+          "required": false,
+          "hint": "Optional, but customers love them: the full description, the notes and how it wears.",
+          "fields": [
+            {
+              "name": "description_en",
+              "label": "Full description (English)",
+              "widget": "text",
+              "required": false
+            },
+            {
+              "name": "description_ar",
+              "label": "Full description (Arabic — العربية)",
+              "widget": "text",
+              "required": false
+            },
+            {
+              "name": "topNotes",
+              "label": "Top notes",
+              "widget": "select",
+              "multiple": true,
+              "options": [
+                {
+                  "label": "Aldehydes — ألدهيدات",
+                  "value": "aldehydes"
+                },
+                {
+                  "label": "Amber — عنبر",
+                  "value": "amber"
+                },
+                {
+                  "label": "Amber Resin — راتنج العنبر",
+                  "value": "amber-resin"
+                },
+                {
+                  "label": "Ambergris — عنبر رمادي",
+                  "value": "ambergris"
+                },
+                {
+                  "label": "Amberwood — خشب العنبر",
+                  "value": "amberwood"
+                },
+                {
+                  "label": "Ambrette Seed — حبّ المسك",
+                  "value": "ambrette-seed"
+                },
+                {
+                  "label": "Ambroxan — أمبروكسان",
+                  "value": "ambroxan"
+                },
+                {
+                  "label": "Arabic Coffee — قهوة عربية",
+                  "value": "arabic-coffee"
+                },
+                {
+                  "label": "Atlas Cedar — أرز الأطلس",
+                  "value": "atlas-cedar"
+                },
+                {
+                  "label": "Benzoin — لبان جاوي",
+                  "value": "benzoin"
+                },
+                {
+                  "label": "Bergamot — برغموت",
+                  "value": "bergamot"
+                },
+                {
+                  "label": "Birch Tar — قطران البتولا",
+                  "value": "birch-tar"
+                },
+                {
+                  "label": "Black Pepper — فلفل أسود",
+                  "value": "black-pepper"
+                },
+                {
+                  "label": "Blond Woods — أخشاب فاتحة",
+                  "value": "blond-woods"
+                },
+                {
+                  "label": "Blood Orange — برتقال دموي",
+                  "value": "blood-orange"
+                },
+                {
+                  "label": "Calabrian Bergamot — برغموت كالابري",
+                  "value": "calabrian-bergamot"
+                },
+                {
+                  "label": "Cambodi Oud — عود كمبودي",
+                  "value": "cambodi-oud"
+                },
+                {
+                  "label": "Cardamom — هيل",
+                  "value": "cardamom"
+                },
+                {
+                  "label": "Cashmeran — كشميران",
+                  "value": "cashmeran"
+                },
+                {
+                  "label": "Cashmere Wood — خشب الكشمير",
+                  "value": "cashmere-wood"
+                },
+                {
+                  "label": "Cedar — خشب الأرز",
+                  "value": "cedar"
+                },
+                {
+                  "label": "Cinnamon Bark — لحاء القرفة",
+                  "value": "cinnamon-bark"
+                },
+                {
+                  "label": "Cypress — سرو",
+                  "value": "cypress"
+                },
+                {
+                  "label": "Damask Rose — ورد دمشقي",
+                  "value": "damask-rose"
+                },
+                {
+                  "label": "Dates — تمر",
+                  "value": "dates"
+                },
+                {
+                  "label": "Dried Plum — برقوق مجفّف",
+                  "value": "dried-plum"
+                },
+                {
+                  "label": "Driftwood — الخشب الطافي",
+                  "value": "driftwood"
+                },
+                {
+                  "label": "Frankincense — لبان",
+                  "value": "frankincense"
+                },
+                {
+                  "label": "Grapefruit — جريب فروت",
+                  "value": "grapefruit"
+                },
+                {
+                  "label": "Green Fig — تين أخضر",
+                  "value": "green-fig"
+                },
+                {
+                  "label": "Green Mandarin — يوسفي أخضر",
+                  "value": "green-mandarin"
+                },
+                {
+                  "label": "Guaiac Wood — خشب الغاياك",
+                  "value": "guaiac-wood"
+                },
+                {
+                  "label": "Haitian Vetiver — نجيل الهند الهايتي",
+                  "value": "haitian-vetiver"
+                },
+                {
+                  "label": "Hindi Oud — عود هندي",
+                  "value": "hindi-oud"
+                },
+                {
+                  "label": "Honey — عسل",
+                  "value": "honey"
+                },
+                {
+                  "label": "Honeysuckle — زهر العسل",
+                  "value": "honeysuckle"
+                },
+                {
+                  "label": "Iris — سوسن",
+                  "value": "iris"
+                },
+                {
+                  "label": "Iris Pallida — سوسن باليدا",
+                  "value": "iris-pallida"
+                },
+                {
+                  "label": "Jasmine — ياسمين",
+                  "value": "jasmine"
+                },
+                {
+                  "label": "Jasmine Sambac — ياسمين سمبك",
+                  "value": "jasmine-sambac"
+                },
+                {
+                  "label": "Juniper — عرعر",
+                  "value": "juniper"
+                },
+                {
+                  "label": "Labdanum — لادن",
+                  "value": "labdanum"
+                },
+                {
+                  "label": "Leather — جلد",
+                  "value": "leather"
+                },
+                {
+                  "label": "Lychee — ليتشي",
+                  "value": "lychee"
+                },
+                {
+                  "label": "Madagascan Vanilla — فانيلا مدغشقرية",
+                  "value": "madagascan-vanilla"
+                },
+                {
+                  "label": "Mandarin — يوسفي",
+                  "value": "mandarin"
+                },
+                {
+                  "label": "Marine Accord — أكورد بحري",
+                  "value": "marine-accord"
+                },
+                {
+                  "label": "Musk — مسك",
+                  "value": "musk"
+                },
+                {
+                  "label": "Mysore Sandalwood — صندل ميسوري",
+                  "value": "mysore-sandalwood"
+                },
+                {
+                  "label": "Neroli — نيرولي",
+                  "value": "neroli"
+                },
+                {
+                  "label": "Nutmeg — جوزة الطيب",
+                  "value": "nutmeg"
+                },
+                {
+                  "label": "Oakmoss — طحلب البلوط",
+                  "value": "oakmoss"
+                },
+                {
+                  "label": "Orange Blossom — زهر البرتقال",
+                  "value": "orange-blossom"
+                },
+                {
+                  "label": "Orris Root — جذر السوسن",
+                  "value": "orris-root"
+                },
+                {
+                  "label": "Patchouli — باتشولي",
+                  "value": "patchouli"
+                },
+                {
+                  "label": "Peony — فاوانيا",
+                  "value": "peony"
+                },
+                {
+                  "label": "Petitgrain — بتيتغرين",
+                  "value": "petitgrain"
+                },
+                {
+                  "label": "Pink Pepper — فلفل وردي",
+                  "value": "pink-pepper"
+                },
+                {
+                  "label": "Resinous Woods — أخشاب راتنجية",
+                  "value": "resinous-woods"
+                },
+                {
+                  "label": "Rose Absolute — مطلق الورد",
+                  "value": "rose-absolute"
+                },
+                {
+                  "label": "Rose Leaf — ورق الورد",
+                  "value": "rose-leaf"
+                },
+                {
+                  "label": "Saffron — زعفران",
+                  "value": "saffron"
+                },
+                {
+                  "label": "Sandalwood — صندل",
+                  "value": "sandalwood"
+                },
+                {
+                  "label": "Sea Salt — ملح البحر",
+                  "value": "sea-salt"
+                },
+                {
+                  "label": "Sicilian Lemon — ليمون صقلي",
+                  "value": "sicilian-lemon"
+                },
+                {
+                  "label": "Taif Rose — ورد طائفي",
+                  "value": "taif-rose"
+                },
+                {
+                  "label": "Tobacco Leaf — ورق التبغ",
+                  "value": "tobacco"
+                },
+                {
+                  "label": "Tonka Bean — حبّ التونكا",
+                  "value": "tonka"
+                },
+                {
+                  "label": "Tuberose — مسك الروم",
+                  "value": "tuberose"
+                },
+                {
+                  "label": "Vanilla — فانيلا",
+                  "value": "vanilla"
+                },
+                {
+                  "label": "Vanilla Orchid — زهرة الفانيلا",
+                  "value": "vanilla-orchid"
+                },
+                {
+                  "label": "Vetiver — نجيل الهند",
+                  "value": "vetiver"
+                },
+                {
+                  "label": "Violet Leaf — ورق البنفسج",
+                  "value": "violet-leaf"
+                },
+                {
+                  "label": "White Musk — مسك أبيض",
+                  "value": "white-musk"
+                },
+                {
+                  "label": "Ylang-Ylang — يلانغ يلانغ",
+                  "value": "ylang-ylang"
+                },
+                {
+                  "label": "Yuzu — يوزو",
+                  "value": "yuzu"
+                }
+              ],
+              "required": false
+            },
+            {
+              "name": "heartNotes",
+              "label": "Heart notes",
+              "widget": "select",
+              "multiple": true,
+              "options": [
+                {
+                  "label": "Aldehydes — ألدهيدات",
+                  "value": "aldehydes"
+                },
+                {
+                  "label": "Amber — عنبر",
+                  "value": "amber"
+                },
+                {
+                  "label": "Amber Resin — راتنج العنبر",
+                  "value": "amber-resin"
+                },
+                {
+                  "label": "Ambergris — عنبر رمادي",
+                  "value": "ambergris"
+                },
+                {
+                  "label": "Amberwood — خشب العنبر",
+                  "value": "amberwood"
+                },
+                {
+                  "label": "Ambrette Seed — حبّ المسك",
+                  "value": "ambrette-seed"
+                },
+                {
+                  "label": "Ambroxan — أمبروكسان",
+                  "value": "ambroxan"
+                },
+                {
+                  "label": "Arabic Coffee — قهوة عربية",
+                  "value": "arabic-coffee"
+                },
+                {
+                  "label": "Atlas Cedar — أرز الأطلس",
+                  "value": "atlas-cedar"
+                },
+                {
+                  "label": "Benzoin — لبان جاوي",
+                  "value": "benzoin"
+                },
+                {
+                  "label": "Bergamot — برغموت",
+                  "value": "bergamot"
+                },
+                {
+                  "label": "Birch Tar — قطران البتولا",
+                  "value": "birch-tar"
+                },
+                {
+                  "label": "Black Pepper — فلفل أسود",
+                  "value": "black-pepper"
+                },
+                {
+                  "label": "Blond Woods — أخشاب فاتحة",
+                  "value": "blond-woods"
+                },
+                {
+                  "label": "Blood Orange — برتقال دموي",
+                  "value": "blood-orange"
+                },
+                {
+                  "label": "Calabrian Bergamot — برغموت كالابري",
+                  "value": "calabrian-bergamot"
+                },
+                {
+                  "label": "Cambodi Oud — عود كمبودي",
+                  "value": "cambodi-oud"
+                },
+                {
+                  "label": "Cardamom — هيل",
+                  "value": "cardamom"
+                },
+                {
+                  "label": "Cashmeran — كشميران",
+                  "value": "cashmeran"
+                },
+                {
+                  "label": "Cashmere Wood — خشب الكشمير",
+                  "value": "cashmere-wood"
+                },
+                {
+                  "label": "Cedar — خشب الأرز",
+                  "value": "cedar"
+                },
+                {
+                  "label": "Cinnamon Bark — لحاء القرفة",
+                  "value": "cinnamon-bark"
+                },
+                {
+                  "label": "Cypress — سرو",
+                  "value": "cypress"
+                },
+                {
+                  "label": "Damask Rose — ورد دمشقي",
+                  "value": "damask-rose"
+                },
+                {
+                  "label": "Dates — تمر",
+                  "value": "dates"
+                },
+                {
+                  "label": "Dried Plum — برقوق مجفّف",
+                  "value": "dried-plum"
+                },
+                {
+                  "label": "Driftwood — الخشب الطافي",
+                  "value": "driftwood"
+                },
+                {
+                  "label": "Frankincense — لبان",
+                  "value": "frankincense"
+                },
+                {
+                  "label": "Grapefruit — جريب فروت",
+                  "value": "grapefruit"
+                },
+                {
+                  "label": "Green Fig — تين أخضر",
+                  "value": "green-fig"
+                },
+                {
+                  "label": "Green Mandarin — يوسفي أخضر",
+                  "value": "green-mandarin"
+                },
+                {
+                  "label": "Guaiac Wood — خشب الغاياك",
+                  "value": "guaiac-wood"
+                },
+                {
+                  "label": "Haitian Vetiver — نجيل الهند الهايتي",
+                  "value": "haitian-vetiver"
+                },
+                {
+                  "label": "Hindi Oud — عود هندي",
+                  "value": "hindi-oud"
+                },
+                {
+                  "label": "Honey — عسل",
+                  "value": "honey"
+                },
+                {
+                  "label": "Honeysuckle — زهر العسل",
+                  "value": "honeysuckle"
+                },
+                {
+                  "label": "Iris — سوسن",
+                  "value": "iris"
+                },
+                {
+                  "label": "Iris Pallida — سوسن باليدا",
+                  "value": "iris-pallida"
+                },
+                {
+                  "label": "Jasmine — ياسمين",
+                  "value": "jasmine"
+                },
+                {
+                  "label": "Jasmine Sambac — ياسمين سمبك",
+                  "value": "jasmine-sambac"
+                },
+                {
+                  "label": "Juniper — عرعر",
+                  "value": "juniper"
+                },
+                {
+                  "label": "Labdanum — لادن",
+                  "value": "labdanum"
+                },
+                {
+                  "label": "Leather — جلد",
+                  "value": "leather"
+                },
+                {
+                  "label": "Lychee — ليتشي",
+                  "value": "lychee"
+                },
+                {
+                  "label": "Madagascan Vanilla — فانيلا مدغشقرية",
+                  "value": "madagascan-vanilla"
+                },
+                {
+                  "label": "Mandarin — يوسفي",
+                  "value": "mandarin"
+                },
+                {
+                  "label": "Marine Accord — أكورد بحري",
+                  "value": "marine-accord"
+                },
+                {
+                  "label": "Musk — مسك",
+                  "value": "musk"
+                },
+                {
+                  "label": "Mysore Sandalwood — صندل ميسوري",
+                  "value": "mysore-sandalwood"
+                },
+                {
+                  "label": "Neroli — نيرولي",
+                  "value": "neroli"
+                },
+                {
+                  "label": "Nutmeg — جوزة الطيب",
+                  "value": "nutmeg"
+                },
+                {
+                  "label": "Oakmoss — طحلب البلوط",
+                  "value": "oakmoss"
+                },
+                {
+                  "label": "Orange Blossom — زهر البرتقال",
+                  "value": "orange-blossom"
+                },
+                {
+                  "label": "Orris Root — جذر السوسن",
+                  "value": "orris-root"
+                },
+                {
+                  "label": "Patchouli — باتشولي",
+                  "value": "patchouli"
+                },
+                {
+                  "label": "Peony — فاوانيا",
+                  "value": "peony"
+                },
+                {
+                  "label": "Petitgrain — بتيتغرين",
+                  "value": "petitgrain"
+                },
+                {
+                  "label": "Pink Pepper — فلفل وردي",
+                  "value": "pink-pepper"
+                },
+                {
+                  "label": "Resinous Woods — أخشاب راتنجية",
+                  "value": "resinous-woods"
+                },
+                {
+                  "label": "Rose Absolute — مطلق الورد",
+                  "value": "rose-absolute"
+                },
+                {
+                  "label": "Rose Leaf — ورق الورد",
+                  "value": "rose-leaf"
+                },
+                {
+                  "label": "Saffron — زعفران",
+                  "value": "saffron"
+                },
+                {
+                  "label": "Sandalwood — صندل",
+                  "value": "sandalwood"
+                },
+                {
+                  "label": "Sea Salt — ملح البحر",
+                  "value": "sea-salt"
+                },
+                {
+                  "label": "Sicilian Lemon — ليمون صقلي",
+                  "value": "sicilian-lemon"
+                },
+                {
+                  "label": "Taif Rose — ورد طائفي",
+                  "value": "taif-rose"
+                },
+                {
+                  "label": "Tobacco Leaf — ورق التبغ",
+                  "value": "tobacco"
+                },
+                {
+                  "label": "Tonka Bean — حبّ التونكا",
+                  "value": "tonka"
+                },
+                {
+                  "label": "Tuberose — مسك الروم",
+                  "value": "tuberose"
+                },
+                {
+                  "label": "Vanilla — فانيلا",
+                  "value": "vanilla"
+                },
+                {
+                  "label": "Vanilla Orchid — زهرة الفانيلا",
+                  "value": "vanilla-orchid"
+                },
+                {
+                  "label": "Vetiver — نجيل الهند",
+                  "value": "vetiver"
+                },
+                {
+                  "label": "Violet Leaf — ورق البنفسج",
+                  "value": "violet-leaf"
+                },
+                {
+                  "label": "White Musk — مسك أبيض",
+                  "value": "white-musk"
+                },
+                {
+                  "label": "Ylang-Ylang — يلانغ يلانغ",
+                  "value": "ylang-ylang"
+                },
+                {
+                  "label": "Yuzu — يوزو",
+                  "value": "yuzu"
+                }
+              ],
+              "required": false
+            },
+            {
+              "name": "baseNotes",
+              "label": "Base notes",
+              "widget": "select",
+              "multiple": true,
+              "options": [
+                {
+                  "label": "Aldehydes — ألدهيدات",
+                  "value": "aldehydes"
+                },
+                {
+                  "label": "Amber — عنبر",
+                  "value": "amber"
+                },
+                {
+                  "label": "Amber Resin — راتنج العنبر",
+                  "value": "amber-resin"
+                },
+                {
+                  "label": "Ambergris — عنبر رمادي",
+                  "value": "ambergris"
+                },
+                {
+                  "label": "Amberwood — خشب العنبر",
+                  "value": "amberwood"
+                },
+                {
+                  "label": "Ambrette Seed — حبّ المسك",
+                  "value": "ambrette-seed"
+                },
+                {
+                  "label": "Ambroxan — أمبروكسان",
+                  "value": "ambroxan"
+                },
+                {
+                  "label": "Arabic Coffee — قهوة عربية",
+                  "value": "arabic-coffee"
+                },
+                {
+                  "label": "Atlas Cedar — أرز الأطلس",
+                  "value": "atlas-cedar"
+                },
+                {
+                  "label": "Benzoin — لبان جاوي",
+                  "value": "benzoin"
+                },
+                {
+                  "label": "Bergamot — برغموت",
+                  "value": "bergamot"
+                },
+                {
+                  "label": "Birch Tar — قطران البتولا",
+                  "value": "birch-tar"
+                },
+                {
+                  "label": "Black Pepper — فلفل أسود",
+                  "value": "black-pepper"
+                },
+                {
+                  "label": "Blond Woods — أخشاب فاتحة",
+                  "value": "blond-woods"
+                },
+                {
+                  "label": "Blood Orange — برتقال دموي",
+                  "value": "blood-orange"
+                },
+                {
+                  "label": "Calabrian Bergamot — برغموت كالابري",
+                  "value": "calabrian-bergamot"
+                },
+                {
+                  "label": "Cambodi Oud — عود كمبودي",
+                  "value": "cambodi-oud"
+                },
+                {
+                  "label": "Cardamom — هيل",
+                  "value": "cardamom"
+                },
+                {
+                  "label": "Cashmeran — كشميران",
+                  "value": "cashmeran"
+                },
+                {
+                  "label": "Cashmere Wood — خشب الكشمير",
+                  "value": "cashmere-wood"
+                },
+                {
+                  "label": "Cedar — خشب الأرز",
+                  "value": "cedar"
+                },
+                {
+                  "label": "Cinnamon Bark — لحاء القرفة",
+                  "value": "cinnamon-bark"
+                },
+                {
+                  "label": "Cypress — سرو",
+                  "value": "cypress"
+                },
+                {
+                  "label": "Damask Rose — ورد دمشقي",
+                  "value": "damask-rose"
+                },
+                {
+                  "label": "Dates — تمر",
+                  "value": "dates"
+                },
+                {
+                  "label": "Dried Plum — برقوق مجفّف",
+                  "value": "dried-plum"
+                },
+                {
+                  "label": "Driftwood — الخشب الطافي",
+                  "value": "driftwood"
+                },
+                {
+                  "label": "Frankincense — لبان",
+                  "value": "frankincense"
+                },
+                {
+                  "label": "Grapefruit — جريب فروت",
+                  "value": "grapefruit"
+                },
+                {
+                  "label": "Green Fig — تين أخضر",
+                  "value": "green-fig"
+                },
+                {
+                  "label": "Green Mandarin — يوسفي أخضر",
+                  "value": "green-mandarin"
+                },
+                {
+                  "label": "Guaiac Wood — خشب الغاياك",
+                  "value": "guaiac-wood"
+                },
+                {
+                  "label": "Haitian Vetiver — نجيل الهند الهايتي",
+                  "value": "haitian-vetiver"
+                },
+                {
+                  "label": "Hindi Oud — عود هندي",
+                  "value": "hindi-oud"
+                },
+                {
+                  "label": "Honey — عسل",
+                  "value": "honey"
+                },
+                {
+                  "label": "Honeysuckle — زهر العسل",
+                  "value": "honeysuckle"
+                },
+                {
+                  "label": "Iris — سوسن",
+                  "value": "iris"
+                },
+                {
+                  "label": "Iris Pallida — سوسن باليدا",
+                  "value": "iris-pallida"
+                },
+                {
+                  "label": "Jasmine — ياسمين",
+                  "value": "jasmine"
+                },
+                {
+                  "label": "Jasmine Sambac — ياسمين سمبك",
+                  "value": "jasmine-sambac"
+                },
+                {
+                  "label": "Juniper — عرعر",
+                  "value": "juniper"
+                },
+                {
+                  "label": "Labdanum — لادن",
+                  "value": "labdanum"
+                },
+                {
+                  "label": "Leather — جلد",
+                  "value": "leather"
+                },
+                {
+                  "label": "Lychee — ليتشي",
+                  "value": "lychee"
+                },
+                {
+                  "label": "Madagascan Vanilla — فانيلا مدغشقرية",
+                  "value": "madagascan-vanilla"
+                },
+                {
+                  "label": "Mandarin — يوسفي",
+                  "value": "mandarin"
+                },
+                {
+                  "label": "Marine Accord — أكورد بحري",
+                  "value": "marine-accord"
+                },
+                {
+                  "label": "Musk — مسك",
+                  "value": "musk"
+                },
+                {
+                  "label": "Mysore Sandalwood — صندل ميسوري",
+                  "value": "mysore-sandalwood"
+                },
+                {
+                  "label": "Neroli — نيرولي",
+                  "value": "neroli"
+                },
+                {
+                  "label": "Nutmeg — جوزة الطيب",
+                  "value": "nutmeg"
+                },
+                {
+                  "label": "Oakmoss — طحلب البلوط",
+                  "value": "oakmoss"
+                },
+                {
+                  "label": "Orange Blossom — زهر البرتقال",
+                  "value": "orange-blossom"
+                },
+                {
+                  "label": "Orris Root — جذر السوسن",
+                  "value": "orris-root"
+                },
+                {
+                  "label": "Patchouli — باتشولي",
+                  "value": "patchouli"
+                },
+                {
+                  "label": "Peony — فاوانيا",
+                  "value": "peony"
+                },
+                {
+                  "label": "Petitgrain — بتيتغرين",
+                  "value": "petitgrain"
+                },
+                {
+                  "label": "Pink Pepper — فلفل وردي",
+                  "value": "pink-pepper"
+                },
+                {
+                  "label": "Resinous Woods — أخشاب راتنجية",
+                  "value": "resinous-woods"
+                },
+                {
+                  "label": "Rose Absolute — مطلق الورد",
+                  "value": "rose-absolute"
+                },
+                {
+                  "label": "Rose Leaf — ورق الورد",
+                  "value": "rose-leaf"
+                },
+                {
+                  "label": "Saffron — زعفران",
+                  "value": "saffron"
+                },
+                {
+                  "label": "Sandalwood — صندل",
+                  "value": "sandalwood"
+                },
+                {
+                  "label": "Sea Salt — ملح البحر",
+                  "value": "sea-salt"
+                },
+                {
+                  "label": "Sicilian Lemon — ليمون صقلي",
+                  "value": "sicilian-lemon"
+                },
+                {
+                  "label": "Taif Rose — ورد طائفي",
+                  "value": "taif-rose"
+                },
+                {
+                  "label": "Tobacco Leaf — ورق التبغ",
+                  "value": "tobacco"
+                },
+                {
+                  "label": "Tonka Bean — حبّ التونكا",
+                  "value": "tonka"
+                },
+                {
+                  "label": "Tuberose — مسك الروم",
+                  "value": "tuberose"
+                },
+                {
+                  "label": "Vanilla — فانيلا",
+                  "value": "vanilla"
+                },
+                {
+                  "label": "Vanilla Orchid — زهرة الفانيلا",
+                  "value": "vanilla-orchid"
+                },
+                {
+                  "label": "Vetiver — نجيل الهند",
+                  "value": "vetiver"
+                },
+                {
+                  "label": "Violet Leaf — ورق البنفسج",
+                  "value": "violet-leaf"
+                },
+                {
+                  "label": "White Musk — مسك أبيض",
+                  "value": "white-musk"
+                },
+                {
+                  "label": "Ylang-Ylang — يلانغ يلانغ",
+                  "value": "ylang-ylang"
+                },
+                {
+                  "label": "Yuzu — يوزو",
+                  "value": "yuzu"
+                }
+              ],
+              "required": false
+            },
+            {
+              "name": "longevity",
+              "label": "Lasts on skin (hours)",
+              "widget": "number",
+              "value_type": "int",
+              "min": 1,
+              "max": 24,
+              "required": false,
+              "default": 8
+            },
+            {
+              "name": "projectionSillage",
+              "label": "Projection",
+              "widget": "select",
+              "options": [
+                {
+                  "label": "Intimate",
+                  "value": "intimate"
+                },
+                {
+                  "label": "Moderate",
+                  "value": "moderate"
+                },
+                {
+                  "label": "Strong",
+                  "value": "strong"
+                },
+                {
+                  "label": "Nuclear · Beast Mode",
+                  "value": "beast"
+                }
+              ],
+              "required": false,
+              "default": "moderate"
+            },
+            {
+              "name": "heatResistance",
+              "label": "Holds up in the heat (1–5)",
+              "widget": "number",
+              "value_type": "int",
+              "min": 1,
+              "max": 5,
+              "required": false,
+              "default": 3,
+              "hint": "1 = Wilts in the heat · 2 = Best kept for cool evenings · 3 = Holds up in mild heat · 4 = Comfortable in summer heat · 5 = Thrives at 45°C+"
+            },
+            {
+              "name": "seasons",
+              "label": "Seasons",
+              "widget": "select",
+              "options": [
+                {
+                  "label": "Kuwaiti summer",
+                  "value": "summer"
+                },
+                {
+                  "label": "Winter nights",
+                  "value": "winter"
+                }
+              ],
+              "multiple": true,
+              "required": false
+            },
+            {
+              "name": "occasions",
+              "label": "Occasions",
+              "widget": "select",
+              "options": [
+                {
+                  "label": "Diwaniya",
+                  "value": "diwaniya"
+                },
+                {
+                  "label": "Office",
+                  "value": "office"
+                },
+                {
+                  "label": "Weddings & occasions",
+                  "value": "wedding"
+                },
+                {
+                  "label": "Everyday",
+                  "value": "everyday"
+                }
+              ],
+              "multiple": true,
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "advanced",
+          "label": "Advanced",
+          "widget": "object",
+          "collapsed": true,
+          "required": false,
+          "hint": "Layering suggestions, the family mix, the drawn bottle’s colours and the year. Safe to leave as they are.",
+          "fields": [
+            {
+              "name": "layering",
+              "label": "Layering suggestions",
               "widget": "list",
-              "summary": "{{fields.name.en}}",
+              "required": false,
+              "summary": "{{fields.kind}} {{fields.productId}}",
               "fields": [
                 {
-                  "name": "id",
-                  "label": "Web name",
+                  "name": "kind",
+                  "label": "Kind",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "Bukhoor",
+                      "value": "bukhoor"
+                    },
+                    {
+                      "label": "Perfume oil",
+                      "value": "attar"
+                    },
+                    {
+                      "label": "Spray",
+                      "value": "spray"
+                    }
+                  ]
+                },
+                {
+                  "name": "productId",
+                  "label": "Pair with (a Nafsah product)",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "Oud Noir",
+                      "value": "oud-noir"
+                    },
+                    {
+                      "label": "Rose Impériale",
+                      "value": "rose-imperiale"
+                    },
+                    {
+                      "label": "Citron de Mer",
+                      "value": "citron-de-mer"
+                    },
+                    {
+                      "label": "Ambre Royale",
+                      "value": "ambre-royale"
+                    },
+                    {
+                      "label": "Santal Blanc",
+                      "value": "santal-blanc"
+                    },
+                    {
+                      "label": "Nuit de Jasmin",
+                      "value": "nuit-de-jasmin"
+                    },
+                    {
+                      "label": "Bergamote d'Or",
+                      "value": "bergamote-dor"
+                    },
+                    {
+                      "label": "Safran Impérial",
+                      "value": "safran-imperial"
+                    },
+                    {
+                      "label": "Cèdre Fumé",
+                      "value": "cedre-fume"
+                    },
+                    {
+                      "label": "Fleur de Néroli",
+                      "value": "fleur-de-neroli"
+                    },
+                    {
+                      "label": "Musc Blanc",
+                      "value": "musc-blanc"
+                    },
+                    {
+                      "label": "Vétiver Noir",
+                      "value": "vetiver-noir"
+                    },
+                    {
+                      "label": "Qahwa",
+                      "value": "qahwa"
+                    },
+                    {
+                      "label": "Dehn Al Oud",
+                      "value": "dehn-al-oud"
+                    },
+                    {
+                      "label": "Ward Taifi",
+                      "value": "ward-taifi"
+                    }
+                  ],
+                  "required": false
+                },
+                {
+                  "name": "name_en",
+                  "label": "Or name it (when not a Nafsah product) (English)",
                   "widget": "string",
-                  "pattern": [
-                    "^[a-z0-9]+(-[a-z0-9]+)*$",
-                    "lowercase-with-dashes"
-                  ],
-                  "hint": "Used in links. Do not change it once a product is live."
+                  "required": false
                 },
                 {
-                  "name": "name",
-                  "label": "Name",
-                  "widget": "object",
-                  "required": true,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "widget": "string",
-                      "required": true
-                    },
-                    {
-                      "name": "ar",
-                      "label": "Arabic (العربية)",
-                      "widget": "string",
-                      "required": true
-                    }
-                  ]
+                  "name": "name_ar",
+                  "label": "Or name it (when not a Nafsah product) (Arabic — العربية)",
+                  "widget": "string",
+                  "required": false
                 },
                 {
-                  "name": "tagline",
-                  "label": "Short description (one line on the card)",
-                  "widget": "object",
-                  "required": true,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "widget": "string",
-                      "required": true
-                    },
-                    {
-                      "name": "ar",
-                      "label": "Arabic (العربية)",
-                      "widget": "string",
-                      "required": true
-                    }
-                  ]
+                  "name": "how_en",
+                  "label": "How to layer (English)",
+                  "widget": "text",
+                  "required": true
                 },
                 {
-                  "name": "description",
-                  "label": "Full description",
-                  "widget": "object",
-                  "required": true,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "widget": "text",
-                      "required": true
-                    },
-                    {
-                      "name": "ar",
-                      "label": "Arabic (العربية)",
-                      "widget": "text",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "name": "category",
-                  "label": "Category",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "label": "Perfumes",
-                      "value": "perfume"
-                    },
-                    {
-                      "label": "All Over Spray",
-                      "value": "all-over-spray"
-                    },
-                    {
-                      "label": "Home Spray",
-                      "value": "home-spray"
-                    }
-                  ],
-                  "default": "perfume"
-                },
-                {
-                  "name": "gender",
-                  "label": "For",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "label": "Unisex",
-                      "value": "unisex"
-                    },
-                    {
-                      "label": "Men",
-                      "value": "men"
-                    },
-                    {
-                      "label": "Women",
-                      "value": "women"
-                    }
-                  ]
-                },
+                  "name": "how_ar",
+                  "label": "How to layer (Arabic — العربية)",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "familyProfile",
+              "label": "Family mix (shares add up to 100)",
+              "widget": "list",
+              "required": false,
+              "summary": "{{fields.family}} {{fields.share}}%",
+              "fields": [
                 {
                   "name": "family",
-                  "label": "Main family",
+                  "label": "Family",
                   "widget": "select",
                   "options": [
                     {
@@ -177,1345 +1503,69 @@
                   ]
                 },
                 {
-                  "name": "familyProfile",
-                  "label": "Family mix (shares add up to 100)",
-                  "widget": "list",
-                  "summary": "{{fields.family}} {{fields.share}}%",
-                  "fields": [
-                    {
-                      "name": "family",
-                      "label": "Family",
-                      "widget": "select",
-                      "options": [
-                        {
-                          "label": "Oud & Musk",
-                          "value": "oud-musk"
-                        },
-                        {
-                          "label": "Amber",
-                          "value": "amber"
-                        },
-                        {
-                          "label": "Rose & Florals",
-                          "value": "rose"
-                        },
-                        {
-                          "label": "French-Arabic Hybrids",
-                          "value": "french-arabic"
-                        },
-                        {
-                          "label": "Bukhoor & Oils",
-                          "value": "bukhoor-oils"
-                        },
-                        {
-                          "label": "Gourmand 2.0",
-                          "value": "gourmand"
-                        },
-                        {
-                          "label": "Fresh & Aquatic Beast Mode",
-                          "value": "fresh-aquatic"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "share",
-                      "label": "Share %",
-                      "widget": "number",
-                      "value_type": "int",
-                      "min": 0,
-                      "max": 100
-                    }
-                  ]
-                },
-                {
-                  "name": "concentration",
-                  "label": "Concentration",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "label": "Extrait de Parfum",
-                      "value": "extrait"
-                    },
-                    {
-                      "label": "Eau de Parfum",
-                      "value": "edp"
-                    },
-                    {
-                      "label": "Eau de Toilette",
-                      "value": "edt"
-                    },
-                    {
-                      "label": "Perfume Oil · Attar",
-                      "value": "attar"
-                    }
-                  ]
-                },
-                {
-                  "name": "sizes",
-                  "label": "Sizes and prices",
-                  "hint": "Only the sizes ticked in Shop settings → Sizes on sale are shown on the site.",
-                  "widget": "list",
-                  "summary": "{{fields.size}} — KWD {{fields.price}}",
-                  "fields": [
-                    {
-                      "name": "size",
-                      "label": "Size",
-                      "widget": "select",
-                      "options": [
-                        {
-                          "label": "Full Bottle — 100 ml",
-                          "value": "full"
-                        },
-                        {
-                          "label": "50ml Spray — 50 ml",
-                          "value": "spray50"
-                        },
-                        {
-                          "label": "Tola Oil — 12 ml",
-                          "value": "tola"
-                        },
-                        {
-                          "label": "Quarter Tola Oil — 3 ml",
-                          "value": "quarter-tola"
-                        },
-                        {
-                          "label": "2ml Sample Vial — 2 ml",
-                          "value": "sample"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "price",
-                      "label": "Price",
-                      "widget": "number",
-                      "value_type": "float",
-                      "min": 0,
-                      "step": 0.5,
-                      "hint": "In KWD, e.g. 49.5"
-                    }
-                  ]
-                },
-                {
-                  "name": "images",
-                  "label": "Product photos",
-                  "hint": "The first photo is shown on the product card and page. Square or 4:5, white or light grey background works best.",
-                  "widget": "list",
-                  "required": false,
-                  "field": {
-                    "name": "image",
-                    "label": "Photo",
-                    "widget": "image"
-                  }
-                },
-                {
-                  "name": "bestseller",
-                  "label": "Best seller",
-                  "widget": "boolean",
-                  "default": false
-                },
-                {
-                  "name": "isNew",
-                  "label": "New arrival",
-                  "widget": "boolean",
-                  "default": false
-                },
-                {
-                  "name": "year",
-                  "label": "Year introduced",
-                  "widget": "number",
-                  "value_type": "int",
-                  "min": 1900,
-                  "max": 2100
-                },
-                {
-                  "name": "topNotes",
-                  "label": "Top notes",
-                  "widget": "select",
-                  "multiple": true,
-                  "options": [
-                    {
-                      "label": "Aldehydes — ألدهيدات",
-                      "value": "aldehydes"
-                    },
-                    {
-                      "label": "Amber — عنبر",
-                      "value": "amber"
-                    },
-                    {
-                      "label": "Amber Resin — راتنج العنبر",
-                      "value": "amber-resin"
-                    },
-                    {
-                      "label": "Ambergris — عنبر رمادي",
-                      "value": "ambergris"
-                    },
-                    {
-                      "label": "Amberwood — خشب العنبر",
-                      "value": "amberwood"
-                    },
-                    {
-                      "label": "Ambrette Seed — حبّ المسك",
-                      "value": "ambrette-seed"
-                    },
-                    {
-                      "label": "Ambroxan — أمبروكسان",
-                      "value": "ambroxan"
-                    },
-                    {
-                      "label": "Arabic Coffee — قهوة عربية",
-                      "value": "arabic-coffee"
-                    },
-                    {
-                      "label": "Atlas Cedar — أرز الأطلس",
-                      "value": "atlas-cedar"
-                    },
-                    {
-                      "label": "Benzoin — لبان جاوي",
-                      "value": "benzoin"
-                    },
-                    {
-                      "label": "Bergamot — برغموت",
-                      "value": "bergamot"
-                    },
-                    {
-                      "label": "Birch Tar — قطران البتولا",
-                      "value": "birch-tar"
-                    },
-                    {
-                      "label": "Black Pepper — فلفل أسود",
-                      "value": "black-pepper"
-                    },
-                    {
-                      "label": "Blond Woods — أخشاب فاتحة",
-                      "value": "blond-woods"
-                    },
-                    {
-                      "label": "Blood Orange — برتقال دموي",
-                      "value": "blood-orange"
-                    },
-                    {
-                      "label": "Calabrian Bergamot — برغموت كالابري",
-                      "value": "calabrian-bergamot"
-                    },
-                    {
-                      "label": "Cambodi Oud — عود كمبودي",
-                      "value": "cambodi-oud"
-                    },
-                    {
-                      "label": "Cardamom — هيل",
-                      "value": "cardamom"
-                    },
-                    {
-                      "label": "Cashmeran — كشميران",
-                      "value": "cashmeran"
-                    },
-                    {
-                      "label": "Cashmere Wood — خشب الكشمير",
-                      "value": "cashmere-wood"
-                    },
-                    {
-                      "label": "Cedar — خشب الأرز",
-                      "value": "cedar"
-                    },
-                    {
-                      "label": "Cinnamon Bark — لحاء القرفة",
-                      "value": "cinnamon-bark"
-                    },
-                    {
-                      "label": "Cypress — سرو",
-                      "value": "cypress"
-                    },
-                    {
-                      "label": "Damask Rose — ورد دمشقي",
-                      "value": "damask-rose"
-                    },
-                    {
-                      "label": "Dates — تمر",
-                      "value": "dates"
-                    },
-                    {
-                      "label": "Dried Plum — برقوق مجفّف",
-                      "value": "dried-plum"
-                    },
-                    {
-                      "label": "Driftwood — الخشب الطافي",
-                      "value": "driftwood"
-                    },
-                    {
-                      "label": "Frankincense — لبان",
-                      "value": "frankincense"
-                    },
-                    {
-                      "label": "Grapefruit — جريب فروت",
-                      "value": "grapefruit"
-                    },
-                    {
-                      "label": "Green Fig — تين أخضر",
-                      "value": "green-fig"
-                    },
-                    {
-                      "label": "Green Mandarin — يوسفي أخضر",
-                      "value": "green-mandarin"
-                    },
-                    {
-                      "label": "Guaiac Wood — خشب الغاياك",
-                      "value": "guaiac-wood"
-                    },
-                    {
-                      "label": "Haitian Vetiver — نجيل الهند الهايتي",
-                      "value": "haitian-vetiver"
-                    },
-                    {
-                      "label": "Hindi Oud — عود هندي",
-                      "value": "hindi-oud"
-                    },
-                    {
-                      "label": "Honey — عسل",
-                      "value": "honey"
-                    },
-                    {
-                      "label": "Honeysuckle — زهر العسل",
-                      "value": "honeysuckle"
-                    },
-                    {
-                      "label": "Iris — سوسن",
-                      "value": "iris"
-                    },
-                    {
-                      "label": "Iris Pallida — سوسن باليدا",
-                      "value": "iris-pallida"
-                    },
-                    {
-                      "label": "Jasmine — ياسمين",
-                      "value": "jasmine"
-                    },
-                    {
-                      "label": "Jasmine Sambac — ياسمين سمبك",
-                      "value": "jasmine-sambac"
-                    },
-                    {
-                      "label": "Juniper — عرعر",
-                      "value": "juniper"
-                    },
-                    {
-                      "label": "Labdanum — لادن",
-                      "value": "labdanum"
-                    },
-                    {
-                      "label": "Leather — جلد",
-                      "value": "leather"
-                    },
-                    {
-                      "label": "Lychee — ليتشي",
-                      "value": "lychee"
-                    },
-                    {
-                      "label": "Madagascan Vanilla — فانيلا مدغشقرية",
-                      "value": "madagascan-vanilla"
-                    },
-                    {
-                      "label": "Mandarin — يوسفي",
-                      "value": "mandarin"
-                    },
-                    {
-                      "label": "Marine Accord — أكورد بحري",
-                      "value": "marine-accord"
-                    },
-                    {
-                      "label": "Musk — مسك",
-                      "value": "musk"
-                    },
-                    {
-                      "label": "Mysore Sandalwood — صندل ميسوري",
-                      "value": "mysore-sandalwood"
-                    },
-                    {
-                      "label": "Neroli — نيرولي",
-                      "value": "neroli"
-                    },
-                    {
-                      "label": "Nutmeg — جوزة الطيب",
-                      "value": "nutmeg"
-                    },
-                    {
-                      "label": "Oakmoss — طحلب البلوط",
-                      "value": "oakmoss"
-                    },
-                    {
-                      "label": "Orange Blossom — زهر البرتقال",
-                      "value": "orange-blossom"
-                    },
-                    {
-                      "label": "Orris Root — جذر السوسن",
-                      "value": "orris-root"
-                    },
-                    {
-                      "label": "Patchouli — باتشولي",
-                      "value": "patchouli"
-                    },
-                    {
-                      "label": "Peony — فاوانيا",
-                      "value": "peony"
-                    },
-                    {
-                      "label": "Petitgrain — بتيتغرين",
-                      "value": "petitgrain"
-                    },
-                    {
-                      "label": "Pink Pepper — فلفل وردي",
-                      "value": "pink-pepper"
-                    },
-                    {
-                      "label": "Resinous Woods — أخشاب راتنجية",
-                      "value": "resinous-woods"
-                    },
-                    {
-                      "label": "Rose Absolute — مطلق الورد",
-                      "value": "rose-absolute"
-                    },
-                    {
-                      "label": "Rose Leaf — ورق الورد",
-                      "value": "rose-leaf"
-                    },
-                    {
-                      "label": "Saffron — زعفران",
-                      "value": "saffron"
-                    },
-                    {
-                      "label": "Sandalwood — صندل",
-                      "value": "sandalwood"
-                    },
-                    {
-                      "label": "Sea Salt — ملح البحر",
-                      "value": "sea-salt"
-                    },
-                    {
-                      "label": "Sicilian Lemon — ليمون صقلي",
-                      "value": "sicilian-lemon"
-                    },
-                    {
-                      "label": "Taif Rose — ورد طائفي",
-                      "value": "taif-rose"
-                    },
-                    {
-                      "label": "Tobacco Leaf — ورق التبغ",
-                      "value": "tobacco"
-                    },
-                    {
-                      "label": "Tonka Bean — حبّ التونكا",
-                      "value": "tonka"
-                    },
-                    {
-                      "label": "Tuberose — مسك الروم",
-                      "value": "tuberose"
-                    },
-                    {
-                      "label": "Vanilla — فانيلا",
-                      "value": "vanilla"
-                    },
-                    {
-                      "label": "Vanilla Orchid — زهرة الفانيلا",
-                      "value": "vanilla-orchid"
-                    },
-                    {
-                      "label": "Vetiver — نجيل الهند",
-                      "value": "vetiver"
-                    },
-                    {
-                      "label": "Violet Leaf — ورق البنفسج",
-                      "value": "violet-leaf"
-                    },
-                    {
-                      "label": "White Musk — مسك أبيض",
-                      "value": "white-musk"
-                    },
-                    {
-                      "label": "Ylang-Ylang — يلانغ يلانغ",
-                      "value": "ylang-ylang"
-                    },
-                    {
-                      "label": "Yuzu — يوزو",
-                      "value": "yuzu"
-                    }
-                  ],
-                  "required": false
-                },
-                {
-                  "name": "heartNotes",
-                  "label": "Heart notes",
-                  "widget": "select",
-                  "multiple": true,
-                  "options": [
-                    {
-                      "label": "Aldehydes — ألدهيدات",
-                      "value": "aldehydes"
-                    },
-                    {
-                      "label": "Amber — عنبر",
-                      "value": "amber"
-                    },
-                    {
-                      "label": "Amber Resin — راتنج العنبر",
-                      "value": "amber-resin"
-                    },
-                    {
-                      "label": "Ambergris — عنبر رمادي",
-                      "value": "ambergris"
-                    },
-                    {
-                      "label": "Amberwood — خشب العنبر",
-                      "value": "amberwood"
-                    },
-                    {
-                      "label": "Ambrette Seed — حبّ المسك",
-                      "value": "ambrette-seed"
-                    },
-                    {
-                      "label": "Ambroxan — أمبروكسان",
-                      "value": "ambroxan"
-                    },
-                    {
-                      "label": "Arabic Coffee — قهوة عربية",
-                      "value": "arabic-coffee"
-                    },
-                    {
-                      "label": "Atlas Cedar — أرز الأطلس",
-                      "value": "atlas-cedar"
-                    },
-                    {
-                      "label": "Benzoin — لبان جاوي",
-                      "value": "benzoin"
-                    },
-                    {
-                      "label": "Bergamot — برغموت",
-                      "value": "bergamot"
-                    },
-                    {
-                      "label": "Birch Tar — قطران البتولا",
-                      "value": "birch-tar"
-                    },
-                    {
-                      "label": "Black Pepper — فلفل أسود",
-                      "value": "black-pepper"
-                    },
-                    {
-                      "label": "Blond Woods — أخشاب فاتحة",
-                      "value": "blond-woods"
-                    },
-                    {
-                      "label": "Blood Orange — برتقال دموي",
-                      "value": "blood-orange"
-                    },
-                    {
-                      "label": "Calabrian Bergamot — برغموت كالابري",
-                      "value": "calabrian-bergamot"
-                    },
-                    {
-                      "label": "Cambodi Oud — عود كمبودي",
-                      "value": "cambodi-oud"
-                    },
-                    {
-                      "label": "Cardamom — هيل",
-                      "value": "cardamom"
-                    },
-                    {
-                      "label": "Cashmeran — كشميران",
-                      "value": "cashmeran"
-                    },
-                    {
-                      "label": "Cashmere Wood — خشب الكشمير",
-                      "value": "cashmere-wood"
-                    },
-                    {
-                      "label": "Cedar — خشب الأرز",
-                      "value": "cedar"
-                    },
-                    {
-                      "label": "Cinnamon Bark — لحاء القرفة",
-                      "value": "cinnamon-bark"
-                    },
-                    {
-                      "label": "Cypress — سرو",
-                      "value": "cypress"
-                    },
-                    {
-                      "label": "Damask Rose — ورد دمشقي",
-                      "value": "damask-rose"
-                    },
-                    {
-                      "label": "Dates — تمر",
-                      "value": "dates"
-                    },
-                    {
-                      "label": "Dried Plum — برقوق مجفّف",
-                      "value": "dried-plum"
-                    },
-                    {
-                      "label": "Driftwood — الخشب الطافي",
-                      "value": "driftwood"
-                    },
-                    {
-                      "label": "Frankincense — لبان",
-                      "value": "frankincense"
-                    },
-                    {
-                      "label": "Grapefruit — جريب فروت",
-                      "value": "grapefruit"
-                    },
-                    {
-                      "label": "Green Fig — تين أخضر",
-                      "value": "green-fig"
-                    },
-                    {
-                      "label": "Green Mandarin — يوسفي أخضر",
-                      "value": "green-mandarin"
-                    },
-                    {
-                      "label": "Guaiac Wood — خشب الغاياك",
-                      "value": "guaiac-wood"
-                    },
-                    {
-                      "label": "Haitian Vetiver — نجيل الهند الهايتي",
-                      "value": "haitian-vetiver"
-                    },
-                    {
-                      "label": "Hindi Oud — عود هندي",
-                      "value": "hindi-oud"
-                    },
-                    {
-                      "label": "Honey — عسل",
-                      "value": "honey"
-                    },
-                    {
-                      "label": "Honeysuckle — زهر العسل",
-                      "value": "honeysuckle"
-                    },
-                    {
-                      "label": "Iris — سوسن",
-                      "value": "iris"
-                    },
-                    {
-                      "label": "Iris Pallida — سوسن باليدا",
-                      "value": "iris-pallida"
-                    },
-                    {
-                      "label": "Jasmine — ياسمين",
-                      "value": "jasmine"
-                    },
-                    {
-                      "label": "Jasmine Sambac — ياسمين سمبك",
-                      "value": "jasmine-sambac"
-                    },
-                    {
-                      "label": "Juniper — عرعر",
-                      "value": "juniper"
-                    },
-                    {
-                      "label": "Labdanum — لادن",
-                      "value": "labdanum"
-                    },
-                    {
-                      "label": "Leather — جلد",
-                      "value": "leather"
-                    },
-                    {
-                      "label": "Lychee — ليتشي",
-                      "value": "lychee"
-                    },
-                    {
-                      "label": "Madagascan Vanilla — فانيلا مدغشقرية",
-                      "value": "madagascan-vanilla"
-                    },
-                    {
-                      "label": "Mandarin — يوسفي",
-                      "value": "mandarin"
-                    },
-                    {
-                      "label": "Marine Accord — أكورد بحري",
-                      "value": "marine-accord"
-                    },
-                    {
-                      "label": "Musk — مسك",
-                      "value": "musk"
-                    },
-                    {
-                      "label": "Mysore Sandalwood — صندل ميسوري",
-                      "value": "mysore-sandalwood"
-                    },
-                    {
-                      "label": "Neroli — نيرولي",
-                      "value": "neroli"
-                    },
-                    {
-                      "label": "Nutmeg — جوزة الطيب",
-                      "value": "nutmeg"
-                    },
-                    {
-                      "label": "Oakmoss — طحلب البلوط",
-                      "value": "oakmoss"
-                    },
-                    {
-                      "label": "Orange Blossom — زهر البرتقال",
-                      "value": "orange-blossom"
-                    },
-                    {
-                      "label": "Orris Root — جذر السوسن",
-                      "value": "orris-root"
-                    },
-                    {
-                      "label": "Patchouli — باتشولي",
-                      "value": "patchouli"
-                    },
-                    {
-                      "label": "Peony — فاوانيا",
-                      "value": "peony"
-                    },
-                    {
-                      "label": "Petitgrain — بتيتغرين",
-                      "value": "petitgrain"
-                    },
-                    {
-                      "label": "Pink Pepper — فلفل وردي",
-                      "value": "pink-pepper"
-                    },
-                    {
-                      "label": "Resinous Woods — أخشاب راتنجية",
-                      "value": "resinous-woods"
-                    },
-                    {
-                      "label": "Rose Absolute — مطلق الورد",
-                      "value": "rose-absolute"
-                    },
-                    {
-                      "label": "Rose Leaf — ورق الورد",
-                      "value": "rose-leaf"
-                    },
-                    {
-                      "label": "Saffron — زعفران",
-                      "value": "saffron"
-                    },
-                    {
-                      "label": "Sandalwood — صندل",
-                      "value": "sandalwood"
-                    },
-                    {
-                      "label": "Sea Salt — ملح البحر",
-                      "value": "sea-salt"
-                    },
-                    {
-                      "label": "Sicilian Lemon — ليمون صقلي",
-                      "value": "sicilian-lemon"
-                    },
-                    {
-                      "label": "Taif Rose — ورد طائفي",
-                      "value": "taif-rose"
-                    },
-                    {
-                      "label": "Tobacco Leaf — ورق التبغ",
-                      "value": "tobacco"
-                    },
-                    {
-                      "label": "Tonka Bean — حبّ التونكا",
-                      "value": "tonka"
-                    },
-                    {
-                      "label": "Tuberose — مسك الروم",
-                      "value": "tuberose"
-                    },
-                    {
-                      "label": "Vanilla — فانيلا",
-                      "value": "vanilla"
-                    },
-                    {
-                      "label": "Vanilla Orchid — زهرة الفانيلا",
-                      "value": "vanilla-orchid"
-                    },
-                    {
-                      "label": "Vetiver — نجيل الهند",
-                      "value": "vetiver"
-                    },
-                    {
-                      "label": "Violet Leaf — ورق البنفسج",
-                      "value": "violet-leaf"
-                    },
-                    {
-                      "label": "White Musk — مسك أبيض",
-                      "value": "white-musk"
-                    },
-                    {
-                      "label": "Ylang-Ylang — يلانغ يلانغ",
-                      "value": "ylang-ylang"
-                    },
-                    {
-                      "label": "Yuzu — يوزو",
-                      "value": "yuzu"
-                    }
-                  ],
-                  "required": false
-                },
-                {
-                  "name": "baseNotes",
-                  "label": "Base notes",
-                  "widget": "select",
-                  "multiple": true,
-                  "options": [
-                    {
-                      "label": "Aldehydes — ألدهيدات",
-                      "value": "aldehydes"
-                    },
-                    {
-                      "label": "Amber — عنبر",
-                      "value": "amber"
-                    },
-                    {
-                      "label": "Amber Resin — راتنج العنبر",
-                      "value": "amber-resin"
-                    },
-                    {
-                      "label": "Ambergris — عنبر رمادي",
-                      "value": "ambergris"
-                    },
-                    {
-                      "label": "Amberwood — خشب العنبر",
-                      "value": "amberwood"
-                    },
-                    {
-                      "label": "Ambrette Seed — حبّ المسك",
-                      "value": "ambrette-seed"
-                    },
-                    {
-                      "label": "Ambroxan — أمبروكسان",
-                      "value": "ambroxan"
-                    },
-                    {
-                      "label": "Arabic Coffee — قهوة عربية",
-                      "value": "arabic-coffee"
-                    },
-                    {
-                      "label": "Atlas Cedar — أرز الأطلس",
-                      "value": "atlas-cedar"
-                    },
-                    {
-                      "label": "Benzoin — لبان جاوي",
-                      "value": "benzoin"
-                    },
-                    {
-                      "label": "Bergamot — برغموت",
-                      "value": "bergamot"
-                    },
-                    {
-                      "label": "Birch Tar — قطران البتولا",
-                      "value": "birch-tar"
-                    },
-                    {
-                      "label": "Black Pepper — فلفل أسود",
-                      "value": "black-pepper"
-                    },
-                    {
-                      "label": "Blond Woods — أخشاب فاتحة",
-                      "value": "blond-woods"
-                    },
-                    {
-                      "label": "Blood Orange — برتقال دموي",
-                      "value": "blood-orange"
-                    },
-                    {
-                      "label": "Calabrian Bergamot — برغموت كالابري",
-                      "value": "calabrian-bergamot"
-                    },
-                    {
-                      "label": "Cambodi Oud — عود كمبودي",
-                      "value": "cambodi-oud"
-                    },
-                    {
-                      "label": "Cardamom — هيل",
-                      "value": "cardamom"
-                    },
-                    {
-                      "label": "Cashmeran — كشميران",
-                      "value": "cashmeran"
-                    },
-                    {
-                      "label": "Cashmere Wood — خشب الكشمير",
-                      "value": "cashmere-wood"
-                    },
-                    {
-                      "label": "Cedar — خشب الأرز",
-                      "value": "cedar"
-                    },
-                    {
-                      "label": "Cinnamon Bark — لحاء القرفة",
-                      "value": "cinnamon-bark"
-                    },
-                    {
-                      "label": "Cypress — سرو",
-                      "value": "cypress"
-                    },
-                    {
-                      "label": "Damask Rose — ورد دمشقي",
-                      "value": "damask-rose"
-                    },
-                    {
-                      "label": "Dates — تمر",
-                      "value": "dates"
-                    },
-                    {
-                      "label": "Dried Plum — برقوق مجفّف",
-                      "value": "dried-plum"
-                    },
-                    {
-                      "label": "Driftwood — الخشب الطافي",
-                      "value": "driftwood"
-                    },
-                    {
-                      "label": "Frankincense — لبان",
-                      "value": "frankincense"
-                    },
-                    {
-                      "label": "Grapefruit — جريب فروت",
-                      "value": "grapefruit"
-                    },
-                    {
-                      "label": "Green Fig — تين أخضر",
-                      "value": "green-fig"
-                    },
-                    {
-                      "label": "Green Mandarin — يوسفي أخضر",
-                      "value": "green-mandarin"
-                    },
-                    {
-                      "label": "Guaiac Wood — خشب الغاياك",
-                      "value": "guaiac-wood"
-                    },
-                    {
-                      "label": "Haitian Vetiver — نجيل الهند الهايتي",
-                      "value": "haitian-vetiver"
-                    },
-                    {
-                      "label": "Hindi Oud — عود هندي",
-                      "value": "hindi-oud"
-                    },
-                    {
-                      "label": "Honey — عسل",
-                      "value": "honey"
-                    },
-                    {
-                      "label": "Honeysuckle — زهر العسل",
-                      "value": "honeysuckle"
-                    },
-                    {
-                      "label": "Iris — سوسن",
-                      "value": "iris"
-                    },
-                    {
-                      "label": "Iris Pallida — سوسن باليدا",
-                      "value": "iris-pallida"
-                    },
-                    {
-                      "label": "Jasmine — ياسمين",
-                      "value": "jasmine"
-                    },
-                    {
-                      "label": "Jasmine Sambac — ياسمين سمبك",
-                      "value": "jasmine-sambac"
-                    },
-                    {
-                      "label": "Juniper — عرعر",
-                      "value": "juniper"
-                    },
-                    {
-                      "label": "Labdanum — لادن",
-                      "value": "labdanum"
-                    },
-                    {
-                      "label": "Leather — جلد",
-                      "value": "leather"
-                    },
-                    {
-                      "label": "Lychee — ليتشي",
-                      "value": "lychee"
-                    },
-                    {
-                      "label": "Madagascan Vanilla — فانيلا مدغشقرية",
-                      "value": "madagascan-vanilla"
-                    },
-                    {
-                      "label": "Mandarin — يوسفي",
-                      "value": "mandarin"
-                    },
-                    {
-                      "label": "Marine Accord — أكورد بحري",
-                      "value": "marine-accord"
-                    },
-                    {
-                      "label": "Musk — مسك",
-                      "value": "musk"
-                    },
-                    {
-                      "label": "Mysore Sandalwood — صندل ميسوري",
-                      "value": "mysore-sandalwood"
-                    },
-                    {
-                      "label": "Neroli — نيرولي",
-                      "value": "neroli"
-                    },
-                    {
-                      "label": "Nutmeg — جوزة الطيب",
-                      "value": "nutmeg"
-                    },
-                    {
-                      "label": "Oakmoss — طحلب البلوط",
-                      "value": "oakmoss"
-                    },
-                    {
-                      "label": "Orange Blossom — زهر البرتقال",
-                      "value": "orange-blossom"
-                    },
-                    {
-                      "label": "Orris Root — جذر السوسن",
-                      "value": "orris-root"
-                    },
-                    {
-                      "label": "Patchouli — باتشولي",
-                      "value": "patchouli"
-                    },
-                    {
-                      "label": "Peony — فاوانيا",
-                      "value": "peony"
-                    },
-                    {
-                      "label": "Petitgrain — بتيتغرين",
-                      "value": "petitgrain"
-                    },
-                    {
-                      "label": "Pink Pepper — فلفل وردي",
-                      "value": "pink-pepper"
-                    },
-                    {
-                      "label": "Resinous Woods — أخشاب راتنجية",
-                      "value": "resinous-woods"
-                    },
-                    {
-                      "label": "Rose Absolute — مطلق الورد",
-                      "value": "rose-absolute"
-                    },
-                    {
-                      "label": "Rose Leaf — ورق الورد",
-                      "value": "rose-leaf"
-                    },
-                    {
-                      "label": "Saffron — زعفران",
-                      "value": "saffron"
-                    },
-                    {
-                      "label": "Sandalwood — صندل",
-                      "value": "sandalwood"
-                    },
-                    {
-                      "label": "Sea Salt — ملح البحر",
-                      "value": "sea-salt"
-                    },
-                    {
-                      "label": "Sicilian Lemon — ليمون صقلي",
-                      "value": "sicilian-lemon"
-                    },
-                    {
-                      "label": "Taif Rose — ورد طائفي",
-                      "value": "taif-rose"
-                    },
-                    {
-                      "label": "Tobacco Leaf — ورق التبغ",
-                      "value": "tobacco"
-                    },
-                    {
-                      "label": "Tonka Bean — حبّ التونكا",
-                      "value": "tonka"
-                    },
-                    {
-                      "label": "Tuberose — مسك الروم",
-                      "value": "tuberose"
-                    },
-                    {
-                      "label": "Vanilla — فانيلا",
-                      "value": "vanilla"
-                    },
-                    {
-                      "label": "Vanilla Orchid — زهرة الفانيلا",
-                      "value": "vanilla-orchid"
-                    },
-                    {
-                      "label": "Vetiver — نجيل الهند",
-                      "value": "vetiver"
-                    },
-                    {
-                      "label": "Violet Leaf — ورق البنفسج",
-                      "value": "violet-leaf"
-                    },
-                    {
-                      "label": "White Musk — مسك أبيض",
-                      "value": "white-musk"
-                    },
-                    {
-                      "label": "Ylang-Ylang — يلانغ يلانغ",
-                      "value": "ylang-ylang"
-                    },
-                    {
-                      "label": "Yuzu — يوزو",
-                      "value": "yuzu"
-                    }
-                  ],
-                  "required": false
-                },
-                {
-                  "name": "longevity",
-                  "label": "Longevity (hours on skin)",
+                  "name": "share",
+                  "label": "Share %",
                   "widget": "number",
                   "value_type": "int",
                   "min": 1,
-                  "max": 48
-                },
-                {
-                  "name": "projectionSillage",
-                  "label": "Projection",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "label": "Intimate",
-                      "value": "intimate"
-                    },
-                    {
-                      "label": "Moderate",
-                      "value": "moderate"
-                    },
-                    {
-                      "label": "Strong",
-                      "value": "strong"
-                    },
-                    {
-                      "label": "Nuclear · Beast Mode",
-                      "value": "beast"
-                    }
-                  ]
-                },
-                {
-                  "name": "heatResistance",
-                  "label": "Heat resistance (1–5)",
-                  "widget": "number",
-                  "value_type": "int",
-                  "min": 1,
-                  "max": 5,
-                  "hint": "1 = Wilts in the heat · 2 = Best kept for cool evenings · 3 = Holds up in mild heat · 4 = Comfortable in summer heat · 5 = Thrives at 45°C+"
-                },
-                {
-                  "name": "seasons",
-                  "label": "Seasons",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "label": "Kuwaiti summer",
-                      "value": "summer"
-                    },
-                    {
-                      "label": "Winter nights",
-                      "value": "winter"
-                    }
-                  ],
-                  "multiple": true,
-                  "required": false
-                },
-                {
-                  "name": "occasions",
-                  "label": "Occasions",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "label": "Diwaniya",
-                      "value": "diwaniya"
-                    },
-                    {
-                      "label": "Office",
-                      "value": "office"
-                    },
-                    {
-                      "label": "Weddings & occasions",
-                      "value": "wedding"
-                    },
-                    {
-                      "label": "Everyday",
-                      "value": "everyday"
-                    }
-                  ],
-                  "multiple": true,
-                  "required": false
-                },
-                {
-                  "name": "layering",
-                  "label": "Layering suggestions",
-                  "widget": "list",
-                  "required": false,
-                  "summary": "{{fields.kind}} {{fields.productId}}",
-                  "fields": [
-                    {
-                      "name": "kind",
-                      "label": "Kind",
-                      "widget": "select",
-                      "options": [
-                        {
-                          "label": "Bukhoor",
-                          "value": "bukhoor"
-                        },
-                        {
-                          "label": "Perfume oil",
-                          "value": "attar"
-                        },
-                        {
-                          "label": "Spray",
-                          "value": "spray"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "productId",
-                      "label": "Pair with (a Nafsah product)",
-                      "widget": "select",
-                      "options": [
-                        {
-                          "label": "Oud Noir (oud-noir)",
-                          "value": "oud-noir"
-                        },
-                        {
-                          "label": "Rose Impériale (rose-imperiale)",
-                          "value": "rose-imperiale"
-                        },
-                        {
-                          "label": "Citron de Mer (citron-de-mer)",
-                          "value": "citron-de-mer"
-                        },
-                        {
-                          "label": "Ambre Royale (ambre-royale)",
-                          "value": "ambre-royale"
-                        },
-                        {
-                          "label": "Santal Blanc (santal-blanc)",
-                          "value": "santal-blanc"
-                        },
-                        {
-                          "label": "Nuit de Jasmin (nuit-de-jasmin)",
-                          "value": "nuit-de-jasmin"
-                        },
-                        {
-                          "label": "Bergamote d'Or (bergamote-dor)",
-                          "value": "bergamote-dor"
-                        },
-                        {
-                          "label": "Safran Impérial (safran-imperial)",
-                          "value": "safran-imperial"
-                        },
-                        {
-                          "label": "Cèdre Fumé (cedre-fume)",
-                          "value": "cedre-fume"
-                        },
-                        {
-                          "label": "Fleur de Néroli (fleur-de-neroli)",
-                          "value": "fleur-de-neroli"
-                        },
-                        {
-                          "label": "Musc Blanc (musc-blanc)",
-                          "value": "musc-blanc"
-                        },
-                        {
-                          "label": "Vétiver Noir (vetiver-noir)",
-                          "value": "vetiver-noir"
-                        },
-                        {
-                          "label": "Qahwa (qahwa)",
-                          "value": "qahwa"
-                        },
-                        {
-                          "label": "Dehn Al Oud (dehn-al-oud)",
-                          "value": "dehn-al-oud"
-                        },
-                        {
-                          "label": "Ward Taifi (ward-taifi)",
-                          "value": "ward-taifi"
-                        }
-                      ],
-                      "required": false
-                    },
-                    {
-                      "name": "name",
-                      "label": "Or name it (when not a Nafsah product)",
-                      "widget": "object",
-                      "required": false,
-                      "fields": [
-                        {
-                          "name": "en",
-                          "label": "English",
-                          "widget": "string",
-                          "required": false
-                        },
-                        {
-                          "name": "ar",
-                          "label": "Arabic (العربية)",
-                          "widget": "string",
-                          "required": false
-                        }
-                      ]
-                    },
-                    {
-                      "name": "how",
-                      "label": "How to layer",
-                      "widget": "object",
-                      "required": true,
-                      "fields": [
-                        {
-                          "name": "en",
-                          "label": "English",
-                          "widget": "text",
-                          "required": true
-                        },
-                        {
-                          "name": "ar",
-                          "label": "Arabic (العربية)",
-                          "widget": "text",
-                          "required": true
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "name": "palette",
-                  "label": "Bottle colours (drawn bottle, shown in greys)",
-                  "widget": "object",
-                  "collapsed": true,
-                  "fields": [
-                    {
-                      "name": "from",
-                      "label": "from",
-                      "widget": "color"
-                    },
-                    {
-                      "name": "via",
-                      "label": "via",
-                      "widget": "color"
-                    },
-                    {
-                      "name": "to",
-                      "label": "to",
-                      "widget": "color"
-                    },
-                    {
-                      "name": "glass",
-                      "label": "glass",
-                      "widget": "color"
-                    }
-                  ]
+                  "max": 100
                 }
               ]
+            },
+            {
+              "name": "palette",
+              "label": "Drawn bottle colours (shown until a photo is added)",
+              "widget": "object",
+              "required": false,
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "from",
+                  "label": "from",
+                  "widget": "color",
+                  "required": false
+                },
+                {
+                  "name": "via",
+                  "label": "via",
+                  "widget": "color",
+                  "required": false
+                },
+                {
+                  "name": "to",
+                  "label": "to",
+                  "widget": "color",
+                  "required": false
+                },
+                {
+                  "name": "glass",
+                  "label": "glass",
+                  "widget": "color",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "year",
+              "label": "Year introduced",
+              "widget": "number",
+              "value_type": "int",
+              "min": 1900,
+              "max": 2100,
+              "required": false
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "label": "Offers & settings",
+      "icon": "sell",
+      "editor": {
+        "preview": false
+      },
+      "files": [
         {
           "name": "deals",
           "label": "Deals",
@@ -1536,63 +1586,63 @@
                   "widget": "select",
                   "options": [
                     {
-                      "label": "Oud Noir (oud-noir)",
+                      "label": "Oud Noir",
                       "value": "oud-noir"
                     },
                     {
-                      "label": "Rose Impériale (rose-imperiale)",
+                      "label": "Rose Impériale",
                       "value": "rose-imperiale"
                     },
                     {
-                      "label": "Citron de Mer (citron-de-mer)",
+                      "label": "Citron de Mer",
                       "value": "citron-de-mer"
                     },
                     {
-                      "label": "Ambre Royale (ambre-royale)",
+                      "label": "Ambre Royale",
                       "value": "ambre-royale"
                     },
                     {
-                      "label": "Santal Blanc (santal-blanc)",
+                      "label": "Santal Blanc",
                       "value": "santal-blanc"
                     },
                     {
-                      "label": "Nuit de Jasmin (nuit-de-jasmin)",
+                      "label": "Nuit de Jasmin",
                       "value": "nuit-de-jasmin"
                     },
                     {
-                      "label": "Bergamote d'Or (bergamote-dor)",
+                      "label": "Bergamote d'Or",
                       "value": "bergamote-dor"
                     },
                     {
-                      "label": "Safran Impérial (safran-imperial)",
+                      "label": "Safran Impérial",
                       "value": "safran-imperial"
                     },
                     {
-                      "label": "Cèdre Fumé (cedre-fume)",
+                      "label": "Cèdre Fumé",
                       "value": "cedre-fume"
                     },
                     {
-                      "label": "Fleur de Néroli (fleur-de-neroli)",
+                      "label": "Fleur de Néroli",
                       "value": "fleur-de-neroli"
                     },
                     {
-                      "label": "Musc Blanc (musc-blanc)",
+                      "label": "Musc Blanc",
                       "value": "musc-blanc"
                     },
                     {
-                      "label": "Vétiver Noir (vetiver-noir)",
+                      "label": "Vétiver Noir",
                       "value": "vetiver-noir"
                     },
                     {
-                      "label": "Qahwa (qahwa)",
+                      "label": "Qahwa",
                       "value": "qahwa"
                     },
                     {
-                      "label": "Dehn Al Oud (dehn-al-oud)",
+                      "label": "Dehn Al Oud",
                       "value": "dehn-al-oud"
                     },
                     {
-                      "label": "Ward Taifi (ward-taifi)",
+                      "label": "Ward Taifi",
                       "value": "ward-taifi"
                     }
                   ]
@@ -1649,7 +1699,7 @@
               "label": "Bundles",
               "widget": "list",
               "required": false,
-              "summary": "{{fields.name.en}} — KWD {{fields.price}}",
+              "summary": "{{fields.name_en}} — KWD {{fields.price}}",
               "fields": [
                 {
                   "name": "id",
@@ -1661,44 +1711,28 @@
                   ]
                 },
                 {
-                  "name": "name",
-                  "label": "Name",
-                  "widget": "object",
-                  "required": true,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "widget": "string",
-                      "required": true
-                    },
-                    {
-                      "name": "ar",
-                      "label": "Arabic (العربية)",
-                      "widget": "string",
-                      "required": true
-                    }
-                  ]
+                  "name": "name_en",
+                  "label": "Name (English)",
+                  "widget": "string",
+                  "required": true
                 },
                 {
-                  "name": "blurb",
-                  "label": "Description",
-                  "widget": "object",
-                  "required": true,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "widget": "text",
-                      "required": true
-                    },
-                    {
-                      "name": "ar",
-                      "label": "Arabic (العربية)",
-                      "widget": "text",
-                      "required": true
-                    }
-                  ]
+                  "name": "name_ar",
+                  "label": "Name (Arabic — العربية)",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "blurb_en",
+                  "label": "Description (English)",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "blurb_ar",
+                  "label": "Description (Arabic — العربية)",
+                  "widget": "text",
+                  "required": true
                 },
                 {
                   "name": "items",
@@ -1712,63 +1746,63 @@
                       "widget": "select",
                       "options": [
                         {
-                          "label": "Oud Noir (oud-noir)",
+                          "label": "Oud Noir",
                           "value": "oud-noir"
                         },
                         {
-                          "label": "Rose Impériale (rose-imperiale)",
+                          "label": "Rose Impériale",
                           "value": "rose-imperiale"
                         },
                         {
-                          "label": "Citron de Mer (citron-de-mer)",
+                          "label": "Citron de Mer",
                           "value": "citron-de-mer"
                         },
                         {
-                          "label": "Ambre Royale (ambre-royale)",
+                          "label": "Ambre Royale",
                           "value": "ambre-royale"
                         },
                         {
-                          "label": "Santal Blanc (santal-blanc)",
+                          "label": "Santal Blanc",
                           "value": "santal-blanc"
                         },
                         {
-                          "label": "Nuit de Jasmin (nuit-de-jasmin)",
+                          "label": "Nuit de Jasmin",
                           "value": "nuit-de-jasmin"
                         },
                         {
-                          "label": "Bergamote d'Or (bergamote-dor)",
+                          "label": "Bergamote d'Or",
                           "value": "bergamote-dor"
                         },
                         {
-                          "label": "Safran Impérial (safran-imperial)",
+                          "label": "Safran Impérial",
                           "value": "safran-imperial"
                         },
                         {
-                          "label": "Cèdre Fumé (cedre-fume)",
+                          "label": "Cèdre Fumé",
                           "value": "cedre-fume"
                         },
                         {
-                          "label": "Fleur de Néroli (fleur-de-neroli)",
+                          "label": "Fleur de Néroli",
                           "value": "fleur-de-neroli"
                         },
                         {
-                          "label": "Musc Blanc (musc-blanc)",
+                          "label": "Musc Blanc",
                           "value": "musc-blanc"
                         },
                         {
-                          "label": "Vétiver Noir (vetiver-noir)",
+                          "label": "Vétiver Noir",
                           "value": "vetiver-noir"
                         },
                         {
-                          "label": "Qahwa (qahwa)",
+                          "label": "Qahwa",
                           "value": "qahwa"
                         },
                         {
-                          "label": "Dehn Al Oud (dehn-al-oud)",
+                          "label": "Dehn Al Oud",
                           "value": "dehn-al-oud"
                         },
                         {
-                          "label": "Ward Taifi (ward-taifi)",
+                          "label": "Ward Taifi",
                           "value": "ward-taifi"
                         }
                       ]

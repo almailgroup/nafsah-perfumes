@@ -1,0 +1,93 @@
+{
+  "name_en": "Vétiver Noir",
+  "name_ar": "النجيل الأسود",
+  "tagline_en": "Haitian vetiver, earth-damp and green",
+  "tagline_ar": "نجيل هايتي، ندي التراب وأخضر",
+  "position": 12,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 108
+    },
+    {
+      "size": "spray50",
+      "price": 67
+    },
+    {
+      "size": "sample",
+      "price": 4.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "men",
+  "family": "french-arabic",
+  "concentration": "extrait",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Vetiver kept rooty and green rather than smoked. Tobacco leaf and ambergris carry it into a dry, resinous close.",
+    "description_ar": "نجيل الهند يبقى جذرياً أخضر لا مدخّناً. ورق التبغ والعنبر الرمادي يحملانه إلى خاتمة جافّة راتنجية.",
+    "topNotes": [
+      "grapefruit",
+      "cardamom"
+    ],
+    "heartNotes": [
+      "haitian-vetiver",
+      "orris-root"
+    ],
+    "baseNotes": [
+      "guaiac-wood",
+      "tobacco",
+      "ambergris"
+    ],
+    "longevity": 10,
+    "projectionSillage": "moderate",
+    "heatResistance": 3,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "office",
+      "diwaniya"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "french-arabic",
+        "share": 60
+      },
+      {
+        "family": "amber",
+        "share": 25
+      },
+      {
+        "family": "oud-musk",
+        "share": 15
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Mu'attar bukhoor",
+        "name_ar": "بخور معطّر",
+        "how_en": "Pass the dishdasha over mu'attar bukhoor before the diwaniya, then spray Vétiver Noir on the collar.",
+        "how_ar": "بخّر الدشداشة بالبخور المعطّر قبل الديوانية، ثم رُشّ «النجيل الأسود» على الياقة."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "Dehn Al Oud on the wrists and vetiver over it gives an earthy, resinous scent for winter evenings.",
+        "how_ar": "دهن العود على المعصمين والنجيل فوقه يمنحان رائحة ترابية راتنجية لأمسيات الشتاء."
+      }
+    ],
+    "palette": {
+      "from": "#1f3326",
+      "via": "#4f7a52",
+      "to": "#cfd9b4",
+      "glass": "#0f1c14"
+    },
+    "year": 2019
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name_en": "Oud Noir",
+  "name_ar": "العود الأسود",
+  "tagline_en": "Smoked oud, ink-dark and unhurried",
+  "tagline_ar": "عود مدخّن، حالك وغير متعجّل",
+  "position": 1,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 119
+    },
+    {
+      "size": "spray50",
+      "price": 75
+    },
+    {
+      "size": "quarter-tola",
+      "price": 29
+    },
+    {
+      "size": "sample",
+      "price": 4.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "oud-musk",
+  "concentration": "extrait",
+  "bestseller": true,
+  "isNew": false,
+  "details": {
+    "description_en": "A resinous oud aged eighteen months and lifted by rose absolute. Worn close to the skin it reads like warm leather in a dark room.",
+    "description_ar": "عود راتنجي مُعتَّق ثمانية عشر شهراً، يرفعه مطلق الورد. على البشرة مباشرةً يُقرأ كجلدٍ دافئ في غرفة معتمة.",
+    "topNotes": [
+      "bergamot",
+      "pink-pepper"
+    ],
+    "heartNotes": [
+      "cambodi-oud",
+      "damask-rose"
+    ],
+    "baseNotes": [
+      "sandalwood",
+      "leather",
+      "vetiver"
+    ],
+    "longevity": 12,
+    "projectionSillage": "strong",
+    "heatResistance": 3,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "diwaniya",
+      "wedding"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "oud-musk",
+        "share": 60
+      },
+      {
+        "family": "rose",
+        "share": 20
+      },
+      {
+        "family": "amber",
+        "share": 20
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Oud bukhoor",
+        "name_ar": "بخور العود",
+        "how_en": "Hold the dishdasha or abaya over the mabkhara for a minute, then spray once the smoke has settled into the cloth.",
+        "how_ar": "بخّر الدشداشة أو العباءة فوق المبخرة دقيقة، ثم رُشّ العطر بعد أن يستقرّ الدخان في القماش."
+      },
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "A drop of Taif rose oil on each wrist first, then Oud Noir over it to bring the rose in its heart forward.",
+        "how_ar": "قطرة من دهن الورد الطائفي على كل معصم أولاً، ثم «العود الأسود» فوقها ليتقدّم الورد الذي في قلبه."
+      },
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Musc Blanc on the neck before Oud Noir: musk under oud softens the smoke and carries it further into the night.",
+        "how_ar": "«المسك الأبيض» على الرقبة قبل «العود الأسود»: المسك تحت العود يليّن الدخان ويمدّ أثره إلى آخر الليل."
+      }
+    ],
+    "palette": {
+      "from": "#4a2c1a",
+      "via": "#8a5a2b",
+      "to": "#c9a961",
+      "glass": "#241611"
+    },
+    "year": 2019
+  }
+}

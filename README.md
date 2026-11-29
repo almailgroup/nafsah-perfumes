@@ -250,7 +250,7 @@ as it was.
 
 | Admin section | File | What it controls |
 |---|---|---|
-| Products | `src/content/products.json` | Every product: names, descriptions, category, wearer, family, notes, sizes and prices (KWD), photos, best seller / new flags |
+| Products | `src/content/products/<id>.json` (one per product; the file name is the id) | Name, short description, photos, price, category, wearer, family, best seller / new; folded away: full description, notes, how it wears, layering, bottle colours |
 | Deals | `src/content/deals.json` | A lower price on one size of a product |
 | Bundles | `src/content/bundles.json` | Products sold together and the bundle price |
 | Shop settings | `src/content/settings.json` | Sizes on sale, delivery fee, free-delivery threshold, cut-off, return window |
@@ -264,6 +264,10 @@ token on GitHub: Settings → Developer settings → Personal access tokens → 
 almailgroup/nafsah-perfumes** and **Permissions → Contents: Read and write**. Anyone without
 such a token can open the page but cannot change anything. Keep tokens private and give them
 an expiry date.
+
+Only the name, the short description, the category, the wearer, the family and a price are
+needed to add a product; everything else takes a quiet default (src/data/products.js,
+`fromContent`) until it is filled in.
 
 The forms are generated from the shop's own lists (families, notes, sizes…) by
 `scripts/cms-config.mjs`, which runs before every build (`npm run cms` to run it alone); edit

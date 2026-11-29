@@ -1,0 +1,88 @@
+{
+  "name_en": "Fleur de Néroli",
+  "name_ar": "زهرة النيرولي",
+  "tagline_en": "Orange blossom in full sun",
+  "tagline_ar": "زهر البرتقال في شمس كاملة",
+  "position": 10,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 77
+    },
+    {
+      "size": "spray50",
+      "price": 48
+    },
+    {
+      "size": "sample",
+      "price": 3.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "women",
+  "family": "rose",
+  "concentration": "edt",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Neroli distilled from Tunisian bitter orange flowers. Green and slightly bitter up top, soft and sunlit underneath.",
+    "description_ar": "نيرولي مُقطَّر من زهر النارنج التونسي. أخضر ومرٌّ قليلاً في أعلاه، ناعم مشمس تحته.",
+    "topNotes": [
+      "petitgrain",
+      "green-mandarin"
+    ],
+    "heartNotes": [
+      "neroli",
+      "orange-blossom",
+      "honeysuckle"
+    ],
+    "baseNotes": [
+      "white-musk",
+      "blond-woods"
+    ],
+    "longevity": 5,
+    "projectionSillage": "intimate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "office",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "rose",
+        "share": 60
+      },
+      {
+        "family": "fresh-aquatic",
+        "share": 40
+      }
+    ],
+    "layering": [
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Musc Blanc underneath keeps the neroli on the skin well past lunchtime.",
+        "how_ar": "«المسك الأبيض» تحته يُبقي النيرولي على البشرة إلى ما بعد الغداء بكثير."
+      },
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "A touch of Taif rose oil on the wrists turns it into rose and blossom for a summer evening.",
+        "how_ar": "لمسة من دهن الورد الطائفي على المعصمين تحوّله إلى ورد وزهر لأمسية صيفية."
+      }
+    ],
+    "palette": {
+      "from": "#4a4a22",
+      "via": "#a8b06a",
+      "to": "#f4efd0",
+      "glass": "#22240f"
+    },
+    "year": 2020
+  }
+}

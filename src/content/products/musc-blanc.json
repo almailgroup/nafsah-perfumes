@@ -1,0 +1,99 @@
+{
+  "name_en": "Musc Blanc",
+  "name_ar": "المسك الأبيض",
+  "tagline_en": "Skin musk, cashmere and clean iris",
+  "tagline_ar": "مسك البشرة والكشمير والسوسن النقي",
+  "position": 11,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 91
+    },
+    {
+      "size": "spray50",
+      "price": 57.5
+    },
+    {
+      "size": "sample",
+      "price": 3.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "oud-musk",
+  "concentration": "edp",
+  "bestseller": false,
+  "isNew": true,
+  "details": {
+    "description_en": "A second-skin musk built on ambrette and iris. Quiet enough for close quarters, persistent enough to notice at the end of the day.",
+    "description_ar": "مسك كبشرة ثانية، مبنيٌّ على حبّ المسك والسوسن. هادئ بما يكفي للأماكن الضيّقة، وثابت بما يكفي ليُلاحَظ في آخر اليوم.",
+    "topNotes": [
+      "aldehydes",
+      "bergamot"
+    ],
+    "heartNotes": [
+      "iris-pallida",
+      "cashmeran"
+    ],
+    "baseNotes": [
+      "white-musk",
+      "ambrette-seed",
+      "vanilla"
+    ],
+    "longevity": 8,
+    "projectionSillage": "intimate",
+    "heatResistance": 5,
+    "seasons": [
+      "summer",
+      "winter"
+    ],
+    "occasions": [
+      "everyday",
+      "office"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "oud-musk",
+        "share": 65
+      },
+      {
+        "family": "rose",
+        "share": 20
+      },
+      {
+        "family": "gourmand",
+        "share": 15
+      }
+    ],
+    "layering": [
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "A single drop of Dehn Al Oud on the pulse points, then Musc Blanc sprayed over it: the musk softens the oud and carries it, the way the Gulf has always worn them.",
+        "how_ar": "قطرة واحدة من دهن العود على مواضع النبض، ثم رُشّ «المسك الأبيض» فوقها: المسك يليّن العود ويحمله، كما لبسهما أهل الخليج دائماً."
+      },
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "A drop of Taif rose oil on the pulse points underneath makes a clean rose musk for every day.",
+        "how_ar": "قطرة من دهن الورد الطائفي على مواضع النبض تحته تصنع مسكاً وردياً نقياً لكل يوم."
+      },
+      {
+        "kind": "spray",
+        "productId": "oud-noir",
+        "how_en": "Worn under Oud Noir, it softens the smoke and lengthens the trail.",
+        "how_ar": "تحت «العود الأسود» يليّن الدخان ويُطيل الأثر."
+      }
+    ],
+    "palette": {
+      "from": "#3d3a3c",
+      "via": "#8f8a8c",
+      "to": "#efe9e6",
+      "glass": "#1c1a1b"
+    },
+    "year": 2024
+  }
+}

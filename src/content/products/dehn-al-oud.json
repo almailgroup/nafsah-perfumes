@@ -1,0 +1,94 @@
+{
+  "name_en": "Dehn Al Oud",
+  "name_ar": "دهن العود",
+  "tagline_en": "Cambodi oud oil, honeyed and resinous",
+  "tagline_ar": "دهن عود كمبودي، عسليّ وراتنجي",
+  "position": 14,
+  "images": [],
+  "sizes": [
+    {
+      "size": "tola",
+      "price": 120
+    },
+    {
+      "size": "quarter-tola",
+      "price": 35
+    },
+    {
+      "size": "sample",
+      "price": 6.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "bukhoor-oils",
+  "concentration": "attar",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Pure Cambodi oud oil, distilled from soaked agarwood and rested in glass for a year before it is bottled. Dried plum and wild honey at first, then soft leather and resin that stay on the skin well into the next day. One drop on each wrist is enough.",
+    "description_ar": "دهن عود كمبودي صافٍ، مقطَّر من خشب عود منقوع، يرتاح في الزجاج عاماً كاملاً قبل تعبئته. برقوق مجفّف وعسل برّي في البداية، ثم جلد ناعم وراتنج يبقيان على البشرة حتى اليوم التالي. قطرة على كل معصم تكفي.",
+    "topNotes": [
+      "dried-plum",
+      "honey"
+    ],
+    "heartNotes": [
+      "cambodi-oud"
+    ],
+    "baseNotes": [
+      "leather",
+      "resinous-woods"
+    ],
+    "longevity": 18,
+    "projectionSillage": "strong",
+    "heatResistance": 4,
+    "seasons": [
+      "summer",
+      "winter"
+    ],
+    "occasions": [
+      "diwaniya",
+      "wedding"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "bukhoor-oils",
+        "share": 55
+      },
+      {
+        "family": "oud-musk",
+        "share": 45
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Oud bukhoor",
+        "name_ar": "بخور العود",
+        "how_en": "Smoke the dishdasha or abaya over oud bukhoor, then a drop of oil on the wrists and behind the ears.",
+        "how_ar": "بخّر الدشداشة أو العباءة ببخور العود، ثم قطرة من الدهن على المعصمين وخلف الأذنين."
+      },
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Put the oil on first and spray Musc Blanc over it: the musk carries the oud into the night.",
+        "how_ar": "ضع الدهن أولاً ثم رُشّ «المسك الأبيض» فوقه: المسك يحمل العود إلى الليل."
+      },
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "One drop each of Dehn Al Oud and Taif rose oil on the same pulse point makes the classic ward and oud.",
+        "how_ar": "قطرة من دهن العود وقطرة من دهن الورد الطائفي على نقطة النبض نفسها تصنعان الورد والعود الكلاسيكي."
+      }
+    ],
+    "palette": {
+      "from": "#120c0a",
+      "via": "#3f2a1e",
+      "to": "#9c7a52",
+      "glass": "#0a0605"
+    },
+    "year": 2023
+  }
+}

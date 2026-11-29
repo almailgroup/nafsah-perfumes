@@ -1,0 +1,90 @@
+{
+  "name_en": "Citron de Mer",
+  "name_ar": "ليمون البحر",
+  "tagline_en": "Sicilian lemon over cold salt air",
+  "tagline_ar": "ليمون صقلي فوق هواء مالح بارد",
+  "position": 3,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 79.5
+    },
+    {
+      "size": "spray50",
+      "price": 49.5
+    },
+    {
+      "size": "sample",
+      "price": 3.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "men",
+  "family": "fresh-aquatic",
+  "concentration": "edp",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Built for heat. Cold-pressed lemon and yuzu snap against a mineral salt accord, then settle into sun-bleached driftwood, with ambroxan underneath to carry it across a room at noon.",
+    "description_ar": "صُنع للحرّ. ليمون معصور على البارد ويوزو ينقدحان على أكورد ملحي معدني، ثم يستقرّان على خشبٍ طافٍ بهتته الشمس، ومن تحتهما أمبروكسان يحمله عبر المكان في عزّ الظهيرة.",
+    "topNotes": [
+      "sicilian-lemon",
+      "yuzu",
+      "sea-salt"
+    ],
+    "heartNotes": [
+      "neroli",
+      "marine-accord"
+    ],
+    "baseNotes": [
+      "driftwood",
+      "ambrette-seed",
+      "ambroxan"
+    ],
+    "longevity": 7,
+    "projectionSillage": "beast",
+    "heatResistance": 5,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "office",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "fresh-aquatic",
+        "share": 80
+      },
+      {
+        "family": "amber",
+        "share": 20
+      }
+    ],
+    "layering": [
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Musc Blanc on the skin first, Citron de Mer over it: the musk holds the citrus past midday.",
+        "how_ar": "«المسك الأبيض» على البشرة أولاً ثم «ليمون البحر» فوقه: المسك يُمسك الحمضيات إلى ما بعد الظهر."
+      },
+      {
+        "kind": "bukhoor",
+        "name_en": "Light sandalwood bukhoor",
+        "name_ar": "بخور صندل خفيف",
+        "how_en": "Pass the ghutra briefly over a light sandalwood bukhoor in the morning; the citrus sits on top of the smoke without fighting it.",
+        "how_ar": "مرّر الغترة سريعاً فوق بخور صندل خفيف في الصباح، فتجلس الحمضيات فوق الدخان دون أن تتنازع معه."
+      }
+    ],
+    "palette": {
+      "from": "#1c4a4a",
+      "via": "#57a6a0",
+      "to": "#e6d98a",
+      "glass": "#10262a"
+    },
+    "year": 2022
+  }
+}

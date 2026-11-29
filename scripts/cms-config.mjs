@@ -5,7 +5,7 @@
  * every build (package.json "build"); YAML is a superset of JSON, so the file
  * is written as JSON.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { NOTE_LIST } from '../src/data/notes.js'
 import {
   CATEGORIES,
@@ -21,98 +21,132 @@ import {
 } from '../src/data/taxonomy.js'
 
 const root = new URL('..', import.meta.url)
-const products = JSON.parse(readFileSync(new URL('src/content/products.json', root), 'utf8')).products
+const productDir = new URL('src/content/products/', root)
+const products = readdirSync(productDir)
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => ({ id: file.replace(/\.json$/, ''), ...JSON.parse(readFileSync(new URL(file, productDir), 'utf8')) }))
+  .sort((a, b) => (a.position ?? 999) - (b.position ?? 999))
 
 const options = (list, label = (x) => x.en) => list.map((x) => ({ label: label(x), value: x.id }))
 const select = (name, label, list, extra = {}) => ({ name, label, widget: 'select', options: options(list), ...extra })
-const bilingual = (name, label, { widget = 'string', required = true, hint } = {}) => ({
-  name,
-  label,
-  widget: 'object',
-  required,
-  ...(hint ? { hint } : {}),
-  fields: [
-    { name: 'en', label: 'English', widget, required },
-    { name: 'ar', label: 'Arabic (العربية)', widget, required },
-  ],
-})
+// Each text in both languages, as two plain fields side by side in the form.
+const pair = (name, label, { widget = 'string', required = true, hint } = {}) => [
+  { name: `${name}_en`, label: `${label} (English)`, widget, required, ...(hint ? { hint } : {}) },
+  { name: `${name}_ar`, label: `${label} (Arabic — العربية)`, widget, required },
+]
 const kwd = (name, label, hint) => ({ name, label, widget: 'number', value_type: 'float', min: 0, step: 0.5, hint: hint ?? 'In KWD, e.g. 49.5' })
 
-const productOptions = products.map((p) => ({ label: `${p.name.en} (${p.id})`, value: p.id }))
+const productOptions = products.map((p) => ({ label: p.name_en, value: p.id }))
 const sizeOptions = FORMATS.map((f) => ({ label: `${f.en}${f.ml ? ` — ${f.ml} ml` : ''}`, value: f.id }))
 const noteOptions = NOTE_LIST.map((n) => ({ label: `${n.en} — ${n.ar}`, value: n.id }))
 const notes = (name, label) => ({ name, label, widget: 'select', multiple: true, options: noteOptions, required: false })
 
 const productFields = [
-  { name: 'id', label: 'Web name', widget: 'string', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'lowercase-with-dashes'], hint: 'Used in links. Do not change it once a product is live.' },
-  bilingual('name', 'Name'),
-  bilingual('tagline', 'Short description (one line on the card)'),
-  bilingual('description', 'Full description', { widget: 'text' }),
-  select('category', 'Category', CATEGORIES, { default: 'perfume' }),
-  select('gender', 'For', GENDERS),
-  select('family', 'Main family', FAMILIES),
-  {
-    name: 'familyProfile',
-    label: 'Family mix (shares add up to 100)',
-    widget: 'list',
-    summary: '{{fields.family}} {{fields.share}}%',
-    fields: [select('family', 'Family', FAMILIES), { name: 'share', label: 'Share %', widget: 'number', value_type: 'int', min: 0, max: 100 }],
-  },
-  select('concentration', 'Concentration', CONCENTRATIONS),
-  {
-    name: 'sizes',
-    label: 'Sizes and prices',
-    hint: 'Only the sizes ticked in Shop settings → Sizes on sale are shown on the site.',
-    widget: 'list',
-    summary: '{{fields.size}} — KWD {{fields.price}}',
-    fields: [{ name: 'size', label: 'Size', widget: 'select', options: sizeOptions }, kwd('price', 'Price')],
-  },
+  // The essentials, always open.
+  ...pair('name', 'Product name'),
+  ...pair('tagline', 'Short description', { hint: 'One line shown under the name on the product card.' }),
   {
     name: 'images',
-    label: 'Product photos',
-    hint: 'The first photo is shown on the product card and page. Square or 4:5, white or light grey background works best.',
+    label: 'Photos',
+    hint: 'The first photo is shown on the card and the product page. Square or 4:5, on a white or light grey background.',
     widget: 'list',
     required: false,
     field: { name: 'image', label: 'Photo', widget: 'image' },
   },
-  { name: 'bestseller', label: 'Best seller', widget: 'boolean', default: false },
-  { name: 'isNew', label: 'New arrival', widget: 'boolean', default: false },
-  { name: 'year', label: 'Year introduced', widget: 'number', value_type: 'int', min: 1900, max: 2100 },
-  notes('topNotes', 'Top notes'),
-  notes('heartNotes', 'Heart notes'),
-  notes('baseNotes', 'Base notes'),
-  { name: 'longevity', label: 'Longevity (hours on skin)', widget: 'number', value_type: 'int', min: 1, max: 48 },
-  select('projectionSillage', 'Projection', SILLAGE),
   {
-    name: 'heatResistance',
-    label: 'Heat resistance (1–5)',
+    name: 'sizes',
+    label: 'Price',
+    hint: 'Add the 50 ml price. Other sizes are kept but only shown when switched on in Shop settings.',
+    widget: 'list',
+    min: 1,
+    summary: '{{fields.size}} — KWD {{fields.price}}',
+    default: [{ size: 'spray50' }],
+    fields: [{ name: 'size', label: 'Size', widget: 'select', options: sizeOptions, default: 'spray50' }, kwd('price', 'Price (KWD)')],
+  },
+  select('category', 'Category', CATEGORIES, { default: 'perfume' }),
+  select('gender', 'For', GENDERS, { default: 'unisex' }),
+  select('family', 'Fragrance family', FAMILIES),
+  select('concentration', 'Concentration', CONCENTRATIONS, { default: 'edp' }),
+  { name: 'bestseller', label: 'Show in Best Sellers', widget: 'boolean', default: false },
+  { name: 'isNew', label: 'Show in New Arrivals', widget: 'boolean', default: false },
+  {
+    name: 'position',
+    label: 'Order in the shop',
     widget: 'number',
     value_type: 'int',
     min: 1,
-    max: 5,
-    hint: HEAT_SCALE.map((h) => `${h.value} = ${h.en}`).join(' · '),
-  },
-  select('seasons', 'Seasons', SEASONS, { multiple: true, required: false }),
-  select('occasions', 'Occasions', OCCASIONS, { multiple: true, required: false }),
-  {
-    name: 'layering',
-    label: 'Layering suggestions',
-    widget: 'list',
     required: false,
-    summary: '{{fields.kind}} {{fields.productId}}',
+    hint: 'Lower numbers come first. Leave empty to place it at the end.',
+  },
+  // Everything else, folded away until needed.
+  {
+    name: 'details',
+    label: 'Description & fragrance details',
+    widget: 'object',
+    collapsed: true,
+    required: false,
+    hint: 'Optional, but customers love them: the full description, the notes and how it wears.',
     fields: [
-      select('kind', 'Kind', LAYERING_KINDS),
-      { name: 'productId', label: 'Pair with (a Nafsah product)', widget: 'select', options: productOptions, required: false },
-      bilingual('name', 'Or name it (when not a Nafsah product)', { required: false }),
-      bilingual('how', 'How to layer', { widget: 'text' }),
+      ...pair('description', 'Full description', { widget: 'text', required: false }),
+      notes('topNotes', 'Top notes'),
+      notes('heartNotes', 'Heart notes'),
+      notes('baseNotes', 'Base notes'),
+      { name: 'longevity', label: 'Lasts on skin (hours)', widget: 'number', value_type: 'int', min: 1, max: 24, required: false, default: 8 },
+      select('projectionSillage', 'Projection', SILLAGE, { required: false, default: 'moderate' }),
+      {
+        name: 'heatResistance',
+        label: 'Holds up in the heat (1–5)',
+        widget: 'number',
+        value_type: 'int',
+        min: 1,
+        max: 5,
+        required: false,
+        default: 3,
+        hint: HEAT_SCALE.map((h) => `${h.value} = ${h.en}`).join(' · '),
+      },
+      select('seasons', 'Seasons', SEASONS, { multiple: true, required: false }),
+      select('occasions', 'Occasions', OCCASIONS, { multiple: true, required: false }),
     ],
   },
   {
-    name: 'palette',
-    label: 'Bottle colours (drawn bottle, shown in greys)',
+    name: 'advanced',
+    label: 'Advanced',
     widget: 'object',
     collapsed: true,
-    fields: ['from', 'via', 'to', 'glass'].map((name) => ({ name, label: name, widget: 'color' })),
+    required: false,
+    hint: 'Layering suggestions, the family mix, the drawn bottle’s colours and the year. Safe to leave as they are.',
+    fields: [
+      {
+        name: 'layering',
+        label: 'Layering suggestions',
+        widget: 'list',
+        required: false,
+        summary: '{{fields.kind}} {{fields.productId}}',
+        fields: [
+          select('kind', 'Kind', LAYERING_KINDS),
+          { name: 'productId', label: 'Pair with (a Nafsah product)', widget: 'select', options: productOptions, required: false },
+          ...pair('name', 'Or name it (when not a Nafsah product)', { required: false }),
+          ...pair('how', 'How to layer', { widget: 'text' }),
+        ],
+      },
+      {
+        name: 'familyProfile',
+        label: 'Family mix (shares add up to 100)',
+        widget: 'list',
+        required: false,
+        summary: '{{fields.family}} {{fields.share}}%',
+        fields: [select('family', 'Family', FAMILIES), { name: 'share', label: 'Share %', widget: 'number', value_type: 'int', min: 1, max: 100 }],
+      },
+      {
+        name: 'palette',
+        label: 'Drawn bottle colours (shown until a photo is added)',
+        widget: 'object',
+        required: false,
+        collapsed: true,
+        fields: ['from', 'via', 'to', 'glass'].map((name) => ({ name, label: name, widget: 'color', required: false })),
+      },
+      { name: 'year', label: 'Year introduced', widget: 'number', value_type: 'int', min: 1900, max: 2100, required: false },
+    ],
   },
 ]
 
@@ -120,22 +154,44 @@ const config = {
   backend: { name: 'github', repo: 'almailgroup/nafsah-perfumes', branch: 'main' },
   site_url: 'https://www.nafsah.com',
   display_url: 'https://www.nafsah.com',
-  logo: { src: '/favicon-32.png' },
+  app_title: 'NAFSAH Admin',
+  logo: { src: '/admin/logo.png' },
+  slug: { encoding: 'ascii', clean_accents: true },
   media_folder: 'public/images/products',
   public_folder: '/images/products',
   collections: [
     {
+      name: 'products',
+      label: 'Products',
+      label_singular: 'Product',
+      icon: 'local_mall',
+      description: 'Every perfume in the shop. Click one to edit it, or “New Product” to add one.',
+      folder: 'src/content/products',
+      extension: 'json',
+      format: 'json',
+      create: true,
+      delete: true,
+      slug: '{{fields.name_en}}',
+      identifier_field: 'name_en',
+      summary: '{{name_en}}',
+      thumbnail: 'images.*',
+      sortable_fields: { fields: ['position', 'name_en'], default: { field: 'position', direction: 'ascending' } },
+      view_filters: [
+        { label: 'Best Sellers', field: 'bestseller', pattern: true },
+        { label: 'New Arrivals', field: 'isNew', pattern: true },
+        { label: 'Women', field: 'gender', pattern: 'women' },
+        { label: 'Men', field: 'gender', pattern: 'men' },
+        { label: 'Unisex', field: 'gender', pattern: 'unisex' },
+      ],
+      editor: { preview: false },
+      fields: productFields,
+    },
+    {
       name: 'shop',
-      label: 'Shop',
+      label: 'Offers & settings',
+      icon: 'sell',
       editor: { preview: false },
       files: [
-        {
-          name: 'products',
-          label: 'Products',
-          file: 'src/content/products.json',
-          format: 'json',
-          fields: [{ name: 'products', label: 'Products', widget: 'list', summary: '{{fields.name.en}}', fields: productFields }],
-        },
         {
           name: 'deals',
           label: 'Deals',
@@ -168,11 +224,11 @@ const config = {
               label: 'Bundles',
               widget: 'list',
               required: false,
-              summary: '{{fields.name.en}} — KWD {{fields.price}}',
+              summary: '{{fields.name_en}} — KWD {{fields.price}}',
               fields: [
                 { name: 'id', label: 'Web name', widget: 'string', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'lowercase-with-dashes'] },
-                bilingual('name', 'Name'),
-                bilingual('blurb', 'Description', { widget: 'text' }),
+                ...pair('name', 'Name'),
+                ...pair('blurb', 'Description', { widget: 'text' }),
                 {
                   name: 'items',
                   label: 'Products in the bundle',

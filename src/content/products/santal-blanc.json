@@ -1,0 +1,94 @@
+{
+  "name_en": "Santal Blanc",
+  "name_ar": "الصندل الأبيض",
+  "tagline_en": "Creamy sandalwood, worn like linen",
+  "tagline_ar": "صندل كريمي يُلبس كالكتّان",
+  "position": 5,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 95
+    },
+    {
+      "size": "spray50",
+      "price": 59
+    },
+    {
+      "size": "sample",
+      "price": 4
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "french-arabic",
+  "concentration": "edp",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Sandalwood without the smoke. Iris gives it a powdery softness that makes it read closer to skin than to wood.",
+    "description_ar": "خشب صندل بلا دخان. السوسن يمنحه نعومة بودرية تجعله أقرب إلى البشرة منه إلى الخشب.",
+    "topNotes": [
+      "violet-leaf",
+      "cardamom"
+    ],
+    "heartNotes": [
+      "mysore-sandalwood",
+      "iris"
+    ],
+    "baseNotes": [
+      "cedar",
+      "tonka",
+      "musk"
+    ],
+    "longevity": 9,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer",
+      "winter"
+    ],
+    "occasions": [
+      "office",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "french-arabic",
+        "share": 55
+      },
+      {
+        "family": "oud-musk",
+        "share": 25
+      },
+      {
+        "family": "rose",
+        "share": 20
+      }
+    ],
+    "layering": [
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "Taif rose oil on the pulse points under Santal Blanc: rose over sandalwood, a pairing older than the bottle.",
+        "how_ar": "دهن الورد الطائفي على نقاط النبض تحت «الصندل الأبيض»: ورد فوق صندل، اقتران أقدم من القارورة نفسها."
+      },
+      {
+        "kind": "bukhoor",
+        "name_en": "Sandalwood bukhoor",
+        "name_ar": "بخور الصندل",
+        "how_en": "Give the dishdasha a short pass of sandalwood bukhoor, then one light spray for the office.",
+        "how_ar": "مرّر الدشداشة مروراً قصيراً فوق بخور الصندل، ثم رشّة خفيفة واحدة للعمل."
+      }
+    ],
+    "palette": {
+      "from": "#4c4132",
+      "via": "#a2907a",
+      "to": "#e8dcc6",
+      "glass": "#241f18"
+    },
+    "year": 2020
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name_en": "Cèdre Fumé",
+  "name_ar": "الأرز المدخّن",
+  "tagline_en": "Atlas cedar drawn through woodsmoke",
+  "tagline_ar": "أرز أطلسي مسحوب عبر دخان الحطب",
+  "position": 9,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 89.5
+    },
+    {
+      "size": "spray50",
+      "price": 55.5
+    },
+    {
+      "size": "sample",
+      "price": 4
+    }
+  ],
+  "category": "perfume",
+  "gender": "men",
+  "family": "french-arabic",
+  "concentration": "edp",
+  "bestseller": false,
+  "isNew": true,
+  "details": {
+    "description_en": "Birch tar gives the cedar its smoke; oakmoss keeps it damp rather than ashen. Closer to a forest floor than a fireplace.",
+    "description_ar": "قطران البتولا يمنح الأرز دخانه، وطحلب البلوط يبقيه رطباً لا رمادياً. أقرب إلى أرض الغابة منه إلى الموقد.",
+    "topNotes": [
+      "juniper",
+      "black-pepper"
+    ],
+    "heartNotes": [
+      "atlas-cedar",
+      "cypress",
+      "birch-tar",
+      "frankincense"
+    ],
+    "baseNotes": [
+      "vetiver",
+      "oakmoss",
+      "hindi-oud",
+      "ambergris"
+    ],
+    "longevity": 9,
+    "projectionSillage": "strong",
+    "heatResistance": 3,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "diwaniya",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "french-arabic",
+        "share": 45
+      },
+      {
+        "family": "oud-musk",
+        "share": 35
+      },
+      {
+        "family": "bukhoor-oils",
+        "share": 20
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Frankincense (luban)",
+        "name_ar": "بخور اللبان",
+        "how_en": "Burn a few grains of frankincense and hold the dishdasha over the smoke; Cèdre Fumé picks up where the smoke leaves off.",
+        "how_ar": "أحرق حبّات من اللبان وبخّر الدشداشة بدخانها، فيكمل «الأرز المدخّن» من حيث ينتهي الدخان."
+      },
+      {
+        "kind": "attar",
+        "productId": "dehn-al-oud",
+        "how_en": "A drop of Dehn Al Oud on the wrists makes the cedar darker and longer for an evening at the diwaniya.",
+        "how_ar": "قطرة من دهن العود على المعصمين تجعل الأرز أعمق وأطول ثباتاً لسهرة في الديوانية."
+      }
+    ],
+    "palette": {
+      "from": "#23302a",
+      "via": "#5e7361",
+      "to": "#c3cbb8",
+      "glass": "#141c18"
+    },
+    "year": 2023
+  }
+}

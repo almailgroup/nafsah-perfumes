@@ -1,0 +1,91 @@
+{
+  "name_en": "Bergamote d'Or",
+  "name_ar": "البرغموت الذهبي",
+  "tagline_en": "Gilded bergamot with a honeyed finish",
+  "tagline_ar": "برغموت مذهّب بنهاية عسلية",
+  "position": 7,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 85
+    },
+    {
+      "size": "spray50",
+      "price": 53
+    },
+    {
+      "size": "sample",
+      "price": 3.5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "fresh-aquatic",
+  "concentration": "edt",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Calabrian bergamot rounded with a raw honey accord so the citrus never turns thin. Bright for an hour, golden for four more.",
+    "description_ar": "برغموت كالابري يُدوَّر بأكورد عسل خام كي لا يرقّ الحمضي أبداً. ساطع لساعة، وذهبيّ لأربع ساعات بعدها.",
+    "topNotes": [
+      "calabrian-bergamot",
+      "blood-orange"
+    ],
+    "heartNotes": [
+      "orange-blossom",
+      "honey"
+    ],
+    "baseNotes": [
+      "amberwood",
+      "white-musk"
+    ],
+    "longevity": 5,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "office",
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "fresh-aquatic",
+        "share": 65
+      },
+      {
+        "family": "gourmand",
+        "share": 20
+      },
+      {
+        "family": "rose",
+        "share": 15
+      }
+    ],
+    "layering": [
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Musc Blanc underneath stretches the golden drydown through a summer working day.",
+        "how_ar": "«المسك الأبيض» تحته يُطيل الختام الذهبي طوال يوم عمل صيفي."
+      },
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "A dab of Taif rose oil on the wrists turns the orange blossom into a soft rose for the evening.",
+        "how_ar": "لمسة من دهن الورد الطائفي على المعصمين تحوّل زهر البرتقال إلى وردة ناعمة للمساء."
+      }
+    ],
+    "palette": {
+      "from": "#6b4a10",
+      "via": "#d9a32c",
+      "to": "#f7e6a8",
+      "glass": "#2e2109"
+    },
+    "year": 2022
+  }
+}

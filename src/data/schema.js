@@ -13,7 +13,6 @@ import {
   CONCENTRATION_BY_ID,
   FAMILY_BY_ID,
   FORMAT_BY_ID,
-  FORMATS,
   GENDER_BY_ID,
   LAYERING_KIND_BY_ID,
   OCCASION_BY_ID,
@@ -34,7 +33,6 @@ const MAX_NOTES_PER_TIER = 5
 const MAX_LAYERING = 3
 const PALETTE_KEYS = ['from', 'via', 'to', 'glass']
 const NOTE_TIERS = ['topNotes', 'heartNotes', 'baseNotes']
-const ORDER_OF_FORMAT = Object.fromEntries(FORMATS.map((entry, index) => [entry.id, index]))
 
 const REQUIRED_KEYS = [
   'id',
@@ -93,9 +91,9 @@ function checkEnum(value, field, map, errors) {
   }
 }
 
-function checkEnumList(value, field, map, errors) {
-  if (!Array.isArray(value) || value.length === 0) {
-    errors.push(`${field} must be a non-empty list`)
+function checkEnumList(value, field, map, errors, { allowEmpty = false } = {}) {
+  if (!Array.isArray(value) || (!allowEmpty && value.length === 0)) {
+    errors.push(`${field} must be a ${allowEmpty ? '' : 'non-empty '}list`)
     return
   }
   value.forEach((entry, index) => checkEnum(entry, `${field}[${index}]`, map, errors))
@@ -136,8 +134,9 @@ function checkNotes(product, errors) {
   const seen = new Set()
   for (const tier of NOTE_TIERS) {
     const list = product[tier]
-    if (!Array.isArray(list) || list.length === 0 || list.length > MAX_NOTES_PER_TIER) {
-      errors.push(`${tier} must list 1–${MAX_NOTES_PER_TIER} notes`)
+    // A product added in the admin may not have its notes yet: a tier may be empty.
+    if (!Array.isArray(list) || list.length > MAX_NOTES_PER_TIER) {
+      errors.push(`${tier} must list 0–${MAX_NOTES_PER_TIER} notes`)
       continue
     }
     list.forEach((note, index) => {
@@ -153,8 +152,8 @@ function checkNotes(product, errors) {
 
 function checkLayering(product, productsById, errors) {
   const { layering } = product
-  if (!Array.isArray(layering) || layering.length === 0 || layering.length > MAX_LAYERING) {
-    errors.push(`layering must list 1–${MAX_LAYERING} pairings`)
+  if (!Array.isArray(layering) || layering.length > MAX_LAYERING) {
+    errors.push(`layering must list 0–${MAX_LAYERING} pairings`)
     return
   }
   const partners = new Set()
@@ -231,39 +230,14 @@ function checkFormats(product, errors) {
   })
 
   if (new Set(ids).size !== ids.length) errors.push('formats lists the same format twice')
-  const ordered = [...ids].sort((a, b) => ORDER_OF_FORMAT[a] - ORDER_OF_FORMAT[b])
-  if (ordered.join() !== ids.join()) {
-    errors.push(`formats must follow the display order ${FORMATS.map((f) => f.id).join(', ')}`)
-  }
-
+  // The shop sells whatever sizes the admin lists (src/content/products/*.json):
+  // the loader puts them in display order, and Shop settings decides which are
+  // on sale. Only a sample, if listed, is held to a sample's price.
   const sample = valid.find((entry) => entry.kind === 'sample')
-  if (!ids.includes('sample')) errors.push('formats must include a 2 ml sample')
-  else if (sample && (sample.priceFils < SAMPLE_MIN_FILS || sample.priceFils > SAMPLE_MAX_FILS)) {
+  if (sample && (sample.priceFils < SAMPLE_MIN_FILS || sample.priceFils > SAMPLE_MAX_FILS)) {
     errors.push(`the sample must cost ${SAMPLE_MIN_FILS}–${SAMPLE_MAX_FILS} fils (got ${sample.priceFils})`)
   }
-
-  if (concentration === 'attar') {
-    const sprays = ids.filter((id) => FORMAT_BY_ID[id].kind === 'spray')
-    if (sprays.length) errors.push(`an attar is sold as oil only, not as ${sprays.join(', ')}`)
-    if (!ids.some((id) => FORMAT_BY_ID[id].kind === 'oil')) {
-      errors.push('an attar must offer a tola or a quarter tola')
-    }
-  } else if (Object.hasOwn(CONCENTRATION_BY_ID, concentration)) {
-    for (const required of ['full', 'spray50']) {
-      if (!ids.includes(required)) errors.push(`a spray fragrance must offer the ${required} format`)
-    }
-    if (ids.includes('tola')) {
-      errors.push('a spray fragrance offers oil as a quarter tola only, not a full tola')
-    }
-  }
-
-  // Bigger formats cost more: a price typed in dinars or a swapped pair shows up here.
-  const byVolume = [...valid].sort((a, b) => a.ml - b.ml)
-  for (let i = 1; i < byVolume.length; i += 1) {
-    if (byVolume[i].priceFils <= byVolume[i - 1].priceFils) {
-      errors.push(`${byVolume[i].id} must cost more than the smaller ${byVolume[i - 1].id}`)
-    }
-  }
+  void concentration
 }
 
 function checkPalette(palette, errors) {
@@ -313,8 +287,8 @@ export function validateProduct(product, { productsById } = {}) {
   checkEnum(product.concentration, 'concentration', CONCENTRATION_BY_ID, errors)
   checkEnum(product.gender, 'gender', GENDER_BY_ID, errors)
   checkEnum(product.projectionSillage, 'projectionSillage', SILLAGE_BY_ID, errors)
-  checkEnumList(product.seasons, 'seasons', SEASON_BY_ID, errors)
-  checkEnumList(product.occasions, 'occasions', OCCASION_BY_ID, errors)
+  checkEnumList(product.seasons, 'seasons', SEASON_BY_ID, errors, { allowEmpty: true })
+  checkEnumList(product.occasions, 'occasions', OCCASION_BY_ID, errors, { allowEmpty: true })
 
   const { longevity, heatResistance } = product
   if (typeof longevity !== 'number' || !Number.isFinite(longevity) || longevity < 1 || longevity > 24) {

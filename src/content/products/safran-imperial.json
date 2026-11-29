@@ -1,0 +1,104 @@
+{
+  "name_en": "Safran Impérial",
+  "name_ar": "الزعفران الإمبراطوري",
+  "tagline_en": "Saffron threads over warm spice",
+  "tagline_ar": "خيوط زعفران فوق توابل دافئة",
+  "position": 8,
+  "images": [],
+  "sizes": [
+    {
+      "size": "full",
+      "price": 129
+    },
+    {
+      "size": "spray50",
+      "price": 83
+    },
+    {
+      "size": "quarter-tola",
+      "price": 32
+    },
+    {
+      "size": "sample",
+      "price": 5
+    }
+  ],
+  "category": "perfume",
+  "gender": "unisex",
+  "family": "french-arabic",
+  "concentration": "extrait",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "Saffron at full strength, tempered by rose absolute and cinnamon bark. A cold-weather fragrance with a long, dry finish.",
+    "description_ar": "زعفران بكامل قوّته، يلطّفه مطلق الورد ولحاء القرفة. عطر للطقس البارد بخاتمة جافّة طويلة.",
+    "topNotes": [
+      "saffron",
+      "nutmeg",
+      "pink-pepper"
+    ],
+    "heartNotes": [
+      "rose-absolute",
+      "cinnamon-bark"
+    ],
+    "baseNotes": [
+      "hindi-oud",
+      "amber",
+      "patchouli"
+    ],
+    "longevity": 12,
+    "projectionSillage": "beast",
+    "heatResistance": 3,
+    "seasons": [
+      "winter"
+    ],
+    "occasions": [
+      "diwaniya",
+      "wedding"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "french-arabic",
+        "share": 50
+      },
+      {
+        "family": "oud-musk",
+        "share": 30
+      },
+      {
+        "family": "rose",
+        "share": 20
+      }
+    ],
+    "layering": [
+      {
+        "kind": "bukhoor",
+        "name_en": "Oud bukhoor",
+        "name_ar": "بخور العود",
+        "how_en": "Smoke the dishdasha and ghutra over oud bukhoor, then spray Safran Impérial on the chest.",
+        "how_ar": "بخّر الدشداشة والغترة ببخور العود، ثم رُشّ «الزعفران الإمبراطوري» على الصدر."
+      },
+      {
+        "kind": "attar",
+        "productId": "ward-taifi",
+        "how_en": "Taif rose oil on the pulse points draws the rose absolute forward through the saffron.",
+        "how_ar": "دهن الورد الطائفي على نقاط النبض يُبرز مطلق الورد من خلال الزعفران."
+      },
+      {
+        "kind": "spray",
+        "productId": "musc-blanc",
+        "how_en": "Musc Blanc first on the skin rounds the spice for a wedding that runs past midnight.",
+        "how_ar": "«المسك الأبيض» أولاً على البشرة يليّن التوابل لعرسٍ يمتدّ إلى ما بعد منتصف الليل."
+      }
+    ],
+    "palette": {
+      "from": "#63200f",
+      "via": "#c2502a",
+      "to": "#f0b169",
+      "glass": "#2d0f08"
+    },
+    "year": 2021
+  }
+}
