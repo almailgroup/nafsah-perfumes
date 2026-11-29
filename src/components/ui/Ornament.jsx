@@ -65,7 +65,7 @@ export function LinkCta({ to, href, onClick, children, tone = 'paper', arrow = t
   const Arrow = isRtl ? ArrowLeft : ArrowRight
   const onDark = tone === 'dark'
   const classes = classNames(
-    'group relative inline-flex items-center gap-3 pb-2 t-eyebrow transition-colors duration-400 ease-house',
+    'tap group relative inline-flex items-center gap-3 pb-2 t-eyebrow transition-colors duration-400 ease-house',
     'border-b',
     onDark ? 'border-snow-300/50 text-snow-50' : 'border-snow-400/70 text-ink-950',
     className,

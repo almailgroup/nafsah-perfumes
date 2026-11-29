@@ -61,6 +61,18 @@ describe('the homepage', () => {
     expect(section).not.toContain('>Women’s<')
   })
 
+  it('lays each section out as one row to swipe on a phone and a grid from sm', () => {
+    const html = renderHome()
+    const lists = [...html.matchAll(/<ul class="([^"]*)"/g)].map(([, cls]) => cls)
+    const rows = lists.filter((cls) => cls.includes('snap-x'))
+    // Bundles, New Arrivals and Best Sellers (the tests hold no deals, so Deals is not shown).
+    expect(rows.length).toBe(3)
+    for (const cls of rows) {
+      expect(cls).toMatch(/\boverflow-x-auto\b/)
+      expect(cls).toMatch(/\bsm:grid\b/)
+    }
+  })
+
   it('lists the new arrivals, the best sellers and every bundle on sale', () => {
     const html = renderHome()
     for (const product of PRODUCTS.filter((p) => p.isNew || p.bestseller)) expect(html).toContain(product.name.en)

@@ -100,7 +100,7 @@ export default function Header({ onOpenProduct }) {
           </div>
 
           {/* Centre: the wordmark, at the file's own proportions so nothing shifts as it loads. */}
-          <Link to={HOME} aria-current={current(path === HOME)} className="block shrink-0 leading-none">
+          <Link to={HOME} aria-current={current(path === HOME)} className="tap block shrink-0 leading-none">
             <img
               src={HEADER_LOGO.src}
               alt={t('brand')}

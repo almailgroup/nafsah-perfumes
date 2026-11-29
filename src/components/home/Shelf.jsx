@@ -45,6 +45,14 @@ function Chip({ pressed, onClick, children, count }) {
  * to         the "View all" address, or none
  * tone       'paper' (white ground) or 'fog'
  */
+/**
+ * On a phone a section is one row to swipe through, two cards and the edge
+ * of the next in view, snapping card by card and running to the screen's
+ * edges; from sm it is the grid. Keeps the home page short on a phone.
+ */
+export const SWIPE_ROW =
+  '-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto px-[var(--gutter)] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0'
+
 export default function Shelf({ id, title, lede, products, to, tone = 'paper', onOpenProduct }) {
   const { t, tc } = useLocale()
   const titleId = useId()
@@ -119,9 +127,9 @@ export default function Shelf({ id, title, lede, products, to, tone = 'paper', o
           {tc('catalogue.count', shown.length)}
         </p>
         {shown.length ? (
-          <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:mt-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-8">
+          <ul className={classNames(SWIPE_ROW, 'mt-8 gap-x-3 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-8')}>
             {shown.slice(0, 8).map((product, index) => (
-              <Reveal as="li" key={product.id} delay={(index % 4) * 70} className="min-w-0">
+              <Reveal as="li" key={product.id} delay={(index % 4) * 70} className="w-[44%] min-w-0 shrink-0 snap-start sm:w-auto">
                 <ProductCard product={product} onOpen={onOpenProduct} />
               </Reveal>
             ))}

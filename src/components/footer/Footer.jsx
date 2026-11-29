@@ -45,6 +45,10 @@ const readWideOnServer = () => true
 const LINK =
   'nav-link font-sans text-[15px] leading-[1.45] text-snow-200 transition-colors duration-300 hover:text-snow-50 focus-visible:text-snow-50 [--nav-rule-bottom:-5px] rtl:font-sans-ar rtl:text-[14.5px] rtl:[--nav-rule-bottom:-3px]'
 
+// The email and phone, one above the other: real padding rather than .tap,
+// so the two touch targets do not overlap. The rule drops by the padding.
+const STACKED = 'py-2.5 [--nav-rule-bottom:7px] rtl:[--nav-rule-bottom:8px]'
+
 const SMALL_LINK =
   'nav-link t-small text-snow-300 transition-colors duration-300 hover:text-snow-50 focus-visible:text-snow-50 [--nav-rule-bottom:-3px] rtl:[--nav-rule-bottom:-2px]'
 
@@ -53,7 +57,7 @@ const SMALL_LINK =
 const LATIN = '[[dir=rtl]_&]:font-sans'
 
 const CHIP =
-  'inline-flex h-8 items-center border border-snow-50/20 px-3 font-sans text-[10px] font-medium uppercase tracking-wide2 text-snow-200'
+  'inline-flex h-8 items-center border border-snow-50/20 px-3 font-sans text-[11px] font-medium uppercase tracking-wide2 text-snow-200'
 
 /** A plain left click: the only one an in-page jump should take over. */
 const plainClick = (event) =>
@@ -209,7 +213,7 @@ function PrivateList() {
             />
             <button
               type="submit"
-              className="group -me-1 inline-flex shrink-0 items-center gap-3 px-1 py-3 t-eyebrow text-snow-50 transition-colors duration-300 hover:text-snow-300"
+              className="tap group -me-1 inline-flex shrink-0 items-center gap-3 px-1 py-3 t-eyebrow text-snow-50 transition-colors duration-300 hover:text-snow-300"
             >
               {subscribed ? (
                 <>
@@ -272,12 +276,12 @@ function House() {
           <span className="sr-only">{t('hoursLabel')}: </span>
           {t('boutiqueHours')}
         </p>
-        <p className="mt-4 flex flex-col items-start gap-2 sm:mt-5">
-          <a href={`mailto:${EMAIL}`} className={classNames(SMALL_LINK, LATIN)} dir="ltr">
+        <p className="mt-2.5 flex flex-col items-start sm:mt-3.5">
+          <a href={`mailto:${EMAIL}`} className={classNames(SMALL_LINK, STACKED, LATIN)} dir="ltr">
             <span className="sr-only">{t('emailLabel')}: </span>
             {EMAIL}
           </a>
-          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className={classNames(SMALL_LINK, LATIN)} dir="ltr">
+          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className={classNames(SMALL_LINK, STACKED, LATIN)} dir="ltr">
             <span className="sr-only">{t('phoneLabel')}: </span>
             {PHONE}
           </a>
@@ -345,10 +349,10 @@ export default function Footer({ onGoToSection }) {
           </div>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
             <p className="t-small basis-full text-snow-300 sm:basis-auto">{t('rights', { year })}</p>
-            <Link to={PRIVACY} className={SMALL_LINK}>
+            <Link to={PRIVACY} className={classNames(SMALL_LINK, 'tap')}>
               {t('privacy')}
             </Link>
-            <Link to={TERMS} className={SMALL_LINK}>
+            <Link to={TERMS} className={classNames(SMALL_LINK, 'tap')}>
               {t('terms')}
             </Link>
           </div>

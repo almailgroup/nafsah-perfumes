@@ -89,7 +89,7 @@ export default function ProductCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col pt-3.5 sm:pt-4">
-        <p className="mb-1 truncate font-sans text-[10.5px] font-medium uppercase leading-none tracking-[0.14em] text-snow-600 rtl:font-sans-ar rtl:text-[12px] rtl:normal-case rtl:tracking-normal sm:text-[11px]">
+        <p className="mb-1.5 font-sans text-[11px] font-medium uppercase leading-[1.35] tracking-[0.12em] text-snow-600 rtl:font-sans-ar rtl:text-[12px] rtl:normal-case rtl:tracking-normal sm:text-[11px]">
           {cardTag(product, t)}
         </p>
         <Heading
@@ -100,7 +100,7 @@ export default function ProductCard({
             type="button"
             onClick={open}
             aria-haspopup="dialog"
-            className="text-start decoration-1 underline-offset-[5px] hover:underline"
+            className="tap text-start decoration-1 underline-offset-[5px] hover:underline"
           >
             {name}
             <span className="sr-only"> — {t('viewDetails')}</span>

@@ -46,7 +46,7 @@ export default function LanguageSelector({ className }) {
         lang={other.code}
         onClick={() => choose(other.code)}
         className={classNames(
-          'flex h-10 items-center gap-1.5 px-1.5 text-ink-950 transition-colors duration-300 hover:text-snow-600',
+          'tap flex h-10 items-center gap-1.5 px-1.5 text-ink-950 transition-colors duration-300 hover:text-snow-600',
           className,
         )}
       >

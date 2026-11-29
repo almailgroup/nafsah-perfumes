@@ -137,7 +137,8 @@ export default function ShopPage({ catalogue, onOpenProduct, preset = null }) {
       </p>
 
       <Wrap className="pt-5 sm:pt-8">
-        <PromoBanners />
+        {/* Compact on a phone, so the products are a short scroll away. */}
+        <PromoBanners compact />
 
         <CategoryTabs
           category={category}

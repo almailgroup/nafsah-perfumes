@@ -51,7 +51,7 @@ export default function AnnouncementBar() {
       <div className="mx-auto flex min-h-10 max-w-[1560px] items-center gap-3 px-5 py-1.5 sm:px-9">
         {/* Balances the control at the far end, so the message stays centred.
             A phone needs the width for the message more than the symmetry. */}
-        <span aria-hidden="true" className="hidden w-7 shrink-0 sm:block" />
+        <span aria-hidden="true" className="hidden w-10 shrink-0 sm:block" />
 
         <div aria-hidden="true" className="grid flex-1">
           {messages.map((message, i) => {
@@ -82,7 +82,7 @@ export default function AnnouncementBar() {
             type="button"
             onClick={() => setPlaying((value) => !value)}
             aria-label={playing ? t('announcePause') : t('announcePlay')}
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-snow-50/80 transition-colors duration-300 hover:bg-ink-800 hover:text-snow-50 focus-visible:ring-snow-50 focus-visible:ring-offset-ink-950"
+            className="tap -my-1.5 grid h-10 w-10 shrink-0 place-items-center rounded-full text-snow-50/80 transition-colors duration-300 hover:bg-ink-800 hover:text-snow-50 focus-visible:ring-snow-50 focus-visible:ring-offset-ink-950"
           >
             {playing ? (
               <Pause aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -91,7 +91,7 @@ export default function AnnouncementBar() {
             )}
           </button>
         ) : (
-          <span aria-hidden="true" className="hidden w-7 shrink-0 sm:block" />
+          <span aria-hidden="true" className="hidden w-10 shrink-0 sm:block" />
         )}
       </div>
     </section>

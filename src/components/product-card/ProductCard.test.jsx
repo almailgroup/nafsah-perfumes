@@ -193,7 +193,7 @@ describe('ProductCard v4', () => {
   })
 
   it('says what it is and who it is for above the name', () => {
-    const tag = (html) => text(html.match(/<p class="mb-1 truncate[^"]*">(.*?)<\/p>/)[1])
+    const tag = (html) => text(html.match(/<p class="mb-1\.5 font-sans[^"]*">(.*?)<\/p>/)[1])
     expect(tag(card('oud-noir'))).toBe(`Perfume · ${translate('en', `shop.card.wearer.${OUD.gender}`)}`)
     expect(tag(card('rose-veil-all-over'))).toBe('All Over Spray · Women’s')
     expect(tag(card('majlis-oud-home'))).toBe('Home Spray')

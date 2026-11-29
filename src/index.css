@@ -239,6 +239,24 @@
    * the link carries. The default suits a link with none (the footer); the
    * header row carries py-3 and sets its own.
    */
+  /*
+   * A touch target of at least 44 × 44 px (WCAG 2.5.5, Apple and Google's
+   * minimum) around a control drawn smaller, without moving anything: an
+   * invisible ::before centred on it. ::after stays free for .nav-link's rule.
+   */
+  .tap {
+    position: relative;
+  }
+  .tap::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
   .nav-link {
     @apply relative inline-block;
     --nav-rule-bottom: -2px;
@@ -396,6 +414,15 @@
     @apply inline-flex items-center justify-center gap-2.5 border border-ink-950 px-8 py-3.5 font-sans
            text-[11px] font-medium uppercase tracking-wide2 text-ink-950 transition-colors duration-300
            hover:bg-ink-950 hover:text-snow-50;
+  }
+
+  /* Button labels a step up on a phone, as the eyebrows are. */
+  @media (max-width: 639px) {
+    .btn-ink,
+    .btn-paper,
+    .btn-outline {
+      font-size: 0.75rem;
+    }
   }
 
   [dir='rtl'] .btn-ink,
@@ -563,6 +590,14 @@
     line-height: 1.4;
     letter-spacing: 0.16em;
     font-feature-settings: 'lnum', 'tnum';
+  }
+
+  /* A step up on a phone, where 11px capitals are hard to read at arm's length. */
+  @media (max-width: 639px) {
+    .t-eyebrow,
+    .ticket {
+      font-size: 0.75rem;
+    }
   }
 
   [dir='rtl'] .t-eyebrow {

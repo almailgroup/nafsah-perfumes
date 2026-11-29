@@ -89,22 +89,22 @@ function useBanners() {
 }
 
 /** The banner's words: eyebrow, title, one line and the button. */
-function BannerCopy({ banner, headingLevel: Heading, dark }) {
+function BannerCopy({ banner, headingLevel: Heading, dark, compact }) {
   return (
     <div className="min-w-0">
       <Eyebrow tone={dark ? 'dark' : 'paper'}>{banner.eyebrow}</Eyebrow>
       <Heading className="t-h2x mt-3 text-balance text-[clamp(1.6rem,1rem+3vw,3.4rem)] sm:mt-4">{banner.title}</Heading>
-      <p className={classNames('t-copy mt-3 max-w-[42ch] sm:mt-4', dark ? 'text-snow-300' : 'text-snow-600')}>
+      <p className={classNames('t-copy mt-3 max-w-[42ch] sm:mt-4', compact && 'max-sm:hidden', dark ? 'text-snow-300' : 'text-snow-600')}>
         {banner.body}
       </p>
-      <Link to={banner.to} className={classNames('mt-6 w-full sm:mt-8 sm:w-auto', dark ? 'btn-paper' : 'btn-ink')}>
+      <Link to={banner.to} className={classNames(compact ? 'mt-4' : 'mt-6', 'w-full sm:mt-8 sm:w-auto', dark ? 'btn-paper' : 'btn-ink')}>
         {banner.cta}
       </Link>
     </div>
   )
 }
 
-function Banner({ banner, headingLevel }) {
+function Banner({ banner, headingLevel, compact }) {
   const dark = banner.tone === 'dark'
 
   // The collection banner: the words on the left, the picture on the right
@@ -113,8 +113,8 @@ function Banner({ banner, headingLevel }) {
   if (banner.image) {
     return (
       <div className="on-dark grid h-full items-center overflow-hidden bg-ink-950 text-snow-50 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="order-2 px-6 py-8 sm:px-10 sm:py-10 lg:order-1 lg:py-12 lg:pe-6 lg:ps-16">
-          <BannerCopy banner={banner} headingLevel={headingLevel} dark />
+        <div className={classNames('order-2 px-6 sm:px-10 sm:py-10 lg:order-1 lg:py-12 lg:pe-6 lg:ps-16', compact ? 'py-6' : 'py-8')}>
+          <BannerCopy banner={banner} headingLevel={headingLevel} dark compact={compact} />
         </div>
         <picture className="order-1 block aspect-[16/9] w-full lg:order-2">
           <source type="image/webp" srcSet={`${banner.image.webp800} 800w, ${banner.image.webp} 1600w`} sizes="(min-width: 1024px) 60vw, 100vw" />
@@ -135,11 +135,12 @@ function Banner({ banner, headingLevel }) {
   return (
     <div
       className={classNames(
-        'grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 overflow-hidden px-6 py-8 sm:gap-x-10 sm:px-10 sm:py-10 lg:px-16 lg:py-12',
+        'grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 overflow-hidden px-6 sm:gap-x-10 sm:px-10 sm:py-10 lg:px-16 lg:py-12',
+        compact ? 'py-6' : 'py-8',
         dark ? 'on-dark bg-ink-950 text-snow-50' : 'bg-snow-100 text-ink-950',
       )}
     >
-      <BannerCopy banner={banner} headingLevel={headingLevel} dark={dark} />
+      <BannerCopy banner={banner} headingLevel={headingLevel} dark={dark} compact={compact} />
       <ArchVial
         product={banner.product}
         tone={dark ? 'dark' : 'paper'}
@@ -158,8 +159,10 @@ function Banner({ banner, headingLevel }) {
  * heading and one link.
  *
  * headingLevel  the element for each banner's title (h2 by default)
+ * compact       on a phone, drop the body line and tighten the padding, so
+ *               the products below are a short scroll away (/shop)
  */
-export default function PromoBanners({ headingLevel = 'h2', className }) {
+export default function PromoBanners({ headingLevel = 'h2', compact = false, className }) {
   const { lang, t, isRtl } = useLocale()
   const banners = useBanners()
   const trackRef = useRef(null)
@@ -204,13 +207,13 @@ export default function PromoBanners({ headingLevel = 'h2', className }) {
             aria-label={t('shop.banners.go', { n: formatNumber(i + 1, lang), total: formatNumber(total, lang) })}
             className="w-full shrink-0 snap-start snap-always"
           >
-            <Banner banner={banner} headingLevel={headingLevel} />
+            <Banner banner={banner} headingLevel={headingLevel} compact={compact} />
           </div>
         ))}
       </div>
       {total > 1 && (
         <div className="mt-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-1">
+          <div className="-ms-2.5 flex items-center">
             {banners.map((banner, i) => (
               <button
                 key={banner.id}
@@ -218,7 +221,7 @@ export default function PromoBanners({ headingLevel = 'h2', className }) {
                 onClick={() => go(i)}
                 aria-label={t('shop.banners.go', { n: formatNumber(i + 1, lang), total: formatNumber(total, lang) })}
                 aria-current={i === index ? 'true' : undefined}
-                className="group grid h-8 w-8 place-items-center"
+                className="group grid h-11 w-11 place-items-center"
               >
                 <span
                   className={classNames(
