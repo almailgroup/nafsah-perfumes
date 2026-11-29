@@ -14,7 +14,7 @@ const FLOOR = `radial-gradient(closest-side, ${alpha(TOKENS.ink, 0.26)}, ${alpha
 
 // The drawn bottle's box (BottleVisual's 200 × 300 viewBox) as a share of the
 // tile's height, and where its foot — y 268 of 300 — stands.
-const BOTTLE_HEIGHT = 0.68
+const BOTTLE_HEIGHT = 0.8
 const FOOT = 0.85
 const GLASS_FOOT = 268 / 300
 
