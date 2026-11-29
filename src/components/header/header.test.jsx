@@ -111,11 +111,12 @@ describe('the header bar', () => {
     })
   }
 
-  it('lists every configured language in its own script', () => {
-    const html = render(<Header onOpenProduct={noop} />)
-    for (const entry of LANGUAGES) expect(html).toContain(`lang="${entry.code}"`)
-    expect(html).toContain('English')
-    expect(html).toContain('العربية')
+  it('names the other language, in its own script, on the switch', () => {
+    const en = render(<Header onOpenProduct={noop} />)
+    expect(en).toMatch(/<button[^>]*data-header="language"[^>]*lang="ar"[^>]*>[\s\S]*?العربية/)
+    const ar = render(<Header onOpenProduct={noop} />, { lang: 'ar' })
+    expect(ar).toMatch(/<button[^>]*data-header="language"[^>]*lang="en"[^>]*>[\s\S]*?English/)
+    expect(LANGUAGES).toHaveLength(2)
   })
 
   it('says the bag count in words and shows it in the active script', () => {

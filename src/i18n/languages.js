@@ -6,5 +6,5 @@
  */
 export const LANGUAGES = [
   { code: 'en', label: 'English', short: 'EN', dir: 'ltr' },
-  { code: 'ar', label: 'العربية', short: 'ع', dir: 'rtl' },
+  { code: 'ar', label: 'العربية', short: 'عربي', dir: 'rtl' },
 ]
