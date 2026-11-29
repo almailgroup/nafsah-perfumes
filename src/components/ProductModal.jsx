@@ -189,6 +189,8 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                   vial={0.58}
                   floor={0.84}
                   frameInset={12}
+                  photo={product.images?.[0]}
+                  alt={product.images?.[0] ? tr(product.name) : undefined}
                   className="w-[min(100cqw,75cqh)]"
                 />
               </div>

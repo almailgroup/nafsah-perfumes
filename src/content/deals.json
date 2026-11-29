@@ -1,0 +1,19 @@
+{
+  "deals": [
+    {
+      "product": "santal-blanc",
+      "size": "spray50",
+      "price": 50
+    },
+    {
+      "product": "fleur-de-neroli",
+      "size": "spray50",
+      "price": 41
+    },
+    {
+      "product": "safran-imperial",
+      "size": "spray50",
+      "price": 70.5
+    }
+  ]
+}

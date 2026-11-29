@@ -1,0 +1,70 @@
+{
+  "bundles": [
+    {
+      "id": "oud-evening",
+      "name": {
+        "en": "The Oud Evening",
+        "ar": "أمسية العود"
+      },
+      "blurb": {
+        "en": "Musc Blanc on the neck, Oud Noir over it: musk under oud carries the smoke into the night.",
+        "ar": "«المسك الأبيض» على الرقبة و«العود الأسود» فوقه: المسك تحت العود يمدّ الدخان إلى آخر الليل."
+      },
+      "items": [
+        {
+          "product": "oud-noir",
+          "size": "spray50"
+        },
+        {
+          "product": "musc-blanc",
+          "size": "spray50"
+        }
+      ],
+      "price": 119
+    },
+    {
+      "id": "his-and-hers",
+      "name": {
+        "en": "His & Hers",
+        "ar": "له ولها"
+      },
+      "blurb": {
+        "en": "Vétiver Noir for him, Rose Impériale for her: two signatures for one evening out.",
+        "ar": "«النجيل الأسود» له و«الوردة الإمبراطورية» لها: توقيعان لأمسية واحدة."
+      },
+      "items": [
+        {
+          "product": "vetiver-noir",
+          "size": "spray50"
+        },
+        {
+          "product": "rose-imperiale",
+          "size": "spray50"
+        }
+      ],
+      "price": 118
+    },
+    {
+      "id": "fresh-pair",
+      "name": {
+        "en": "The Fresh Pair",
+        "ar": "الثنائي المنعش"
+      },
+      "blurb": {
+        "en": "Citron de Mer and Bergamote d’Or: two bright sprays for the long Kuwaiti summer.",
+        "ar": "«ليمون البحر» و«البرغموت الذهبي»، عطران مشرقان لصيف الكويت الطويل."
+      },
+      "items": [
+        {
+          "product": "citron-de-mer",
+          "size": "spray50"
+        },
+        {
+          "product": "bergamote-dor",
+          "size": "spray50"
+        }
+      ],
+      "price": 92
+    }
+  ]
+}

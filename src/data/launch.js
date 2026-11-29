@@ -1,5 +1,8 @@
+import SETTINGS from '../content/settings.json'
+
 /**
- * What the shop sells right now.
+ * What the shop sells right now, as set in the admin (nafsah.com/admin →
+ * Shop settings → Sizes on sale, saved to src/content/settings.json).
  *
  * Every product keeps all the sizes the house makes (src/data/products.js,
  * ALL_PRODUCTS); this list decides which of them are on sale. For the launch
@@ -8,9 +11,9 @@
  * no size on sale (the two perfume oils, sold by the tola) is held back
  * until it has one.
  *
- * To sell another size, add its FORMATS id (src/data/taxonomy.js) here —
- * 'full' for the 100 ml bottle, 'tola' and 'quarter-tola' for the oils,
- * 'sample' for the 2 ml vial — and give each product its price in
- * ALL_PRODUCTS if it has none yet. `null` sells every size the data holds.
+ * To sell another size, tick it in Shop settings — 'full' (100 ml), 'tola'
+ * and 'quarter-tola' for the oils, 'sample' for the 2 ml vial — and give each
+ * product its price for that size. An empty list sells every size the data
+ * holds.
  */
-export const SELLING_FORMATS = ['spray50']
+export const SELLING_FORMATS = SETTINGS.sizesOnSale?.length ? SETTINGS.sizesOnSale : null

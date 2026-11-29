@@ -9,6 +9,7 @@
 
 import { NOTES } from './notes'
 import {
+  CATEGORIES,
   CONCENTRATION_BY_ID,
   FAMILY_BY_ID,
   FORMAT_BY_ID,
@@ -57,7 +58,9 @@ const REQUIRED_KEYS = [
   'bestseller',
   'isNew',
 ]
-const KNOWN_KEYS = new Set(REQUIRED_KEYS)
+// Optional: `category` (a CATEGORIES id; 'perfume' when absent) and
+// `images` (photo URLs, the first shown on the card and product page).
+const KNOWN_KEYS = new Set([...REQUIRED_KEYS, 'category', 'images'])
 
 /** Fields the house once invented; ratings now come only from real reviews. */
 const RETIRED_KEYS = {
@@ -294,6 +297,12 @@ export function validateProduct(product, { productsById } = {}) {
 
   if (!isText(product.id) || !ID_PATTERN.test(product.id)) {
     errors.push(`id must be lowercase kebab-case (got ${show(product.id)})`)
+  }
+  if (product.category !== undefined && !CATEGORIES.some((entry) => entry.id === product.category)) {
+    errors.push(`category must be one of ${CATEGORIES.map((entry) => entry.id).join(', ')} (got ${show(product.category)})`)
+  }
+  if (product.images !== undefined && !(Array.isArray(product.images) && product.images.every(isText))) {
+    errors.push('images must be a list of image addresses')
   }
   checkBilingual(product.name, 'name', errors)
   checkBilingual(product.tagline, 'tagline', errors)

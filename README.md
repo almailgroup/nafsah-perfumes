@@ -240,6 +240,36 @@ Latin digits if the house prefers.
   directional icons carry `rtl:rotate-180` or are swapped; Arabic drops uppercase and wide
   tracking (the `.t-*` and `.ticket` classes do this for you).
 
+## Managing the shop (nafsah.com/admin)
+
+The admin is [Sveltia CMS](https://sveltiacms.app), a Git-based editor served from
+`public/admin/`. It edits the content files in `src/content/` and saves each change as a
+commit to `main`, which runs the normal deploy (lint, tests, build) and republishes the site
+in about a minute. If a change would break the shop, the checks fail and the live site stays
+as it was.
+
+| Admin section | File | What it controls |
+|---|---|---|
+| Products | `src/content/products.json` | Every product: names, descriptions, category, wearer, family, notes, sizes and prices (KWD), photos, best seller / new flags |
+| Deals | `src/content/deals.json` | A lower price on one size of a product |
+| Bundles | `src/content/bundles.json` | Products sold together and the bundle price |
+| Shop settings | `src/content/settings.json` | Sizes on sale, delivery fee, free-delivery threshold, cut-off, return window |
+
+Photos uploaded in the admin go to `public/images/products/` and appear on the product card
+and page.
+
+**Signing in.** Open nafsah.com/admin and choose **Sign In Using Access Token**. Create the
+token on GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens
+→ Generate new token, with **Repository access: Only select repositories →
+almailgroup/nafsah-perfumes** and **Permissions → Contents: Read and write**. Anyone without
+such a token can open the page but cannot change anything. Keep tokens private and give them
+an expiry date.
+
+The forms are generated from the shop's own lists (families, notes, sizes…) by
+`scripts/cms-config.mjs`, which runs before every build (`npm run cms` to run it alone); edit
+the script, not `public/admin/config.yml`. `src/content/content.test.js` checks that the
+saved content is valid and that the forms cover every field.
+
 ## Changing things
 
 - **A fragrance.** Edit `src/data/products.js`. Keep the id once published (carts and links use
