@@ -10,6 +10,8 @@
         if (localStorage.getItem('nafsah.lang.v1') === 'ar') {
           document.documentElement.lang = 'ar'
           document.documentElement.dir = 'rtl'
+          // The page is served in English; hold it back until the app draws it in Arabic.
+          document.documentElement.setAttribute('data-lang-pending', '')
         }
       } catch (e) {}
     </script>
@@ -17,7 +19,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Nafsah نَفْسَة — a perfume house of Grasse and Kuwait since 1974. Extraits, eaux de parfum and pure attars by the tola, same-day delivery in Kuwait, and a free test vial with every spray and tola. عطور ودهون عطرية من الكويت."
+      content="Nafsah Perfumes Kuwait — luxury perfumes, oud, all over body sprays, home sprays and gift bundles in 50 ml. Same-day delivery across Kuwait. عطور نَفْسَة في الكويت."
     />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />

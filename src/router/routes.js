@@ -90,6 +90,24 @@ export const isShopPath = (path) => path === SHOP || Boolean(COLLECTION_BY_PATH[
 
 export const ROUTES = [...ROUTE_TABLE.map((route) => route.path), ...COLLECTIONS.map((collection) => collection.path)]
 
+/**
+ * A product's own page: /products/<id>, the shop with that fragrance open.
+ * Matched by shape here, since this file is shared with vite.config.js and
+ * cannot read the catalogue; the app sends an id it does not sell to Shop All.
+ * The build writes a page for each product on sale (scripts/prerender.mjs).
+ */
+export const PRODUCT_PREFIX = '/products/'
+const PRODUCT_PATH = /^\/products\/([a-z0-9]+(?:-[a-z0-9]+)*)$/
+
+/** The address of a product's page. */
+export const productPath = (id) => `${PRODUCT_PREFIX}${id}`
+
+/** The product id a path names, or null. */
+export const productIdAt = (path) => PRODUCT_PATH.exec(path)?.[1] ?? null
+
+/** Whether the app answers a path: a route, a collection or a product page. */
+export const isKnownPath = (path) => ROUTES.includes(path) || productIdAt(path) !== null
+
 export const TITLE_KEY = Object.fromEntries([
   ...ROUTE_TABLE.map((route) => [route.path, route.titleKey]),
   ...COLLECTIONS.map((collection) => [collection.path, collection.titleKey]),

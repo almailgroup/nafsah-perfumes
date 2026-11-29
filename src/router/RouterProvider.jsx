@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { focusQuietly, scrollBehavior } from './focus'
-import { HOME, ROUTES, RouterContext, normalise, parseLocation, useRouter } from './router-context'
+import { HOME, RouterContext, isKnownPath, normalise, parseLocation, useRouter } from './router-context'
 import { LEGACY_HASHES } from './routes'
 
 const here = () => ({
@@ -118,7 +118,7 @@ export function RouterProvider({ children }) {
   // claim a page that does not exist.
   useEffect(() => {
     const current = normalise(window.location.pathname)
-    if (ROUTES.includes(current)) return
+    if (isKnownPath(current)) return
     window.history.replaceState(null, '', HOME + window.location.search + window.location.hash)
     setLocation((state) => ({ ...state, path: HOME }))
   }, [])
@@ -227,7 +227,7 @@ export function RouterProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      path: ROUTES.includes(location.path) ? location.path : HOME,
+      path: isKnownPath(location.path) ? location.path : HOME,
       search: location.search,
       hash: location.hash,
       key: location.key,

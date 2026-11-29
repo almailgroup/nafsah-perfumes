@@ -91,9 +91,13 @@ export function catalogueReducer(state, action) {
  * at once, and the /shop address in both directions (`shopFilters`,
  * `applyShop`), so the page can keep the URL and the grid in step.
  */
-export function useCatalogue() {
+export function useCatalogue(initialShop = null) {
   const { lang, t, tr } = useLocale()
-  const [filters, dispatch] = useReducer(catalogueReducer, DEFAULT_FILTERS)
+  // `initialShop`: ShopFilters to start from, for a render that runs no
+  // effects (the build-time render of a collection page, src/entry-server.jsx).
+  const [filters, dispatch] = useReducer(catalogueReducer, initialShop, (shop) =>
+    shop ? catalogueReducer(DEFAULT_FILTERS, { type: 'apply', patch: fromShop(shop) }) : DEFAULT_FILTERS,
+  )
   // Live: a review written here or in another tab can bring "Top rated" in.
   const aggregates = useSyncExternalStore(subscribeReviews, getAggregates, () => NO_REVIEWS)
 

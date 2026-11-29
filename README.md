@@ -153,6 +153,8 @@ must survive a refresh is in `localStorage`: `nafsah.cart.v2` (a v1 cart migrate
 | `/shop` | All perfumes (`pages/ShopPage.jsx`) |
 | `/scent-finder` | the Scent Finder; `?occasion=<id>` opens on question 2 with the answer kept |
 | `/contact`, `/faq`, `/shipping`, `/privacy`, `/terms` | help and legal pages |
+| `/collections/<slug>` | a collection: `shop-all`, `all-perfumes`, `all-over-spray`, `home-spray`, `bundles-gifts`, `deals`, `womens`, `mens`, `unisex`, `new-arrivals`, `best-sellers` |
+| `/products/<id>` | a product's own page: Shop All with that product open (closing it goes to Shop All) |
 
 Any other path shows the homepage. The route table is `src/router/routes.js`; `vite.config.js`
 reads it to build one HTML entry per path, each with its own title and description.
@@ -285,7 +287,7 @@ saved content is valid and that the forms cover every field.
 - **Delivery fees, the cut-off, rest days, the return window.** Change the constant in
   `src/data/delivery.js`. The delivery badge, cart, checkout, announcement bar, FAQ, Shipping
   & Returns page and terms all follow. The `*/index.html` meta descriptions carry no policy
-  figures, apart from `index.html`'s "since 1974".
+  figures.
 - **Areas.** `src/data/kuwait.js`: add a row under its governorate as `[id, English, Arabic]`,
   with `REMOTE` as a fourth value for an outlying area.
 - **Gift boxes.** `src/data/gifting.js`: name, blurb and price in fils; the FAQ quotes them.
@@ -377,6 +379,32 @@ round trip, the homepage picks, the route table and legacy hashes, reviews, the 
 ranking, the cart reducer and migration, the dictionaries, and the main interactive
 components (header, cards and quick-add, footer, the `/shop` controls, checkout).
 
+## Search engines
+
+`npm run build` ends with `scripts/prerender.mjs`, which writes each page's words into its
+HTML so search engines and link previews read them without running JavaScript:
+
+- **Every page is rendered at build time** in English with the site's own components
+  (`src/entry-server.jsx`) and written inside `<div id="root">`: the 10 pages, the 11
+  collections and one page per product on sale. In the browser `src/main.jsx` fetches the
+  page's code first (`preloadFor`, `src/pages/lazy-pages.jsx`) and then renders the app
+  over it in one step, so nothing shifts. A returning Arabic reader's first paint is held
+  back (`data-lang-pending`) until the app has drawn the page in Arabic.
+- **Each page's `<head>`** gets its title, description, canonical address
+  (`https://www.nafsah.com/...`, with the trailing slash GitHub Pages serves), Open Graph
+  and Twitter tags (the desert night banner as the share image) and schema.org JSON-LD:
+  Organization and WebSite on the homepage, CollectionPage with its products on each
+  collection, Product with its KWD offer and return policy on each product, FAQPage on the
+  FAQ and breadcrumbs everywhere. The copy and rules are in `src/seo/seo.js`; route
+  descriptions stay in each HTML entry's `<meta name="description">`.
+- **`/sitemap.xml`** lists every page worth finding (not `/account`, `/track-order` or
+  `/shop`, which Shop All supersedes); **`/robots.txt`** allows everything but `/admin/`.
+- **Product pictures**: until a product has a photograph, search results show its drawn
+  bottle (`/images/products/<id>.svg`, written by the build).
+
+After a deploy, submit `https://www.nafsah.com/sitemap.xml` in Google Search Console and
+Bing Webmaster Tools.
+
 ## Placeholders the owner must replace
 
 This storefront is a working template. Before trading on it, replace or confirm:
@@ -385,8 +413,7 @@ This storefront is a working template. Before trading on it, replace or confirm:
   maceration, the named material sources (Al Hada, Tamil Nadu, Florence), "never
   reformulated", and the Kuwait boutique decanting oils and vials (`src/i18n/strings.js`,
   the terms' "Who you are dealing with"). The founding year, 1974, is `HOUSE_FOUNDED` in
-  `src/data/policy.js`, which the story, the house seal, the footer and the terms read; it is also written out as
-  "since 1974" in `index.html`'s meta description, as `FIRST_YEAR` in `src/data/schema.js`
+  `src/data/policy.js`, which the story, the house seal, the footer and the terms read; it is also written out as `FIRST_YEAR` in `src/data/schema.js`
   and in the `year` check in `db/schema.sql`.
 - **Contact details** — the boutique address, `+965 2200 0000`, `atelier@nafsah.example`,
   WhatsApp, opening hours and the Grasse atelier (`ContactPage.jsx`,

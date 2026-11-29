@@ -143,6 +143,12 @@
   }
 }
 
+/* A returning Arabic reader: the served page is English, so it stays out of
+   sight until the app has drawn it in Arabic (src/i18n/LocaleProvider.jsx). */
+html[data-lang-pending] #root {
+  visibility: hidden;
+}
+
 @layer components {
   /* ---- Display. Cormorant never appears below 24px on this ground. ---- */
 

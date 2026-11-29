@@ -144,7 +144,7 @@ export const CORE = {
 
     viewDetails: 'View details',
     closeDetails: 'Close details',
-    titleHome: 'Nafsah Perfumes In Kuwait',
+    titleHome: 'Nafsah Perfumes Kuwait — Luxury Perfume, Oud & Home Fragrance',
     titleContact: 'Contact — Nafsah',
     titleShop: 'All Perfumes — Nafsah',
     titlePrivacy: 'Privacy Policy — Nafsah',
@@ -304,7 +304,7 @@ export const CORE = {
 
     viewDetails: 'عرض التفاصيل',
     closeDetails: 'إغلاق التفاصيل',
-    titleHome: 'Nafsah Perfumes In Kuwait',
+    titleHome: 'عطور نَفْسَة الكويت — عطور فاخرة وعود ومعطّرات منزل',
     titleContact: 'اتصل بنا — نَفْسَة',
     titleShop: 'جميع العطور — نَفْسَة',
     titlePrivacy: 'سياسة الخصوصية — نَفْسَة',

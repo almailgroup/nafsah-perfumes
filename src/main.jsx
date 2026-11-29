@@ -2,6 +2,8 @@ import './polyfills.js'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { preloadFor } from './pages/lazy-pages'
+import { normalise } from './router/routes'
 import './fonts.js'
 import './index.css'
 
@@ -23,8 +25,13 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload()
 })
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// The page arrives with its words already in the HTML (scripts/prerender.mjs).
+// Fetch the code the page shows first, so the app replaces it with the same
+// page in one step rather than through a loading placeholder.
+const start = () =>
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+preloadFor(normalise(window.location.pathname)).then(start, start)

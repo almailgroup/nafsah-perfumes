@@ -6,7 +6,7 @@
   "description": "Nafsah \u2014 a luxury perfume house storefront built with React, Tailwind CSS and Lucide icons.",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/cms-config.mjs && vite build",
+    "build": "node scripts/cms-config.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",

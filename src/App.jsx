@@ -10,6 +10,18 @@ import { useCart } from './context/cart-context'
 import { LocaleProvider } from './i18n/LocaleProvider'
 import { useLocale } from './i18n/locale-context'
 import { useCatalogue } from './hooks/useCatalogue'
+import {
+  AccountPage,
+  ContactPage,
+  FaqPage,
+  LegalPage,
+  ProductModal,
+  ScentFinderPage,
+  ShippingPage,
+  ShopPage,
+  TrackOrderPage,
+} from './pages/lazy-pages'
+import { PRODUCTS_BY_ID } from './data/products'
 import { shopHref } from './lib/shop-url'
 import { RouterProvider } from './router/RouterProvider'
 import { focusQuietly, scrollBehavior } from './router/focus'
@@ -22,25 +34,18 @@ import {
   SCENT_FINDER,
   SHIPPING,
   collectionAt,
+  collectionPath,
   isShopPath,
+  productIdAt,
   TERMS,
   TITLE_KEY,
   TRACK_ORDER,
   useRouter,
 } from './router/router-context'
 
-// The homepage ships in the first load; every other page, and the checkout,
-// is fetched when it is first needed.
-const AccountPage = lazy(() => import('./pages/AccountPage'))
-const ContactPage = lazy(() => import('./components/ContactPage'))
-const FaqPage = lazy(() => import('./components/FaqPage'))
-const ScentFinderPage = lazy(() => import('./components/finder/ScentFinderPage'))
-const LegalPage = lazy(() => import('./pages/LegalPage'))
-const ShippingPage = lazy(() => import('./pages/ShippingPage'))
-const ShopPage = lazy(() => import('./pages/ShopPage'))
-const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage'))
-const loadProductPage = () => import('./components/ProductModal')
-const ProductModal = lazy(loadProductPage)
+// The homepage ships in the first load; every other page is fetched when it
+// is first needed (src/pages/lazy-pages.jsx), and the checkout when the bag opens.
+const loadProductPage = ProductModal.preload
 const loadCheckout = () => import('./components/CheckoutModal')
 const CheckoutModal = lazy(loadCheckout)
 
@@ -81,7 +86,7 @@ function LazyCheckout() {
  * comes first mounts it on demand.
  */
 function LazyProductModal({ opened, onClose, onOpenProduct }) {
-  const [wanted, setWanted] = useState(false)
+  const [wanted, setWanted] = useState(Boolean(opened))
   if (opened && !wanted) setWanted(true)
   useEffect(
     () =>
@@ -149,16 +154,34 @@ function SkipLink() {
  * keeps the one catalogue in step with its address.
  */
 function Shell() {
-  const { t } = useLocale()
+  const { t, tr } = useLocale()
   const { path, key, navigate } = useRouter()
   const catalogue = useCatalogue()
-  // The product page on show, with the format its card was showing.
-  const [opened, setOpened] = useState(null)
+  // The product page on show, with the format its card was showing; on a
+  // product's own address, that product from the first render.
+  const [opened, setOpened] = useState(() => {
+    const product = PRODUCTS_BY_ID[productIdAt(path)] ?? null
+    return product ? { product, formatId: null } : null
+  })
   const openProduct = useCallback(
     (product, formatId = null) => setOpened(product ? { product, formatId } : null),
     [],
   )
-  const closeProduct = useCallback(() => setOpened(null), [])
+  // A product's own address (/products/<id>): Shop All with that fragrance
+  // open. Closing it leaves for Shop All; an id the shop does not sell goes
+  // straight there.
+  const productId = productIdAt(path)
+  const pathProduct = productId ? (PRODUCTS_BY_ID[productId] ?? null) : null
+  const closeProduct = useCallback(() => {
+    setOpened(null)
+    if (productIdAt(path)) navigate(collectionPath('shop-all'), { replace: true, scroll: false })
+  }, [path, navigate])
+
+  useEffect(() => {
+    if (!productId) return
+    if (pathProduct) setOpened({ product: pathProduct, formatId: null })
+    else navigate(collectionPath('shop-all'), { replace: true })
+  }, [productId, pathProduct, navigate])
   // Holds a section id when a jump fires from another page: the homepage is
   // not mounted yet, so the scroll has to wait for it.
   const pendingScroll = useRef(null)
@@ -168,8 +191,10 @@ function Shell() {
   // The tab title follows the language; the description follows the page, and
   // is the same text its own HTML entry serves to a direct hit.
   useEffect(() => {
-    document.title = t(TITLE_KEY[path] ?? 'titleHome')
-  }, [path, t])
+    document.title = pathProduct
+      ? t('product.pageTitle', { name: tr(pathProduct.name) })
+      : t(TITLE_KEY[path] ?? 'titleHome')
+  }, [path, pathProduct, t, tr])
 
   useEffect(() => {
     const description = ROUTE_META[path]?.description
@@ -214,7 +239,7 @@ function Shell() {
       {/* No id="main" on the placeholder: the router waits for the page's own
           <main> to move focus to it. */}
       <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
-        {isShopPath(path) && (
+        {(isShopPath(path) || productId) && (
           <ShopPage catalogue={catalogue} onOpenProduct={openProduct} preset={collectionAt(path)?.filters ?? null} />
         )}
         {path === CONTACT && <ContactPage />}

@@ -10,6 +10,8 @@
         if (localStorage.getItem('nafsah.lang.v1') === 'ar') {
           document.documentElement.lang = 'ar'
           document.documentElement.dir = 'rtl'
+          // The page is served in English; hold it back until the app draws it in Arabic.
+          document.documentElement.setAttribute('data-lang-pending', '')
         }
       } catch (e) {}
     </script>

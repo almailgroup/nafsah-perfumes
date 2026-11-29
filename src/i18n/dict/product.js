@@ -32,6 +32,7 @@ export default {
 
     'product.about': 'About the fragrance',
     'product.keyNotes': 'Key notes',
+    'product.pageTitle': '{name} — Nafsah Perfumes Kuwait',
     'product.qty.label': 'Quantity',
     'product.qty.decrease': 'One fewer bottle',
     'product.qty.increase': 'One more bottle',
@@ -89,6 +90,7 @@ export default {
 
     'product.about': 'عن العطر',
     'product.keyNotes': 'أبرز النوتات',
+    'product.pageTitle': '{name} — عطور نَفْسَة الكويت',
     'product.qty.label': 'الكمية',
     'product.qty.decrease': 'زجاجة أقل',
     'product.qty.increase': 'زجاجة أخرى',

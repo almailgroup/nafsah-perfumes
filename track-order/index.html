@@ -10,6 +10,8 @@
         if (localStorage.getItem('nafsah.lang.v1') === 'ar') {
           document.documentElement.lang = 'ar'
           document.documentElement.dir = 'rtl'
+          // The page is served in English; hold it back until the app draws it in Arabic.
+          document.documentElement.setAttribute('data-lang-pending', '')
         }
       } catch (e) {}
     </script>
@@ -17,7 +19,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Look up a Nafsah order by its order number and the email or phone number used at checkout. تتبّع طلبك من دار نَفْسَة."
+      content="Track a Nafsah order with its order number, the email or the mobile number used at checkout. تتبّع طلبك من دار نَفْسَة."
     />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />

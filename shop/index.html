@@ -10,6 +10,8 @@
         if (localStorage.getItem('nafsah.lang.v1') === 'ar') {
           document.documentElement.lang = 'ar'
           document.documentElement.dir = 'rtl'
+          // The page is served in English; hold it back until the app draws it in Arabic.
+          document.documentElement.setAttribute('data-lang-pending', '')
         }
       } catch (e) {}
     </script>
@@ -17,7 +19,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="All Nafsah perfumes — extraits, eaux de parfum and pure oils by the tola, with a sample vial of every fragrance, across seven Gulf families. Delivered across Kuwait. جميع عطور نَفْسَة."
+      content="All Nafsah perfumes, body sprays and home sprays in 50 ml, for women, men and unisex. Delivered across Kuwait. جميع عطور نَفْسَة."
     />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />

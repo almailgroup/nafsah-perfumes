@@ -19,9 +19,12 @@ export {
   TRACK_ORDER,
   collectionAt,
   collectionPath,
+  isKnownPath,
   isShopPath,
   normalise,
   parseLocation,
+  productIdAt,
+  productPath,
 } from './routes'
 
 /**

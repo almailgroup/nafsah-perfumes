@@ -36,6 +36,8 @@ export function LocaleProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = dir
+    // The page is now drawn in the reader's language (index.html holds an Arabic reader's first paint back).
+    document.documentElement.removeAttribute('data-lang-pending')
     try {
       window.localStorage.setItem(STORAGE_KEY, lang)
     } catch {

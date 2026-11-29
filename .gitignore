@@ -36,3 +36,4 @@ __pycache__/
 # Design lab mockups (local only, never shipped)
 design-lab/
 src/design-lab/
+.ssr
