@@ -192,6 +192,14 @@ describe('ProductCard v4', () => {
     expect(addButton(html)).toContain('lucide-gift')
   })
 
+  it('says what it is and who it is for above the name', () => {
+    const tag = (html) => text(html.match(/<p class="mb-1 truncate[^"]*">(.*?)<\/p>/)[1])
+    expect(tag(card('oud-noir'))).toBe(`Perfume · ${translate('en', `shop.card.wearer.${OUD.gender}`)}`)
+    expect(tag(card('rose-veil-all-over'))).toBe('All Over Spray · Women’s')
+    expect(tag(card('majlis-oud-home'))).toBe('Home Spray')
+    expect(tag(card('rose-veil-all-over', {}, 'ar'))).toBe('بخاخ الجسم، نسائي')
+  })
+
   it('carries no notes, no format toggle, no rating and no stock', () => {
     const html = card('oud-noir')
     expect(html).not.toContain('radiogroup')

@@ -52,13 +52,13 @@ describe('the homepage', () => {
     expect(slides.length).toBeLessThanOrEqual(3)
   })
 
-  it('filters each product section by category and, under Perfumes, by wearer', () => {
+  it('opens each product section on All, with tabs for every category', () => {
     const html = renderHome()
-    const deals = html.slice(html.indexOf('id="new-arrivals"'), html.indexOf('id="best-sellers"'))
-    for (const label of ['All Perfumes', 'All Over Spray', 'Home Spray', 'Men', 'Women', 'Unisex']) {
-      expect(deals).toContain(`>${label}<`)
-    }
-    expect(deals).toMatch(/aria-pressed="true"[^>]*>All Perfumes/)
+    const section = html.slice(html.indexOf('id="new-arrivals"'), html.indexOf('id="best-sellers"'))
+    for (const label of ['All', 'Perfumes', 'All Over Spray', 'Home Spray']) expect(section).toContain(`>${label}<`)
+    expect(section).toMatch(/aria-pressed="true"[^>]*>All</)
+    // The wearer pills appear only once Perfumes or All Over Spray is chosen.
+    expect(section).not.toContain('>Women’s<')
   })
 
   it('lists the new arrivals, the best sellers and every bundle on sale', () => {

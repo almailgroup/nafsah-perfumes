@@ -1,12 +1,12 @@
 import { useId, useMemo, useState } from 'react'
 import ProductCard from '../product-card/ProductCard'
-import { CATEGORIES, GENDER_BY_ID, productCategory } from '../../data/taxonomy'
+import { CATEGORIES, productCategory } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatNumber } from '../../lib/format'
 import { LinkCta, SectionHead, Wrap } from '../ui/Ornament'
 import Reveal from '../ui/Reveal'
 
-const WEARERS = ['men', 'women', 'unisex']
+const WEARERS = ['women', 'men', 'unisex']
 
 /** One filter chip: a toggle button, black when chosen. */
 function Chip({ pressed, onClick, children, count }) {
@@ -34,8 +34,8 @@ function Chip({ pressed, onClick, children, count }) {
 /**
  * One homepage product section — Deals, New Arrivals, Best Sellers: a title,
  * a line under it, "View all" to the matching /shop collection, and its own
- * filters — Perfumes, All Over Spray, Home Spray, and under Perfumes the
- * wearer (Men, Women, Unisex) — over the product cards (two across on a
+ * filters — All, Perfumes, All Over Spray, Home Spray, and under Perfumes
+ * and All Over Spray the wearer (All, Women's, Men's, Unisex) — over the product cards (two across on a
  * phone, four from lg). A category with nothing in it yet says it is coming.
  * Renders nothing when the section has no products at all.
  *
@@ -46,14 +46,19 @@ function Chip({ pressed, onClick, children, count }) {
  * tone       'paper' (white ground) or 'fog'
  */
 export default function Shelf({ id, title, lede, products, to, tone = 'paper', onOpenProduct }) {
-  const { t, tc, tr } = useLocale()
+  const { t, tc } = useLocale()
   const titleId = useId()
-  const [category, setCategory] = useState('perfume')
+  const [category, setCategory] = useState('all')
   const [wearer, setWearer] = useState(null)
 
-  const inCategory = useMemo(() => products.filter((p) => productCategory(p) === category), [products, category])
+  const inCategory = useMemo(
+    () => (category === 'all' ? products : products.filter((p) => productCategory(p) === category)),
+    [products, category],
+  )
   const shown = wearer ? inCategory.filter((p) => p.gender === wearer) : inCategory
-  const countIn = (cat) => products.filter((p) => productCategory(p) === cat).length
+  const countIn = (cat) => (cat === 'all' ? products.length : products.filter((p) => productCategory(p) === cat).length)
+  // Who it is for matters for perfumes and all over sprays; a home spray is for the room.
+  const byWearer = category === 'perfume' || category === 'all-over-spray'
 
   if (!products.length) return null
 
@@ -73,21 +78,21 @@ export default function Shelf({ id, title, lede, products, to, tone = 'paper', o
 
         <div role="group" aria-label={t('home.sections.filter', { section: title })} className="mt-7 space-y-3">
           <div className="-mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
-            {CATEGORIES.map((entry) => (
+            {['all', ...CATEGORIES.map((entry) => entry.id)].map((id) => (
               <Chip
-                key={entry.id}
-                pressed={category === entry.id}
-                count={countIn(entry.id)}
+                key={id}
+                pressed={category === id}
+                count={countIn(id)}
                 onClick={() => {
-                  setCategory(entry.id)
+                  setCategory(id)
                   setWearer(null)
                 }}
               >
-                {t(`shop.category.${entry.id}`)}
+                {t(`home.sections.cat.${id}`)}
               </Chip>
             ))}
           </div>
-          {category === 'perfume' && (
+          {byWearer && (
             <div
               role="group"
               aria-label={t('home.sections.wearer')}
@@ -103,7 +108,7 @@ export default function Shelf({ id, title, lede, products, to, tone = 'paper', o
                   onClick={() => setWearer(gender)}
                   count={inCategory.filter((p) => p.gender === gender).length}
                 >
-                  {tr(GENDER_BY_ID[gender])}
+                  {t(`home.sections.wearer.${gender}`)}
                 </Chip>
               ))}
             </div>

@@ -1,0 +1,60 @@
+{
+  "name_en": "Cedar Breeze All Over Spray",
+  "name_ar": "نسيم الأرز — بخاخ الجسم",
+  "tagline_en": "Fresh cedar and citrus, head to toe",
+  "tagline_ar": "أرز منعش وحمضيات من الرأس إلى القدم",
+  "position": 17,
+  "images": [],
+  "sizes": [
+    {
+      "size": "spray50",
+      "price": 18
+    }
+  ],
+  "category": "all-over-spray",
+  "gender": "men",
+  "family": "fresh-aquatic",
+  "concentration": "edt",
+  "bestseller": false,
+  "isNew": true,
+  "details": {
+    "description_en": "A cool, woody body mist that refreshes after the gym or the beach.",
+    "description_ar": "رذاذ خشبي منعش للجسم بعد الرياضة أو البحر.",
+    "topNotes": [
+      "grapefruit",
+      "bergamot"
+    ],
+    "heartNotes": [
+      "juniper"
+    ],
+    "baseNotes": [
+      "cedar",
+      "vetiver"
+    ],
+    "longevity": 6,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "fresh-aquatic",
+        "share": 100
+      }
+    ],
+    "layering": [],
+    "palette": {
+      "from": "#b9cfc4",
+      "via": "#d6e4dd",
+      "to": "#eef4f1",
+      "glass": "#7f998c"
+    },
+    "year": 2026
+  }
+}

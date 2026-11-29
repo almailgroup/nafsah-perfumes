@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { Gift, Plus, X } from 'lucide-react'
+import { Gift, Minus, Plus, X } from 'lucide-react'
 import FormatToggle from './product/FormatToggle'
 import LayeringGuide from './product/LayeringGuide'
 import OlfactoryPyramid from './product/OlfactoryPyramid'
 import ProductFacts from './product/ProductFacts'
 import ScentProfile from './product/ScentProfile'
+import { keyNotes } from './product/derive'
 import RatingBadge from './reviews/RatingBadge'
 import ReviewsSection from './reviews/ReviewsSection'
 import DeliveryBadge from './trust/DeliveryBadge'
 import { TryFirstBanner } from './trust/TryFirst'
 import { ArchVial } from './ui/Arch'
 import { Eyebrow } from './ui/Ornament'
-import { useCart } from '../context/cart-context'
+import { MAX_QTY, useCart } from '../context/cart-context'
 import { CATALOGUE_NUMBERS, formatOf } from '../data/products'
 import { FAMILY_BY_ID, FORMAT_BY_ID } from '../data/taxonomy'
 import { useOverlay } from '../hooks/useOverlay'
@@ -21,6 +22,8 @@ import { classNames, formatMl, formatNumber, formatOrdinal, formatPrice } from '
 const TITLE_ID = 'product-modal-title'
 // The reviews block's wrapper; ReviewsSection itself carries id="reviews".
 const REVIEWS_ID = 'product-reviews'
+
+const QTY_BUTTON = 'grid h-10 w-10 place-items-center text-snow-600 transition-colors duration-300'
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -65,6 +68,8 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
   // The choice belongs to one fragrance and one visit: opening another, or the
   // same one again, starts on the format it was opened with.
   const [choice, setChoice] = useState({ productId: null, formatId: null })
+  // How many bottles Add to cart adds: one per visit, like the format.
+  const [count, setCount] = useState({ productId: null, qty: 1 })
   const [actionsInView, setActionsInView] = useState(true)
   const isOpen = Boolean(product)
 
@@ -98,7 +103,10 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
 
   // Closing forgets the choice, so the next opening follows the card again.
   useEffect(() => {
-    if (!isOpen) setChoice({ productId: null, formatId: null })
+    if (!isOpen) {
+      setChoice({ productId: null, formatId: null })
+      setCount({ productId: null, qty: 1 })
+    }
   }, [isOpen])
 
   if (!product) return null
@@ -107,6 +115,9 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
     (choice.productId === product.id && formatOf(product, choice.formatId)) ||
     formatOf(product, initialFormatId) ||
     product.formats[0]
+  const qty = count.productId === product.id ? count.qty : 1
+  const setQty = (next) => setCount({ productId: product.id, qty: Math.min(MAX_QTY, Math.max(1, next)) })
+  const notes = keyNotes(product)
   const formatLabel = tr(FORMAT_BY_ID[format.id])
   const catalogue = CATALOGUE_NUMBERS[product.id]
   const family = FAMILY_BY_ID[product.family]
@@ -120,11 +131,11 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
   // addItem opens the cart drawer, which sits below this overlay, so hand the
   // screen over to it rather than stacking the two. A gift opens it on the gift panel.
   const handleAdd = () => {
-    addItem(product, format.id)
+    addItem(product, format.id, { qty })
     onClose()
   }
   const handleGift = () => {
-    addItem(product, format.id, { gift: true })
+    addItem(product, format.id, { qty, gift: true })
     onClose()
   }
 
@@ -212,6 +223,18 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                   {name}
                 </h2>
                 <p className="t-lede mt-4 text-snow-600">{tr(product.tagline)}</p>
+                {notes.length > 0 && (
+                  <ul aria-label={t('product.keyNotes')} className="mt-5 flex flex-wrap gap-2">
+                    {notes.map((note) => (
+                      <li
+                        key={note.id}
+                        className="border border-snow-300 px-3 py-1.5 font-sans text-[12.5px] leading-none text-ink-950 rtl:font-sans-ar rtl:text-[13.5px]"
+                      >
+                        {tr(note)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="mt-4 empty:hidden">
                   <RatingBadge productId={product.id} onClick={scrollToReviews} />
                 </div>
@@ -241,6 +264,35 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                     </span>
                     <span className="t-figure text-[1.6rem] leading-none text-ink-950">{price}</span>
                   </p>
+
+                  <div className="mt-5 flex items-center justify-between gap-4">
+                    <span id="product-qty-label" className="font-sans text-[14px] text-snow-600 rtl:font-sans-ar">
+                      {t('product.qty.label')}
+                    </span>
+                    <div role="group" aria-labelledby="product-qty-label" className="flex items-center border border-snow-300">
+                      <button
+                        type="button"
+                        onClick={() => qty > 1 && setQty(qty - 1)}
+                        aria-disabled={qty <= 1 || undefined}
+                        aria-label={t('product.qty.decrease')}
+                        className={classNames(QTY_BUTTON, qty <= 1 ? 'cursor-not-allowed opacity-40' : 'hover:bg-snow-100 hover:text-ink-950')}
+                      >
+                        <Minus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </button>
+                      <span aria-live="polite" aria-atomic="true" className="t-figure w-10 text-center text-[15px] text-ink-950">
+                        {formatNumber(qty, lang)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => qty < MAX_QTY && setQty(qty + 1)}
+                        aria-disabled={qty >= MAX_QTY || undefined}
+                        aria-label={t('product.qty.increase')}
+                        className={classNames(QTY_BUTTON, qty >= MAX_QTY ? 'cursor-not-allowed opacity-40' : 'hover:bg-snow-100 hover:text-ink-950')}
+                      >
+                        <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </button>
+                    </div>
+                  </div>
 
                   <div ref={actionsRef} className="mt-5 grid gap-3 sm:grid-cols-2">
                     <button type="button" onClick={handleAdd} className="btn-ink w-full">

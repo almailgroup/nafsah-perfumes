@@ -9,8 +9,7 @@
  * page it links to.
  */
 import { NOTES } from '../../data/notes'
-import { shopHref } from '../../lib/shop-url'
-import { CONTACT } from '../../router/router-context'
+import { CONTACT, collectionPath } from '../../router/router-context'
 import { PRODUCTS, kindOnSale } from '../../data/products'
 import { CONCENTRATION_BY_ID, FAMILIES } from '../../data/taxonomy'
 import {
@@ -131,19 +130,19 @@ export function searchCatalogue(query, limit = SEARCH_LIMIT) {
 }
 
 /**
- * The site menu's ten ways in, in the client's order: each a /shop
- * collection (category, wearer or collection) or a page. `label` is a
+ * The site menu's ten ways in, in the client's order: each a collection
+ * page (/collections/<slug>, src/router/routes.js) or a page. `label` is a
  * dictionary key.
  */
 export const MENU_ITEMS = Object.freeze([
-  { key: 'shopAll', label: 'nav.item.shopAll', to: shopHref() },
-  { key: 'perfumes', label: 'nav.item.perfumes', to: shopHref({ category: 'perfume' }) },
-  { key: 'allOverSpray', label: 'nav.item.allOverSpray', to: shopHref({ category: 'all-over-spray' }) },
-  { key: 'homeSpray', label: 'nav.item.homeSpray', to: shopHref({ category: 'home-spray' }) },
-  { key: 'bundles', label: 'nav.item.bundles', to: shopHref({ collection: 'bundles' }) },
-  { key: 'deals', label: 'nav.item.deals', to: shopHref({ collection: 'deals' }) },
-  { key: 'women', label: 'nav.item.women', to: shopHref({ category: 'perfume', genders: ['women'] }) },
-  { key: 'men', label: 'nav.item.men', to: shopHref({ category: 'perfume', genders: ['men'] }) },
-  { key: 'unisex', label: 'nav.item.unisex', to: shopHref({ category: 'perfume', genders: ['unisex'] }) },
+  { key: 'shopAll', label: 'nav.item.shopAll', to: collectionPath('shop-all') },
+  { key: 'perfumes', label: 'nav.item.perfumes', to: collectionPath('all-perfumes') },
+  { key: 'allOverSpray', label: 'nav.item.allOverSpray', to: collectionPath('all-over-spray') },
+  { key: 'homeSpray', label: 'nav.item.homeSpray', to: collectionPath('home-spray') },
+  { key: 'bundles', label: 'nav.item.bundles', to: collectionPath('bundles-gifts') },
+  { key: 'deals', label: 'nav.item.deals', to: collectionPath('deals') },
+  { key: 'women', label: 'nav.item.women', to: collectionPath('womens') },
+  { key: 'men', label: 'nav.item.men', to: collectionPath('mens') },
+  { key: 'unisex', label: 'nav.item.unisex', to: collectionPath('unisex') },
   { key: 'contact', label: 'nav.item.contact', to: CONTACT },
 ])

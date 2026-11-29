@@ -5,6 +5,7 @@ import { CORE, STRINGS } from '../i18n/strings'
 import { focusQuietly, scrollBehavior } from './focus'
 import {
   ACCOUNT,
+  COLLECTIONS,
   HOME,
   LEGACY_HASHES,
   ROUTES,
@@ -13,6 +14,9 @@ import {
   SHOP,
   TITLE_KEY,
   TRACK_ORDER,
+  collectionAt,
+  collectionPath,
+  isShopPath,
   normalise,
   parseLocation,
 } from './routes'
@@ -184,5 +188,26 @@ describe('scrollBehavior', () => {
     expect(scrollBehavior()).toBe('auto')
     vi.stubGlobal('window', {})
     expect(scrollBehavior()).toBe('smooth')
+  })
+})
+
+describe('collection pages', () => {
+  it('gives each menu collection its own address, title and shop filters', () => {
+    expect(COLLECTIONS.map((collection) => collection.slug)).toEqual([
+      'shop-all', 'all-perfumes', 'all-over-spray', 'home-spray', 'bundles-gifts', 'deals',
+      'womens', 'mens', 'unisex', 'new-arrivals', 'best-sellers',
+    ])
+    for (const collection of COLLECTIONS) {
+      expect(collection.path).toBe(collectionPath(collection.slug))
+      expect(ROUTES).toContain(collection.path)
+      expect(TITLE_KEY[collection.path]).toBe(collection.titleKey)
+      expect(collectionAt(collection.path)).toBe(collection)
+      expect(isShopPath(collection.path)).toBe(true)
+    }
+    expect(collectionAt('/collections/womens').filters).toEqual({ genders: ['women'] })
+    expect(collectionAt('/collections/deals').filters).toEqual({ collection: 'deals' })
+    expect(isShopPath(SHOP)).toBe(true)
+    expect(isShopPath('/collections/nothing')).toBe(false)
+    expect(collectionAt(SHOP)).toBeNull()
   })
 })

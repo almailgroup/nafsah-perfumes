@@ -21,7 +21,8 @@ import {
   PRIVACY,
   SCENT_FINDER,
   SHIPPING,
-  SHOP,
+  collectionAt,
+  isShopPath,
   TERMS,
   TITLE_KEY,
   TRACK_ORDER,
@@ -213,7 +214,9 @@ function Shell() {
       {/* No id="main" on the placeholder: the router waits for the page's own
           <main> to move focus to it. */}
       <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
-        {path === SHOP && <ShopPage catalogue={catalogue} onOpenProduct={openProduct} />}
+        {isShopPath(path) && (
+          <ShopPage catalogue={catalogue} onOpenProduct={openProduct} preset={collectionAt(path)?.filters ?? null} />
+        )}
         {path === CONTACT && <ContactPage />}
         {path === ACCOUNT && <AccountPage />}
         {path === TRACK_ORDER && <TrackOrderPage />}

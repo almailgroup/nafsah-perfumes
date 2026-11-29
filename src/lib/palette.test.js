@@ -178,7 +178,7 @@ describe('the monochrome door: displayColor and displayPalette', () => {
     const leads = Object.values(FAMILY_LEADS).map((p) => level(p.id))
     expect(Math.max(...leads) - Math.min(...leads)).toBeGreaterThanOrEqual(110)
     // …and across the catalogue no more than four liquids in any 30-level band.
-    const all = PRODUCTS.map((p) => level(p.id))
+    const all = PRODUCTS.filter((p) => (p.category ?? 'perfume') === 'perfume').map((p) => level(p.id))
     for (let start = 0; start < 256; start += 5) {
       expect(all.filter((v) => v >= start && v < start + 30).length, `band ${start}`).toBeLessThanOrEqual(4)
     }

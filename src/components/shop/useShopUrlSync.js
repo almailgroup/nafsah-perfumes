@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { parseShop, sameShop, shopSearch } from '../../lib/shop-url'
-import { useRouter } from '../../router/router-context'
+import { SHOP_DEFAULTS, parseShop, sameShop, sanitizeShop, shopHref, shopSearch } from '../../lib/shop-url'
+import { COLLECTIONS, useRouter } from '../../router/router-context'
 
 // Before paint in the browser; a plain effect where there is no window (the
 // tests render to a string), which runs neither.
@@ -37,20 +37,30 @@ export const addressFor = (shopFilters) => shopSearch(shopFilters)
  * Back leaves /shop for the page before it, and forward returns to the
  * selection as it was left.
  */
-export function useShopUrlSync(catalogue) {
-  const { search, key, replaceSearch } = useRouter()
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+
+/**
+ * `preset`: on a collection page (/collections/<slug>), the collection's own
+ * filters. They apply under whatever the address adds, the address keeps
+ * only what goes beyond them, and a change that leaves the collection (a
+ * different wearer, say) moves to the collection page that holds the new
+ * filters (destinationFor), or to /shop with every filter in its address.
+ */
+export function useShopUrlSync(catalogue, preset = null) {
+  const { search, key, replaceSearch, navigate } = useRouter()
   const { applyShop, shopFilters, filters } = catalogue
+  const base = preset ? sanitizeShop(preset) : null
 
   // The latest values, for the read, which runs on navigation only.
-  const latest = useRef({ search, shopFilters, filters })
-  latest.current = { search, shopFilters, filters }
+  const latest = useRef({ search, shopFilters, filters, base })
+  latest.current = { search, shopFilters, filters, base }
 
   // The filters object an address was applied over, until the state moves on.
   const pending = useRef(null)
 
   useBeforePaint(() => {
-    const { search: address, shopFilters: current, filters: before } = latest.current
-    const wanted = parseShop(address)
+    const { search: address, shopFilters: current, filters: before, base: own } = latest.current
+    const wanted = own ? sanitizeShop({ ...parseShop(address), ...presetOf(own) }) : parseShop(address)
     if (sameShop(wanted, current)) return
     pending.current = before
     applyShop(wanted)
@@ -59,6 +69,53 @@ export function useShopUrlSync(catalogue) {
   useEffect(() => {
     if (pending.current === filters) return
     pending.current = null
-    replaceSearch(addressFor(shopFilters))
-  }, [filters, shopFilters, replaceSearch])
+    const own = latest.current.base
+    if (!own) {
+      replaceSearch(addressFor(shopFilters))
+      return
+    }
+    if (holds(own, shopFilters)) {
+      // Still this collection: the address carries only what was added.
+      replaceSearch(addressFor(beyond(own, shopFilters)))
+    } else {
+      navigate(destinationFor(shopFilters), { replace: true, scroll: false })
+    }
+  }, [filters, shopFilters, replaceSearch, navigate])
+}
+
+/** The fields a sanitised preset sets away from the defaults. */
+function presetOf(base) {
+  return Object.fromEntries(Object.entries(base).filter(([field, value]) => !same(value, SHOP_DEFAULTS[field])))
+}
+
+/** Whether the shop filters keep every field the collection sets. */
+const holds = (base, shopFilters) =>
+  Object.entries(presetOf(base)).every(([field, value]) => same(shopFilters[field], value))
+
+/** The shop filters with the collection's own fields put back to the defaults. */
+function beyond(base, shopFilters) {
+  const extra = { ...shopFilters }
+  for (const field of Object.keys(presetOf(base))) extra[field] = SHOP_DEFAULTS[field]
+  return extra
+}
+
+/**
+ * Where shop filters belong once they leave a collection: the collection
+ * page that sets the most of them (the first in menu order on a tie), with
+ * the rest in its query, or /shop when no collection sets any.
+ */
+export function destinationFor(shopFilters) {
+  let best = null
+  let most = 0
+  for (const collection of COLLECTIONS) {
+    const base = sanitizeShop(collection.filters)
+    const size = Object.keys(presetOf(base)).length
+    if (size > most && holds(base, shopFilters)) {
+      best = { collection, base }
+      most = size
+    }
+  }
+  if (!best) return shopHref(shopFilters)
+  const query = addressFor(beyond(best.base, shopFilters))
+  return `${best.collection.path}${query ? `?${query.replace(/^\?/, '')}` : ''}`
 }

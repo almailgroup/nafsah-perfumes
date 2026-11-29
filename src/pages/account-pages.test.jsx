@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import AccountPage from './AccountPage'
 import TrackOrderPage from './TrackOrderPage'
+import { ORDER_EXAMPLE } from '../lib/orders'
 import { LocaleContext, translate, translateCount, translateValue } from '../i18n/locale-context'
 import { RouterContext } from '../router/router-context'
 
@@ -84,25 +85,23 @@ describe.each(['en', 'ar'])('AccountPage (%s)', (lang) => {
 describe.each(['en', 'ar'])('TrackOrderPage (%s)', (lang) => {
   const html = render(TrackOrderPage, lang, '/track-order')
 
-  it('has one h1 and says why both details are asked for', () => {
+  it('has one h1 and says what it shows', () => {
     expect(all(html, 'h1')).toEqual([t(lang, 'account.track.title')])
     expect(text(html)).toContain(t(lang, 'account.track.why'))
   })
 
-  it('asks for the order number and, by default, the checkout email, both labelled', () => {
+  it('asks for one detail, the order number by default, labelled', () => {
     const fields = labelled(html)
     const present = ids(html)
     for (const { id } of fields) expect(present.has(id), id).toBe(true)
-    const labels = fields.map(({ label }) => label)
-    expect(labels).toContain(t(lang, 'account.track.orderNumber'))
-    expect(labels).toContain(t(lang, 'account.track.email'))
-    expect(text(html)).toContain('NFS-7K3Q9M')
+    expect(fields.map(({ label }) => label)).toContain(t(lang, 'account.track.orderNumber'))
+    expect(text(html)).toContain(ORDER_EXAMPLE)
   })
 
-  it('offers email or phone as one radio group under a legend', () => {
+  it('offers order number, email or phone as one radio group under a legend', () => {
     expect(all(html, 'legend')).toEqual([t(lang, 'account.track.method')])
     const radios = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(([tag]) => tag)
-    expect(radios).toHaveLength(2)
+    expect(radios).toHaveLength(3)
     expect(radios.every((tag) => tag.includes('name="track-method"'))).toBe(true)
     expect(radios.filter((tag) => /\bchecked=""/.test(tag))).toHaveLength(1)
     expect(text(html)).toContain(t(lang, 'account.track.byPhone'))

@@ -134,15 +134,15 @@ describe('the site menu', () => {
       'shopAll', 'perfumes', 'allOverSpray', 'homeSpray', 'bundles', 'deals', 'women', 'men', 'unisex', 'contact',
     ])
     expect(MENU_ITEMS.map((item) => item.to)).toEqual([
-      '/shop',
-      '/shop?category=perfume',
-      '/shop?category=all-over-spray',
-      '/shop?category=home-spray',
-      '/shop?collection=bundles',
-      '/shop?collection=deals',
-      '/shop?category=perfume&gender=women',
-      '/shop?category=perfume&gender=men',
-      '/shop?category=perfume&gender=unisex',
+      '/collections/shop-all',
+      '/collections/all-perfumes',
+      '/collections/all-over-spray',
+      '/collections/home-spray',
+      '/collections/bundles-gifts',
+      '/collections/deals',
+      '/collections/womens',
+      '/collections/mens',
+      '/collections/unisex',
       '/contact',
     ])
     const html = render(<MobileMenu id="menu" open onClose={noop} />)
@@ -157,8 +157,8 @@ describe('the site menu', () => {
   })
 
   it('marks the page on show with a rule, never by dimming', () => {
-    const html = render(<MobileMenu id="m" open onClose={noop} isCurrent={(to) => to === '/shop?collection=deals'} />)
-    const [current] = html.match(/<a href="\/shop\?collection=deals" aria-current="page"[^>]*>[\s\S]*?<\/a>/)
+    const html = render(<MobileMenu id="m" open onClose={noop} isCurrent={(to) => to === '/collections/deals'} />)
+    const [current] = html.match(/<a href="\/collections\/deals" aria-current="page"[^>]*>[\s\S]*?<\/a>/)
     expect(current).toMatch(/group-aria-\[current=page\]:decoration-current/)
     expect(html.match(/aria-current="page"/g)).toHaveLength(1)
   })
@@ -217,12 +217,14 @@ describe('header counts', () => {
     const ids = (query) => searchCatalogue(query, TOTAL).results.map((product) => product.id)
     // ليلة الياسمين, المسك الأبيض: the name carries the article the query lacks.
     expect(ids('ياسمين')[0]).toBe('nuit-de-jasmin')
-    expect(ids('مسك')[0]).toBe('musc-blanc')
+    // Two names carry musk; the body spray's does too.
+    expect(['musc-blanc', 'musk-cloud-all-over']).toContain(ids('مسك')[0])
+    expect(ids('مسك').slice(0, 2)).toContain('musc-blanc')
     // ...or the query carries a clitic the name lacks.
     expect(ids('والياسمين')[0]).toBe('nuit-de-jasmin')
     // الوردة الإمبراطورية is named by "ورد"; Oud Noir only carries rose.
     expect(ids('ورد').indexOf('rose-imperiale')).toBeLessThan(ids('ورد').indexOf('oud-noir'))
-    expect(ids('ورد').slice(0, 2).sort()).toEqual(['rose-imperiale', 'ward-taifi'])
+    expect(ids('ورد').slice(0, 3).sort()).toEqual(['rose-imperiale', 'rose-veil-all-over', 'ward-taifi'])
     // دهن العود ranks with Oud Noir, as "oud" ranks them in English.
     expect(ids('عود').slice(0, 2)).toEqual(ids('oud').slice(0, 2))
     // Ranking only reorders: every total is still the one /shop?q= lists.

@@ -83,8 +83,8 @@ function EmptyState({ catalogue, onSettled }) {
  * Render it lazily, and not keyed on the router's key: the address is read
  * on every navigation without remounting the page.
  */
-export default function ShopPage({ catalogue, onOpenProduct }) {
-  useShopUrlSync(catalogue)
+export default function ShopPage({ catalogue, onOpenProduct, preset = null }) {
+  useShopUrlSync(catalogue, preset)
   const locale = useLocale()
   const { t, tc } = locale
   const titleId = useId()

@@ -7,7 +7,7 @@ import ShopPage from '../../pages/ShopPage'
 import GiftBanner from './GiftBanner'
 import ShopToolbar from './ShopToolbar'
 import { EMPTY_KEEPS, INTERLUDE_AFTER, SAMPLE_FROM_FILS, TOOLBAR_FACETS, TOOLBAR_KEEPS, interludeIndex, shopHeading } from './shop-logic'
-import { addressFor } from './useShopUrlSync'
+import { addressFor, destinationFor } from './useShopUrlSync'
 import { CartContext } from '../../context/cart-context'
 import { PRODUCTS } from '../../data/products'
 import { FAMILIES, FAMILY_BY_ID } from '../../data/taxonomy'
@@ -227,8 +227,10 @@ describe('/shop', () => {
     expect(html.indexOf('aria-roledescription="carousel"')).toBeLessThan(html.indexOf('value="all-over-spray"'))
   })
 
-  it('says an empty category is coming soon, and lists the bundles on the bundles collection', () => {
-    expect(text(page('?category=home-spray'))).toContain('Coming soon')
+  it('lists every category, and the bundles on the bundles collection', () => {
+    for (const category of ['perfume', 'all-over-spray', 'home-spray']) {
+      expect(text(page(`?category=${category}`))).not.toContain('Coming soon')
+    }
     expect(text(page('?collection=bundles'))).toContain('Add the bundle')
   })
 
@@ -367,5 +369,21 @@ describe('interludeIndex', () => {
     expect(interludeIndex(6)).toBe(5)
     expect(interludeIndex(2)).toBe(1)
     expect(interludeIndex(0)).toBe(-1)
+  })
+})
+
+describe('leaving a collection page', () => {
+  const at = (search) => destinationFor(parseShop(search))
+  it('moves to the collection page that holds the new filters, the rest in its query', () => {
+    expect(at('?gender=men')).toBe('/collections/mens')
+    expect(at('?category=home-spray')).toBe('/collections/home-spray')
+    expect(at('?collection=deals&sort=price-asc')).toBe('/collections/deals?sort=price-asc')
+    // A tie goes to the first in menu order: the category before the wearer.
+    expect(at('?category=perfume&gender=women')).toBe('/collections/all-perfumes?gender=women')
+  })
+
+  it('falls back to /shop when no collection sets any of them', () => {
+    expect(at('')).toBe('/shop')
+    expect(at('?family=amber')).toBe('/shop?family=amber')
   })
 })

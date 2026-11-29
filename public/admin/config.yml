@@ -1430,6 +1430,30 @@
                     {
                       "label": "Ward Taifi",
                       "value": "ward-taifi"
+                    },
+                    {
+                      "label": "Rose Veil All Over Spray",
+                      "value": "rose-veil-all-over"
+                    },
+                    {
+                      "label": "Cedar Breeze All Over Spray",
+                      "value": "cedar-breeze-all-over"
+                    },
+                    {
+                      "label": "Musk Cloud All Over Spray",
+                      "value": "musk-cloud-all-over"
+                    },
+                    {
+                      "label": "Majlis Oud Home Spray",
+                      "value": "majlis-oud-home"
+                    },
+                    {
+                      "label": "White Jasmine Home Spray",
+                      "value": "white-jasmine-home"
+                    },
+                    {
+                      "label": "Sea Salt Home Spray",
+                      "value": "sea-salt-home"
                     }
                   ],
                   "required": false
@@ -1644,6 +1668,30 @@
                     {
                       "label": "Ward Taifi",
                       "value": "ward-taifi"
+                    },
+                    {
+                      "label": "Rose Veil All Over Spray",
+                      "value": "rose-veil-all-over"
+                    },
+                    {
+                      "label": "Cedar Breeze All Over Spray",
+                      "value": "cedar-breeze-all-over"
+                    },
+                    {
+                      "label": "Musk Cloud All Over Spray",
+                      "value": "musk-cloud-all-over"
+                    },
+                    {
+                      "label": "Majlis Oud Home Spray",
+                      "value": "majlis-oud-home"
+                    },
+                    {
+                      "label": "White Jasmine Home Spray",
+                      "value": "white-jasmine-home"
+                    },
+                    {
+                      "label": "Sea Salt Home Spray",
+                      "value": "sea-salt-home"
                     }
                   ]
                 },
@@ -1804,6 +1852,30 @@
                         {
                           "label": "Ward Taifi",
                           "value": "ward-taifi"
+                        },
+                        {
+                          "label": "Rose Veil All Over Spray",
+                          "value": "rose-veil-all-over"
+                        },
+                        {
+                          "label": "Cedar Breeze All Over Spray",
+                          "value": "cedar-breeze-all-over"
+                        },
+                        {
+                          "label": "Musk Cloud All Over Spray",
+                          "value": "musk-cloud-all-over"
+                        },
+                        {
+                          "label": "Majlis Oud Home Spray",
+                          "value": "majlis-oud-home"
+                        },
+                        {
+                          "label": "White Jasmine Home Spray",
+                          "value": "white-jasmine-home"
+                        },
+                        {
+                          "label": "Sea Salt Home Spray",
+                          "value": "sea-salt-home"
                         }
                       ]
                     },

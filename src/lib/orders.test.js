@@ -9,15 +9,30 @@ import {
   validateLookup,
 } from './orders'
 import { orderReference } from '../components/checkout/checkout-logic'
+import { SAMPLE_ORDERS } from '../data/sample-orders'
 
 describe('lookupOrder', () => {
-  it('is not connected: it resolves to unavailable, whatever it is asked', async () => {
-    await expect(lookupOrder({ orderNumber: ORDER_EXAMPLE, email: 'name@example.com', phone: null })).resolves.toEqual({
-      status: 'unavailable',
-    })
-    await expect(lookupOrder({ orderNumber: ORDER_EXAMPLE, email: null, phone: '55123456' })).resolves.toEqual({
-      status: 'unavailable',
-    })
+  it('finds a sample order by its number, its email or its phone — any one', async () => {
+    const [sample] = SAMPLE_ORDERS
+    for (const query of [
+      { orderNumber: sample.number, email: null, phone: null },
+      { orderNumber: null, email: sample.email, phone: null },
+      { orderNumber: null, email: null, phone: sample.phone },
+    ]) {
+      const result = await lookupOrder(query)
+      expect(result.status).toBe('found')
+      expect(result.orders.map((order) => order.number)).toEqual([sample.number])
+      expect(result.orders[0].sample).toBe(true)
+      expect(result.orders[0].totalFils).toBeGreaterThan(0)
+      // Status and contents only: never an address line, email or phone.
+      expect(JSON.stringify(result.orders[0])).not.toContain(sample.email)
+      expect(JSON.stringify(result.orders[0])).not.toContain(sample.phone)
+    }
+  })
+
+  it('finds nothing for details it does not hold', async () => {
+    await expect(lookupOrder({ orderNumber: 'NFS-ZZZZZZ', email: null, phone: null })).resolves.toEqual({ status: 'not-found' })
+    await expect(lookupOrder({ orderNumber: null, email: 'nobody@example.com', phone: null })).resolves.toEqual({ status: 'not-found' })
   })
 })
 
@@ -46,40 +61,20 @@ describe('normalizeOrderNumber', () => {
 })
 
 describe('validateLookup', () => {
-  it('needs the order number and the chosen contact detail', () => {
-    expect(validateLookup({ orderNumber: '', method: 'email', email: '' })).toEqual({
-      orderNumber: 'account.err.required',
-      email: 'account.err.required',
-    })
-    expect(validateLookup({ orderNumber: '', method: 'phone', phone: '' })).toEqual({
-      orderNumber: 'account.err.required',
-      phone: 'account.err.required',
-    })
+  it('needs the one detail chosen, in the right form', () => {
+    expect(validateLookup({ method: 'order', value: '' })).toEqual({ value: 'account.err.required' })
+    expect(validateLookup({ method: 'order', value: 'X1' })).toEqual({ value: 'account.err.orderNumber' })
+    expect(validateLookup({ method: 'email', value: 'nope' })).toEqual({ value: 'account.err.email' })
+    expect(validateLookup({ method: 'phone', value: '12345678' })).toEqual({ value: 'account.err.phone' })
+    expect(validateLookup({ method: 'order', value: ORDER_EXAMPLE })).toEqual({})
+    expect(validateLookup({ method: 'email', value: 'name@example.com' })).toEqual({})
+    expect(validateLookup({ method: 'phone', value: '+965 5512 3456' })).toEqual({})
   })
 
-  it('checks their form', () => {
-    expect(validateLookup({ orderNumber: 'X1', method: 'email', email: 'nope' })).toEqual({
-      orderNumber: 'account.err.orderNumber',
-      email: 'account.err.email',
-    })
-    expect(validateLookup({ orderNumber: ORDER_EXAMPLE, method: 'phone', phone: '12345678' })).toEqual({
-      phone: 'account.err.phone',
-    })
-    expect(validateLookup({ orderNumber: ORDER_EXAMPLE, method: 'email', email: 'name@example.com' })).toEqual({})
-    expect(validateLookup({ orderNumber: ORDER_EXAMPLE, method: 'phone', phone: '+965 5512 3456' })).toEqual({})
-  })
-
-  it('sends exactly one contact detail, normalised', () => {
-    expect(lookupQuery({ orderNumber: 'nfs 7k3q9m', method: 'email', email: ' Name@Example.com ', phone: '55123456' })).toEqual({
-      orderNumber: ORDER_EXAMPLE,
-      email: 'name@example.com',
-      phone: null,
-    })
-    expect(lookupQuery({ orderNumber: ORDER_EXAMPLE, method: 'phone', email: 'x@y.z', phone: '٥٥١٢ ٣٤٥٦' })).toEqual({
-      orderNumber: ORDER_EXAMPLE,
-      email: null,
-      phone: '55123456',
-    })
+  it('sends exactly that one detail, normalised', () => {
+    expect(lookupQuery({ method: 'order', value: 'nfs 4k7m2q' })).toEqual({ orderNumber: 'NFS-4K7M2Q', email: null, phone: null })
+    expect(lookupQuery({ method: 'email', value: ' Name@Example.com ' })).toEqual({ orderNumber: null, email: 'name@example.com', phone: null })
+    expect(lookupQuery({ method: 'phone', value: '٥٥١٢ ٣٤٥٦' })).toEqual({ orderNumber: null, email: null, phone: '55123456' })
   })
 })
 

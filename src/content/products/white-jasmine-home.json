@@ -1,0 +1,58 @@
+{
+  "name_en": "White Jasmine Home Spray",
+  "name_ar": "الياسمين الأبيض — معطّر المنزل",
+  "tagline_en": "Jasmine and neroli for every room",
+  "tagline_ar": "ياسمين ونيرولي لكل غرفة",
+  "position": 20,
+  "images": [],
+  "sizes": [
+    {
+      "size": "spray50",
+      "price": 12
+    }
+  ],
+  "category": "home-spray",
+  "gender": "unisex",
+  "family": "rose",
+  "concentration": "edt",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "A bright floral mist for bedrooms, linen and curtains.",
+    "description_ar": "رذاذ زهري مشرق لغرف النوم والمفارش والستائر.",
+    "topNotes": [
+      "neroli"
+    ],
+    "heartNotes": [
+      "jasmine"
+    ],
+    "baseNotes": [
+      "white-musk"
+    ],
+    "longevity": 4,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "rose",
+        "share": 100
+      }
+    ],
+    "layering": [],
+    "palette": {
+      "from": "#f1ead0",
+      "via": "#f7f2e2",
+      "to": "#fcfaf3",
+      "glass": "#bfb38a"
+    },
+    "year": 2026
+  }
+}

@@ -1,9 +1,9 @@
 import { fileURLToPath, URL } from 'node:url'
-import { copyFileSync, existsSync, readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { ROUTE_TABLE } from './src/router/routes.js'
+import { COLLECTIONS, ROUTE_TABLE } from './src/router/routes.js'
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url))
 
@@ -78,6 +78,17 @@ function spaFallback() {
     closeBundle() {
       const index = resolve(outDir, 'index.html')
       if (existsSync(index)) copyFileSync(index, resolve(outDir, '404.html'))
+      // Each collection page is the shop page at its own address, with its
+      // own title (src/router/routes.js, COLLECTIONS).
+      const shop = resolve(outDir, 'shop/index.html')
+      if (!existsSync(shop)) return
+      const html = readFileSync(shop, 'utf8')
+      for (const collection of COLLECTIONS) {
+        const dir = resolve(outDir, collection.path.slice(1))
+        mkdirSync(dir, { recursive: true })
+        const title = `${collection.title.replace('&', '&amp;')} — Nafsah`
+        writeFileSync(resolve(dir, 'index.html'), html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`))
+      }
     },
   }
 }

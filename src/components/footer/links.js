@@ -1,6 +1,6 @@
 import { kindOnSale } from '../../data/products'
 import { shopHref } from '../../lib/shop-url'
-import { CONTACT, FAQ, HOME, SCENT_FINDER, SHIPPING, TRACK_ORDER } from '../../router/router-context'
+import { CONTACT, FAQ, HOME, SCENT_FINDER, SHIPPING, TRACK_ORDER, collectionPath } from '../../router/router-context'
 
 /*
  * What the footer links to and prints, as data: the tests read the same
@@ -16,11 +16,11 @@ export const COLUMNS = [
     id: 'shop',
     title: 'nav.panel.shop',
     links: [
-      { label: 'nav.item.shopAll', to: shopHref() },
-      { label: 'nav.item.perfumes', to: shopHref({ category: 'perfume' }) },
-      { label: 'finder.footer.link.newArrivals', to: shopHref({ collection: 'new' }) },
-      { label: 'nav.item.deals', to: shopHref({ collection: 'deals' }) },
-      { label: 'nav.item.bundles', to: shopHref({ collection: 'bundles' }) },
+      { label: 'nav.item.shopAll', to: collectionPath('shop-all') },
+      { label: 'nav.item.perfumes', to: collectionPath('all-perfumes') },
+      { label: 'finder.footer.link.newArrivals', to: collectionPath('new-arrivals') },
+      { label: 'nav.item.deals', to: collectionPath('deals') },
+      { label: 'nav.item.bundles', to: collectionPath('bundles-gifts') },
       // The oils and the samples only while a size of that kind is on sale.
       ...(kindOnSale('oil') ? [{ label: 'nav.oils', to: shopHref({ format: 'oil' }) }] : []),
       ...(kindOnSale('sample') ? [{ label: 'nav.samples', to: shopHref({ format: 'sample' }) }] : []),

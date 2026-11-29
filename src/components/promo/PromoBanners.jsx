@@ -5,9 +5,8 @@ import { policyVars } from '../../data/policy'
 import { useLocale } from '../../i18n/locale-context'
 import { BUNDLES_ON_SALE } from '../../lib/bundles'
 import { classNames, formatNumber } from '../../lib/format'
-import { shopHref } from '../../lib/shop-url'
 import { Link } from '../../router/RouterProvider'
-import { HOME, SHIPPING } from '../../router/router-context'
+import { SHIPPING, collectionPath } from '../../router/router-context'
 import { ArchVial } from '../ui/Arch'
 import { Eyebrow } from '../ui/Ornament'
 
@@ -36,7 +35,7 @@ function useBanners() {
       title: t('shop.banner.collection.title'),
       body: t('shop.banner.collection.body'),
       cta: t('shop.banner.collection.cta'),
-      to: shopHref(),
+      to: collectionPath('shop-all'),
     },
   ]
   if (DEAL_PRODUCTS.length) {
@@ -48,7 +47,7 @@ function useBanners() {
       title: t('shop.banner.deals.title'),
       body: t('shop.banner.deals.body'),
       cta: t('shop.banner.deals.cta'),
-      to: `${HOME}#deals`,
+      to: collectionPath('deals'),
     })
   }
   if (BUNDLES_ON_SALE.length) {
@@ -60,7 +59,7 @@ function useBanners() {
       title: t('shop.banner.bundles.title'),
       body: t('shop.banner.bundles.body'),
       cta: t('shop.banner.bundles.cta'),
-      to: `${HOME}#bundles`,
+      to: collectionPath('bundles-gifts'),
     })
   }
   if (NEWEST) {
@@ -72,7 +71,7 @@ function useBanners() {
       title: t('shop.banner.new.title'),
       body: t('shop.banner.new.body', { name: tr(NEWEST.name), tagline: tr(NEWEST.tagline) }),
       cta: t('shop.banner.new.cta'),
-      to: shopHref({ sort: 'newest' }),
+      to: collectionPath('new-arrivals'),
     })
   }
   banners.push({

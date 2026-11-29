@@ -15,10 +15,12 @@
  */
 import { formatNumber, toLatinDigits } from './format'
 import { isValidKuwaitMobile, normalizeMobile } from './address'
+import { ALL_PRODUCTS, PRODUCTS_BY_ID } from '../data/products'
+import { SAMPLE_ORDERS } from '../data/sample-orders'
 
 /** An order reference as the checkout issues it (orderReference() in checkout-logic.js). */
 export const ORDER_PREFIX = 'NFS'
-export const ORDER_EXAMPLE = 'NFS-7K3Q9M'
+export const ORDER_EXAMPLE = 'NFS-4K7M2Q'
 
 // Crockford's base 32, the checkout's alphabet: no I, L, O or U. A reference
 // read over the phone or copied by hand often has them anyway, so I and L are
@@ -70,55 +72,65 @@ export function normalizeOrderNumber(input) {
 
 export const normalizeEmail = (input) => String(input ?? '').trim()
 
-/**
- * → { [field]: messageKey } for a lookup form; empty means it can be sent.
- * `method` is 'email' or 'phone': only the chosen contact detail is checked.
- */
-export function validateLookup({ orderNumber, method, email, phone }) {
-  const errors = {}
-  if (!String(orderNumber ?? '').trim()) errors.orderNumber = ORDER_ERRORS.required
-  else if (!normalizeOrderNumber(orderNumber)) errors.orderNumber = ORDER_ERRORS.orderNumber
+/** The ways to look an order up: one detail is enough. */
+export const LOOKUP_METHODS = Object.freeze(['order', 'email', 'phone'])
 
-  if (method === 'phone') {
-    if (!String(phone ?? '').trim()) errors.phone = ORDER_ERRORS.required
-    else if (!isValidKuwaitMobile(phone)) errors.phone = ORDER_ERRORS.phone
-  } else {
-    if (!normalizeEmail(email)) errors.email = ORDER_ERRORS.required
-    else if (!isValidEmail(email)) errors.email = ORDER_ERRORS.email
-  }
-  return errors
+/**
+ * → { value: messageKey } for the lookup form; empty means it can be sent.
+ * `method` is 'order', 'email' or 'phone'; `value` is what was typed.
+ */
+export function validateLookup({ method, value }) {
+  const text = String(value ?? '').trim()
+  if (!text) return { value: ORDER_ERRORS.required }
+  if (method === 'order' && !normalizeOrderNumber(text)) return { value: ORDER_ERRORS.orderNumber }
+  if (method === 'email' && !isValidEmail(text)) return { value: ORDER_ERRORS.email }
+  if (method === 'phone' && !isValidKuwaitMobile(text)) return { value: ORDER_ERRORS.phone }
+  return {}
 }
 
-/** The query lookupOrder takes, from a valid form: exactly one contact detail. */
-export function lookupQuery({ orderNumber, method, email, phone }) {
+/** The query lookupOrder takes, from a valid form: exactly one detail. */
+export function lookupQuery({ method, value }) {
   return {
-    orderNumber: normalizeOrderNumber(orderNumber),
-    email: method === 'phone' ? null : normalizeEmail(email).toLowerCase(),
-    phone: method === 'phone' ? normalizeMobile(phone) : null,
+    orderNumber: method === 'order' ? normalizeOrderNumber(value) : null,
+    email: method === 'email' ? normalizeEmail(value).toLowerCase() : null,
+    phone: method === 'phone' ? normalizeMobile(value) : null,
   }
 }
 
+/** An order with its items joined to the live catalogue and its total. */
+function present(order) {
+  const items = order.items
+    .map((item) => {
+      const product = PRODUCTS_BY_ID[item.productId] ?? ALL_PRODUCTS.find((p) => p.id === item.productId)
+      const format = product?.formats.find((f) => f.id === item.formatId) ?? product?.formats[0]
+      return product && format ? { ...item, product, format, subtotalFils: format.priceFils * item.qty } : null
+    })
+    .filter(Boolean)
+  const totalFils = items.reduce((sum, item) => sum + item.subtotalFils, 0)
+  return { number: order.number, placed: order.placed, status: order.status, area: order.area, items, totalFils, sample: true }
+}
+
 /**
- * Look an order up. THE single place to connect an order service.
+ * Look orders up by ONE detail: the order number, or the email, or the
+ * mobile used at checkout. THE single place to connect an order service.
  *
- *   lookupOrder({ orderNumber: 'NFS-7K3Q9M', email: 'name@example.com', phone: null })
- *     → Promise<{ status: 'unavailable' }>
+ *   lookupOrder({ orderNumber: 'NFS-4K7M2Q', email: null, phone: null })
+ *     → Promise<{ status: 'found', orders: [...] } | { status: 'not-found' }>
  *
- * Today it sends nothing anywhere and always resolves to
- * `{ status: 'unavailable' }`: online lookup is not connected.
- *
- * When a backend arrives, keep this signature and resolve to one of
- *   { status: 'found', order }   the order number AND the contact detail match
- *   { status: 'not-found' }      anything else — never say which part failed,
- *                                so the form cannot be used to test whether an
- *                                order number or an email exists
- *   { status: 'unavailable' }    the service cannot be reached
- * The check that the contact detail belongs to the order must happen on the
- * server; rate-limit it there too. The page then needs a view for 'found'
- * and 'not-found' (it currently treats every result as 'unavailable').
+ * Today it searches SAMPLE_ORDERS (src/data/sample-orders.js) in the
+ * browser, so the page can be tried. When real orders arrive, answer from
+ * the server instead with the same shapes ('unavailable' when it cannot be
+ * reached), and protect it there: anyone can type an email or a phone
+ * number, so for real orders send a one-time code to that email or phone
+ * before showing anything, rate-limit the lookups, and never show the
+ * address or payment details.
  */
-/** @param {{ orderNumber: string, email: string | null, phone: string | null }} _query */
-export async function lookupOrder(_query) {
-  // Connect the order service here: send _query, map its answer to a status.
-  return { status: 'unavailable' }
+export async function lookupOrder({ orderNumber, email, phone }) {
+  const matches = SAMPLE_ORDERS.filter(
+    (order) =>
+      (orderNumber && order.number === orderNumber) ||
+      (email && order.email.toLowerCase() === email) ||
+      (phone && normalizeMobile(order.phone) === phone),
+  )
+  return matches.length ? { status: 'found', orders: matches.map(present) } : { status: 'not-found' }
 }

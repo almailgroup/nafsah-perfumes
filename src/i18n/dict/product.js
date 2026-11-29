@@ -31,6 +31,10 @@ export default {
     'product.gift': 'Send as a gift',
 
     'product.about': 'About the fragrance',
+    'product.keyNotes': 'Key notes',
+    'product.qty.label': 'Quantity',
+    'product.qty.decrease': 'One fewer bottle',
+    'product.qty.increase': 'One more bottle',
 
     // Olfactory pyramid
     'product.pyramid.title': 'The composition',
@@ -84,6 +88,10 @@ export default {
     'product.gift': 'أرسله هدية',
 
     'product.about': 'عن العطر',
+    'product.keyNotes': 'أبرز النوتات',
+    'product.qty.label': 'الكمية',
+    'product.qty.decrease': 'زجاجة أقل',
+    'product.qty.increase': 'زجاجة أخرى',
 
     'product.pyramid.title': 'التركيبة',
     'product.pyramid.lede': 'اقرأه من الأعلى: ما تشمّه أولاً، وما يتحوّل إليه، وما يبقى.',

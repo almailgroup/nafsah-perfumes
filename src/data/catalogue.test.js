@@ -64,13 +64,17 @@ const copyOf = (id) => {
   }
 }
 
+
+// The perfumes; the All Over Sprays and Home Sprays follow them in the catalogue.
+const PERFUMES = PRODUCTS.filter((p) => (p.category ?? 'perfume') === 'perfume')
+
 describe('catalogue', () => {
   it('passes the schema', () => {
     expect(validateCatalogue(PRODUCTS)).toEqual([])
   })
 
   it('has the twelve originals in order, then the three new fragrances', () => {
-    expect(PRODUCTS.map((p) => p.id)).toEqual([
+    expect(PERFUMES.map((p) => p.id)).toEqual([
       ...ORIGINAL_TWELVE,
       'qahwa',
       'dehn-al-oud',
@@ -113,8 +117,8 @@ describe('catalogue', () => {
     }
   })
 
-  it('suggests two or three layering pairings for every fragrance', () => {
-    for (const product of PRODUCTS) {
+  it('suggests two or three layering pairings for every perfume', () => {
+    for (const product of PERFUMES) {
       expect(product.layering.length, product.id).toBeGreaterThanOrEqual(2)
       expect(product.layering.length, product.id).toBeLessThanOrEqual(3)
     }
@@ -152,7 +156,7 @@ describe('derived exports and helpers', () => {
   it('bounds prices over bottles and oils only, rounded out to whole dinars', () => {
     const { minFils, maxFils } = PRICE_BOUNDS
     const bottlePrices = PRODUCTS.flatMap((p) => bottleFormats(p).map((f) => f.priceFils))
-    const samplePrices = PRODUCTS.map((p) => formatOf(p, 'sample').priceFils)
+    const samplePrices = PRODUCTS.map((p) => formatOf(p, 'sample')?.priceFils).filter(Boolean)
 
     expect(Number.isInteger(minFils)).toBe(true)
     expect(Number.isInteger(maxFils)).toBe(true)

@@ -40,3 +40,23 @@ export const layeringPairs = (product) =>
     }))
     .filter((pairing) => !pairing.productId || pairing.partner)
     .sort((a, b) => (KIND_ORDER[a.kind] ?? 99) - (KIND_ORDER[b.kind] ?? 99) || a.index - b.index)
+
+/**
+ * The few notes that say the fragrance at a glance, for the tags under its
+ * name: the lead of each tier (top, heart, base), then the next of each in
+ * turn, up to `max`, each note once.
+ */
+export const keyNotes = (product, max = 4) => {
+  const tiers = [product?.topNotes ?? [], product?.heartNotes ?? [], product?.baseNotes ?? []]
+  const picked = []
+  const seen = new Set()
+  for (let i = 0; picked.length < max && tiers.some((tier) => i < tier.length); i += 1) {
+    for (const tier of tiers) {
+      const note = tier[i]
+      if (!note || seen.has(note.id) || picked.length >= max) continue
+      seen.add(note.id)
+      picked.push(note)
+    }
+  }
+  return picked
+}

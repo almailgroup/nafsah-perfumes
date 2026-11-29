@@ -17,7 +17,7 @@ const ZOOM =
 /**
  * ProductCard v4: a 4:5 image tile on fog with the bottle (or its
  * photograph) large and centred, one small badge in the image's top-start
- * corner where it means something, the name, one line of description, the
+ * corner where it means something, its kind and wearer (cardTag), the name, one line of description, the
  * price in KWD, and a full-width black Add to cart.
  *
  * product     the fragrance
@@ -89,6 +89,9 @@ export default function ProductCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col pt-3.5 sm:pt-4">
+        <p className="mb-1 truncate font-sans text-[10.5px] font-medium uppercase leading-none tracking-[0.14em] text-snow-600 rtl:font-sans-ar rtl:text-[12px] rtl:normal-case rtl:tracking-normal sm:text-[11px]">
+          {cardTag(product, t)}
+        </p>
         <Heading
           id={`${uid}-name`}
           className="font-display text-[15.5px] font-normal leading-snug tracking-[0.005em] text-ink-950 sm:text-[17px] rtl:font-display-ar rtl:text-[17px] rtl:leading-[1.45] rtl:tracking-normal rtl:[word-spacing:.12em] sm:rtl:text-[19px]"
@@ -123,6 +126,17 @@ export default function ProductCard({
       {quickAdd && <AddToCart product={product} formatId={format.id} gift={gift} className="mt-3.5 sm:mt-4" />}
     </article>
   )
+}
+
+/**
+ * What the fragrance is and who it is for: "Perfume · Women's". A home
+ * spray is for the room, so it names its kind alone.
+ */
+function cardTag(product, t) {
+  const category = product.category ?? 'perfume'
+  const kind = t(`shop.card.kind.${category}`)
+  if (category === 'home-spray' || !product.gender) return kind
+  return t('shop.card.tag', { kind, wearer: t(`shop.card.wearer.${product.gender}`) })
 }
 
 /**

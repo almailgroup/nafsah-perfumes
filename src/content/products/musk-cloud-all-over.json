@@ -1,0 +1,59 @@
+{
+  "name_en": "Musk Cloud All Over Spray",
+  "name_ar": "سحابة المسك — بخاخ الجسم",
+  "tagline_en": "Soft white musk and vanilla",
+  "tagline_ar": "مسك أبيض ناعم وفانيلا",
+  "position": 18,
+  "images": [],
+  "sizes": [
+    {
+      "size": "spray50",
+      "price": 16
+    }
+  ],
+  "category": "all-over-spray",
+  "gender": "unisex",
+  "family": "oud-musk",
+  "concentration": "edt",
+  "bestseller": true,
+  "isNew": false,
+  "details": {
+    "description_en": "A clean musk mist for every day, light enough to layer under any perfume.",
+    "description_ar": "رذاذ مسك نقي لكل يوم، خفيف بما يكفي ليُلبس تحت أي عطر.",
+    "topNotes": [
+      "pink-pepper"
+    ],
+    "heartNotes": [
+      "white-musk"
+    ],
+    "baseNotes": [
+      "vanilla",
+      "cashmeran"
+    ],
+    "longevity": 6,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "oud-musk",
+        "share": 100
+      }
+    ],
+    "layering": [],
+    "palette": {
+      "from": "#e4ddd3",
+      "via": "#efeae3",
+      "to": "#f8f6f2",
+      "glass": "#b1a594"
+    },
+    "year": 2026
+  }
+}

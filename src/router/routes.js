@@ -56,9 +56,44 @@ export const LEGACY_HASHES = {
 }
 
 /** Every address the site claims. Anything else resolves to the homepage. */
-export const ROUTES = ROUTE_TABLE.map((route) => route.path)
+/**
+ * The collection pages: /collections/<slug>, each the /shop page opened on
+ * its own filters (a ShopFilters patch, src/lib/shop-url.js). They share
+ * shop/index.html: the build writes a copy at each address with the
+ * collection's English `title` (vite.config.js; the app sets the tab title
+ * in the reader's language from `titleKey`), so a direct hit is served the page.
+ */
+export const COLLECTIONS = [
+  { slug: 'shop-all', title: 'Shop All', filters: {}, titleKey: 'nav.title.shopAll' },
+  { slug: 'all-perfumes', title: 'All Perfumes', filters: { category: 'perfume' }, titleKey: 'nav.title.perfumes' },
+  { slug: 'all-over-spray', title: 'All Over Spray', filters: { category: 'all-over-spray' }, titleKey: 'nav.title.allOverSpray' },
+  { slug: 'home-spray', title: 'Home Spray', filters: { category: 'home-spray' }, titleKey: 'nav.title.homeSpray' },
+  { slug: 'bundles-gifts', title: 'Bundles & Gifts', filters: { collection: 'bundles' }, titleKey: 'nav.title.bundles' },
+  { slug: 'deals', title: 'Deals', filters: { collection: 'deals' }, titleKey: 'nav.title.deals' },
+  { slug: 'womens', title: 'Women’s', filters: { genders: ['women'] }, titleKey: 'nav.title.women' },
+  { slug: 'mens', title: 'Men’s', filters: { genders: ['men'] }, titleKey: 'nav.title.men' },
+  { slug: 'unisex', title: 'Unisex', filters: { genders: ['unisex'] }, titleKey: 'nav.title.unisex' },
+  { slug: 'new-arrivals', title: 'New Arrivals', filters: { collection: 'new' }, titleKey: 'nav.title.new' },
+  { slug: 'best-sellers', title: 'Best Sellers', filters: { collection: 'best' }, titleKey: 'nav.title.best' },
+].map((collection) => ({ ...collection, path: `/collections/${collection.slug}` }))
 
-export const TITLE_KEY = Object.fromEntries(ROUTE_TABLE.map((route) => [route.path, route.titleKey]))
+const COLLECTION_BY_PATH = Object.fromEntries(COLLECTIONS.map((collection) => [collection.path, collection]))
+
+/** The collection an address names, or null. */
+export const collectionAt = (path) => COLLECTION_BY_PATH[path] ?? null
+
+/** The address of a collection by its slug. */
+export const collectionPath = (slug) => `/collections/${slug}`
+
+/** Whether a path shows the /shop page: /shop itself or a collection. */
+export const isShopPath = (path) => path === SHOP || Boolean(COLLECTION_BY_PATH[path])
+
+export const ROUTES = [...ROUTE_TABLE.map((route) => route.path), ...COLLECTIONS.map((collection) => collection.path)]
+
+export const TITLE_KEY = Object.fromEntries([
+  ...ROUTE_TABLE.map((route) => [route.path, route.titleKey]),
+  ...COLLECTIONS.map((collection) => [collection.path, collection.titleKey]),
+])
 
 /* GitHub Pages serves a directory at /contact/, so a trailing slash has to
    resolve to the same route a pushState to /contact produces. */

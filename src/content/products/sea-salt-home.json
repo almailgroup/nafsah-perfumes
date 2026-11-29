@@ -1,0 +1,59 @@
+{
+  "name_en": "Sea Salt Home Spray",
+  "name_ar": "ملح البحر — معطّر المنزل",
+  "tagline_en": "Sea air and citrus, freshly opened",
+  "tagline_ar": "نسيم البحر والحمضيات كأنك فتحت النافذة",
+  "position": 21,
+  "images": [],
+  "sizes": [
+    {
+      "size": "spray50",
+      "price": 12
+    }
+  ],
+  "category": "home-spray",
+  "gender": "unisex",
+  "family": "fresh-aquatic",
+  "concentration": "edt",
+  "bestseller": false,
+  "isNew": false,
+  "details": {
+    "description_en": "A clean, airy mist that freshens a room in seconds.",
+    "description_ar": "رذاذ نقي منعش يجدّد هواء الغرفة في ثوانٍ.",
+    "topNotes": [
+      "sicilian-lemon"
+    ],
+    "heartNotes": [
+      "marine-accord"
+    ],
+    "baseNotes": [
+      "sea-salt",
+      "driftwood"
+    ],
+    "longevity": 3,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "fresh-aquatic",
+        "share": 100
+      }
+    ],
+    "layering": [],
+    "palette": {
+      "from": "#bcd7e0",
+      "via": "#d8e8ee",
+      "to": "#f0f6f8",
+      "glass": "#7fa3b0"
+    },
+    "year": 2026
+  }
+}

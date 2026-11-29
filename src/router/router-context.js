@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react'
 // here so components keep importing every route from one place.
 export {
   ACCOUNT,
+  COLLECTIONS,
   CONTACT,
   FAQ,
   HOME,
@@ -16,6 +17,9 @@ export {
   TERMS,
   TITLE_KEY,
   TRACK_ORDER,
+  collectionAt,
+  collectionPath,
+  isShopPath,
   normalise,
   parseLocation,
 } from './routes'

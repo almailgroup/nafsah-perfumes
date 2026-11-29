@@ -110,6 +110,13 @@ export default {
     // The deal badge on the card's image ({percent} through formatNumber),
     // and how a screen reader hears it.
     'shop.card.off': '−{percent}%',
+    'shop.card.tag': '{kind} · {wearer}',
+    'shop.card.kind.perfume': 'Perfume',
+    'shop.card.kind.all-over-spray': 'All Over Spray',
+    'shop.card.kind.home-spray': 'Home Spray',
+    'shop.card.wearer.women': 'Women’s',
+    'shop.card.wearer.men': 'Men’s',
+    'shop.card.wearer.unisex': 'Unisex',
     'shop.card.offLabel': '{percent}% off',
   },
   ar: {
@@ -199,6 +206,13 @@ export default {
     'shop.card.addGiftLabel': 'أضف إلى السلة: {name}، {format}، {price}، هديةً',
     'shop.card.sample': 'عيّنة {vial}',
     'shop.card.off': 'خصم {percent}٪',
+    'shop.card.tag': '{kind}، {wearer}',
+    'shop.card.kind.perfume': 'عطر',
+    'shop.card.kind.all-over-spray': 'بخاخ الجسم',
+    'shop.card.kind.home-spray': 'معطّر المنزل',
+    'shop.card.wearer.women': 'نسائي',
+    'shop.card.wearer.men': 'رجالي',
+    'shop.card.wearer.unisex': 'للجنسين',
     'shop.card.offLabel': 'خصم {percent}٪',
   },
 }

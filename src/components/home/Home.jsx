@@ -4,7 +4,7 @@ import Shelf from './Shelf'
 import PromoBanners from '../promo/PromoBanners'
 import { DEAL_PRODUCTS, PRODUCTS } from '../../data/products'
 import { useLocale } from '../../i18n/locale-context'
-import { shopHref } from '../../lib/shop-url'
+import { collectionPath } from '../../router/router-context'
 import { Wrap } from '../ui/Ornament'
 
 // Newest first; the sort is stable, so a year's releases keep catalogue order.
@@ -36,7 +36,7 @@ export default function Home({ onOpenProduct }) {
         title={t('home.sections.deals')}
         lede={t('home.sections.dealsLede')}
         products={DEAL_PRODUCTS}
-        to={shopHref({ collection: 'deals' })}
+        to={collectionPath('deals')}
         onOpenProduct={onOpenProduct}
       />
       <Bundles onOpenProduct={onOpenProduct} />
@@ -45,7 +45,7 @@ export default function Home({ onOpenProduct }) {
         title={t('home.sections.new')}
         lede={t('home.sections.newLede')}
         products={NEW_ARRIVALS}
-        to={shopHref({ collection: 'new' })}
+        to={collectionPath('new-arrivals')}
         onOpenProduct={onOpenProduct}
       />
       <Shelf
@@ -54,7 +54,7 @@ export default function Home({ onOpenProduct }) {
         title={t('home.sections.best')}
         lede={t('home.sections.bestLede')}
         products={BEST_SELLERS}
-        to={shopHref({ collection: 'best' })}
+        to={collectionPath('best-sellers')}
         onOpenProduct={onOpenProduct}
       />
       <Information />

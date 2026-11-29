@@ -37,7 +37,7 @@ import { NOTES } from '../data/notes'
 import {
   PRICE_BOUNDS,
   PRICE_BOUNDS_BY_FORMAT,
-  PRODUCTS,
+  PRODUCTS as ON_SALE,
   PRODUCTS_BY_ID,
   bottleFormats,
   concentrationFor,
@@ -46,6 +46,9 @@ import {
 import { CONCENTRATIONS, FAMILIES, FORMAT_BY_ID, GENDERS, SILLAGE } from '../data/taxonomy'
 import { SHOP_DEFAULTS, SHOP_VIEWS, parseShop, sanitizeShop, shopSearch } from './shop-url'
 
+// These suites pin the fifteen perfumes; the body and home sprays are their
+// own categories, held to the same rules in src/data/catalogue.test.js.
+const PRODUCTS = ON_SALE.filter((product) => (product.category ?? 'perfume') === 'perfume')
 const ids = (list) => list.map((product) => product.id)
 const search = (query) => ids(filterProducts(PRODUCTS, { query }))
 const withNotes = (...notes) => ids(filterProducts(PRODUCTS, { notes }))
@@ -416,8 +419,9 @@ describe('noteSuggestions', () => {
 
 const P = PRODUCTS_BY_ID
 const kindOf = (entry) => FORMAT_BY_ID[entry.id].kind
+// The bounds are the whole shop's, sprays for the body and home included.
 const pricesOfKind = (kind) =>
-  PRODUCTS.flatMap((product) => product.formats.filter((entry) => kindOf(entry) === kind).map((entry) => entry.priceFils))
+  ON_SALE.flatMap((product) => product.formats.filter((entry) => kindOf(entry) === kind).map((entry) => entry.priceFils))
 // Which fragrances a view shows, in catalogue order (the featured sort puts flags first).
 const shown = (filters) => {
   const found = new Set(ids(filterProducts(PRODUCTS, filters)))
@@ -447,7 +451,8 @@ describe('PRICE_BOUNDS_BY_FORMAT', () => {
 
   it("pins the catalogue: the samples' range sits far below the bottles'", () => {
     expect(PRICE_BOUNDS_BY_FORMAT.sample).toEqual({ minFils: 3000, maxFils: 7000 })
-    expect(PRICE_BOUNDS_BY_FORMAT.spray).toEqual({ minFils: 48000, maxFils: 135000 })
+    // The 12 KWD home sprays open the sprays' range.
+    expect(PRICE_BOUNDS_BY_FORMAT.spray).toEqual({ minFils: 12000, maxFils: 135000 })
     expect(PRICE_BOUNDS_BY_FORMAT.oil).toEqual({ minFils: 24000, maxFils: 120000 })
     expect(priceBounds('sample')).toEqual([3000, 7000])
     expect(priceBounds('nonsense')).toEqual([...FULL_RANGE])

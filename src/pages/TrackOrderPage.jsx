@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Info, LockKeyhole, MessageCircle, Phone } from 'lucide-react'
+import { Check, Info, LockKeyhole, MessageCircle, Phone } from 'lucide-react'
 import { HelpPanel, PageFrame, PageHead } from '../components/DocumentPage'
 import { ChoiceGroup, Field, MobileField, TextInput } from '../components/checkout/fields'
 import { fieldId } from '../components/checkout/checkout-logic'
 import { PHONE } from '../components/footer/links'
 import { useLocale } from '../i18n/locale-context'
+import { SAMPLE_ORDERS } from '../data/sample-orders'
+import { classNames, formatMl, formatNumber, formatPrice } from '../lib/format'
 import { ORDER_EXAMPLE, lookupOrder, lookupQuery, mobileRuleVars, validateLookup } from '../lib/orders'
 import { Link } from '../router/RouterProvider'
 import { CONTACT } from '../router/router-context'
@@ -17,15 +19,11 @@ const WHATSAPP = `https://wa.me/${PHONE.replace(/[^\d]/g, '')}`
 // Isolated, so the Latin reference keeps its shape inside an Arabic sentence.
 const EXAMPLE = `\u2066${ORDER_EXAMPLE}\u2069`
 
-const EMPTY = { orderNumber: '', method: 'email', email: '', phone: '' }
-const FIELD_ORDER = ['orderNumber', 'email', 'phone']
+const EMPTY = { method: 'order', value: '' }
 
-// What the page shows for each answer lookupOrder can give today. Nothing
-// here ever shows order data: 'found' and 'not-found' need their own views
-// once an order service is connected (see src/lib/orders.js).
-const OUTCOME = { unavailable: 'unavailable' }
+const STEPS = ['placed', 'processing', 'shipped', 'delivered']
 
-/** The honest answer: lookup is not connected, and how to reach someone who can help. */
+/** Nothing found (or the lookup failed): say so, and how to reach someone who can help. */
 function Outcome({ outcome, onAgain }) {
   const { t } = useLocale()
   const headingRef = useRef(null)
@@ -37,10 +35,16 @@ function Outcome({ outcome, onAgain }) {
         <Info aria-hidden="true" className="h-5 w-5 text-ink-950" strokeWidth={1.25} />
       </span>
       <h3 ref={headingRef} tabIndex={-1} className="t-h3 mt-6 text-ink-950 outline-none">
-        {t('account.track.notice.title')}
+        {t(outcome === 'not-found' ? 'account.track.notFound.title' : 'account.track.notice.title')}
       </h3>
       <p className="t-copy mt-3 max-w-[48ch] text-snow-600">
-        {t(outcome === 'error' ? 'account.track.notice.error' : 'account.track.notice.body')}
+        {t(
+          outcome === 'error'
+            ? 'account.track.notice.error'
+            : outcome === 'not-found'
+              ? 'account.track.notFound.body'
+              : 'account.track.notice.body',
+        )}
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
         <Link to={CONTACT_ORDER} className="btn-ink">
@@ -66,12 +70,99 @@ function Outcome({ outcome, onAgain }) {
   )
 }
 
+/** The orders found: number, date, a four-step status, the items and the total. */
+function Results({ orders, onAgain }) {
+  const { lang, t, tr } = useLocale()
+  const headingRef = useRef(null)
+  useEffect(() => headingRef.current?.focus(), [])
+  const date = (iso) =>
+    new Intl.DateTimeFormat(lang === 'ar' ? 'ar-KW' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+      new Date(`${iso}T12:00:00`),
+    )
+
+  return (
+    <div className="mt-8">
+      <p ref={headingRef} tabIndex={-1} role="status" className="t-eyebrow text-snow-600 outline-none">
+        {t(orders.length === 1 ? 'account.track.found' : 'account.track.foundMany', { count: formatNumber(orders.length, lang) })}
+      </p>
+      <ul className="mt-4 grid gap-5">
+        {orders.map((order) => {
+          const reached = STEPS.indexOf(order.status)
+          return (
+            <li key={order.number} className="border border-snow-300 bg-snow-50">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-snow-200 px-5 py-4 sm:px-6">
+                <h3 className="t-h3 text-ink-950" dir="ltr">
+                  {order.number}
+                </h3>
+                {order.sample && (
+                  <span className="t-eyebrow border border-snow-400 px-2 py-1 text-[10px] text-snow-600 rtl:text-[12px]">
+                    {t('account.track.sample')}
+                  </span>
+                )}
+                <p className="t-small w-full text-snow-600">
+                  {t('account.track.placed', { date: date(order.placed) })}
+                  {t('product.sep')}
+                  {t('account.track.deliverTo', { area: tr(order.area) })}
+                </p>
+              </div>
+
+              <ol className="grid grid-cols-4 gap-2 px-5 pt-5 sm:px-6" aria-label={t('account.track.status.' + order.status)}>
+                {STEPS.map((step, index) => (
+                  <li key={step} aria-current={index === reached ? 'step' : undefined} className="min-w-0">
+                    <span className={classNames('block h-1', index <= reached ? 'bg-ink-950' : 'bg-snow-200')} />
+                    <span
+                      className={classNames(
+                        't-small mt-2 block leading-snug',
+                        index === reached ? 'font-medium text-ink-950' : index < reached ? 'text-ink-950' : 'text-snow-600',
+                      )}
+                    >
+                      {index <= reached && <Check aria-hidden="true" className="me-1 inline h-3 w-3 align-[-1px]" strokeWidth={2} />}
+                      {t(`account.track.status.${step}`)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <ul className="mt-5 divide-y divide-snow-200 border-t border-snow-200 px-5 sm:px-6">
+                {order.items.map((item) => (
+                  <li key={item.productId} className="flex items-baseline justify-between gap-4 py-3">
+                    <span className="min-w-0">
+                      <span className="block text-ink-950">{tr(item.product.name)}</span>
+                      <span className="t-small text-snow-600">
+                        {formatMl(item.format.ml, lang)}
+                        {t('product.sep')}
+                        {t('account.track.qty', { qty: formatNumber(item.qty, lang) })}
+                      </span>
+                    </span>
+                    <span className="t-figure shrink-0 text-ink-950">{formatPrice(item.subtotalFils, lang)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="flex items-baseline justify-between gap-4 border-t border-snow-300 px-5 py-4 sm:px-6">
+                <span className="t-eyebrow text-snow-600">{t('account.track.total')}</span>
+                <span className="t-figure text-[17px] text-ink-950">{formatPrice(order.totalFils, lang)}</span>
+              </p>
+            </li>
+          )
+        })}
+      </ul>
+      <button
+        type="button"
+        onClick={onAgain}
+        className="t-eyebrow mt-8 border-b border-snow-400/70 pb-1.5 text-ink-950 transition-colors duration-400 ease-house hover:border-ink-950"
+      >
+        {t('account.track.notice.again')}
+      </button>
+    </div>
+  )
+}
+
 /**
- * Track your order, at /track-order. The order number alone is never enough:
- * the email or the mobile used at checkout has to come with it, so no one can
- * read another customer's order. Every lookup goes through lookupOrder() in
- * src/lib/orders.js, which has no order service behind it yet; the page says
- * so and points to the boutique.
+ * Track your order, at /track-order: by the order number, or the email, or
+ * the mobile used at checkout — one is enough. Every lookup goes through
+ * lookupOrder() in src/lib/orders.js, which today searches the sample orders
+ * (marked as such); it shows the status and the contents, never an address
+ * or payment details.
  */
 export default function TrackOrderPage() {
   const { lang, t } = useLocale()
@@ -79,20 +170,11 @@ export default function TrackOrderPage() {
   const [errors, setErrors] = useState({})
   const [pending, setPending] = useState(false)
   const [outcome, setOutcome] = useState(null)
+  const [orders, setOrders] = useState([])
 
-  const change = (patch) => {
-    setForm((current) => ({ ...current, ...patch }))
-    setErrors((current) => {
-      const next = { ...current }
-      for (const key of Object.keys(patch)) delete next[key]
-      return next
-    })
-  }
-
-  // One contact detail at a time: switching drops the other one, and its error.
   const chooseMethod = (method) => {
-    setForm((current) => ({ ...current, method, email: '', phone: '' }))
-    setErrors(({ orderNumber }) => (orderNumber ? { orderNumber } : {}))
+    setForm({ method, value: '' })
+    setErrors({})
   }
 
   const handleSubmit = async (event) => {
@@ -100,15 +182,15 @@ export default function TrackOrderPage() {
     if (pending) return
     const next = validateLookup(form)
     setErrors(next)
-    const first = FIELD_ORDER.find((key) => next[key])
-    if (first) {
-      document.getElementById(fieldId(`track-${first}`))?.focus()
+    if (next.value) {
+      document.getElementById(fieldId('track-value'))?.focus()
       return
     }
     setPending(true)
     try {
       const result = await lookupOrder(lookupQuery(form))
-      setOutcome(OUTCOME[result?.status] ?? 'unavailable')
+      setOrders(result?.orders ?? [])
+      setOutcome(result?.status === 'found' ? 'found' : result?.status === 'not-found' ? 'not-found' : 'unavailable')
     } catch {
       setOutcome('error')
     } finally {
@@ -120,7 +202,15 @@ export default function TrackOrderPage() {
     setForm(EMPTY)
     setErrors({})
     setOutcome(null)
+    setOrders([])
   }
+
+  const [sample] = SAMPLE_ORDERS
+  const fieldLabel = {
+    order: t('account.track.orderNumber'),
+    email: t('account.track.email'),
+    phone: t('account.track.phone'),
+  }[form.method]
 
   return (
     <main id="main">
@@ -137,31 +227,12 @@ export default function TrackOrderPage() {
               <span>{t('account.track.why')}</span>
             </p>
 
-            {outcome ? (
+            {outcome === 'found' ? (
+              <Results orders={orders} onAgain={again} />
+            ) : outcome ? (
               <Outcome outcome={outcome} onAgain={again} />
             ) : (
               <form onSubmit={handleSubmit} noValidate aria-busy={pending || undefined} className="mt-8 grid gap-y-6">
-                <Field
-                  name="track-orderNumber"
-                  label={t('account.track.orderNumber')}
-                  help={t('account.track.orderNumberHelp', { example: EXAMPLE })}
-                  error={errors.orderNumber}
-                >
-                  {(aria, invalid) => (
-                    <TextInput
-                      {...aria}
-                      invalid={invalid}
-                      dir="ltr"
-                      autoComplete="off"
-                      autoCapitalize="characters"
-                      spellCheck={false}
-                      value={form.orderNumber}
-                      onChange={(event) => change({ orderNumber: event.target.value })}
-                      className="uppercase tracking-[0.04em] rtl:text-right"
-                    />
-                  )}
-                </Field>
-
                 <ChoiceGroup
                   name="track-method"
                   variant="segmented"
@@ -169,6 +240,7 @@ export default function TrackOrderPage() {
                   value={form.method}
                   onChange={chooseMethod}
                   options={[
+                    { value: 'order', label: t('account.track.byOrder') },
                     { value: 'email', label: t('account.track.byEmail') },
                     { value: 'phone', label: t('account.track.byPhone') },
                   ]}
@@ -176,27 +248,39 @@ export default function TrackOrderPage() {
 
                 {form.method === 'phone' ? (
                   <MobileField
-                    name="track-phone"
-                    label={t('account.track.phone')}
+                    name="track-value"
+                    label={fieldLabel}
                     help={t('account.field.phoneHelp', mobileRuleVars(lang))}
-                    error={errors.phone}
-                    value={form.phone}
-                    onChange={(phone) => change({ phone })}
+                    error={errors.value}
+                    value={form.value}
+                    onChange={(value) => {
+                      setForm((current) => ({ ...current, value }))
+                      setErrors({})
+                    }}
                   />
                 ) : (
-                  <Field name="track-email" label={t('account.track.email')} error={errors.email}>
+                  <Field
+                    name="track-value"
+                    label={fieldLabel}
+                    help={form.method === 'order' ? t('account.track.orderNumberHelp', { example: EXAMPLE }) : undefined}
+                    error={errors.value}
+                  >
                     {(aria, invalid) => (
                       <TextInput
                         {...aria}
                         invalid={invalid}
-                        type="email"
+                        type={form.method === 'email' ? 'email' : 'text'}
                         dir="ltr"
-                        inputMode="email"
-                        autoComplete="email"
+                        inputMode={form.method === 'email' ? 'email' : undefined}
+                        autoComplete={form.method === 'email' ? 'email' : 'off'}
+                        autoCapitalize={form.method === 'order' ? 'characters' : undefined}
                         spellCheck={false}
-                        value={form.email}
-                        onChange={(event) => change({ email: event.target.value })}
-                        className="rtl:text-right"
+                        value={form.value}
+                        onChange={(event) => {
+                          setForm((current) => ({ ...current, value: event.target.value }))
+                          setErrors({})
+                        }}
+                        className={classNames('rtl:text-right', form.method === 'order' && 'uppercase tracking-[0.04em]')}
                       />
                     )}
                   </Field>
@@ -205,6 +289,14 @@ export default function TrackOrderPage() {
                 <button type="submit" disabled={pending} className="btn-ink mt-1 justify-self-start">
                   {t(pending ? 'account.track.checking' : 'account.track.submit')}
                 </button>
+
+                <p className="t-small max-w-[52ch] text-snow-600">
+                  {t('account.track.try', {
+                    order: `\u2066${sample.number}\u2069`,
+                    email: `\u2066${sample.email}\u2069`,
+                    phone: `\u2066${sample.phone}\u2069`,
+                  })}
+                </p>
               </form>
             )}
           </section>

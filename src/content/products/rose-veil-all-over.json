@@ -1,0 +1,59 @@
+{
+  "name_en": "Rose Veil All Over Spray",
+  "name_ar": "وشاح الورد — بخاخ الجسم",
+  "tagline_en": "Damask rose mist for skin and hair",
+  "tagline_ar": "رذاذ الورد الدمشقي للبشرة والشعر",
+  "position": 16,
+  "images": [],
+  "sizes": [
+    {
+      "size": "spray50",
+      "price": 18
+    }
+  ],
+  "category": "all-over-spray",
+  "gender": "women",
+  "family": "rose",
+  "concentration": "edt",
+  "bestseller": true,
+  "isNew": true,
+  "details": {
+    "description_en": "A light rose mist to wear head to toe, on skin and hair, all day.",
+    "description_ar": "رذاذ ورد خفيف يُرشّ على البشرة والشعر طوال اليوم.",
+    "topNotes": [
+      "bergamot"
+    ],
+    "heartNotes": [
+      "damask-rose",
+      "peony"
+    ],
+    "baseNotes": [
+      "white-musk"
+    ],
+    "longevity": 6,
+    "projectionSillage": "moderate",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "rose",
+        "share": 100
+      }
+    ],
+    "layering": [],
+    "palette": {
+      "from": "#f3c6d0",
+      "via": "#f8dde3",
+      "to": "#fdf2f4",
+      "glass": "#c98a99"
+    },
+    "year": 2026
+  }
+}

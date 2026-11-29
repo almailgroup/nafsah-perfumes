@@ -5,7 +5,7 @@ import Meter from './Meter'
 import OlfactoryPyramid from './OlfactoryPyramid'
 import ProductFacts from './ProductFacts'
 import ScentProfile from './ScentProfile'
-import { familyShares, isAllYear, layeringPairs } from './derive'
+import { familyShares, isAllYear, keyNotes, layeringPairs } from './derive'
 import ProductModal from '../ProductModal'
 import ReviewsSection from '../reviews/ReviewsSection'
 import { CartContext } from '../../context/cart-context'
@@ -61,6 +61,20 @@ describe('derive', () => {
   it('drops a pairing whose partner is no longer in the catalogue', () => {
     const product = { layering: [{ kind: 'spray', productId: 'retired', how: { en: '' } }] }
     expect(layeringPairs(product)).toEqual([])
+  })
+})
+
+describe('keyNotes', () => {
+  it('takes the lead of each tier, then the next of each, four at most, each once', () => {
+    for (const product of PRODUCTS) {
+      const notes = keyNotes(product)
+      expect(notes.length).toBeLessThanOrEqual(4)
+      expect(new Set(notes.map((note) => note.id)).size).toBe(notes.length)
+      const leads = [product.topNotes[0], product.heartNotes[0], product.baseNotes[0]].filter(Boolean)
+      const firstIds = [...new Set(leads.map((note) => note.id))]
+      expect(notes.slice(0, firstIds.length).map((note) => note.id)).toEqual(firstIds)
+    }
+    expect(keyNotes({ topNotes: [], heartNotes: [], baseNotes: [] })).toEqual([])
   })
 })
 
@@ -233,6 +247,19 @@ describe('ProductModal', () => {
       ])
       // WCAG 2.5.3: wherever a label overrides the content, it still contains it.
       for (const button of all) if (button.label) expect(button.label).toContain(button.text)
+    }
+  })
+
+  it('shows the key notes under the name, and a quantity from one bottle', () => {
+    for (const lang of ['en', 'ar']) {
+      const html = modal(lang)
+      const list = html.match(new RegExp(`<ul aria-label="${translate(lang, 'product.keyNotes')}"[^>]*>(.*?)</ul>`, 's'))
+      expect(list).not.toBeNull()
+      expect([...list[1].matchAll(/<li\b/g)]).toHaveLength(keyNotes(oudNoir).length)
+      expect(text(list[1])).toContain(translateValue(lang, oudNoir.topNotes[0]))
+      expect(html).toMatch(/role="group" aria-labelledby="product-qty-label"/)
+      const fewer = tags(html, /<button\b[^>]*>/g).find((tag) => attr(tag, 'aria-label') === translate(lang, 'product.qty.decrease'))
+      expect(attr(fewer, 'aria-disabled')).toBe('true')
     }
   })
 

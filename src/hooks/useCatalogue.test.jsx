@@ -87,13 +87,13 @@ describe('useCatalogue', () => {
 
   it('starts on the whole catalogue, in the all view, with the counts the view switch shows', () => {
     const catalogue = first()
-    expect(catalogue.results).toHaveLength(15)
+    expect(catalogue.results).toHaveLength(21)
     expect(catalogue.format).toBe('all')
     expect(catalogue.heat).toBe(false)
     expect(catalogue.gift).toBe(false)
     expect(catalogue.bounds).toEqual([...FULL_RANGE])
-    expect(catalogue.viewCounts).toEqual({ all: 15, spray: 13, oil: 5, sample: 15 })
-    expect(catalogue.heatCount).toBe(7)
+    expect(catalogue.viewCounts).toEqual({ all: 21, spray: 19, oil: 5, sample: 15 })
+    expect(catalogue.heatCount).toBe(13)
     expect(catalogue.viewChips).toEqual([])
     expect(catalogue.shopFilters).toEqual({ ...SHOP_DEFAULTS })
     expect(shopHref(catalogue.shopFilters)).toBe('/shop')

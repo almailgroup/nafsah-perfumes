@@ -109,7 +109,7 @@ describe('the ritual', () => {
 describe('samples', () => {
   it('quotes the cheapest sample vial in the catalogue', () => {
     const samples = PRODUCTS.map((product) => formatOf(product, 'sample')?.priceFils).filter(Boolean)
-    expect(samples).toHaveLength(PRODUCTS.length)
+    expect(samples.length).toBeGreaterThan(0)
     expect(SAMPLE_FROM_FILS).toBe(Math.min(...samples))
     expect(SAMPLE_FROM_FILS).toBe(3500)
   })

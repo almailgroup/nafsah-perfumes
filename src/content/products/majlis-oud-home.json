@@ -1,0 +1,59 @@
+{
+  "name_en": "Majlis Oud Home Spray",
+  "name_ar": "عود المجلس — معطّر المنزل",
+  "tagline_en": "Oud and amber for the majlis",
+  "tagline_ar": "عود وعنبر للمجلس",
+  "position": 19,
+  "images": [],
+  "sizes": [
+    {
+      "size": "spray50",
+      "price": 14
+    }
+  ],
+  "category": "home-spray",
+  "gender": "unisex",
+  "family": "oud-musk",
+  "concentration": "edt",
+  "bestseller": true,
+  "isNew": true,
+  "details": {
+    "description_en": "Warm oud and amber to scent the majlis before guests arrive.",
+    "description_ar": "عود وعنبر دافئان لتعطير المجلس قبل وصول الضيوف.",
+    "topNotes": [
+      "saffron"
+    ],
+    "heartNotes": [
+      "cambodi-oud"
+    ],
+    "baseNotes": [
+      "amber",
+      "sandalwood"
+    ],
+    "longevity": 4,
+    "projectionSillage": "strong",
+    "heatResistance": 4,
+    "seasons": [
+      "summer"
+    ],
+    "occasions": [
+      "everyday"
+    ]
+  },
+  "advanced": {
+    "familyProfile": [
+      {
+        "family": "oud-musk",
+        "share": 100
+      }
+    ],
+    "layering": [],
+    "palette": {
+      "from": "#6b4a33",
+      "via": "#9a7356",
+      "to": "#c9ab90",
+      "glass": "#4a3324"
+    },
+    "year": 2026
+  }
+}

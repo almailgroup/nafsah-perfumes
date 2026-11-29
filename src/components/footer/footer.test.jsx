@@ -69,11 +69,11 @@ describe('Footer', () => {
     expect(hrefs).toEqual([
       `mailto:${EMAIL}`,
       `tel:${PHONE.replace(/\s/g, '')}`,
-      '/shop',
-      '/shop?category=perfume',
-      '/shop?collection=new',
-      '/shop?collection=deals',
-      '/shop?collection=bundles',
+      '/collections/shop-all',
+      '/collections/all-perfumes',
+      '/collections/new-arrivals',
+      '/collections/deals',
+      '/collections/bundles-gifts',
       // The test catalogue sells every size, so the oils and samples show.
       '/shop?format=oil',
       '/shop?format=sample',
