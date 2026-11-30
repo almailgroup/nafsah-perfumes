@@ -31,7 +31,8 @@ export function shopHeading(
   if (collection !== 'all') return { title: t(`shop.collection.${collection}`), lede: '' }
   const family = families.length === 1 ? FAMILY_BY_ID[families[0]] : null
   if (family) return { family, title: tr(family), lede: tr(family.blurb) }
-  if (genders.length === 1 && GENDER_BY_ID[genders[0]]) return { title: tr(GENDER_BY_ID[genders[0]]), lede: '' }
+  // The wearer by the menu's own words: Women’s, Men’s, Unisex.
+  if (genders.length === 1 && GENDER_BY_ID[genders[0]]) return { title: t(`nav.item.${genders[0]}`), lede: '' }
   if (category !== 'all') return { title: t(`shop.category.${category}`), lede: '' }
   if (format === 'sample') {
     return {

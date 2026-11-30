@@ -125,20 +125,42 @@ export default function ShopPage({ catalogue, onOpenProduct, preset = null }) {
   const bundles = collection === 'bundles'
   // Wearers belong to the perfumes: offered on Shop All and All Perfumes.
   const wearers = category === 'all' || category === 'perfume'
+  // The house banners belong to Shop All (and /shop itself); a collection
+  // opens straight on its own name and products.
+  const showBanners = !preset || Object.keys(preset).length === 0
 
   return (
     <main id="main" aria-labelledby={titleId} className="bg-snow-50 pb-24 sm:pb-32 lg:pb-40">
-      {/* The page's one h1, for assistive tech and search: the banners lead visually. */}
-      <h1 id={titleId} tabIndex={-1} className="sr-only">
-        {heading.title}
-      </h1>
-      <p aria-live="polite" aria-atomic="true" className="sr-only">
-        {tc('catalogue.count', results.length)}
-      </p>
+      <Wrap className="pt-6 sm:pt-10">
+        {/* The page's name, first thing on screen: a link from the menu lands
+            on "Women's" or "Deals" with its products right under it. Shop All
+            keeps the house banners under its name. */}
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="min-w-0">
+            <h1 id={titleId} tabIndex={-1} className="t-h2 text-ink-950 focus:outline-none">
+              {heading.title}
+            </h1>
+            <p aria-live="polite" aria-atomic="true" className="t-small mt-2 text-snow-600">
+              {!soon && !bundles && tc('catalogue.count', results.length)}
+            </p>
+          </div>
+          {collection !== 'all' && (
+            <button
+              type="button"
+              onClick={() => setCollection('all')}
+              className="t-small text-ink-950 underline decoration-snow-400 underline-offset-[6px] hover:decoration-ink-950"
+            >
+              {t('shop.collection.clear')}
+            </button>
+          )}
+        </div>
 
-      <Wrap className="pt-5 sm:pt-8">
         {/* Compact on a phone, so the products are a short scroll away. */}
-        <PromoBanners compact />
+        {showBanners && (
+          <div className="mt-6 sm:mt-8">
+            <PromoBanners compact />
+          </div>
+        )}
 
         <CategoryTabs
           category={category}
@@ -147,21 +169,8 @@ export default function ShopPage({ catalogue, onOpenProduct, preset = null }) {
             setCategory(id)
             if (id !== 'all' && id !== 'perfume') setFacet('genders', [])
           }}
-          className="mt-8 sm:mt-10"
+          className="mt-6 sm:mt-8"
         />
-
-        {collection !== 'all' && (
-          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className="t-h3 text-ink-950">{t(`shop.collection.${collection}`)}</h2>
-            <button
-              type="button"
-              onClick={() => setCollection('all')}
-              className="t-small text-ink-950 underline decoration-snow-400 underline-offset-[6px] hover:decoration-ink-950"
-            >
-              {t('shop.collection.clear')}
-            </button>
-          </div>
-        )}
 
         {!soon && !bundles && wearers && (
           <WearerTabs

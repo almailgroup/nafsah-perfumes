@@ -192,7 +192,7 @@ describe('/shop', () => {
     expect(h1s(page('?family=amber', { lang: 'ar' }))).toEqual([FAMILY_BY_ID.amber.ar])
     // Two families: the page is Shop All again, the filters say which.
     expect(h1s(page('?family=amber,rose'))).toEqual(['Shop All'])
-    expect(h1s(page('?category=perfume&gender=women'))).toEqual(['Women'])
+    expect(h1s(page('?category=perfume&gender=women'))).toEqual(['Women’s'])
     expect(h1s(page('?category=perfume'))).toEqual(['All Perfumes'])
     expect(h1s(page('?collection=deals'))).toEqual(['Deals'])
   })
