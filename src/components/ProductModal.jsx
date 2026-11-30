@@ -5,6 +5,7 @@ import LayeringGuide from './product/LayeringGuide'
 import OlfactoryPyramid from './product/OlfactoryPyramid'
 import ProductFacts from './product/ProductFacts'
 import ScentProfile from './product/ScentProfile'
+import { CompleteOrderProduct } from './product/CompleteOrder'
 import { keyNotes } from './product/derive'
 import RatingBadge from './reviews/RatingBadge'
 import ReviewsSection from './reviews/ReviewsSection'
@@ -312,6 +313,8 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                     {FORMAT_BY_ID[format.id]?.tryFirst && <TryFirstBanner variant="compact" />}
                   </div>
                 </div>
+
+                <CompleteOrderProduct key={product.id} product={product} onOpenProduct={onOpenProduct} className="mt-10" />
 
                 <section aria-labelledby="product-about" className="mt-10">
                   <Eyebrow as="h3" id="product-about">

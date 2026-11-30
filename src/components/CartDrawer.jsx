@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import GiftPanel from './gifting/GiftPanel'
+import { CompleteOrderCart } from './product/CompleteOrder'
 import DeliveryBadge from './trust/DeliveryBadge'
 import { TryFirstModal } from './trust/TryFirst'
 import { useCloseThenNavigate } from './header/disclosure'
@@ -349,6 +350,8 @@ export default function CartDrawer() {
                   )
                 })}
               </ul>
+
+              <CompleteOrderCart className="border-t border-snow-400/45" />
 
               <section ref={giftRef} aria-labelledby={`${uid}-gift`} className="border-t border-snow-400/45">
                 <h3>

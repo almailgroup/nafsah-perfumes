@@ -67,13 +67,15 @@ export function CartProvider({ children }) {
   }, [])
 
   /**
-   * addItem(product, formatId, { qty = 1, gift = false }). `gift: true` also
-   * switches gift mode on and opens the drawer on its gift panel. Returns true
+   * addItem(product, formatId, { qty = 1, gift = false, open = true }). `gift:
+   * true` also switches gift mode on and opens the drawer on its gift panel;
+   * `open: false` adds without opening the drawer (a suggestion added from the
+   * product page or from inside the open bag). Returns true
    * when a bottle was added, false when its line already holds MAX_QTY (the
    * drawer still opens, on a cart that has not changed) or the product or
    * format is unknown.
    */
-  const addItem = useCallback((product, formatId, { qty = 1, gift: asGift = false } = {}) => {
+  const addItem = useCallback((product, formatId, { qty = 1, gift: asGift = false, open = true } = {}) => {
     const known = productById(product?.id)
     if (!known || !formatOf(known, formatId)) {
       if (DEV) console.warn(`[cart] ${product?.id} has no format "${formatId}"`)
@@ -85,8 +87,10 @@ export function CartProvider({ children }) {
       setLastAddedAt(Date.now())
     }
     if (asGift) setGiftState((current) => sanitizeGift({ ...current, enabled: true }))
-    setCartSection(asGift ? 'gift' : null)
-    setCartOpen(true)
+    if (open || asGift) {
+      setCartSection(asGift ? 'gift' : null)
+      setCartOpen(true)
+    }
     return !full
   }, [])
 

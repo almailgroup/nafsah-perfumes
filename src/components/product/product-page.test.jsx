@@ -263,6 +263,17 @@ describe('ProductModal', () => {
     }
   })
 
+  it('suggests what to wear with it, each with its own Add, and all of them together', () => {
+    const html = modal('en')
+    expect(html).toContain('Complete your order')
+    expect(html).toMatch(/aria-label="Add [^"]+ to the bag, KWD [0-9.]+"/)
+    expect(html).toMatch(/All [0-9] together:/)
+    expect(html).toContain('Add all to bag')
+    const ar = modal('ar')
+    expect(ar).toContain('أكمل طلبك')
+    expect(ar).not.toMatch(/All [0-9]/)
+  })
+
   it('opens on the format the card showed, and on the first format for one it does not sell', () => {
     const fifty = modal('en', { initialFormatId: 'spray50' })
     expect(checkedFormat(fifty)).toContain('50ml Spray')
