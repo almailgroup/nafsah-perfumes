@@ -73,16 +73,14 @@ export default {
         // Segoe UI is the fallback where it is installed).
         display: ['"Open Sans Variable"', '"Open Sans"', '"Segoe UI"', 'system-ui', 'sans-serif'],
         sans: ['"Open Sans Variable"', '"Open Sans"', '"Segoe UI"', 'system-ui', '-apple-system', 'sans-serif'],
-        // Open Sans has no Arabic, so the Arabic side keeps its own pair. Reem Kufi
-        // is geometric Kufi, which now sits closer to the Latin than the
-        // inscriptional serif it replaced.
-        // Both are served in their Arabic subset only, so a Latin run inside
-        // Arabic text (an email, a name, «», a full stop) needs a face of its
-        // own: Open Sans, straight after the Arabic one, rather than the system's
-        // sans. What the Arabic face has (letters, digits, the space) stays
-        // with it; only what it lacks falls through.
-        'display-ar': ['"Reem Kufi"', '"Open Sans Variable"', '"Noto Kufi Arabic"', 'sans-serif'],
-        'sans-ar': ['"IBM Plex Sans Arabic"', '"Open Sans Variable"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+        // Open Sans has no Arabic, so the Arabic side has its own pair: Amiri,
+        // a classical calligraphic Naskh, for display (headings, product
+        // names), and Tajawal, a light modern sans, for text, prices and
+        // buttons. Both are served in their Arabic subset only, so a Latin run
+        // inside Arabic text (an email, a name, a full stop) falls through to
+        // Open Sans, straight after the Arabic face, rather than the system's.
+        'display-ar': ['Amiri', '"Open Sans Variable"', '"Noto Naskh Arabic"', 'serif'],
+        'sans-ar': ['Tajawal', '"Open Sans Variable"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         label: '0.16em',

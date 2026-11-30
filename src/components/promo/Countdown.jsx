@@ -38,7 +38,7 @@ export default function Countdown({ endsAt, tone = 'dark', className }) {
   ]
 
   return (
-    <div className={classNames('flex flex-wrap items-center gap-x-3 gap-y-2', className)}>
+    <div className={classNames('relative flex flex-wrap items-center gap-x-3 gap-y-2', className)}>
       <span className={classNames('t-eyebrow', dark ? 'text-snow-300' : 'text-snow-600')}>{t('shop.countdown.endsIn')}</span>
       <span aria-hidden="true" className="flex items-center gap-1.5">
         {parts.map(([unit, value]) => (

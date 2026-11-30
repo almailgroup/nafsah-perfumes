@@ -136,7 +136,7 @@ export default function SampleRack({ className }) {
           x={xOf(index)}
           y={RAIL.bottom - 5.5}
           textAnchor="middle"
-          fontFamily={lang === 'ar' ? "'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif" : "'Jost Variable', Jost, sans-serif"}
+          fontFamily={lang === 'ar' ? "'Tajawal','Noto Sans Arabic',sans-serif" : "'Jost Variable', Jost, sans-serif"}
           fontSize="6.5"
           fontWeight="500"
           letterSpacing={lang === 'ar' ? '0' : '0.6'}

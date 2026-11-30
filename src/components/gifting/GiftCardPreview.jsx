@@ -2,11 +2,11 @@ import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
 
 // Typed by the shopper in either script, whatever the page's language: Open Sans
-// for Latin, Plex for Arabic (Arabic mode's own stack falls back to Open Sans for
+// for Latin, Tajawal for Arabic (Arabic mode's own stack falls back to Open Sans for
 // Latin). Open Sans is registered as 'Open Sans Variable' (src/fonts.js); a bare 'Open Sans'
 // matches nothing and would hand the message to the system sans.
 export const TYPED_FONT =
-  "font-['Open_Sans_Variable','Open_Sans','IBM_Plex_Sans_Arabic','Segoe_UI',system-ui,sans-serif] rtl:font-sans-ar"
+  "font-['Open_Sans_Variable','Open_Sans','Tajawal','Segoe_UI',system-ui,sans-serif] rtl:font-sans-ar"
 
 /** The house seal in ornament grey: a ring around the eight-point khatim of the mashrabiya. */
 export function GiftSeal({ className }) {

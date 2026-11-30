@@ -135,7 +135,7 @@ describe('GiftCardPreview', () => {
   // The site registers Open Sans as 'Open Sans Variable' (src/fonts.js): a bare 'Open Sans' matches nothing.
   it('sets the message in the registered Open Sans, then Plex for Arabic', () => {
     const html = render('en', <GiftCardPreview message="Eid Mubarak" from="Noura" />).replace(/&#x27;/g, "'")
-    expect(html).toContain("font-['Open_Sans_Variable','Open_Sans','IBM_Plex_Sans_Arabic'")
+    expect(html).toContain("font-['Open_Sans_Variable','Open_Sans','Tajawal'")
     expect(html).not.toContain("font-['Open_Sans',")
   })
 })

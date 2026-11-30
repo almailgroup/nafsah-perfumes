@@ -337,7 +337,7 @@ its test keeps the two in step and fails if a hue creeps back in.
   not a neutral grey.
 
 Type: **Open Sans** for Latin display and interface (the brand sheet's clean sans; Segoe UI is
-its fallback), **Reem Kufi** for Arabic display and **IBM Plex Sans Arabic** for Arabic text, all
+its fallback), **Amiri** (a classical Naskh) for Arabic display and **Tajawal** for Arabic text, all
 served from the site (`src/fonts.js`). Jost remains only for the labels printed on the drawn
 bottles and art. The logo is set type, not an image: `components/ui/Wordmark.jsx`, NAFSAH in
 **bronze** (`#8b7155`; `#b89c7e` on black, the palette's one hue, kept to the name) over

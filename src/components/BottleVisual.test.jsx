@@ -40,7 +40,7 @@ describe('BottleVisual', () => {
   it('prints it in Arabic words and digits, in the Arabic face, in Arabic', () => {
     const match = catalogueText(render('ar'))
     expect(textOf(match)).toBe('رقم ٠٤')
-    expect(match[0]).toContain('IBM Plex Sans Arabic')
+    expect(match[0]).toContain('Tajawal')
     expect(match[0]).toContain('letter-spacing="0"')
   })
 

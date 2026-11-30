@@ -5,7 +5,7 @@ import { classNames } from '../../lib/format'
  * The language switch. It always names the language you are moving TO, so
  * its label is in the script the page is not in, and every type decision
  * follows the label rather than the page: an Arabic word inside the English
- * header is set in Plex at 13px with no case or tracking; "English" inside
+ * header is set in Tajawal at 13px with no case or tracking; "English" inside
  * the Arabic header is a Latin label, 11px, uppercase, tracked like its
  * neighbours. `lang` on the button lets a screen reader switch voice.
  *

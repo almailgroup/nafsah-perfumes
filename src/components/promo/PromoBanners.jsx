@@ -204,7 +204,7 @@ export default function PromoBanners({ headingLevel = 'h2', compact = false, cla
             role="group"
             aria-roledescription="slide"
             aria-label={t('shop.banners.go', { n: formatNumber(i + 1, lang), total: formatNumber(total, lang) })}
-            className="w-full shrink-0 snap-start snap-always"
+            className="relative w-full shrink-0 snap-start snap-always"
           >
             <Banner banner={banner} headingLevel={headingLevel} compact={compact} />
           </div>

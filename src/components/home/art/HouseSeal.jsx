@@ -72,7 +72,7 @@ export default function HouseSeal({ className }) {
       </text>
       <text
         direction="ltr"
-        fontFamily={lang === 'ar' ? "'IBM Plex Sans Arabic', sans-serif" : "'Jost Variable', Jost, Futura, sans-serif"}
+        fontFamily={lang === 'ar' ? "'Tajawal', sans-serif" : "'Jost Variable', Jost, Futura, sans-serif"}
         fontSize={lang === 'ar' ? '12' : '10.5'}
         fontWeight="500"
         letterSpacing={lang === 'ar' ? '2' : '5'}
@@ -95,7 +95,7 @@ export default function HouseSeal({ className }) {
         y={C + 16}
         textAnchor="middle"
         direction="rtl"
-        fontFamily="'Reem Kufi', 'Noto Kufi Arabic', sans-serif"
+        fontFamily="Amiri, 'Noto Naskh Arabic', serif"
         fontSize="42"
         fill={INK}
       >
