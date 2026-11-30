@@ -314,7 +314,7 @@ export function MobileField({ name, label, help, error, value, onChange, autoCom
 
 /**
  * Text the shopper typed — a name, a street — in whichever script they used:
- * isolated from the sentence around it, Jost for Latin and Plex for Arabic.
+ * isolated from the sentence around it, Open Sans for Latin and Plex for Arabic.
  * The same stack in both languages: the Arabic faces are served in their
  * Arabic subset only, so a Latin name inside an Arabic sentence (or title)
  * would otherwise fall through to the system's sans.
@@ -328,7 +328,7 @@ export function Typed({ children, className, dir }) {
     <bdi
       dir={dir}
       className={classNames(
-        "font-['Jost_Variable','Jost','IBM_Plex_Sans_Arabic','Futura',system-ui,sans-serif]",
+        "font-['Open_Sans_Variable','Open_Sans','IBM_Plex_Sans_Arabic','Segoe_UI',system-ui,sans-serif]",
         className,
       )}
     >

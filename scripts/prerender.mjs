@@ -43,13 +43,13 @@ async function loadRenderer() {
 }
 
 /**
- * The Latin text face (Jost), fetched with the page rather than once the
+ * The Latin text face (Open Sans), fetched with the page rather than once the
  * stylesheet asks for it: the page is painted from its HTML before the app
- * runs, and text set first in a fallback face and then in Jost reflows.
+ * runs, and text set first in a fallback face and then in Open Sans reflows.
  */
 function fontPreloads() {
   return readdirSync(resolve(dist, 'assets'))
-    .filter((file) => /^jost-latin-wght-normal-.*\.woff2$/.test(file))
+    .filter((file) => /^open-sans-latin-wght-normal-.*\.woff2$/.test(file))
     .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`)
 }
 
@@ -138,7 +138,7 @@ async function main() {
   }
 
   const preloads = fontPreloads()
-  if (!preloads.length) throw new Error('The Jost font file is missing from dist/assets.')
+  if (!preloads.length) throw new Error('The Open Sans font file is missing from dist/assets.')
   for (const page of pages) {
     const html = fillPage(template(page.template), page, render(page.path), preloads)
     const file = page.path === '/' ? resolve(dist, 'index.html') : resolve(dist, `.${page.path}`, 'index.html')

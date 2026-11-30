@@ -335,8 +335,12 @@ its test keeps the two in step and fails if a hue creeps back in.
 - `src/components/monochrome.test.jsx` renders every drawing and fails on any colour that is
   not a neutral grey.
 
-Type: **Jost** for Latin display and interface, **Reem Kufi** for Arabic display and **IBM Plex
-Sans Arabic** for Arabic text, all served from the site (`src/fonts.js`). The redesign's scale
+Type: **Open Sans** for Latin display and interface (the brand sheet's clean sans; Segoe UI is
+its fallback), **Reem Kufi** for Arabic display and **IBM Plex Sans Arabic** for Arabic text, all
+served from the site (`src/fonts.js`). Jost remains only for the labels printed on the drawn
+bottles and art. The logo is set type, not an image: `components/ui/Wordmark.jsx`, NAFSAH in
+**bronze** (`#8b7155`; `#b89c7e` on black, the palette's one hue, kept to the name) over
+"Luxury • Elegant • Premium" (`nav.tagline`, in Arabic «فخامة، أناقة، تميّز»). The redesign's scale
 is `.t-hero .t-h2x .t-h3 .t-lede .t-copy .t-small .t-eyebrow .t-quote` (they set no colour);
 the older `.t-display .t-h2 .t-title .t-body .t-label .ticket .t-figure` remain. Buttons:
 `.btn-ink` (black, the primary on white and fog), `.btn-paper` (white, on black) and

@@ -30,7 +30,7 @@ import { SHOP, useRouter } from '../router/router-context'
 
 // Small square controls on paper: a tinted ground on hover, ink on focus.
 const STEP_BUTTON = 'grid h-9 w-9 place-items-center text-snow-600 transition-colors duration-300'
-// A line's name: the card's Jost 400, a step up for the drawer's single column.
+// A line's name: the card's Open Sans 400, a step up for the drawer's single column.
 const LINE_NAME =
   'font-display text-[1.1875rem] font-normal leading-snug tracking-[-0.005em] text-ink-950 rtl:font-display-ar rtl:text-[1.1875rem] rtl:leading-[1.5] rtl:tracking-normal rtl:[word-spacing:.14em]'
 

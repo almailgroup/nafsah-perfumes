@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowLeft, ArrowRight, Check, CircleAlert } from 'lucide-react'
 import { Eyebrow, Sep } from '../ui/Ornament'
-import { FOOTER_LOGO } from '../../brand'
+import Wordmark from '../ui/Wordmark'
 import { HOUSE_FOUNDED } from '../../data/policy'
 import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
@@ -9,7 +9,7 @@ import { classNames, formatMl, formatNumber } from '../../lib/format'
 import { Link } from '../../router/RouterProvider'
 import { PRIVACY, TERMS } from '../../router/router-context'
 import { COLUMNS, EMAIL, PAYMENTS, PHONE } from './links'
-import Wordmark from './Wordmark'
+import SignOff from './SignOff'
 
 /*
  * The footer (docs/redesign.md §6): black (ink-950), with a clean edge. The
@@ -52,7 +52,7 @@ const STACKED = 'py-2.5 [--nav-rule-bottom:7px] rtl:[--nav-rule-bottom:8px]'
 const SMALL_LINK =
   'nav-link t-small text-snow-300 transition-colors duration-300 hover:text-snow-50 focus-visible:text-snow-50 [--nav-rule-bottom:-3px] rtl:[--nav-rule-bottom:-2px]'
 
-// The address and the number are Latin in either language: set in Jost, not in
+// The address and the number are Latin in either language: set in Open Sans, not in
 // the Arabic face's fallback for Latin letters.
 const LATIN = '[[dir=rtl]_&]:font-sans'
 
@@ -258,14 +258,8 @@ function House() {
   return (
     <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-1">
       <div>
-        {/* The plain wordmark reversed out in paper (src/brand.js). */}
-        <img
-          src={FOOTER_LOGO.src}
-          alt={t('brand')}
-          width={FOOTER_LOGO.width}
-          height={FOOTER_LOGO.height}
-          className="block h-8 w-auto"
-        />
+        {/* The wordmark on black: a lighter bronze. */}
+        <Wordmark size="footer" tone="dark" align="start" />
         <p className="t-small mt-4 max-w-[38ch] text-snow-300 sm:mt-6">{t('finder.footer.tagline', { year: founded })}</p>
       </div>
       {/* One address in both languages: the Kuwait boutique. */}
@@ -358,9 +352,9 @@ export default function Footer({ onGoToSection }) {
           </div>
         </div>
 
-        {/* The sign-off: the wordmark again, the width of the page, at 12%. */}
+        {/* The sign-off: the name again, the width of the page, at 12%. */}
         <div className="pb-6 pt-4 text-snow-50/[0.12] sm:pb-10 lg:pb-12">
-          <Wordmark />
+          <SignOff />
         </div>
       </div>
     </footer>

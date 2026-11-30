@@ -132,11 +132,11 @@ describe('GiftCardPreview', () => {
     expect(html).not.toContain('From')
   })
 
-  // The site registers Jost as 'Jost Variable' (src/fonts.js): a bare 'Jost' matches nothing.
-  it('sets the message in the registered Jost, then Plex for Arabic', () => {
+  // The site registers Open Sans as 'Open Sans Variable' (src/fonts.js): a bare 'Open Sans' matches nothing.
+  it('sets the message in the registered Open Sans, then Plex for Arabic', () => {
     const html = render('en', <GiftCardPreview message="Eid Mubarak" from="Noura" />).replace(/&#x27;/g, "'")
-    expect(html).toContain("font-['Jost_Variable','Jost','IBM_Plex_Sans_Arabic'")
-    expect(html).not.toContain("font-['Jost',")
+    expect(html).toContain("font-['Open_Sans_Variable','Open_Sans','IBM_Plex_Sans_Arabic'")
+    expect(html).not.toContain("font-['Open_Sans',")
   })
 })
 

@@ -179,7 +179,7 @@ describe('AddressLine', () => {
   // right, printing an Arabic address backwards with its commas misplaced.
   it('runs the line in the page’s direction, each part isolated within it', () => {
     const ar = render('ar', <AddressLine address={form.address} />)
-    expect(ar).toMatch(/^<bdi dir="rtl" class="[^"]*Jost_Variable/)
+    expect(ar).toMatch(/^<bdi dir="rtl" class="[^"]*Open_Sans_Variable/)
     expect(ar).toContain('<bdi>قطعة ٣</bdi>، <bdi>شارع ١٢</bdi>، <bdi>مبنى ١٨</bdi> — <bdi>الخيران</bdi>، <bdi>')
     const en = render('en', <AddressLine address={form.address} />)
     expect(en).toMatch(/^<bdi dir="ltr" /)

@@ -103,7 +103,9 @@ describe('the header bar', () => {
       const html = render(<Header onOpenProduct={noop} />, { lang })
       expect(html).toMatch(/<button[^>]*aria-haspopup="dialog"[^>]*>.*?<\/button>/)
       expect(html).toContain(`aria-label="${translate(lang, 'openMenu')}"`)
-      expect(html).toMatch(/<img[^>]*alt="(Nafsah|نَفْسَة|نفسة)[^"]*"/)
+      // The wordmark: NAFSAH in bronze over the house's three words, linking home.
+      expect(html).toMatch(/<a href="\/"[^>]*>.*?text-bronze[^>]*>NAFSAH<\/span>.*?<\/a>/)
+      expect(html).toContain(translate(lang, 'nav.tagline'))
       expect(html).toContain('data-header="language"')
       expect(html).toMatch(/<a href="\/account"[^>]*aria-label="[^"]+"/)
       expect(html).toContain(`aria-label="${translate(lang, 'search')}"`)

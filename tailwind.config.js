@@ -25,6 +25,15 @@ export default {
        * neutral greys with the faintest warmth (blue a hair under red and
        * green), so a fog panel reads as stone rather than as a screen grey.
        */
+      /*
+       * BRONZE: the one hue, and only for the house's name (Wordmark.jsx),
+       * as the brand sheet sets it. 4.6:1 on white; the light step is for
+       * the name on black (7.4:1 on ink-950). Never text or ornament else.
+       */
+      bronze: {
+        DEFAULT: '#8b7155',
+        light: '#b89c7e',
+      },
       snow: {
         50: '#ffffff', // the page — white
         100: '#efefed', // fog — panels, plates, alternating grounds, the arches' tint (1.15:1 on white)
@@ -58,23 +67,22 @@ export default {
       borderColor: ({ theme }) => ({ DEFAULT: theme('colors.snow.200') }),
       ringColor: ({ theme }) => ({ DEFAULT: theme('colors.ink.950') }),
       fontFamily: {
-        // Jost carries the whole Latin side, display and UI alike. Measured at
-        // 100px: cap 0.700 against Marcellus' 0.710, so it takes over the
-        // display sizes unchanged; x-height 0.460 against Inter's 0.550, so
-        // lowercase UI text is set a step larger to hold its apparent size.
-        // Being 11% narrower than Inter, that step costs almost no width.
-        display: ['"Jost Variable"', 'Jost', 'Futura', 'Century Gothic', 'sans-serif'],
-        sans: ['"Jost Variable"', 'Jost', 'Futura', 'system-ui', '-apple-system', 'sans-serif'],
-        // Jost has no Arabic, so the Arabic side keeps its own pair. Reem Kufi
+        // Open Sans carries the whole Latin side, display and UI alike: the
+        // clean humanist sans of the house's brand sheet (set there in Segoe
+        // UI, which cannot be served; Open Sans is its open counterpart, and
+        // Segoe UI is the fallback where it is installed).
+        display: ['"Open Sans Variable"', '"Open Sans"', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        sans: ['"Open Sans Variable"', '"Open Sans"', '"Segoe UI"', 'system-ui', '-apple-system', 'sans-serif'],
+        // Open Sans has no Arabic, so the Arabic side keeps its own pair. Reem Kufi
         // is geometric Kufi, which now sits closer to the Latin than the
         // inscriptional serif it replaced.
         // Both are served in their Arabic subset only, so a Latin run inside
         // Arabic text (an email, a name, «», a full stop) needs a face of its
-        // own: Jost, straight after the Arabic one, rather than the system's
+        // own: Open Sans, straight after the Arabic one, rather than the system's
         // sans. What the Arabic face has (letters, digits, the space) stays
         // with it; only what it lacks falls through.
-        'display-ar': ['"Reem Kufi"', '"Jost Variable"', '"Noto Kufi Arabic"', 'sans-serif'],
-        'sans-ar': ['"IBM Plex Sans Arabic"', '"Jost Variable"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+        'display-ar': ['"Reem Kufi"', '"Open Sans Variable"', '"Noto Kufi Arabic"', 'sans-serif'],
+        'sans-ar': ['"IBM Plex Sans Arabic"', '"Open Sans Variable"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         label: '0.16em',

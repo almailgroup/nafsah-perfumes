@@ -51,10 +51,11 @@ describe('Footer', () => {
   })
 
   it('reads the wordmark once and keeps the full-width sign-off decorative', () => {
-    const [logo] = tags(en, /<img[^>]*>/g)
-    expect(attr(logo, 'alt')).toBe('Nafsah')
-    expect(tags(ar, /<img[^>]*>/g).map((tag) => attr(tag, 'alt'))).toEqual(['نَفْسَة'])
-    const [signOff] = tags(en, /<svg[^>]*viewBox="0 0 2038 463"[^>]*>/g)
+    // The name in light bronze on black, over the house's three words in either language.
+    expect(en.match(/text-bronze-light[^>]*>NAFSAH</g)).toHaveLength(1)
+    expect(text(en)).toContain('Luxury • Elegant • Premium')
+    expect(text(ar)).toContain('فخامة، أناقة، تميّز')
+    const [signOff] = tags(en, /<svg[^>]*viewBox="0 0 2000 300"[^>]*>/g)
     expect(attr(signOff, 'aria-hidden')).toBe('true')
     expect(attr(signOff, 'focusable')).toBe('false')
   })

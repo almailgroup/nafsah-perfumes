@@ -1,6 +1,6 @@
 import { useId, useRef } from 'react'
 import { X } from 'lucide-react'
-import { HEADER_LOGO } from '../../brand'
+import Wordmark from '../ui/Wordmark'
 import { useOverlay } from '../../hooks/useOverlay'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
@@ -84,13 +84,7 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
             <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.25} />
           </button>
           <OverlayLink to={HOME} go={go} className="block leading-none">
-            <img
-              src={HEADER_LOGO.src}
-              alt={t('brand')}
-              width={HEADER_LOGO.width}
-              height={HEADER_LOGO.height}
-              className="block h-6 w-auto"
-            />
+            <Wordmark size="menu" align="start" />
           </OverlayLink>
           <h2 id={`${uid}-title`} className="sr-only">
             {t('nav.menu')}

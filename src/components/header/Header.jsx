@@ -1,12 +1,12 @@
 import { useCallback, useId, useState } from 'react'
 import { Search, UserRound } from 'lucide-react'
-import { HEADER_LOGO } from '../../brand'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
 import { parseShop, sameShop } from '../../lib/shop-url'
 import { Link } from '../../router/RouterProvider'
 import { ACCOUNT, HOME, SHOP, parseLocation, useRouter } from '../../router/router-context'
 import BagButton from './BagButton'
+import Wordmark from '../ui/Wordmark'
 import LanguageSelector from './LanguageSelector'
 import MobileMenu from './MobileMenu'
 import SearchSheet from './SearchSheet'
@@ -99,15 +99,9 @@ export default function Header({ onOpenProduct }) {
             {searchButton('sm:hidden')}
           </div>
 
-          {/* Centre: the wordmark, at the file's own proportions so nothing shifts as it loads. */}
+          {/* Centre: the wordmark, NAFSAH in bronze over the house's three words. */}
           <Link to={HOME} aria-current={current(path === HOME)} className="tap block shrink-0 leading-none">
-            <img
-              src={HEADER_LOGO.src}
-              alt={t('brand')}
-              width={HEADER_LOGO.width}
-              height={HEADER_LOGO.height}
-              className="block h-[22px] w-auto sm:h-6 lg:h-[27px] xl:h-[30px]"
-            />
+            <Wordmark size="header" />
           </Link>
 
           {/* End: language, account, search (from sm), the bag. */}

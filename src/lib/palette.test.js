@@ -96,10 +96,14 @@ describe('alpha, luminance and contrast', () => {
     expect(alpha('#000', 3)).toBe('rgb(0 0 0 / 1)')
   })
 
-  it('is monochrome: no green, gold or alert token is left to reach for', () => {
+  it('is monochrome: no green, gold or alert token is left to reach for, bronze aside', () => {
     // The whole palette, not an extension of Tailwind's, so none of its hues exists either.
     expect(config.theme.extend.colors).toBeUndefined()
-    expect(Object.keys(colors).sort()).toEqual(['current', 'inherit', 'ink', 'snow', 'transparent'])
+    expect(Object.keys(colors).sort()).toEqual(['bronze', 'current', 'inherit', 'ink', 'snow', 'transparent'])
+    // The one hue: the house's name (Wordmark.jsx), legible on white and on black.
+    expect(Object.keys(colors.bronze).sort()).toEqual(['DEFAULT', 'light'])
+    expect(contrast(colors.bronze.DEFAULT, TOKENS.paper)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(colors.bronze.light, TOKENS.ink)).toBeGreaterThanOrEqual(4.5)
     for (const hex of Object.values(TOKENS)) {
       const { r, g, b } = parseHex(hex)
       // Neutral: the channels within a hair of each other.

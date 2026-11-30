@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Nafsah \u2014 a luxury perfume house storefront built with React, Tailwind CSS and Lucide icons.",
+  "description": "Nafsah — a luxury perfume house storefront built with React, Tailwind CSS and Lucide icons.",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/cms-config.mjs && vite build && node scripts/prerender.mjs",
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",
+    "@fontsource-variable/open-sans": "^5.3.0",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@fontsource/reem-kufi": "^5.3.0",
     "lucide-react": "^0.454.0",
