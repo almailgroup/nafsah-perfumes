@@ -11,6 +11,9 @@ import RatingBadge from './reviews/RatingBadge'
 import ReviewsSection from './reviews/ReviewsSection'
 import DeliveryBadge from './trust/DeliveryBadge'
 import { TryFirstBanner } from './trust/TryFirst'
+import WhatsAppIcon from './ui/WhatsAppIcon'
+import { whatsappHref } from '../data/contact'
+import { productPath } from '../router/routes'
 import { ArchVial } from './ui/Arch'
 import { Eyebrow } from './ui/Ornament'
 import { MAX_QTY, useCart } from '../context/cart-context'
@@ -324,6 +327,22 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                   <div className="mt-6 space-y-4 border-t border-snow-200 pt-5">
                     <DeliveryBadge variant="inline" />
                     {FORMAT_BY_ID[format.id]?.tryFirst && <TryFirstBanner variant="compact" />}
+                    <a
+                      href={whatsappHref(
+                        t('trust.whatsapp.product', { name, url: `https://www.nafsah.com${productPath(product.id)}/` }),
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-3 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar"
+                    >
+                      <WhatsAppIcon className="h-[18px] w-[18px]" />
+                      <span>
+                        {t('trust.whatsapp.ask', { name })}{' '}
+                        <span className="underline decoration-snow-400 underline-offset-4 group-hover:decoration-ink-950">
+                          {t('trust.whatsapp.chat')}
+                        </span>
+                      </span>
+                    </a>
                   </div>
                 </div>
 

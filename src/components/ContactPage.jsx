@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, ChevronDown, CircleAlert, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Check, ChevronDown, CircleAlert, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { useLocale } from '../i18n/locale-context'
 import { classNames } from '../lib/format'
 import { useRouter } from '../router/router-context'
 import { PageFrame, PageHead } from './DocumentPage'
 import { Eyebrow } from './ui/Ornament'
+import WhatsAppIcon from './ui/WhatsAppIcon'
+import { WHATSAPP_DISPLAY, whatsappHref } from '../data/contact'
 
 const EMAIL = 'atelier@nafsah.example'
 const PHONE = '+965 2200 0000'
@@ -12,7 +14,7 @@ const PHONE = '+965 2200 0000'
 const CHANNELS = [
   { key: 'emailLabel', icon: Mail, value: EMAIL, href: `mailto:${EMAIL}`, ltr: false },
   { key: 'phoneLabel', icon: Phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, '')}`, ltr: true },
-  { key: 'whatsappLabel', icon: MessageCircle, value: PHONE, href: `https://wa.me/${PHONE.replace(/[^\d]/g, '')}`, ltr: true },
+  { key: 'whatsappLabel', icon: WhatsAppIcon, value: WHATSAPP_DISPLAY, href: null, ltr: true },
 ]
 
 const PLACES = [
@@ -206,7 +208,13 @@ export default function ContactPage() {
                 <li key={key} className="border-b border-snow-200 last:border-b-0">
                   {/* On a phone the label sits over the value, so an address is
                       never broken mid-word; from sm they share the line. */}
-                  <a href={href} className="group flex items-start gap-4 py-4 sm:items-center">
+                  <a
+                    // WhatsApp opens a chat with a message already written, in its own tab.
+                    {...(href
+                      ? { href }
+                      : { href: whatsappHref(t('trust.whatsapp.general')), target: '_blank', rel: 'noopener noreferrer' })}
+                    className="group flex items-start gap-4 py-4 sm:items-center"
+                  >
                     <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-950 sm:mt-0" strokeWidth={1.25} />
                     <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                       <span className="t-eyebrow shrink-0 text-snow-600 sm:w-24">{t(key)}</span>

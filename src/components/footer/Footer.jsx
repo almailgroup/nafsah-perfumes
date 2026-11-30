@@ -10,6 +10,8 @@ import { Link } from '../../router/RouterProvider'
 import { PRIVACY, TERMS } from '../../router/router-context'
 import { COLUMNS, EMAIL, PAYMENTS, PHONE } from './links'
 import SignOff from './SignOff'
+import WhatsAppIcon from '../ui/WhatsAppIcon'
+import { WHATSAPP_DISPLAY, whatsappHref } from '../../data/contact'
 
 /*
  * The footer (docs/redesign.md §6): black (ink-950), with a clean edge. The
@@ -278,6 +280,17 @@ function House() {
           <a href={`tel:${PHONE.replace(/\s/g, '')}`} className={classNames(SMALL_LINK, STACKED, LATIN)} dir="ltr">
             <span className="sr-only">{t('phoneLabel')}: </span>
             {PHONE}
+          </a>
+          <a
+            href={whatsappHref(t('trust.whatsapp.general'))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={classNames(SMALL_LINK, STACKED, 'inline-flex items-center gap-2')}
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>
+              {t('whatsappLabel')} <span dir="ltr">{WHATSAPP_DISPLAY}</span>
+            </span>
           </a>
         </p>
       </address>

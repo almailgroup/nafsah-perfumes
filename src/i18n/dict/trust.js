@@ -9,6 +9,11 @@
 // {max} (the cart's per-line limit) in trust.card.atMax.
 export default {
   en: {
+    'trust.whatsapp.label': 'Chat with us on WhatsApp',
+    'trust.whatsapp.general': 'Hello Nafsah, I have a question.',
+    'trust.whatsapp.product': 'Hello Nafsah, I would like to ask about {name} (50 ml): {url}',
+    'trust.whatsapp.ask': 'Questions about {name}?',
+    'trust.whatsapp.chat': 'Chat with us on WhatsApp',
     'trust.tryFirst': 'Try First',
     'trust.howItWorks': 'How it works',
     'trust.days.one': '{count} day',
@@ -60,6 +65,11 @@ export default {
     'trust.card.atMax': 'Your cart already holds the maximum of {max} of {name}, {format}.',
   },
   ar: {
+    'trust.whatsapp.label': 'تحدّث معنا عبر واتساب',
+    'trust.whatsapp.general': 'مرحباً نَفْسَة، لديّ سؤال.',
+    'trust.whatsapp.product': 'مرحباً نَفْسَة، أودّ الاستفسار عن {name} (٥٠ مل): {url}',
+    'trust.whatsapp.ask': 'لديك سؤال عن {name}؟',
+    'trust.whatsapp.chat': 'تحدّث معنا عبر واتساب',
     'trust.tryFirst': 'جرّب أولاً',
     'trust.howItWorks': 'كيف تتم التجربة',
     'trust.days.zero': '{count} يوم',

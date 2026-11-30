@@ -1,3 +1,4 @@
+import { WHATSAPP_DISPLAY, whatsappHref } from '../../data/contact'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import Footer, { Column } from './Footer'
@@ -70,6 +71,7 @@ describe('Footer', () => {
     expect(hrefs).toEqual([
       `mailto:${EMAIL}`,
       `tel:${PHONE.replace(/\s/g, '')}`,
+      whatsappHref(translate('en', 'trust.whatsapp.general')),
       '/collections/shop-all',
       '/collections/all-perfumes',
       '/collections/new-arrivals',
@@ -89,7 +91,7 @@ describe('Footer', () => {
       '/privacy',
       '/terms',
     ])
-    expect(links(en).slice(2, 17).map(([, label]) => label)).toEqual([
+    expect(links(en).slice(3, 18).map(([, label]) => label)).toEqual([
       'Shop All',
       'All Perfumes',
       'New arrivals',
@@ -162,8 +164,9 @@ describe('Footer', () => {
     expect(shown).toContain('تأسست عام ١٩٧٤')
     expect(shown).toContain('الأحد–الخميس ١٠:٠٠–٢١:٠٠، السبت ١٤:٠٠–٢١:٠٠')
     expect(shown).not.toContain('·')
-    // Latin digits only where they belong: the telephone number.
-    expect(shown.replace(PHONE, '')).not.toMatch(/[0-9]/)
+    // Latin digits only where they belong: the telephone and WhatsApp numbers.
+    expect(shown.replace(PHONE, '').replace(WHATSAPP_DISPLAY, '')).not.toMatch(/[0-9]/)
+    expect(shown).toContain(`واتساب ${WHATSAPP_DISPLAY}`)
   })
 })
 

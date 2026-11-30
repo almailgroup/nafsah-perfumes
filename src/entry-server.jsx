@@ -21,6 +21,7 @@ import FaqPage from './components/FaqPage'
 import ProductModal from './components/ProductModal'
 import ScentFinderPage from './components/finder/ScentFinderPage'
 import Footer from './components/footer/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 import Header from './components/header/Header'
 import Home from './components/home/Home'
 import { CartProvider } from './context/CartProvider'
@@ -98,6 +99,7 @@ function Page({ path }) {
       {path === SCENT_FINDER && <ScentFinderPage onOpenProduct={noop} onSeeAll={noop} />}
       {path === HOME && <Home onOpenProduct={noop} />}
       <Footer onGoToSection={noop} />
+      <WhatsAppButton />
       {product && <ProductModal product={product} onClose={noop} onOpenProduct={noop} />}
     </>
   )

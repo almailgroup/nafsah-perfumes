@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import ROUTE_META from 'virtual:route-meta'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
+import WhatsAppButton from './components/WhatsAppButton'
 import Footer from './components/footer/Footer'
 import Header from './components/header/Header'
 import Home from './components/home/Home'
@@ -258,6 +259,7 @@ function Shell() {
       <Footer onGoToSection={goToSection} />
 
       <LazyProductModal opened={opened} onClose={closeProduct} onOpenProduct={openProduct} />
+      <WhatsAppButton />
       <CartDrawer />
       <LazyCheckout />
     </CartProvider>
