@@ -44,8 +44,6 @@ export default {
 
     // The promotional banners at the top of the page.
     'shop.banners.label': 'House offers',
-    'shop.banners.prev': 'Previous offer',
-    'shop.banners.next': 'Next offer',
     'shop.banners.go': 'Offer {n} of {total}',
     'shop.banner.delivery.title': 'Complimentary delivery',
     'shop.banner.delivery.body': 'On every order of {threshold} or more.',
@@ -147,8 +145,6 @@ export default {
     'shop.soon.cta': 'تسوّق جميع العطور',
 
     'shop.banners.label': 'عروض الدار',
-    'shop.banners.prev': 'العرض السابق',
-    'shop.banners.next': 'العرض التالي',
     'shop.banners.go': 'العرض {n} من {total}',
     'shop.banner.delivery.title': 'توصيل مجاني',
     'shop.banner.delivery.body': 'لكل طلب بقيمة {threshold} أو أكثر.',

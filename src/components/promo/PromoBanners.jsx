@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { DEAL_PRODUCTS, PRODUCTS, PRODUCTS_BY_ID } from '../../data/products'
 import { policyVars } from '../../data/policy'
 import { useLocale } from '../../i18n/locale-context'
@@ -154,7 +153,7 @@ function Banner({ banner, headingLevel, compact }) {
 
 /**
  * The promotional banners at the top of the homepage and of /shop: one
- * offer at a time, swiped on a phone or moved with the arrows and the dots
+ * offer at a time, swiped on a phone or moved with the dots
  * (it never moves by itself). Each banner is a slide group with its own
  * heading and one link.
  *
@@ -186,11 +185,6 @@ export default function PromoBanners({ headingLevel = 'h2', compact = false, cla
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     track.scrollTo({ left: (isRtl ? -1 : 1) * target * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' })
   }
-
-  const Back = isRtl ? ChevronRight : ChevronLeft
-  const Forward = isRtl ? ChevronLeft : ChevronRight
-  const control =
-    'grid h-10 w-10 place-items-center border border-snow-300 bg-snow-50 text-ink-950 transition-colors duration-300 hover:border-ink-950'
 
   return (
     <section aria-roledescription="carousel" aria-label={t('shop.banners.label')} className={className}>
@@ -231,14 +225,6 @@ export default function PromoBanners({ headingLevel = 'h2', compact = false, cla
                 />
               </button>
             ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={() => go(index - 1)} aria-label={t('shop.banners.prev')} className={control}>
-              <Back aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label={t('shop.banners.next')} className={control}>
-              <Forward aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-            </button>
           </div>
         </div>
       )}
