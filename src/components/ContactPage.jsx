@@ -6,14 +6,12 @@ import { useRouter } from '../router/router-context'
 import { PageFrame, PageHead } from './DocumentPage'
 import { Eyebrow } from './ui/Ornament'
 import WhatsAppIcon from './ui/WhatsAppIcon'
-import { WHATSAPP_DISPLAY, whatsappHref } from '../data/contact'
+import { EMAIL, PHONE, PHONE_HREF, WHATSAPP_DISPLAY, whatsappHref } from '../data/contact'
 
-const EMAIL = 'atelier@nafsah.example'
-const PHONE = '+965 2200 0000'
 
 const CHANNELS = [
   { key: 'emailLabel', icon: Mail, value: EMAIL, href: `mailto:${EMAIL}`, ltr: false },
-  { key: 'phoneLabel', icon: Phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, '')}`, ltr: true },
+  { key: 'phoneLabel', icon: Phone, value: PHONE, href: PHONE_HREF, ltr: true },
   { key: 'whatsappLabel', icon: WhatsAppIcon, value: WHATSAPP_DISPLAY, href: null, ltr: true },
 ]
 

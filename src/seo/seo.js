@@ -9,6 +9,7 @@
  * page answers a search in either language.
  */
 import ROUTE_META from 'virtual:route-meta'
+import { EMAIL, PHONE, whatsappHref } from '../data/contact'
 import { FAQ } from '../data/help'
 import { fillPolicy } from '../data/policy'
 import { PRODUCTS, concentrationFor, hasDeal } from '../data/products'
@@ -106,6 +107,12 @@ const ORGANIZATION = {
   url: `${ORIGIN}/`,
   logo: `${ORIGIN}/apple-touch-icon.png`,
   areaServed: { '@type': 'Country', name: 'Kuwait' },
+  email: EMAIL,
+  telephone: PHONE.replace(/\s/g, ''),
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, telephone: PHONE.replace(/\s/g, ''), areaServed: 'KW', availableLanguage: ['en', 'ar'] },
+    { '@type': 'ContactPoint', contactType: 'customer service', name: 'WhatsApp', url: whatsappHref(), areaServed: 'KW', availableLanguage: ['en', 'ar'] },
+  ],
 }
 
 const WEBSITE = {

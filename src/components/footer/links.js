@@ -7,8 +7,7 @@ import { CONTACT, FAQ, HOME, SCENT_FINDER, SHIPPING, TRACK_ORDER, collectionPath
  * table the footer renders.
  */
 
-export const EMAIL = 'atelier@nafsah.example'
-export const PHONE = '+965 2200 0000'
+export { EMAIL, PHONE } from '../../data/contact'
 
 /** The columns, in reading order. `label` is a dictionary key; `section` a homepage id. */
 export const COLUMNS = [

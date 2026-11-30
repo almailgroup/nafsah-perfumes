@@ -433,9 +433,9 @@ This storefront is a working template. Before trading on it, replace or confirm:
   the terms' "Who you are dealing with"). The founding year, 1974, is `HOUSE_FOUNDED` in
   `src/data/policy.js`, which the story, the house seal, the footer and the terms read; it is also written out as `FIRST_YEAR` in `src/data/schema.js`
   and in the `year` check in `db/schema.sql`.
-- **Contact details** — the boutique address, `+965 2200 0000`, `atelier@nafsah.example`,
-  WhatsApp, opening hours and the Grasse atelier (`ContactPage.jsx`,
-  `components/footer/links.js`, `strings.js`).
+- **Contact details** — the boutique address, opening hours and the Grasse atelier
+  (`ContactPage.jsx`, `strings.js`). Email (info@nafsah.com), telephone (+965 1808606) and
+  WhatsApp (+965 5080 8606) are set, in `src/data/contact.js`.
 - **Prices** — every format price and the gift box prices (`products.js`, `gifting.js`).
 - **Product facts** — notes, longevity, projection, heat resistance, seasons, occasions,
   layering pairings and the descriptions' claims ("rested in glass for a year", "distilled
