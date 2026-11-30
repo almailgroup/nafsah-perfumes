@@ -29,6 +29,7 @@ export default {
     'product.format.vial': 'with a free {volume} test vial',
     'product.selection': '{format}, {volume}',
     'product.gift': 'Send as a gift',
+    'product.buyNow': 'Buy now',
 
     'product.about': 'About the fragrance',
     'product.keyNotes': 'Key notes',
@@ -100,6 +101,7 @@ export default {
     'product.format.vial': 'مع عيّنة اختبار {volume} مجاناً',
     'product.selection': '{format}، {volume}',
     'product.gift': 'أرسله هدية',
+    'product.buyNow': 'اشترِ الآن',
 
     'product.about': 'عن العطر',
     'product.keyNotes': 'أبرز النوتات',

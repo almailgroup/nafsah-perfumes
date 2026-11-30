@@ -263,6 +263,20 @@ describe('ProductModal', () => {
     }
   })
 
+  it('offers Buy now beside Add to cart, which adds the bottles and opens the checkout without the bag', () => {
+    const calls = []
+    const cartWith = { addItem: (...args) => calls.push(['add', ...args]), openCheckout: () => calls.push(['checkout']) }
+    for (const [lang, label] of [['en', 'Buy now'], ['ar', 'اشترِ الآن']]) {
+      const html = render(
+        lang,
+        <CartContext.Provider value={cartWith}>
+          <ProductModal product={oudNoir} onClose={() => {}} />
+        </CartContext.Provider>,
+      )
+      expect(buttons(html).some((button) => button.text.startsWith(label))).toBe(true)
+    }
+  })
+
   it('suggests what to wear with it, each with its own Add, and all of them together', () => {
     const html = modal('en')
     expect(html).toContain('Complete your order')

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Gift, Minus, Plus, X } from 'lucide-react'
+import { Gift, Minus, Plus, X, Zap } from 'lucide-react'
 import FormatToggle from './product/FormatToggle'
 import LayeringGuide from './product/LayeringGuide'
 import OlfactoryPyramid from './product/OlfactoryPyramid'
@@ -59,7 +59,7 @@ function Section({ id, title, lede, children, className }) {
  * none: a partner fragrance starts on its first format.
  */
 export default function ProductModal({ product, onClose, onOpenProduct, initialFormatId = null }) {
-  const { addItem } = useCart()
+  const { addItem, openCheckout } = useCart()
   const { lang, t, tr } = useLocale()
   const panelRef = useRef(null)
   const scrollRef = useRef(null)
@@ -134,6 +134,14 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
   const handleAdd = () => {
     addItem(product, format.id, { qty })
     onClose()
+  }
+  // Buy now: the bottles go into the bag and the checkout opens straight
+  // away, without the bag on the way. Anything already in the bag stays in
+  // the order, as in a bag.
+  const handleBuyNow = () => {
+    addItem(product, format.id, { qty, open: false })
+    onClose()
+    openCheckout()
   }
   const handleGift = () => {
     addItem(product, format.id, { qty, gift: true })
@@ -295,13 +303,18 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                     </div>
                   </div>
 
-                  <div ref={actionsRef} className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <button type="button" onClick={handleAdd} className="btn-ink w-full">
+                  <div ref={actionsRef} className="mt-5 grid grid-cols-2 gap-3">
+                    <button type="button" onClick={handleAdd} className="btn-ink w-full px-4">
                       <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                       {t('addToCart')}
                       <span className="sr-only"> — {context}</span>
                     </button>
-                    <button type="button" onClick={handleGift} className="btn-outline w-full">
+                    <button type="button" onClick={handleBuyNow} className="btn-outline w-full px-4">
+                      <Zap aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      {t('product.buyNow')}
+                      <span className="sr-only"> — {context}</span>
+                    </button>
+                    <button type="button" onClick={handleGift} className="btn-outline col-span-2 w-full">
                       <Gift aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                       {t('product.gift')}
                       <span className="sr-only"> — {context}</span>
