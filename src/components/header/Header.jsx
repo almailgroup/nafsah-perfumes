@@ -1,10 +1,10 @@
 import { useCallback, useId, useState } from 'react'
-import { Search } from 'lucide-react'
+import { Package, Search } from 'lucide-react'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
 import { parseShop, sameShop } from '../../lib/shop-url'
 import { Link } from '../../router/RouterProvider'
-import { HOME, SHOP, parseLocation, useRouter } from '../../router/router-context'
+import { HOME, SHOP, TRACK_ORDER, parseLocation, useRouter } from '../../router/router-context'
 import BagButton from './BagButton'
 import Wordmark from '../ui/Wordmark'
 import LanguageSelector from './LanguageSelector'
@@ -110,6 +110,16 @@ export default function Header({ onOpenProduct }) {
           <div className="-me-2 flex min-w-0 items-center justify-end gap-0 sm:gap-1 lg:gap-2">
             <LanguageSelector />
             <WishlistLink className={classNames(ICON, 'hidden sm:grid')} />
+            {/* Order tracking, straight after the heart (on a phone it is in the profile panel). */}
+            <Link
+              to={TRACK_ORDER}
+              aria-current={current(path === TRACK_ORDER)}
+              aria-label={t('nav.trackOrder')}
+              data-header="track"
+              className={classNames(ICON, 'hidden sm:grid')}
+            >
+              <Package aria-hidden="true" className="h-[19px] w-[19px]" strokeWidth={1.25} />
+            </Link>
             <ProfileMenu buttonClassName={ICON} />
             {searchButton('hidden sm:grid')}
             <BagButton onOpen={() => setMenuOpen(false)} />

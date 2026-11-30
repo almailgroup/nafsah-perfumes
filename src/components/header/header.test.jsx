@@ -109,6 +109,14 @@ describe('the header bar', () => {
       expect(html).toContain('data-header="language"')
       // The profile: a button opening a panel with the account and order tracking.
       expect(html).toMatch(new RegExp(`<button[^>]*aria-expanded="false"[^>]*aria-label="${translate(lang, 'nav.account')}"[^>]*data-header="profile"`))
+      // Order tracking sits straight after the wishlist heart, from sm.
+      const heart = html.indexOf('href="/wishlist"')
+      const track = html.indexOf('data-header="track"')
+      expect(heart).toBeGreaterThan(-1)
+      expect(track).toBeGreaterThan(heart)
+      // Nothing between them but the track link's own opening tag.
+      expect(html.slice(heart, track).match(/<a\b|<button\b/g)).toHaveLength(1)
+      expect(html).toContain(`aria-label="${translate(lang, 'nav.trackOrder')}"`)
       expect(html).toContain('href="/account#signin"')
       expect(html).toContain('href="/account#create"')
       expect(html).toContain('href="/track-order"')
