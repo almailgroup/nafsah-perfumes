@@ -23,6 +23,9 @@ function MenuGlyph() {
   )
 }
 
+// A phone's header icons: narrower boxes, the 44px touch target kept by .tap.
+const PHONE_ICON = 'tap max-sm:w-9 max-[339px]:w-8'
+
 const ICON =
   'grid h-10 w-10 place-items-center text-ink-950 transition-colors duration-300 hover:text-snow-600 sm:h-11 sm:w-11'
 
@@ -83,8 +86,11 @@ export default function Header({ onOpenProduct }) {
           className="pointer-events-none absolute inset-0 -z-10 border-b border-snow-400/40 bg-snow-50/95 backdrop-blur-md"
         />
 
-        <div className="wrap grid h-[60px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:h-[76px] lg:gap-6">
-          {/* Start: the menu, and search on a phone. */}
+        {/* On a phone: the menu, the wordmark in the space between, and five
+            icons at the end. From sm: the wordmark centred between two equal
+            sides, search back in the bar. */}
+        <div className="wrap grid h-[60px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-2 lg:h-[76px] lg:gap-6">
+          {/* Start: the menu (search is in it on a phone). */}
           <div className="-ms-2 flex min-w-0 items-center">
             <button
               type="button"
@@ -98,38 +104,48 @@ export default function Header({ onOpenProduct }) {
               <MenuGlyph />
               <span className="t-eyebrow hidden text-ink-950 lg:inline">{t('nav.menu')}</span>
             </button>
-            {searchButton('sm:hidden')}
           </div>
 
           {/* Centre: the wordmark, NAFSAH in bronze over the house's three words. */}
-          <Link to={HOME} aria-current={current(path === HOME)} className="tap block shrink-0 leading-none">
+          <Link to={HOME} aria-current={current(path === HOME)} className="tap block shrink-0 justify-self-center leading-none">
             <Wordmark size="header" />
           </Link>
 
-          {/* End: language, account, search (from sm), the bag. */}
+          {/* End: language, the wishlist, order tracking, account, search (from
+              sm), the bag. On a phone the icons sit a little closer, each
+              keeping a 44px touch target. */}
           <div className="-me-2 flex min-w-0 items-center justify-end gap-0 sm:gap-1 lg:gap-2">
             <LanguageSelector />
-            <WishlistLink className={classNames(ICON, 'hidden sm:grid')} />
-            {/* Order tracking, straight after the heart (on a phone it is in the profile panel). */}
+            <WishlistLink className={classNames(ICON, PHONE_ICON)} />
+            {/* Order tracking, straight after the heart. */}
             <Link
               to={TRACK_ORDER}
               aria-current={current(path === TRACK_ORDER)}
               aria-label={t('nav.trackOrder')}
               data-header="track"
-              className={classNames(ICON, 'hidden sm:grid')}
+              className={classNames(ICON, PHONE_ICON)}
             >
               <Package aria-hidden="true" className="h-[19px] w-[19px]" strokeWidth={1.25} />
             </Link>
-            <ProfileMenu buttonClassName={ICON} />
+            <ProfileMenu buttonClassName={classNames(ICON, PHONE_ICON)} />
             {searchButton('hidden sm:grid')}
-            <BagButton onOpen={() => setMenuOpen(false)} />
+            <BagButton onOpen={() => setMenuOpen(false)} className={PHONE_ICON} />
           </div>
         </div>
 
         <SearchSheet open={searchOpen} onClose={closeSearch} onOpenProduct={onOpenProduct} />
       </header>
 
-      <MobileMenu id={menuId} open={menuOpen} onClose={closeMenu} isCurrent={isCurrent} />
+      <MobileMenu
+        id={menuId}
+        open={menuOpen}
+        onClose={closeMenu}
+        isCurrent={isCurrent}
+        onSearch={() => {
+          setMenuOpen(false)
+          setSearchOpen(true)
+        }}
+      />
     </>
   )
 }

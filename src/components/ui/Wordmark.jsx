@@ -3,7 +3,13 @@ import { classNames } from '../../lib/format'
 
 const SIZES = {
   // The header: centred, and small enough on a phone to leave the icons room.
-  header: { name: 'text-[21px] sm:text-[24px] lg:text-[27px]', tagline: 'mt-[3px] text-[9.5px] sm:text-[10px] lg:text-[11px]' },
+  // On a narrow phone the header also holds five icons: the English tagline
+  // (the widest part) gives way under 390px, the Arabic one under 360px, and
+  // under 340px the name steps down a size.
+  header: {
+    name: 'text-[21px] max-[339px]:text-[18px] sm:text-[24px] lg:text-[27px]',
+    tagline: 'mt-[3px] text-[9.5px] max-[359px]:hidden ltr:max-[389px]:hidden sm:text-[10px] lg:text-[11px]',
+  },
   menu: { name: 'text-[21px]', tagline: 'mt-[3px] text-[9.5px]' },
   footer: { name: 'text-[30px]', tagline: 'mt-1 text-[12px]' },
 }

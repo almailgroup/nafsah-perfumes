@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import Wordmark from '../ui/Wordmark'
 import { useOverlay } from '../../hooks/useOverlay'
 import { useLocale } from '../../i18n/locale-context'
@@ -23,7 +23,7 @@ import { OverlayLink, UNDERLINE } from './parts'
  *
  * `isCurrent(to)` marks the link for the page on show.
  */
-export default function MobileMenu({ id, open, onClose, isCurrent = () => false }) {
+export default function MobileMenu({ id, open, onClose, isCurrent = () => false, onSearch }) {
   const { t, switching } = useLocale()
   const uid = useId()
   const panelRef = useRef(null)
@@ -92,7 +92,19 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
 
         <nav aria-label={t('nav.main')} className="flex-1 overflow-y-auto overscroll-contain">
           <div className="wrap pb-10 pt-4">
-            <ul>
+            {/* Search first: on a phone the header has no room for it. */}
+            {onSearch && (
+              <button
+                type="button"
+                onClick={onSearch}
+                aria-haspopup="dialog"
+                className="flex h-12 w-full items-center gap-3 border border-snow-300 px-4 text-start font-sans text-[15px] text-snow-600 transition-colors duration-300 hover:border-ink-950 hover:text-ink-950 rtl:font-sans-ar"
+              >
+                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-ink-950" strokeWidth={1.25} />
+                {t('nav.searchPrompt')}
+              </button>
+            )}
+            <ul className={onSearch ? 'mt-3' : undefined}>
               {MENU_ITEMS.map((item) => (
                 <li key={item.key} className="border-b border-snow-200">
                   <OverlayLink
