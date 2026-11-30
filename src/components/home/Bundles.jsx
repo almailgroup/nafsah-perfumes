@@ -7,7 +7,7 @@ import { classNames, formatPrice } from '../../lib/format'
 import CardMedia from '../product-card/CardMedia'
 import { SectionHead, Wrap } from '../ui/Ornament'
 import Reveal from '../ui/Reveal'
-import { SWIPE_ROW } from './Shelf'
+import ScrollRow from './ScrollRow'
 
 /** One bundle: its fragrances side by side, its name and line, the price, the saving and one add. */
 function BundleCard({ bundle, onOpenProduct }) {
@@ -74,29 +74,39 @@ function BundleCard({ bundle, onOpenProduct }) {
 }
 
 /**
- * Every bundle on sale, as cards: one column on a phone, three from lg.
- * `swipe`: on a phone, one row to swipe through instead (the home page).
+ * Every bundle on sale, as cards: one column on a phone, three from lg (the
+ * bundles collection page).
  */
-export function BundleGrid({ onOpenProduct, swipe = false, className }) {
+export function BundleGrid({ onOpenProduct, className }) {
   return (
-    <ul
-      className={classNames(
-        swipe ? classNames(SWIPE_ROW, 'gap-4 sm:grid sm:gap-5') : 'grid gap-5',
-        'md:grid-cols-2 lg:grid-cols-3 lg:gap-6',
-        className,
-      )}
-    >
+    <ul className={classNames('grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6', className)}>
+      {BUNDLES_ON_SALE.map((bundle, index) => (
+        <Reveal as="li" key={bundle.id} delay={index * 80} className="min-w-0">
+          <BundleCard bundle={bundle} onOpenProduct={onOpenProduct} />
+        </Reveal>
+      ))}
+    </ul>
+  )
+}
+
+/**
+ * Every bundle on sale in one row to scroll through (the homepage): most of
+ * a card on a phone, two on a tablet, three from lg.
+ */
+function BundleRow({ label, onOpenProduct, className }) {
+  return (
+    <ScrollRow label={label} className={classNames('gap-4 sm:gap-5 lg:gap-6', className)}>
       {BUNDLES_ON_SALE.map((bundle, index) => (
         <Reveal
           as="li"
           key={bundle.id}
           delay={index * 80}
-          className={classNames('min-w-0', swipe && 'w-[84%] shrink-0 snap-start sm:w-auto')}
+          className="w-[84%] min-w-0 shrink-0 snap-start sm:w-[46%] lg:w-[31.5%]"
         >
           <BundleCard bundle={bundle} onOpenProduct={onOpenProduct} />
         </Reveal>
       ))}
-    </ul>
+    </ScrollRow>
   )
 }
 
@@ -114,7 +124,7 @@ export default function Bundles({ onOpenProduct }) {
     <section id="bundles" aria-labelledby={titleId} className="scroll-mt-24 bg-snow-100 py-12 sm:py-16 lg:py-20">
       <Wrap>
         <SectionHead id={titleId} title={t('home.sections.bundles')} lede={t('home.sections.bundlesLede')} />
-        <BundleGrid onOpenProduct={onOpenProduct} swipe className="mt-8 sm:mt-10" />
+        <BundleRow label={t('home.sections.bundles')} onOpenProduct={onOpenProduct} className="mt-8 sm:mt-10" />
       </Wrap>
     </section>
   )

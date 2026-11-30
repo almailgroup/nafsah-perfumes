@@ -5,6 +5,7 @@ import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatNumber } from '../../lib/format'
 import { LinkCta, SectionHead, Wrap } from '../ui/Ornament'
 import Reveal from '../ui/Reveal'
+import ScrollRow from './ScrollRow'
 
 const WEARERS = ['women', 'men', 'unisex']
 
@@ -35,8 +36,8 @@ function Chip({ pressed, onClick, children, count }) {
  * One homepage product section — Deals, New Arrivals, Best Sellers: a title,
  * a line under it, "View all" to the matching /shop collection, and its own
  * filters — All, Perfumes, All Over Spray, Home Spray, and under Perfumes
- * and All Over Spray the wearer (All, Women's, Men's, Unisex) — over the product cards (two across on a
- * phone, four from lg). A category with nothing in it yet says it is coming.
+ * and All Over Spray the wearer (All, Women's, Men's, Unisex) — over the product cards: a grid
+ * (four across from lg) or one row to scroll through (`layout`). A category with nothing in it yet says it is coming.
  * Renders nothing when the section has no products at all.
  *
  * id         the section's id (#deals, #new-arrivals, #best-sellers)
@@ -44,6 +45,8 @@ function Chip({ pressed, onClick, children, count }) {
  * products   the fragrances, in order
  * to         the "View all" address, or none
  * tone       'paper' (white ground) or 'fog'
+ * layout     'grid' (default): one row to swipe on a phone, the grid from sm;
+ *            'row': one row to scroll through at every size (ScrollRow)
  */
 /**
  * On a phone a section is one row to swipe through, two cards and the edge
@@ -53,7 +56,7 @@ function Chip({ pressed, onClick, children, count }) {
 export const SWIPE_ROW =
   '-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto px-[var(--gutter)] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0'
 
-export default function Shelf({ id, title, lede, products, to, tone = 'paper', onOpenProduct }) {
+export default function Shelf({ id, title, lede, products, to, tone = 'paper', layout = 'grid', onOpenProduct }) {
   const { t, tc } = useLocale()
   const titleId = useId()
   const [category, setCategory] = useState('all')
@@ -126,7 +129,21 @@ export default function Shelf({ id, title, lede, products, to, tone = 'paper', o
         <p aria-live="polite" className="sr-only">
           {tc('catalogue.count', shown.length)}
         </p>
-        {shown.length ? (
+        {shown.length && layout === 'row' ? (
+          // Two cards and the edge of a third on a phone, three on a tablet, four from lg.
+          <ScrollRow label={title} className="mt-8 gap-x-3 sm:mt-10 sm:gap-x-5 lg:gap-x-6">
+            {shown.slice(0, 12).map((product, index) => (
+              <Reveal
+                as="li"
+                key={product.id}
+                delay={(index % 4) * 70}
+                className="w-[44%] min-w-0 shrink-0 snap-start sm:w-[30%] lg:w-[22%]"
+              >
+                <ProductCard product={product} onOpen={onOpenProduct} />
+              </Reveal>
+            ))}
+          </ScrollRow>
+        ) : shown.length ? (
           <ul className={classNames(SWIPE_ROW, 'mt-8 gap-x-3 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-8')}>
             {shown.slice(0, 8).map((product, index) => (
               <Reveal as="li" key={product.id} delay={(index % 4) * 70} className="w-[44%] min-w-0 shrink-0 snap-start sm:w-auto">

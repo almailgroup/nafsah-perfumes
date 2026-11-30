@@ -37,6 +37,7 @@ export default function Home({ onOpenProduct }) {
         lede={t('home.sections.dealsLede')}
         products={DEAL_PRODUCTS}
         to={collectionPath('deals')}
+        layout="row"
         onOpenProduct={onOpenProduct}
       />
       <Bundles onOpenProduct={onOpenProduct} />
@@ -46,6 +47,7 @@ export default function Home({ onOpenProduct }) {
         lede={t('home.sections.newLede')}
         products={NEW_ARRIVALS}
         to={collectionPath('new-arrivals')}
+        layout="row"
         onOpenProduct={onOpenProduct}
       />
       <Shelf

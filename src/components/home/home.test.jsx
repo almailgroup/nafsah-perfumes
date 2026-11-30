@@ -61,16 +61,23 @@ describe('the homepage', () => {
     expect(section).not.toContain('>Women’s<')
   })
 
-  it('lays each section out as one row to swipe on a phone and a grid from sm', () => {
+  it('lays Deals, Bundles and New Arrivals out as one row to scroll at every size, Best Sellers as a grid from sm', () => {
     const html = renderHome()
-    const lists = [...html.matchAll(/<ul class="([^"]*)"/g)].map(([, cls]) => cls)
-    const rows = lists.filter((cls) => cls.includes('snap-x'))
-    // Bundles, New Arrivals and Best Sellers (the tests hold no deals, so Deals is not shown).
-    expect(rows.length).toBe(3)
-    for (const cls of rows) {
-      expect(cls).toMatch(/\boverflow-x-auto\b/)
-      expect(cls).toMatch(/\bsm:grid\b/)
+    const listOf = (id) => {
+      const section = html.slice(html.indexOf(`id="${id}"`))
+      return section.match(/<ul class="([^"]*)"/)[1]
     }
+    // The tests hold no deals, so Deals is not shown here.
+    for (const id of ['bundles', 'new-arrivals']) {
+      const cls = listOf(id)
+      expect(cls, id).toMatch(/\boverflow-x-auto\b/)
+      expect(cls, id).toMatch(/\bsnap-x\b/)
+      expect(cls, id).not.toMatch(/\bsm:grid\b/)
+    }
+    expect(listOf('best-sellers')).toMatch(/\bsm:grid\b/)
+    // Each row has a back and a forward arrow, named for its section.
+    expect(html).toContain('aria-label="Scroll New Arrivals forward"')
+    expect(html).toContain('aria-label="Scroll Bundles back"')
   })
 
   it('lists the new arrivals, the best sellers and every bundle on sale', () => {
