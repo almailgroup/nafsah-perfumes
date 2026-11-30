@@ -86,11 +86,12 @@ export default function Header({ onOpenProduct }) {
           className="pointer-events-none absolute inset-0 -z-10 border-b border-snow-400/40 bg-snow-50/95 backdrop-blur-md"
         />
 
-        {/* On a phone: the menu, the wordmark in the space between, and five
-            icons at the end. From sm: the wordmark centred between two equal
-            sides, search back in the bar. */}
+        {/* On a phone: the menu and search, the wordmark in the space between,
+            then the wishlist, order tracking, account and the bag (the
+            language is in the menu). From sm: the wordmark centred between two
+            equal sides, with the language and search at the end. */}
         <div className="wrap grid h-[60px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-2 lg:h-[76px] lg:gap-6">
-          {/* Start: the menu (search is in it on a phone). */}
+          {/* Start: the menu, and search beside it on a phone. */}
           <div className="-ms-2 flex min-w-0 items-center">
             <button
               type="button"
@@ -99,11 +100,12 @@ export default function Header({ onOpenProduct }) {
               aria-expanded={menuOpen}
               aria-controls={menuId}
               aria-haspopup="dialog"
-              className={classNames(ICON, 'lg:flex lg:w-auto lg:items-center lg:gap-3 lg:px-2')}
+              className={classNames(ICON, PHONE_ICON, 'lg:flex lg:w-auto lg:items-center lg:gap-3 lg:px-2')}
             >
               <MenuGlyph />
               <span className="t-eyebrow hidden text-ink-950 lg:inline">{t('nav.menu')}</span>
             </button>
+            {searchButton(classNames(PHONE_ICON, 'sm:hidden'))}
           </div>
 
           {/* Centre: the wordmark, NAFSAH in bronze over the house's three words. */}
@@ -115,7 +117,7 @@ export default function Header({ onOpenProduct }) {
               sm), the bag. On a phone the icons sit a little closer, each
               keeping a 44px touch target. */}
           <div className="-me-2 flex min-w-0 items-center justify-end gap-0 sm:gap-1 lg:gap-2">
-            <LanguageSelector />
+            <LanguageSelector className="max-sm:hidden" />
             <WishlistLink className={classNames(ICON, PHONE_ICON)} />
             {/* Order tracking, straight after the heart. */}
             <Link

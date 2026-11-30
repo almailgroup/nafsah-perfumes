@@ -92,18 +92,22 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false,
 
         <nav aria-label={t('nav.main')} className="flex-1 overflow-y-auto overscroll-contain">
           <div className="wrap pb-10 pt-4">
-            {/* Search first: on a phone the header has no room for it. */}
-            {onSearch && (
-              <button
-                type="button"
-                onClick={onSearch}
-                aria-haspopup="dialog"
-                className="flex h-12 w-full items-center gap-3 border border-snow-300 px-4 text-start font-sans text-[15px] text-snow-600 transition-colors duration-300 hover:border-ink-950 hover:text-ink-950 rtl:font-sans-ar"
-              >
-                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-ink-950" strokeWidth={1.25} />
-                {t('nav.searchPrompt')}
-              </button>
-            )}
+            {/* Search first, and on a phone the language beside it (the phone
+                header has no room for the language). */}
+            <div className="flex items-stretch gap-2">
+              {onSearch && (
+                <button
+                  type="button"
+                  onClick={onSearch}
+                  aria-haspopup="dialog"
+                  className="flex h-12 min-w-0 flex-1 items-center gap-3 border border-snow-300 px-4 text-start font-sans text-[15px] text-snow-600 transition-colors duration-300 hover:border-ink-950 hover:text-ink-950 rtl:font-sans-ar"
+                >
+                  <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-ink-950" strokeWidth={1.25} />
+                  <span className="truncate">{t('nav.searchPrompt')}</span>
+                </button>
+              )}
+              <LanguageSwitch variant="bar" onSwitch={onClose} className="h-12 shrink-0 border border-snow-300 px-4 sm:hidden" />
+            </div>
             <ul className={onSearch ? 'mt-3' : undefined}>
               {MENU_ITEMS.map((item) => (
                 <li key={item.key} className="border-b border-snow-200">
