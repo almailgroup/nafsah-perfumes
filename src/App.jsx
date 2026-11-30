@@ -21,6 +21,7 @@ import {
   ShippingPage,
   ShopPage,
   TrackOrderPage,
+  WishlistPage,
 } from './pages/lazy-pages'
 import { PRODUCTS_BY_ID } from './data/products'
 import { shopHref } from './lib/shop-url'
@@ -41,6 +42,7 @@ import {
   TERMS,
   TITLE_KEY,
   TRACK_ORDER,
+  WISHLIST,
   useRouter,
 } from './router/router-context'
 
@@ -246,6 +248,7 @@ function Shell() {
         {path === CONTACT && <ContactPage />}
         {path === ACCOUNT && <AccountPage />}
         {path === TRACK_ORDER && <TrackOrderPage />}
+        {path === WISHLIST && <WishlistPage onOpenProduct={openProduct} />}
         {path === PRIVACY && <LegalPage doc="privacy" />}
         {path === TERMS && <LegalPage doc="terms" />}
         {path === SHIPPING && <ShippingPage />}

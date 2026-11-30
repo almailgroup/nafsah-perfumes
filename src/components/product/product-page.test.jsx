@@ -11,6 +11,7 @@ import ReviewsSection from '../reviews/ReviewsSection'
 import { CartContext } from '../../context/cart-context'
 import { PRODUCTS, PRODUCTS_BY_ID } from '../../data/products'
 import { LocaleContext, translate, translateCount, translateValue } from '../../i18n/locale-context'
+import { RouterContext } from '../../router/router-context'
 
 function render(lang, element) {
   const value = {
@@ -20,7 +21,12 @@ function render(lang, element) {
     tc: (key, count, vars) => translateCount(lang, key, count, vars),
     tr: (v) => translateValue(lang, v),
   }
-  return renderToStaticMarkup(<LocaleContext.Provider value={value}>{element}</LocaleContext.Provider>)
+  const router = { path: '/', search: '', hash: '', key: 0, navigate: () => {}, replaceSearch: () => {} }
+  return renderToStaticMarkup(
+    <LocaleContext.Provider value={value}>
+      <RouterContext.Provider value={router}>{element}</RouterContext.Provider>
+    </LocaleContext.Provider>,
+  )
 }
 
 // Visible text only: tags (and their attributes, inline widths included) dropped.
@@ -274,6 +280,16 @@ describe('ProductModal', () => {
         </CartContext.Provider>,
       )
       expect(buttons(html).some((button) => button.text.startsWith(label))).toBe(true)
+    }
+  })
+
+  it('saves to the wishlist and shares, in either language', () => {
+    for (const [lang, save, share] of [['en', 'Save', 'Share'], ['ar', 'احفظ', 'مشاركة']]) {
+      const html = modal(lang)
+      expect(html).toMatch(new RegExp(`<button[^>]*aria-pressed="false"[^>]*data-wishlist="oud-noir"[^>]*>.*?${save}</span></button>`))
+      expect(buttons(html).some((button) => button.text === share)).toBe(true)
+      // The fallback menu: copy the link, or send it on WhatsApp with the page's address.
+      expect(html).toContain(encodeURIComponent('https://www.nafsah.com/products/oud-noir/'))
     }
   })
 

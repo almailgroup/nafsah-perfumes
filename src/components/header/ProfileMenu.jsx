@@ -1,9 +1,10 @@
 import { useId } from 'react'
-import { Package, UserRound } from 'lucide-react'
+import { Heart, Package, UserRound } from 'lucide-react'
 import { useLocale } from '../../i18n/locale-context'
-import { classNames } from '../../lib/format'
+import { classNames, formatNumber } from '../../lib/format'
+import { useWishlist } from '../../lib/wishlist'
 import { Link } from '../../router/RouterProvider'
-import { ACCOUNT, TRACK_ORDER } from '../../router/router-context'
+import { ACCOUNT, TRACK_ORDER, WISHLIST } from '../../router/router-context'
 import { useDisclosure } from './disclosure'
 
 /**
@@ -17,7 +18,8 @@ import { useDisclosure } from './disclosure'
  * buttonClassName  the icon button's look, shared with the header's other icons
  */
 export default function ProfileMenu({ buttonClassName }) {
-  const { t } = useLocale()
+  const { lang, t } = useLocale()
+  const { ids } = useWishlist()
   const panelId = useId()
   const { open, toggle, close, rootRef, buttonRef, rootProps } = useDisclosure()
 
@@ -61,6 +63,15 @@ export default function ProfileMenu({ buttonClassName }) {
         >
           <Package aria-hidden="true" className="h-[18px] w-[18px] shrink-0" strokeWidth={1.25} />
           {t('nav.trackOrder')}
+        </Link>
+        <Link
+          to={WISHLIST}
+          onClick={close}
+          className="flex h-11 items-center gap-3 font-sans text-[15px] text-ink-950 transition-colors duration-300 hover:text-snow-600 rtl:font-sans-ar"
+        >
+          <Heart aria-hidden="true" className="h-[18px] w-[18px] shrink-0" strokeWidth={1.25} />
+          <span className="flex-1">{t('account.wishlist.link')}</span>
+          {ids.length > 0 && <span className="t-figure text-[13px] text-snow-600">{formatNumber(ids.length, lang)}</span>}
         </Link>
       </div>
     </div>

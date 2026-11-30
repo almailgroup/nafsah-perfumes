@@ -6,6 +6,8 @@ import OlfactoryPyramid from './product/OlfactoryPyramid'
 import ProductFacts from './product/ProductFacts'
 import ScentProfile from './product/ScentProfile'
 import { CompleteOrderProduct } from './product/CompleteOrder'
+import ShareButton from './product/ShareButton'
+import WishlistButton from './product-card/WishlistButton'
 import { keyNotes } from './product/derive'
 import RatingBadge from './reviews/RatingBadge'
 import ReviewsSection from './reviews/ReviewsSection'
@@ -247,6 +249,10 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                     ))}
                   </ul>
                 )}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <WishlistButton product={product} variant="inline" />
+                  <ShareButton product={product} />
+                </div>
                 <div className="mt-4 empty:hidden">
                   <RatingBadge productId={product.id} onClick={scrollToReviews} />
                 </div>

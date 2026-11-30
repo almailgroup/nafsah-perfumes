@@ -112,7 +112,7 @@ function sitemap(pages) {
   const today = new Date().toISOString().slice(0, 10)
   // The pages worth finding: not the account or order-tracking forms, nor
   // /shop, which Shop All supersedes.
-  const skip = new Set(['/account', '/track-order', '/shop'])
+  const skip = new Set(['/account', '/track-order', '/shop', '/wishlist'])
   const priority = (page) =>
     page.path === '/' ? '1.0' : page.path.startsWith('/collections/') ? '0.8' : page.type === 'product' ? '0.7' : '0.5'
   const urls = pages

@@ -36,8 +36,9 @@ function render(node, lang = 'en') {
 const card = (id, props = {}, lang = 'en') => render(<ProductCard product={PRODUCTS_BY_ID[id]} {...props} />, lang)
 const withProduct = (product, props = {}, lang = 'en') => render(<ProductCard product={product} {...props} />, lang)
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-const addLabel = (html) => html.match(/<button[^>]*aria-label="([^"]*)"/)?.[1]
-const addButton = (html) => html.match(/<button[^>]*aria-label="[^"]*"[^>]*>(.*?)<\/button>/)?.[1]
+// Add to cart: the labelled button that is not the wishlist heart.
+const addLabel = (html) => html.match(/<button(?![^>]*data-wishlist)[^>]*aria-label="([^"]*)"/)?.[1]
+const addButton = (html) => html.match(/<button(?![^>]*data-wishlist)[^>]*aria-label="[^"]*"[^>]*>(.*?)<\/button>/)?.[1]
 // The price line under the description: the price, a struck usual price on a
 // deal, "from" only when the view sells more than one size.
 const priceLine = (html) => text(html.match(/<p class="mt-auto[^"]*">.*?<\/p>/)[0])
@@ -207,16 +208,19 @@ describe('ProductCard v4', () => {
     expect(text(html)).not.toMatch(/left|in stock|★|rating/i)
   })
 
-  it('meets the keyboard at the name, then Add to cart: the image is no tab stop', () => {
+  it('meets the keyboard at the heart, the name, then Add to cart: the image is no tab stop', () => {
     const html = card('oud-noir')
     const buttons = [...html.matchAll(/<button[^>]*>/g)].map((match) => match[0])
-    expect(buttons).toHaveLength(2)
-    expect(buttons[0]).toContain('aria-haspopup="dialog"')
-    expect(buttons[1]).toContain('aria-label="Add to cart: Oud Noir')
+    expect(buttons).toHaveLength(3)
+    expect(buttons[0]).toContain('aria-label="Save Oud Noir to your wishlist"')
+    expect(buttons[0]).toContain('aria-pressed="false"')
+    expect(buttons[1]).toContain('aria-haspopup="dialog"')
+    expect(buttons[2]).toContain('aria-label="Add to cart: Oud Noir')
     expect(html).not.toMatch(/tabindex|<a /)
     const quiet = card('oud-noir', { quickAdd: false })
     expect(quiet).not.toContain('aria-label="Add')
-    expect(quiet).not.toContain('role="status"')
+    // Only the heart's own announcement is left.
+    expect(quiet.match(/role="status"/g)).toHaveLength(1)
   })
 
   it('scales the image only under a mouse, and never under reduced motion', () => {

@@ -1,6 +1,7 @@
 import { useId, useMemo } from 'react'
 import AddToCart from './AddToCart'
 import CardMedia from './CardMedia'
+import WishlistButton from './WishlistButton'
 import { formatOf } from '../../data/products'
 import { useLocale } from '../../i18n/locale-context'
 import { cardOffer, sanitizeFilters } from '../../lib/catalogue'
@@ -87,6 +88,8 @@ export default function ProductCard({
           <Badge product={product} priceFils={priceFils} compareAtFils={compareAtFils} />
         </CardMedia>
       </div>
+      {/* The heart, over the picture's top-end corner (the badge holds the start). */}
+      <WishlistButton product={product} className="absolute end-2 top-2 z-[2] sm:end-3 sm:top-3" />
 
       <div className="flex min-w-0 flex-1 flex-col pt-3.5 sm:pt-4">
         <p className="mb-1.5 font-sans text-[11px] font-medium uppercase leading-[1.35] tracking-[0.12em] text-snow-600 rtl:font-sans-ar rtl:text-[12px] rtl:normal-case rtl:tracking-normal sm:text-[11px]">

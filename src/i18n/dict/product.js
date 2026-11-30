@@ -30,6 +30,11 @@ export default {
     'product.selection': '{format}, {volume}',
     'product.gift': 'Send as a gift',
     'product.buyNow': 'Buy now',
+    'product.share.label': 'Share',
+    'product.share.text': '{name} by Nafsah Perfumes',
+    'product.share.copy': 'Copy link',
+    'product.share.copied': 'Link copied',
+    'product.share.whatsapp': 'Share on WhatsApp',
 
     'product.about': 'About the fragrance',
     'product.keyNotes': 'Key notes',
@@ -102,6 +107,11 @@ export default {
     'product.selection': '{format}، {volume}',
     'product.gift': 'أرسله هدية',
     'product.buyNow': 'اشترِ الآن',
+    'product.share.label': 'مشاركة',
+    'product.share.text': '{name} من عطور نَفْسَة',
+    'product.share.copy': 'نسخ الرابط',
+    'product.share.copied': 'نُسخ الرابط',
+    'product.share.whatsapp': 'مشاركة عبر واتساب',
 
     'product.about': 'عن العطر',
     'product.keyNotes': 'أبرز النوتات',

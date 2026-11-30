@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- preloadFor sits with the pages it fetches */
 import { lazy, useState } from 'react'
 import { isShopPath, productIdAt } from '../router/routes'
-import { ACCOUNT, CONTACT, FAQ, PRIVACY, SCENT_FINDER, SHIPPING, TERMS, TRACK_ORDER } from '../router/routes'
+import { ACCOUNT, CONTACT, FAQ, PRIVACY, SCENT_FINDER, SHIPPING, TERMS, TRACK_ORDER, WISHLIST } from '../router/routes'
 
 /**
  * A page fetched when first needed, like React.lazy, that can also be
@@ -40,6 +40,7 @@ export const ShippingPage = lazyPage(() => import('./ShippingPage'))
 export const ShopPage = lazyPage(() => import('./ShopPage'))
 export const TrackOrderPage = lazyPage(() => import('./TrackOrderPage'))
 export const ProductModal = lazyPage(() => import('../components/ProductModal'))
+export const WishlistPage = lazyPage(() => import('./WishlistPage'))
 
 const PAGE_AT = {
   [ACCOUNT]: AccountPage,
@@ -50,6 +51,7 @@ const PAGE_AT = {
   [TERMS]: LegalPage,
   [SHIPPING]: ShippingPage,
   [TRACK_ORDER]: TrackOrderPage,
+  [WISHLIST]: WishlistPage,
 }
 
 /** Fetch the code the page at `path` first shows, so the app can start on it whole. */

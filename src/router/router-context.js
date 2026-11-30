@@ -17,6 +17,7 @@ export {
   TERMS,
   TITLE_KEY,
   TRACK_ORDER,
+  WISHLIST,
   collectionAt,
   collectionPath,
   isKnownPath,

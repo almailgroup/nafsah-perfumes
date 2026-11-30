@@ -36,6 +36,7 @@ import LegalPage from './pages/LegalPage'
 import ShippingPage from './pages/ShippingPage'
 import ShopPage from './pages/ShopPage'
 import TrackOrderPage from './pages/TrackOrderPage'
+import WishlistPage from './pages/WishlistPage'
 import {
   ACCOUNT,
   CONTACT,
@@ -47,6 +48,7 @@ import {
   SHIPPING,
   TERMS,
   TRACK_ORDER,
+  WISHLIST,
   collectionAt,
   isShopPath,
   productIdAt,
@@ -92,6 +94,7 @@ function Page({ path }) {
       {path === CONTACT && <ContactPage />}
       {path === ACCOUNT && <AccountPage />}
       {path === TRACK_ORDER && <TrackOrderPage />}
+      {path === WISHLIST && <WishlistPage onOpenProduct={noop} />}
       {path === PRIVACY && <LegalPage doc="privacy" />}
       {path === TERMS && <LegalPage doc="terms" />}
       {path === SHIPPING && <ShippingPage />}

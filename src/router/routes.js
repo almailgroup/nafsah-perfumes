@@ -26,6 +26,8 @@ export const ACCOUNT = '/account'
 /** Track your order: order number plus the checkout email or phone (src/lib/orders.js). */
 export const TRACK_ORDER = '/track-order'
 
+export const WISHLIST = '/wishlist'
+
 /** path → the HTML entry that serves it, its Rollup input name and its title key. */
 export const ROUTE_TABLE = [
   { path: HOME, entry: 'index.html', input: 'main', titleKey: 'titleHome' },
@@ -38,6 +40,7 @@ export const ROUTE_TABLE = [
   { path: SCENT_FINDER, entry: 'scent-finder/index.html', input: 'scentFinder', titleKey: 'finder.pageTitle' },
   { path: ACCOUNT, entry: 'account/index.html', input: 'account', titleKey: 'titleAccount' },
   { path: TRACK_ORDER, entry: 'track-order/index.html', input: 'trackOrder', titleKey: 'titleTrackOrder' },
+  { path: WISHLIST, entry: 'wishlist/index.html', input: 'wishlist', titleKey: 'account.wishlist.pageTitle' },
 ]
 
 /**
