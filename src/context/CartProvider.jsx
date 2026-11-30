@@ -18,7 +18,7 @@ import {
   toQty,
   writeStored,
 } from './cart-context'
-import { formatOf } from '../data/products'
+import { formatOf, isSoldOut } from '../data/products'
 import { checkCoupon, findCoupon, readUsedCoupons } from '../lib/coupons'
 import { lineId } from '../lib/format'
 
@@ -87,7 +87,8 @@ export function CartProvider({ children }) {
    */
   const addItem = useCallback((product, formatId, { qty = 1, gift: asGift = false, open = true } = {}) => {
     const known = productById(product?.id)
-    if (!known || !formatOf(known, formatId)) {
+    // A size marked sold out in the admin cannot go in the bag.
+    if (!known || !formatOf(known, formatId) || isSoldOut(formatOf(known, formatId))) {
       if (DEV) console.warn(`[cart] ${product?.id} has no format "${formatId}"`)
       return false
     }

@@ -44,8 +44,42 @@ const textFields = (key) => [`${key}_en`, `${key}_ar`]
  * anything left blank takes a quiet default, so a product added with only a
  * name, a description line and a 50 ml price is already sellable.
  */
+const RATING = (value) => {
+  const n = Math.round(Number(value))
+  return n >= 1 && n <= 5 ? n : null
+}
+
+/**
+ * The reviews the house adds to a product in the admin (Products → Reviews):
+ * real customers' words, shown to every visitor. The overall stars are
+ * required; longevity, projection and compliments only where given.
+ */
+function houseReviews(productId, list = []) {
+  return (Array.isArray(list) ? list : [])
+    .filter((review) => review && RATING(review.rating) && String(review.text ?? '').trim() && String(review.name ?? '').trim())
+    .map((review, index) => ({
+      id: `${productId}-${index}`,
+      productId,
+      name: String(review.name).trim(),
+      area: String(review.area ?? '').trim(),
+      ratings: {
+        overall: RATING(review.rating),
+        longevityHeat: RATING(review.longevity),
+        sillage: RATING(review.projection),
+        compliment: RATING(review.compliments),
+      },
+      body: String(review.text).trim(),
+      lang: review.lang === 'ar' ? 'ar' : 'en',
+      createdAt: review.date ? new Date(`${String(review.date).slice(0, 10)}T12:00:00+03:00`).toISOString() : new Date(0).toISOString(),
+    }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+/** Whether a size is marked sold out in the admin. */
+export const isSoldOut = (format) => format?.soldOut === true
+
 function fromContent(id, entry) {
-  const { position, sizes = [], images = [], details = {}, advanced = {}, ...fields } = entry
+  const { position, sizes = [], images = [], details = {}, advanced = {}, reviews: _reviews, ...fields } = entry
   const rest = Object.fromEntries(
     Object.entries(fields).filter(([key]) => ![...textFields('name'), ...textFields('tagline')].includes(key)),
   )
@@ -79,7 +113,8 @@ function fromContent(id, entry) {
     formats: sizes
       .filter((size) => size?.size && Number(size.price) > 0)
       .sort((a, b) => (FORMAT_ORDER[a.size] ?? 99) - (FORMAT_ORDER[b.size] ?? 99))
-      .map((size) => format(size.size, toFils(size.price))),
+      .map((size) => ({ ...format(size.size, toFils(size.price)), ...(size.soldOut === true ? { soldOut: true } : {}) })),
+    reviews: houseReviews(id, entry.reviews),
     palette: { ...DEFAULT_PALETTE, ...(advanced.palette ?? {}) },
     year: Number(advanced.year) || LATEST_YEAR,
     ...(images.length ? { images: images.map((image) => (typeof image === 'string' ? image : image?.src)).filter(Boolean) } : {}),

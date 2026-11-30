@@ -235,6 +235,7 @@ describe('ProductModal', () => {
       label: attr(attrs, 'aria-label'),
       text: text(inner),
     }))
+  const shownPrice = (html) => text(html.match(/data-product="price"[^>]*>(.*?)<\/p>/s)[1])
   const checkedFormat = (html) => text(html.match(/<button[^>]*role="radio"[^>]*aria-checked="true"[^>]*>(.*?)<\/button>/s)[1])
 
   it('names each action by its visible label first, then the fragrance and format', () => {
@@ -307,13 +308,57 @@ describe('ProductModal', () => {
   it('opens on the format the card showed, and on the first format for one it does not sell', () => {
     const fifty = modal('en', { initialFormatId: 'spray50' })
     expect(checkedFormat(fifty)).toContain('50ml Spray')
-    expect(text(fifty)).toContain('50ml Spray, 50 ml KWD 75.000')
+    expect(shownPrice(fifty)).toBe('KWD 75.000')
 
     for (const initialFormatId of [undefined, 'tola', 'retired']) {
       const html = modal('en', { initialFormatId })
       expect(checkedFormat(html)).toContain('Full Bottle')
-      expect(text(html)).toContain('Full Bottle, 100 ml KWD 119.000')
+      expect(shownPrice(html)).toBe('KWD 119.000')
     }
+  })
+
+  it('leads with the name and its number, the stars, the price, the description, the size, then how many and the buttons', () => {
+    const html = modal('en')
+    const at = (needle) => {
+      const index = html.indexOf(needle)
+      expect(index, needle).toBeGreaterThan(-1)
+      return index
+    }
+    const order = [
+      at('id="product-modal-title"'),
+      at('data-product="code"'),
+      at('data-product="price"'),
+      at('data-product="description"'),
+      at('id="product-size-heading"'),
+      at('id="product-qty-label"'),
+      at('Add to Cart'),
+      at('Buy now'),
+      at('id="product-about"'),
+    ]
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    expect(text(html.match(/data-product="code"[^>]*>(.*?)<\/span>/s)[1])).toBe('No. 01')
+    // The sizes are chips that read "50 ml" (set in capitals), one per size on sale.
+    expect(html).toMatch(/role="radio"[^>]*><span aria-hidden="true">50 ml<\/span>/)
+  })
+
+  it('offers Notify me, by email and on WhatsApp, for a size the admin marks sold out', () => {
+    const soldOut = {
+      ...oudNoir,
+      formats: oudNoir.formats.map((entry) => (entry.id === 'spray50' ? { ...entry, soldOut: true } : entry)),
+    }
+    const html = modal('en', { product: soldOut, initialFormatId: 'spray50' })
+    expect(text(html)).toContain('Sold out')
+    expect(html).toContain('Notify me')
+    expect(html).toMatch(/type="email"/)
+    expect(html).toContain(encodeURIComponent('Please tell me when Oud Noir 50 ml is back in stock.'))
+    expect(html).not.toContain('id="product-qty-label"')
+    expect(buttons(html).some((button) => button.text.startsWith('Add to Cart'))).toBe(false)
+    // The chip stays choosable, struck through and read as sold out.
+    expect(checkedFormat(html)).toContain('Sold out')
+    // A size still in stock opens first when the card named none.
+    const fresh = modal('en', { product: { ...soldOut, formats: [...soldOut.formats].reverse() } })
+    expect(html).not.toBe(fresh)
+    expect(text(fresh)).not.toContain('Notify me')
   })
 
   it('speaks the house language: an arch plate on tint, lozenge eyebrows, ink and outline actions (docs/redesign.md §7)', () => {
@@ -323,7 +368,7 @@ describe('ProductModal', () => {
     expect(plate).toBeTruthy()
     expect(html.indexOf(plate)).toBeLessThan(html.indexOf('id="product-modal-title"'))
     // Every section heading is an eyebrow with its lozenge.
-    for (const id of ['product-format-heading', 'product-about', 'product-pyramid', 'product-profile', 'product-layering']) {
+    for (const id of ['product-about', 'product-pyramid', 'product-profile', 'product-layering']) {
       const heading = html.match(new RegExp(`<h3 class="t-eyebrow[^"]*" id="${id}">(.*?)</h3>`, 's'))
       expect(heading, id).toBeTruthy()
       expect(heading[1]).toMatch(/^<span aria-hidden="true" class="inline-block shrink-0 rotate-45/)

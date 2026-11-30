@@ -3,6 +3,7 @@ import { Gift, Minus, Plus, X, Zap } from 'lucide-react'
 import FormatToggle from './product/FormatToggle'
 import LayeringGuide from './product/LayeringGuide'
 import OlfactoryPyramid from './product/OlfactoryPyramid'
+import NotifyMe from './product/NotifyMe'
 import ProductFacts from './product/ProductFacts'
 import ScentProfile from './product/ScentProfile'
 import { CompleteOrderProduct } from './product/CompleteOrder'
@@ -19,7 +20,7 @@ import { productPath } from '../router/routes'
 import { ArchVial } from './ui/Arch'
 import { Eyebrow } from './ui/Ornament'
 import { MAX_QTY, useCart } from '../context/cart-context'
-import { CATALOGUE_NUMBERS, formatOf } from '../data/products'
+import { CATALOGUE_NUMBERS, formatOf, isSoldOut } from '../data/products'
 import { FAMILY_BY_ID, FORMAT_BY_ID } from '../data/taxonomy'
 import { useOverlay } from '../hooks/useOverlay'
 import { useLocale } from '../i18n/locale-context'
@@ -120,11 +121,14 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
   const format =
     (choice.productId === product.id && formatOf(product, choice.formatId)) ||
     formatOf(product, initialFormatId) ||
+    product.formats.find((entry) => !isSoldOut(entry)) ||
     product.formats[0]
+  const soldOut = isSoldOut(format)
   const qty = count.productId === product.id ? count.qty : 1
   const setQty = (next) => setCount({ productId: product.id, qty: Math.min(MAX_QTY, Math.max(1, next)) })
   const notes = keyNotes(product)
   const formatLabel = tr(FORMAT_BY_ID[format.id])
+  const sizeLabel = formatMl(format.ml, lang)
   const catalogue = CATALOGUE_NUMBERS[product.id]
   const family = FAMILY_BY_ID[product.family]
   const name = tr(product.name)
@@ -228,138 +232,156 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
 
             <div className="px-6 pt-9 sm:px-10 lg:px-12 lg:pt-11">
               <div className="max-w-[40rem]">
-                <h2
-                  ref={titleRef}
-                  id={TITLE_ID}
-                  tabIndex={-1}
-                  className="t-h2x pe-12 text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
-                >
-                  {name}
-                </h2>
-                <p className="t-lede mt-4 text-snow-600">{tr(product.tagline)}</p>
-                {notes.length > 0 && (
-                  <ul aria-label={t('product.keyNotes')} className="mt-5 flex flex-wrap gap-2">
-                    {notes.map((note) => (
-                      <li
-                        key={note.id}
-                        className="border border-snow-300 px-3 py-1.5 font-sans text-[12.5px] leading-none text-ink-950 rtl:font-sans-ar rtl:text-[13.5px]"
-                      >
-                        {tr(note)}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <WishlistButton product={product} variant="inline" />
-                  <ShareButton product={product} />
+                {/* The top, in the order a shopper reads it: the name and its
+                    number, the stars, the price, a few words on the scent, the
+                    size, then how many and the buttons (or, for a sold-out
+                    size, a way to hear when it is back). The rest follows. */}
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pe-12">
+                  <h2
+                    ref={titleRef}
+                    id={TITLE_ID}
+                    tabIndex={-1}
+                    className="t-h2x text-ink-950 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  >
+                    {name}
+                  </h2>
+                  <span data-product="code" className="t-eyebrow text-snow-600">
+                    {t('product.catalogueNo', { no: formatOrdinal(catalogue, lang) })}
+                  </span>
                 </div>
-                <div className="mt-4 empty:hidden">
+                <div className="mt-3 empty:hidden">
                   <RatingBadge productId={product.id} onClick={scrollToReviews} />
                 </div>
+                <p aria-live="polite" aria-atomic="true" data-product="price" className="mt-5 flex flex-wrap items-baseline gap-x-3">
+                  <span className="t-figure text-[1.75rem] leading-none text-ink-950">{price}</span>
+                  {soldOut && <span className="t-eyebrow text-snow-600">{t('product.soldOut')}</span>}
+                </p>
+                <p data-product="description" className="t-body mt-5 text-snow-600">
+                  {tr(product.description)}
+                </p>
 
-                <ProductFacts product={product} formatId={format.id} className="mt-7" />
-
-                <div className="mt-8">
-                  <Eyebrow as="h3" id="product-format-heading">
-                    {t('product.formatHeading')}
-                  </Eyebrow>
-                  <div className="mt-3.5">
+                <div className="mt-7">
+                  <p id="product-size-heading" className="t-eyebrow text-ink-950">
+                    {t('product.size')}
+                  </p>
+                  <div className="mt-3">
                     <FormatToggle
                       product={product}
                       value={format.id}
+                      variant="chips"
                       onChange={(formatId) => setChoice({ productId: product.id, formatId })}
-                      labelledBy="product-format-heading"
+                      labelledBy="product-size-heading"
                     />
-                  </div>
-
-                  <p
-                    aria-live="polite"
-                    aria-atomic="true"
-                    className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
-                  >
-                    <span className="font-sans text-[14px] text-snow-600 rtl:font-sans-ar">
-                      {t('product.selection', { format: formatLabel, volume: formatMl(format.ml, lang) })}
-                    </span>
-                    <span className="t-figure text-[1.6rem] leading-none text-ink-950">{price}</span>
-                  </p>
-
-                  <div className="mt-5 flex items-center justify-between gap-4">
-                    <span id="product-qty-label" className="font-sans text-[14px] text-snow-600 rtl:font-sans-ar">
-                      {t('product.qty.label')}
-                    </span>
-                    <div role="group" aria-labelledby="product-qty-label" className="flex items-center border border-snow-300">
-                      <button
-                        type="button"
-                        onClick={() => qty > 1 && setQty(qty - 1)}
-                        aria-disabled={qty <= 1 || undefined}
-                        aria-label={t('product.qty.decrease')}
-                        className={classNames(QTY_BUTTON, qty <= 1 ? 'cursor-not-allowed opacity-40' : 'hover:bg-snow-100 hover:text-ink-950')}
-                      >
-                        <Minus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </button>
-                      <span aria-live="polite" aria-atomic="true" className="t-figure w-10 text-center text-[15px] text-ink-950">
-                        {formatNumber(qty, lang)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => qty < MAX_QTY && setQty(qty + 1)}
-                        aria-disabled={qty >= MAX_QTY || undefined}
-                        aria-label={t('product.qty.increase')}
-                        className={classNames(QTY_BUTTON, qty >= MAX_QTY ? 'cursor-not-allowed opacity-40' : 'hover:bg-snow-100 hover:text-ink-950')}
-                      >
-                        <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div ref={actionsRef} className="mt-5 grid grid-cols-2 gap-3">
-                    <button type="button" onClick={handleAdd} className="btn-ink w-full px-4">
-                      <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      {t('addToCart')}
-                      <span className="sr-only"> — {context}</span>
-                    </button>
-                    <button type="button" onClick={handleBuyNow} className="btn-outline w-full px-4">
-                      <Zap aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      {t('product.buyNow')}
-                      <span className="sr-only"> — {context}</span>
-                    </button>
-                    <button type="button" onClick={handleGift} className="btn-outline col-span-2 w-full">
-                      <Gift aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      {t('product.gift')}
-                      <span className="sr-only"> — {context}</span>
-                    </button>
-                  </div>
-
-                  <div className="mt-6 space-y-4 border-t border-snow-200 pt-5">
-                    <DeliveryBadge variant="inline" />
-                    {FORMAT_BY_ID[format.id]?.tryFirst && <TryFirstBanner variant="compact" />}
-                    <a
-                      href={whatsappHref(
-                        t('trust.whatsapp.product', { name, url: `https://www.nafsah.com${productPath(product.id)}/` }),
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center gap-3 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar"
-                    >
-                      <WhatsAppIcon className="h-[18px] w-[18px]" />
-                      <span>
-                        {t('trust.whatsapp.ask', { name })}{' '}
-                        <span className="underline decoration-snow-400 underline-offset-4 group-hover:decoration-ink-950">
-                          {t('trust.whatsapp.chat')}
-                        </span>
-                      </span>
-                    </a>
                   </div>
                 </div>
 
-                <CompleteOrderProduct key={product.id} product={product} onOpenProduct={onOpenProduct} className="mt-10" />
+                {/* Watched for the bar at the foot, whichever of the two it holds. */}
+                <div ref={actionsRef}>
+                {soldOut ? (
+                  <div className="mt-6">
+                    <NotifyMe key={`${product.id}-${format.id}`} product={product} sizeLabel={sizeLabel} />
+                  </div>
+                ) : (
+                  <>
+                    <div className="mt-6 flex items-center justify-between gap-4">
+                      <span id="product-qty-label" className="t-eyebrow text-ink-950">
+                        {t('product.qty.label')}
+                      </span>
+                      <div role="group" aria-labelledby="product-qty-label" className="flex items-center border border-snow-300">
+                        <button
+                          type="button"
+                          onClick={() => qty > 1 && setQty(qty - 1)}
+                          aria-disabled={qty <= 1 || undefined}
+                          aria-label={t('product.qty.decrease')}
+                          className={classNames(QTY_BUTTON, qty <= 1 ? 'cursor-not-allowed opacity-40' : 'hover:bg-snow-100 hover:text-ink-950')}
+                        >
+                          <Minus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </button>
+                        <span aria-live="polite" aria-atomic="true" className="t-figure w-10 text-center text-[15px] text-ink-950">
+                          {formatNumber(qty, lang)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => qty < MAX_QTY && setQty(qty + 1)}
+                          aria-disabled={qty >= MAX_QTY || undefined}
+                          aria-label={t('product.qty.increase')}
+                          className={classNames(QTY_BUTTON, qty >= MAX_QTY ? 'cursor-not-allowed opacity-40' : 'hover:bg-snow-100 hover:text-ink-950')}
+                        >
+                          <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-2 gap-3">
+                      <button type="button" onClick={handleAdd} className="btn-ink w-full px-4">
+                        <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        {t('addToCart')}
+                        <span className="sr-only"> — {context}</span>
+                      </button>
+                      <button type="button" onClick={handleBuyNow} className="btn-outline w-full px-4">
+                        <Zap aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        {t('product.buyNow')}
+                        <span className="sr-only"> — {context}</span>
+                      </button>
+                      <button type="button" onClick={handleGift} className="btn-outline col-span-2 w-full">
+                        <Gift aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        {t('product.gift')}
+                        <span className="sr-only"> — {context}</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+                </div>
+
+                {/* Further down: saving and sharing, delivery and a question
+                    on WhatsApp, the notes, the facts, what goes with it. */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <WishlistButton product={product} variant="inline" />
+                  <ShareButton product={product} />
+                </div>
+
+                <div className="mt-6 space-y-4 border-t border-snow-200 pt-5">
+                  <DeliveryBadge variant="inline" />
+                  {!soldOut && FORMAT_BY_ID[format.id]?.tryFirst && <TryFirstBanner variant="compact" />}
+                  <a
+                    href={whatsappHref(
+                      t('trust.whatsapp.product', { name, url: `https://www.nafsah.com${productPath(product.id)}/` }),
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 font-sans text-[14px] leading-snug text-ink-950 rtl:font-sans-ar"
+                  >
+                    <WhatsAppIcon className="h-[18px] w-[18px]" />
+                    <span>
+                      {t('trust.whatsapp.ask', { name })}{' '}
+                      <span className="underline decoration-snow-400 underline-offset-4 group-hover:decoration-ink-950">
+                        {t('trust.whatsapp.chat')}
+                      </span>
+                    </span>
+                  </a>
+                </div>
 
                 <section aria-labelledby="product-about" className="mt-10">
                   <Eyebrow as="h3" id="product-about">
                     {t('product.about')}
                   </Eyebrow>
-                  <p className="t-body mt-3">{tr(product.description)}</p>
+                  <p className="t-lede mt-3 text-snow-600">{tr(product.tagline)}</p>
+                  {notes.length > 0 && (
+                    <ul aria-label={t('product.keyNotes')} className="mt-5 flex flex-wrap gap-2">
+                      {notes.map((note) => (
+                        <li
+                          key={note.id}
+                          className="border border-snow-300 px-3 py-1.5 font-sans text-[12.5px] leading-none text-ink-950 rtl:font-sans-ar rtl:text-[13.5px]"
+                        >
+                          {tr(note)}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <ProductFacts product={product} formatId={format.id} className="mt-7" />
                 </section>
+
+                <CompleteOrderProduct key={product.id} product={product} onOpenProduct={onOpenProduct} className="mt-10" />
 
                 {/* A product added in the admin without its notes yet shows no pyramid. */}
                 {product.topNotes.length + product.heartNotes.length + product.baseNotes.length > 0 && (
@@ -401,20 +423,24 @@ export default function ProductModal({ product, onClose, onOpenProduct, initialF
                     <span className="block truncate font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">
                       {name}
                       {t('product.sep')}
-                      {formatLabel}
+                      {sizeLabel}
                     </span>
                     <span className="t-figure block text-[1.05rem] leading-snug text-ink-950">{price}</span>
                   </p>
-                  <button
-                    type="button"
-                    onClick={handleAdd}
-                    tabIndex={showBar ? 0 : -1}
-                    className="btn-ink shrink-0 px-6"
-                  >
-                    <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    {t('addToCart')}
-                    <span className="sr-only"> — {context}</span>
-                  </button>
+                  {soldOut ? (
+                    <span className="t-eyebrow shrink-0 text-snow-600">{t('product.soldOut')}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleAdd}
+                      tabIndex={showBar ? 0 : -1}
+                      className="btn-ink shrink-0 px-6"
+                    >
+                      <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      {t('addToCart')}
+                      <span className="sr-only"> — {context}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

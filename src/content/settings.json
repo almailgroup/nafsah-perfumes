@@ -1,5 +1,7 @@
 {
-  "sizesOnSale": ["spray50"],
+  "sizesOnSale": [
+    "spray50"
+  ],
   "delivery": {
     "freeDeliveryFrom": 75,
     "deliveryFee": 5.5,
@@ -7,5 +9,6 @@
     "remoteExtraDays": 1,
     "sameDayCutoffHour": 14,
     "returnWindowDays": 30
-  }
+  },
+  "notifyFormUrl": ""
 }

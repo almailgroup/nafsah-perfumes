@@ -24,7 +24,7 @@ import { useAddToCart } from './useAddToCart'
  */
 export default function AddToCart({ product, formatId, gift = false, className }) {
   const { t } = useLocale()
-  const { entry, label, added, announcement, add } = useAddToCart(product, formatId, { gift })
+  const { entry, label, added, announcement, add, soldOut } = useAddToCart(product, formatId, { gift })
   if (!entry) return null
 
   const Icon = added ? Check : gift ? Gift : ShoppingBag
@@ -35,7 +35,13 @@ export default function AddToCart({ product, formatId, gift = false, className }
         type="button"
         onClick={add}
         aria-label={label}
-        className="flex h-11 w-full items-center justify-center bg-ink-950 px-3 text-snow-50 transition-colors duration-300 ease-house hover:bg-ink-800 active:bg-ink-800 motion-reduce:transition-none sm:h-12"
+        disabled={soldOut}
+        className={classNames(
+          'flex h-11 w-full items-center justify-center px-3 transition-colors duration-300 ease-house motion-reduce:transition-none sm:h-12',
+          soldOut
+            ? 'cursor-not-allowed border border-snow-400 bg-snow-50 text-snow-600'
+            : 'bg-ink-950 text-snow-50 hover:bg-ink-800 active:bg-ink-800',
+        )}
       >
         {/* Keyed on the state, so the new words fade in rather than jump. */}
         <span
@@ -45,9 +51,9 @@ export default function AddToCart({ product, formatId, gift = false, className }
             added && 'animate-fade-in motion-reduce:animate-none',
           )}
         >
-          <Icon aria-hidden="true" strokeWidth={1.5} className="h-[15px] w-[15px] shrink-0 sm:h-4 sm:w-4" />
+          {!soldOut && <Icon aria-hidden="true" strokeWidth={1.5} className="h-[15px] w-[15px] shrink-0 sm:h-4 sm:w-4" />}
           <span className="truncate font-sans text-[11px] font-medium uppercase leading-none tracking-[0.16em] rtl:font-sans-ar rtl:text-[13px] rtl:normal-case rtl:tracking-normal sm:text-[11.5px] sm:rtl:text-[13.5px]">
-            {added ? t('added') : t('addToCart')}
+            {soldOut ? t('shop.card.soldOut') : added ? t('added') : t('addToCart')}
           </span>
         </span>
       </button>

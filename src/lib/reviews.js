@@ -21,6 +21,8 @@
  * first use and listens for writes from other tabs.
  */
 
+import { PRODUCTS } from '../data/products'
+
 export const REVIEWS_KEY = 'nafsah.reviews.v1'
 
 /** The four things a reviewer rates, in the order the form asks them. */
@@ -166,9 +168,10 @@ export function aggregate(reviews) {
   const list = Array.isArray(reviews) ? reviews : []
   const summary = { count: list.length }
   for (const key of RATING_KEYS) {
-    summary[key] = list.length
-      ? round1(list.reduce((sum, review) => sum + review.ratings[key], 0) / list.length)
-      : null
+    // A rating a review does not give (the admin's optional ones) is left
+    // out of that average, never counted as a zero.
+    const given = list.map((review) => review.ratings?.[key]).filter((value) => Number.isFinite(value))
+    summary[key] = given.length ? round1(given.reduce((sum, value) => sum + value, 0) / given.length) : null
   }
   return summary
 }
@@ -281,27 +284,31 @@ export function createLocalReviewStore(
   return store
 }
 
-// localStorage can throw on access alone (blocked cookies, some private modes).
-const browserStorage = () => {
-  try {
-    return typeof window === 'undefined' ? null : window.localStorage
-  } catch {
-    return null
+
+/**
+ * A store over fixed reviews: the house's own, added in the admin to each
+ * product (src/data/products.js houseReviews). Read-only: a shopper's review
+ * is sent to the house on WhatsApp, which adds the ones to show.
+ */
+export function createHouseReviewStore(reviews) {
+  const all = Object.freeze([...reviews].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
+  const aggregates = Object.freeze(aggregateByProduct(all))
+  return {
+    all: () => all,
+    forProduct: (productId) => all.filter((review) => review.productId === productId),
+    aggregates: () => aggregates,
+    add: () => ({ ok: false, errors: { form: 'reviews.err.storage' } }),
+    subscribe: () => () => {},
+    refresh: () => {},
   }
 }
 
 let defaultStore = null
 
-/** The storefront's own store, over localStorage, kept in step across tabs. */
+/** The storefront's store: every review the house has added in the admin. */
 export function reviewStore() {
   if (defaultStore) return defaultStore
-  defaultStore = createLocalReviewStore(browserStorage())
-  if (typeof window !== 'undefined') {
-    window.addEventListener('storage', (event) => {
-      // key null: the whole of localStorage was cleared.
-      if (event.key === REVIEWS_KEY || event.key === null) defaultStore.refresh()
-    })
-  }
+  defaultStore = createHouseReviewStore(PRODUCTS.flatMap((product) => product.reviews ?? []))
   return defaultStore
 }
 

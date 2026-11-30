@@ -110,11 +110,14 @@ describe('catalogue', () => {
     }
   })
 
-  it('never carries invented ratings or review counts', () => {
+  it('never carries invented ratings or review counts: reviews are only the list written in the admin', () => {
     for (const product of PRODUCTS) {
       expect(product).not.toHaveProperty('rating')
-      expect(product).not.toHaveProperty('reviews')
+      expect(Array.isArray(product.reviews), product.id).toBe(true)
     }
+    expect(validateProduct({ ...PRODUCTS_BY_ID['ward-taifi'], reviews: 42 })).toContain(
+      'ward-taifi: must not carry a review count: reviews are the list written in the admin',
+    )
   })
 
   it('suggests two or three layering pairings for every perfume', () => {

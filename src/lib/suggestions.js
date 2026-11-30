@@ -6,13 +6,16 @@
  * others of its family in the same category, then the bestsellers, then the
  * rest of the shop; never the fragrance itself or what is already chosen.
  */
-import { PRODUCTS, PRODUCTS_BY_ID } from '../data/products'
+import { PRODUCTS, PRODUCTS_BY_ID, isSoldOut } from '../data/products'
 import { BUNDLES_ON_SALE } from './bundles'
 
 const categoryOf = (product) => product.category ?? 'perfume'
 
-/** The size a suggestion adds: the fragrance's first on sale (the 50 ml spray). */
-export const suggestedFormat = (product) => product.formats[0]
+/** The size a suggestion adds: the fragrance's first on sale (the 50 ml spray) that is in stock. */
+export const suggestedFormat = (product) => product.formats.find((entry) => !isSoldOut(entry)) ?? product.formats[0]
+
+/** Whether a fragrance has a size in stock to suggest. */
+const inStock = (product) => product.formats.some((entry) => !isSoldOut(entry))
 
 /** Up to `max` fragrances to suggest beside `product`, skipping the ids in `exclude`. */
 export function suggestFor(product, { exclude = [], max = 3 } = {}) {
@@ -20,7 +23,7 @@ export function suggestFor(product, { exclude = [], max = 3 } = {}) {
   const skip = new Set([product.id, ...exclude])
   const picked = []
   const offer = (candidate) => {
-    if (!candidate || skip.has(candidate.id) || picked.length >= max) return
+    if (!candidate || skip.has(candidate.id) || picked.length >= max || !inStock(candidate)) return
     skip.add(candidate.id)
     picked.push(candidate)
   }

@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { isSoldOut } from '../../data/products'
 import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames, formatMl, formatPrice } from '../../lib/format'
@@ -17,6 +18,9 @@ const COMPACT_COLUMNS = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' }
  * volume and price; `compact` is the small segmented control on the cards,
  * where the price is read out but shown once, above, by the card itself.
  * The full variant also says which formats carry the free Try First vial.
+ * `chips` is the product page's row of sizes ("50 ML"), the sizes the admin
+ * has on sale; a sold-out size stays choosable (to ask to be told when it
+ * is back) and is struck through.
  */
 export default function FormatToggle({ product, value, onChange, variant = 'full', labelledBy }) {
   const { lang, t, tr, isRtl } = useLocale()
@@ -28,6 +32,7 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
   // With nothing selected the first option takes the tab stop.
   const tabStop = selected >= 0 ? selected : 0
   const compact = variant === 'compact'
+  const chips = variant === 'chips'
 
   const select = (index) => {
     const next = (index + formats.length) % formats.length
@@ -52,9 +57,11 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : t('product.formatLabel')}
       className={classNames(
-        compact
-          ? `grid gap-px border border-snow-300 bg-snow-300 ${COMPACT_COLUMNS[formats.length] ?? 'grid-cols-2'}`
-          : 'grid gap-2',
+        chips
+          ? 'flex flex-wrap gap-2'
+          : compact
+            ? `grid gap-px border border-snow-300 bg-snow-300 ${COMPACT_COLUMNS[formats.length] ?? 'grid-cols-2'}`
+            : 'grid gap-2',
       )}
     >
       {formats.map((entry, index) => {
@@ -77,6 +84,32 @@ export default function FormatToggle({ product, value, onChange, variant = 'full
           tabIndex: index === tabStop ? 0 : -1,
           onClick: () => onChange?.(entry.id),
           onKeyDown: (event) => onKeyDown(event, index),
+        }
+
+        if (chips) {
+          const soldOut = isSoldOut(entry)
+          return (
+            <button
+              key={entry.id}
+              {...common}
+              className={classNames(
+                'relative grid h-11 min-w-[4.75rem] place-items-center border px-4 font-sans text-[13px] font-medium uppercase tracking-[0.08em] transition-colors duration-300 rtl:font-sans-ar rtl:text-[14px] rtl:normal-case rtl:tracking-normal',
+                checked
+                  ? 'border-ink-950 bg-snow-50 text-ink-950 shadow-[inset_0_0_0_1px_theme(colors.ink.950)]'
+                  : 'border-snow-300 bg-snow-50 text-snow-600 hover:border-snow-600 hover:text-ink-950',
+                soldOut && 'line-through decoration-1',
+              )}
+            >
+              <span aria-hidden="true">{volume}</span>
+              <span className="sr-only">
+                {label}
+                {t('product.sep')}
+                {volume}
+                {t('product.sep')}
+                {soldOut ? t('product.soldOut') : price}
+              </span>
+            </button>
+          )
         }
 
         if (compact) {

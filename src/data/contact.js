@@ -1,3 +1,5 @@
+import SETTINGS from '../content/settings.json'
+
 /*
  * How to reach the house: email, telephone and WhatsApp, read by the footer,
  * the contact page, order tracking and the search engines' data
@@ -16,3 +18,12 @@ export const WHATSAPP_DISPLAY = '+965 5080 8606'
 /** A wa.me link to the house's WhatsApp, with `text` written into the chat. */
 export const whatsappHref = (text = '') =>
   `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+
+/**
+ * Where "Notify me" sends a shopper's email when a sold-out size is back:
+ * a form service's address (e.g. Formspree, set in the admin → Shop
+ * settings). Empty: the request is written as an email to the house instead.
+ */
+export const NOTIFY_FORM_URL = /^https:\/\/[^\s]+$/.test(String(SETTINGS.notifyFormUrl ?? '').trim())
+  ? String(SETTINGS.notifyFormUrl).trim()
+  : ''

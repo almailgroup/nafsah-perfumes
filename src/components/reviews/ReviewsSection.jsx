@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, PenLine } from 'lucide-react'
 import RatingMeter from './RatingMeter'
-import ReviewForm from './ReviewForm'
+import WriteReview from './WriteReview'
 import Stars from './Stars'
 import { Eyebrow } from '../ui/Ornament'
 import { useReviews } from '../../hooks/useReviews'
@@ -53,7 +53,7 @@ function revealBelow(node) {
  */
 export default function ReviewsSection({ product, id = 'reviews' }) {
   const { lang, t, tc, tr } = useLocale()
-  const { reviews, summary, add } = useReviews(product?.id)
+  const { reviews, summary } = useReviews(product?.id)
   const uid = useId()
   const [open, setOpen] = useState(false)
   const [formKey, setFormKey] = useState(0)
@@ -103,7 +103,7 @@ export default function ReviewsSection({ product, id = 'reviews' }) {
             </p>
           </div>
           <div className="grid content-start gap-6">
-            {DIMENSIONS.map((key) => (
+            {DIMENSIONS.filter((key) => summary[key] !== null).map((key) => (
               <RatingMeter key={key} label={t(`reviews.dim.${key}`)} value={summary[key]} />
             ))}
           </div>
@@ -129,7 +129,7 @@ export default function ReviewsSection({ product, id = 'reviews' }) {
       </button>
 
       <div id={`${uid}-form`} ref={formRef} hidden={!open} className="mt-5">
-        {open && <ReviewForm key={formKey} productName={name} add={add} onDone={closeForm} />}
+        {open && <WriteReview key={formKey} product={product} />}
       </div>
 
       {reviews.length > 0 && (
@@ -151,7 +151,6 @@ export default function ReviewsSection({ product, id = 'reviews' }) {
               {expanded ? t('reviews.showFewer') : tc('reviews.showAll', reviews.length)}
             </button>
           )}
-          <p className="mt-5 font-sans text-[13px] leading-snug text-snow-600 rtl:font-sans-ar">{t('reviews.local')}</p>
         </>
       )}
     </section>
@@ -205,8 +204,9 @@ function ReviewItem({ review }) {
         {review.body}
       </p>
 
+      {DIMENSIONS.some((key) => review.ratings[key]) && (
       <dl className="mt-4 grid grid-cols-3 gap-x-4 gap-y-3">
-        {DIMENSIONS.map((key) => (
+        {DIMENSIONS.filter((key) => review.ratings[key]).map((key) => (
           <div key={key} className="min-w-0">
             <dt className="font-sans text-[12px] leading-snug text-snow-600 rtl:font-sans-ar">
               {t(`reviews.dimShort.${key}`)}
@@ -225,8 +225,7 @@ function ReviewItem({ review }) {
           </div>
         ))}
       </dl>
-
-      <p className="t-eyebrow mt-4 text-snow-600">{t('reviews.pending')}</p>
+      )}
     </article>
   )
 }

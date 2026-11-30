@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
+  createHouseReviewStore,
   AREA_MAX,
   BODY_MAX,
   BODY_MIN,
@@ -319,5 +320,32 @@ describe('createLocalReviewStore', () => {
     expect(saved).toHaveLength(500)
     expect(saved[0].id).toBe('newest')
     expect(saved.some((r) => r.id === 'old-0')).toBe(false)
+  })
+})
+
+describe('createHouseReviewStore', () => {
+  const review = (id, productId, overall, createdAt) => ({
+    id,
+    productId,
+    name: 'Fatima',
+    ratings: { overall, longevityHeat: null, sillage: null, compliment: null },
+    body: 'Lovely on a cool evening in the garden.',
+    lang: 'en',
+    createdAt,
+  })
+
+  it('shows the reviews written in the admin, newest first, with the star average and count', () => {
+    const store = createHouseReviewStore([
+      review('a', 'oud-noir', 4, '2026-01-01T09:00:00.000Z'),
+      review('b', 'oud-noir', 5, '2026-03-01T09:00:00.000Z'),
+      review('c', 'qahwa', 3, '2026-02-01T09:00:00.000Z'),
+    ])
+    expect(store.forProduct('oud-noir').map((entry) => entry.id)).toEqual(['b', 'a'])
+    expect(store.aggregates()['oud-noir']).toMatchObject({ count: 2, overall: 4.5, sillage: null })
+    expect(store.aggregates()['qahwa']).toMatchObject({ count: 1, overall: 3 })
+  })
+
+  it('takes nothing from the page itself: a shopper sends a review on WhatsApp instead', () => {
+    expect(createHouseReviewStore([]).add({}).ok).toBe(false)
   })
 })

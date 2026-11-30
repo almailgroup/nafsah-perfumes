@@ -30,7 +30,7 @@ import { useAddToCart } from './useAddToCart'
  */
 export default function QuickAdd({ product, formatId, gift = false, tone = 'paper', shelf = false, className }) {
   const { lang, t } = useLocale()
-  const { entry, label, price, added, announcement, add } = useAddToCart(product, formatId, { gift })
+  const { entry, label, price, added, announcement, add, soldOut } = useAddToCart(product, formatId, { gift })
   if (!entry) return null
 
   const Icon = added ? Check : gift ? Gift : Plus
@@ -46,7 +46,9 @@ export default function QuickAdd({ product, formatId, gift = false, tone = 'pape
         type="button"
         onClick={add}
         aria-label={label}
+        disabled={soldOut}
         className={classNames(
+          soldOut && 'cursor-not-allowed opacity-50',
           'group/add flex min-h-11 w-full items-center justify-between border py-2.5 transition-colors duration-400 ease-house',
           shelf && '[@media(hover:hover)_and_(pointer:fine)]:min-h-9 [@media(hover:hover)_and_(pointer:fine)]:py-2',
           'gap-2 px-2.5 [@container(min-width:170px)]:px-3 [@container(min-width:250px)]:gap-3 [@container(min-width:250px)]:px-4',
@@ -60,7 +62,7 @@ export default function QuickAdd({ product, formatId, gift = false, tone = 'pape
           <span
             className="t-eyebrow sr-only whitespace-nowrap !tracking-[0.14em] rtl:!tracking-normal [@container(min-width:250px)]:not-sr-only"
           >
-            {added ? t('added') : t('shop.card.add')}
+            {soldOut ? t('shop.card.soldOut') : added ? t('added') : t('shop.card.add')}
           </span>
           <span
             aria-hidden="true"

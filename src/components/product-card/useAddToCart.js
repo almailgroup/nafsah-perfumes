@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../../context/cart-context'
-import { formatOf } from '../../data/products'
+import { formatOf, isSoldOut } from '../../data/products'
 import { FORMAT_BY_ID } from '../../data/taxonomy'
 import { useLocale } from '../../i18n/locale-context'
 import { cardOffer } from '../../lib/catalogue'
@@ -29,7 +29,8 @@ export function spokenFormat(entry, lang, t, tr) {
  *            view offers first (lib/catalogue cardOffer)
  * gift       add as a gift: the bag opens on its gift panel with gift mode on
  *
- * Returns { entry, label, price, added, announcement, add }; `entry` is null
+ * Returns { entry, label, price, added, announcement, add, soldOut }; a
+ * sold-out size (set in the admin) adds nothing and is named as sold out. `entry` is null
  * when the fragrance has no format to sell (the caller renders nothing).
  * The add goes through useCart().addItem(product, formatId, { gift }), which
  * also opens the bag; a line already at the bag's maximum is announced as
@@ -50,9 +51,13 @@ export function useAddToCart(product, formatId, { gift = false } = {}) {
   const name = tr(product.name)
   const format = spokenFormat(entry, lang, t, tr)
   const price = formatPrice(entry.priceFils, lang)
-  const label = t(gift ? 'shop.card.addGiftLabel' : 'shop.card.addLabel', { name, format, price })
+  const soldOut = isSoldOut(entry)
+  const label = soldOut
+    ? t('shop.card.soldOutLabel', { name, format })
+    : t(gift ? 'shop.card.addGiftLabel' : 'shop.card.addLabel', { name, format, price })
 
   const add = () => {
+    if (soldOut) return
     // False when the line already holds the most a bag takes: nothing changed.
     const done = addItem(product, entry.id, { gift }) !== false
     setAdded(done)
@@ -66,5 +71,5 @@ export function useAddToCart(product, formatId, { gift = false } = {}) {
     }, ADDED_MS)
   }
 
-  return { entry, label, price, added, announcement, add }
+  return { entry, label, price, added, announcement, add, soldOut }
 }

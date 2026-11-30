@@ -57,13 +57,13 @@ const REQUIRED_KEYS = [
   'isNew',
 ]
 // Optional: `category` (a CATEGORIES id; 'perfume' when absent) and
-// `images` (photo URLs, the first shown on the card and product page).
-const KNOWN_KEYS = new Set([...REQUIRED_KEYS, 'category', 'images'])
+// `images` (photo URLs, the first shown on the card and product page) and
+// `reviews` (the reviews written in the admin, shown on the product page).
+const KNOWN_KEYS = new Set([...REQUIRED_KEYS, 'category', 'images', 'reviews'])
 
 /** Fields the house once invented; ratings now come only from real reviews. */
 const RETIRED_KEYS = {
   rating: 'must not carry a rating: ratings come only from real reviews',
-  reviews: 'must not carry a review count: counts come only from real reviews',
   sizes: 'uses the retired `sizes` list: use `formats`',
   notes: 'uses the retired `notes` object: use topNotes / heartNotes / baseNotes',
   intensity: 'uses the retired `intensity` field: use projectionSillage',
@@ -265,7 +265,10 @@ export function validateProduct(product, { productsById } = {}) {
     if (product[key] === undefined) errors.push(`is missing ${key}`)
   }
   for (const key of Object.keys(product)) {
-    if (RETIRED_KEYS[key]) errors.push(RETIRED_KEYS[key])
+    // `reviews` is the list the house writes in the admin, never a bare count.
+    if (key === 'reviews' && !Array.isArray(product.reviews)) {
+      errors.push('must not carry a review count: reviews are the list written in the admin')
+    } else if (RETIRED_KEYS[key]) errors.push(RETIRED_KEYS[key])
     else if (!KNOWN_KEYS.has(key)) errors.push(`has an unknown field "${key}"`)
   }
 

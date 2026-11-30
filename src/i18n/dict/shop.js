@@ -100,6 +100,8 @@ export default {
     'shop.finder.title': 'Not sure? Five questions',
 
     'shop.card.add': 'Add',
+    'shop.card.soldOut': 'Sold out',
+    'shop.card.soldOutLabel': '{name}, {format}: sold out',
     // The card's button reads "Add to cart"; its accessible name starts with
     // the same words (WCAG 2.5.3) and goes on to say what it adds.
     'shop.card.addLabel': 'Add to cart: {name}, {format}, {price}',
@@ -209,6 +211,8 @@ export default {
     'shop.finder.title': 'لست متأكداً؟ خمسة أسئلة',
 
     'shop.card.add': 'أضف',
+    'shop.card.soldOut': 'نفدت الكمية',
+    'shop.card.soldOutLabel': '{name}، {format}: نفدت الكمية',
     'shop.card.addLabel': 'أضف إلى السلة: {name}، {format}، {price}',
     'shop.card.addGiftLabel': 'أضف إلى السلة: {name}، {format}، {price}، هديةً',
     'shop.card.sample': 'عيّنة {vial}',
