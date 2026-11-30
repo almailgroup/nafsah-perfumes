@@ -131,7 +131,8 @@ function AccountForm({ kind }) {
   )
 
   return (
-    <section aria-labelledby={headingId} className="min-w-0 border-t border-snow-400/45 pt-8 sm:pt-10">
+    // id: the header's profile panel links to /account#signin and /account#create.
+    <section id={kind} aria-labelledby={headingId} className="min-w-0 scroll-mt-28 border-t border-snow-400/45 pt-8 sm:pt-10">
       <h2 id={headingId} className="t-h3 text-ink-950">
         {t(spec.title)}
       </h2>

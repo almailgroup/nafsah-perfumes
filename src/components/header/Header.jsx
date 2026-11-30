@@ -1,14 +1,15 @@
 import { useCallback, useId, useState } from 'react'
-import { Search, UserRound } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
 import { parseShop, sameShop } from '../../lib/shop-url'
 import { Link } from '../../router/RouterProvider'
-import { ACCOUNT, HOME, SHOP, parseLocation, useRouter } from '../../router/router-context'
+import { HOME, SHOP, parseLocation, useRouter } from '../../router/router-context'
 import BagButton from './BagButton'
 import Wordmark from '../ui/Wordmark'
 import LanguageSelector from './LanguageSelector'
 import MobileMenu from './MobileMenu'
+import ProfileMenu from './ProfileMenu'
 import SearchSheet from './SearchSheet'
 
 /** Two hairlines, the menu's mark: quieter than three bars. */
@@ -107,14 +108,7 @@ export default function Header({ onOpenProduct }) {
           {/* End: language, account, search (from sm), the bag. */}
           <div className="-me-2 flex min-w-0 items-center justify-end gap-0 sm:gap-1 lg:gap-2">
             <LanguageSelector />
-            <Link
-              to={ACCOUNT}
-              aria-current={current(path === ACCOUNT)}
-              aria-label={t('nav.account')}
-              className={ICON}
-            >
-              <UserRound aria-hidden="true" className="h-[19px] w-[19px]" strokeWidth={1.25} />
-            </Link>
+            <ProfileMenu buttonClassName={ICON} />
             {searchButton('hidden sm:grid')}
             <BagButton onOpen={() => setMenuOpen(false)} />
           </div>

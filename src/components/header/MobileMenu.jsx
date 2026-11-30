@@ -4,7 +4,7 @@ import Wordmark from '../ui/Wordmark'
 import { useOverlay } from '../../hooks/useOverlay'
 import { useLocale } from '../../i18n/locale-context'
 import { classNames } from '../../lib/format'
-import { ACCOUNT, FAQ, HOME, SCENT_FINDER, SHIPPING, TRACK_ORDER } from '../../router/router-context'
+import { FAQ, HOME, SCENT_FINDER, SHIPPING } from '../../router/router-context'
 import DeliveryBadge from '../trust/DeliveryBadge'
 import { MENU_ITEMS } from './counts'
 import { useCloseThenNavigate } from './disclosure'
@@ -32,8 +32,6 @@ export default function MobileMenu({ id, open, onClose, isCurrent = () => false 
   useOverlay(open, onClose, panelRef)
 
   const secondary = [
-    { key: 'account', to: ACCOUNT, label: t('nav.account') },
-    { key: 'track', to: TRACK_ORDER, label: t('nav.trackOrder') },
     { key: 'finder', to: SCENT_FINDER, label: t('nav.finder') },
     { key: 'shipping', to: SHIPPING, label: t('finder.footer.link.shipping') },
     { key: 'faq', to: FAQ, label: t('finder.footer.link.faq') },

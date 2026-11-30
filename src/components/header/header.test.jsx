@@ -107,7 +107,11 @@ describe('the header bar', () => {
       expect(html).toMatch(/<a href="\/"[^>]*>.*?text-bronze[^>]*>NAFSAH<\/span>.*?<\/a>/)
       expect(html).toContain(translate(lang, 'nav.tagline'))
       expect(html).toContain('data-header="language"')
-      expect(html).toMatch(/<a href="\/account"[^>]*aria-label="[^"]+"/)
+      // The profile: a button opening a panel with the account and order tracking.
+      expect(html).toMatch(new RegExp(`<button[^>]*aria-expanded="false"[^>]*aria-label="${translate(lang, 'nav.account')}"[^>]*data-header="profile"`))
+      expect(html).toContain('href="/account#signin"')
+      expect(html).toContain('href="/account#create"')
+      expect(html).toContain('href="/track-order"')
       expect(html).toContain(`aria-label="${translate(lang, 'search')}"`)
       expect(html).toMatch(/aria-label="(Cart|السلة)/)
     })
@@ -154,8 +158,9 @@ describe('the site menu', () => {
       expect(next).toBeGreaterThan(at - 1)
       at = next
     }
-    expect(html).toContain('href="/account"')
-    expect(html).toContain('href="/track-order"')
+    // The account and order tracking live in the header's profile panel, not the site menu.
+    expect(html).not.toContain('href="/account')
+    expect(html).not.toContain('href="/track-order"')
   })
 
   it('marks the page on show with a rule, never by dimming', () => {
