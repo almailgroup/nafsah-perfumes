@@ -35,3 +35,12 @@ const start = () =>
     </StrictMode>,
   )
 preloadFor(normalise(window.location.pathname)).then(start, start)
+
+// The installable app: the service worker (written by scripts/prerender.mjs)
+// keeps pages and files for offline use. The built site only, never the
+// development server or the admin.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !window.location.pathname.startsWith('/admin')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}

@@ -53,9 +53,19 @@ function fontPreloads() {
     .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`)
 }
 
+/** The app's tags (manifest, home-screen name and colours), on every page. */
+const APP_TAGS = [
+  '<link rel="manifest" href="/manifest.webmanifest" />',
+  '<meta name="mobile-web-app-capable" content="yes" />',
+  '<meta name="apple-mobile-web-app-capable" content="yes" />',
+  '<meta name="apple-mobile-web-app-title" content="NAFSAH" />',
+  '<meta name="apple-mobile-web-app-status-bar-style" content="default" />',
+]
+
 function headTags(page, preloads = []) {
   const tags = [
     ...preloads,
+    ...APP_TAGS,
     `<link rel="canonical" href="${escapeHtml(page.canonical)}" />`,
     `<meta property="og:site_name" content="Nafsah Perfumes" />`,
     `<meta property="og:type" content="${page.type === 'product' ? 'product' : 'website'}" />`,
@@ -150,6 +160,15 @@ async function main() {
   mkdirSync(resolve(dist, 'images/products'), { recursive: true })
   for (const product of PRODUCT_IMAGES) {
     writeFileSync(resolve(dist, `images/products/${product.id}.svg`), productImageSvg(product))
+  }
+
+  // The service worker, stamped with this build, and the app's tags on the
+  // not-found page too (it is not prerendered).
+  const build = Date.now().toString(36)
+  writeFileSync(resolve(dist, 'sw.js'), readFileSync(resolve(root, 'src/pwa/sw.js'), 'utf8').replace('__BUILD_ID__', build))
+  const notFound = resolve(dist, '404.html')
+  if (existsSync(notFound)) {
+    writeFileSync(notFound, readFileSync(notFound, 'utf8').replace('</head>', `${APP_TAGS.map((tag) => `    ${tag}`).join('\n')}\n  </head>`))
   }
 
   writeFileSync(resolve(dist, 'sitemap.xml'), sitemap(pages))

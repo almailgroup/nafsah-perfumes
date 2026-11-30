@@ -410,6 +410,19 @@ HTML so search engines and link previews read them without running JavaScript:
 After a deploy, submit `https://www.nafsah.com/sitemap.xml` in Google Search Console and
 Bing Webmaster Tools.
 
+## The installable app
+
+The site is a PWA: on a phone, "Add to Home Screen" (Safari) or "Install app" (Chrome)
+puts NAFSAH on the home screen, where it opens full screen with its own icon.
+
+- `public/manifest.webmanifest`: the name, colours, icons (`public/icons/`, the bronze N
+  on black) and shortcuts to Shop All, the wishlist and order tracking.
+- `src/pwa/sw.js`, written to `/sw.js` by `scripts/prerender.mjs` with the build's id:
+  pages from the network first (offline, the copy kept when last opened, else
+  `public/offline.html`), the build's hashed files kept on first use, images and fonts
+  refreshed behind their copy. Never the admin or another site.
+- Registered by `src/main.jsx` on the built site only.
+
 ## Placeholders the owner must replace
 
 This storefront is a working template. Before trading on it, replace or confirm:
