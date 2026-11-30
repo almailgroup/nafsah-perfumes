@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import GiftPanel from './gifting/GiftPanel'
 import { CompleteOrderCart } from './product/CompleteOrder'
+import { CouponField, CouponLine } from './checkout/Coupon'
 import DeliveryBadge from './trust/DeliveryBadge'
 import { TryFirstModal } from './trust/TryFirst'
 import { useCloseThenNavigate } from './header/disclosure'
@@ -389,13 +390,15 @@ export default function CartDrawer() {
               </section>
             </div>
 
-            <footer className="border-t rule px-6 pb-4 pt-4 sm:pb-5">
+            <footer className="border-t rule px-6 pb-4 pt-2 sm:pb-5">
+              <CouponField className="mb-2 border-b border-snow-200 pb-1" />
               <dl className="space-y-2 font-sans text-[14px] leading-snug rtl:font-sans-ar">
                 <div className="flex justify-between gap-4 text-snow-600">
                   <dt>{t('subtotal')}</dt>
                   <dd className="tabular-nums text-ink-950">{price(totals.subtotalFils)}</dd>
                 </div>
                 <BundleSavings totals={totals} />
+                <CouponLine totals={totals} />
                 {gift.enabled && (
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 text-snow-600">
                     <dt>{t('gifting.cart.giftBox')}</dt>

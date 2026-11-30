@@ -1,3 +1,4 @@
+import { couponDiscount } from '../lib/coupons'
 import { createContext, useContext } from 'react'
 import { bundleSavings } from '../lib/bundles'
 import { GIFT_BOX_BY_ID, GIFT_MESSAGE_MAX } from '../data/gifting'
@@ -146,7 +147,7 @@ export function detailLines(lines) {
  * sales tax line: Kuwait has not implemented VAT, and its 2026–2030 fiscal
  * plan excludes it before 2028.
  */
-export function cartTotals(detailed, gift = EMPTY_GIFT, areaId = null) {
+export function cartTotals(detailed, gift = EMPTY_GIFT, areaId = null, coupon = null) {
   const count = detailed.reduce((sum, line) => sum + line.qty, 0)
   const subtotalFils = detailed.reduce((sum, line) => sum + line.subtotalFils, 0)
   // Every complete bundle in the bag takes its saving off the merchandise.
@@ -158,15 +159,25 @@ export function cartTotals(detailed, gift = EMPTY_GIFT, areaId = null) {
     subtotalFils,
     areaId,
   })
+  // A coupon (lib/coupons) comes off the merchandise after the bundle saving,
+  // once the order reaches its minimum; below it, it waits and says how far.
+  const merchandiseFils = subtotalFils - bundleDiscountFils
+  const couponMet = Boolean(coupon) && count > 0 && merchandiseFils >= coupon.minOrderFils
+  const couponDiscountFils = couponMet ? couponDiscount(coupon, merchandiseFils) : 0
+  const couponShortFils = coupon && count > 0 && !couponMet ? coupon.minOrderFils - merchandiseFils : 0
   return {
     count,
     subtotalFils,
     bundles,
     bundleDiscountFils,
+    merchandiseFils,
+    coupon: coupon && count > 0 ? coupon : null,
+    couponDiscountFils,
+    couponShortFils,
     giftFils,
     shippingFils,
     remoteSurchargeFils,
-    totalFils: subtotalFils - bundleDiscountFils + giftFils + shippingFils + remoteSurchargeFils,
+    totalFils: merchandiseFils - couponDiscountFils + giftFils + shippingFils + remoteSurchargeFils,
     freeShipping,
     remainingForFreeFils,
   }

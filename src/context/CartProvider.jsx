@@ -19,9 +19,19 @@ import {
   writeStored,
 } from './cart-context'
 import { formatOf } from '../data/products'
+import { checkCoupon, findCoupon, readUsedCoupons } from '../lib/coupons'
 import { lineId } from '../lib/format'
 
 const DEV = Boolean(import.meta.env?.DEV)
+
+const COUPON_KEY = 'nafsah.coupon.v1'
+const readStoredCoupon = () => {
+  try {
+    return typeof window === 'undefined' ? null : window.localStorage.getItem(COUPON_KEY) || null
+  } catch {
+    return null
+  }
+}
 
 export function CartProvider({ children }) {
   const [lines, dispatch] = useReducer(cartReducer, undefined, readStoredCart)
@@ -101,6 +111,7 @@ export function CartProvider({ children }) {
   const clearCart = useCallback(() => {
     dispatch({ type: 'clear' })
     setGiftState(sanitizeGift(null))
+    setCouponCode(null)
   }, [])
 
   /** setGift(patch) merges; a function patch receives the current gift. */
@@ -131,7 +142,36 @@ export function CartProvider({ children }) {
   const closeCheckout = useCallback(() => setCheckoutOpen(false), [])
 
   const detailed = useMemo(() => detailLines(lines), [lines])
-  const totals = useMemo(() => cartTotals(detailed, gift, deliveryAreaId), [detailed, gift, deliveryAreaId])
+  // The coupon code applied to the order, kept with the bag. One that has
+  // since expired or been used drops out of the totals.
+  const [couponCode, setCouponCode] = useState(readStoredCoupon)
+  useEffect(() => {
+    try {
+      if (couponCode) window.localStorage.setItem(COUPON_KEY, couponCode)
+      else window.localStorage.removeItem(COUPON_KEY)
+    } catch {
+      // Storage blocked: the code holds for this visit.
+    }
+  }, [couponCode])
+  const coupon = useMemo(() => {
+    const found = findCoupon(couponCode)
+    if (!found) return null
+    const check = checkCoupon(found.code, { merchandiseFils: Number.MAX_SAFE_INTEGER, used: readUsedCoupons() })
+    return check.status === 'ok' ? found : null
+  }, [couponCode])
+
+  const totals = useMemo(() => cartTotals(detailed, gift, deliveryAreaId, coupon), [detailed, gift, deliveryAreaId, coupon])
+  const totalsRef = useRef(totals)
+  totalsRef.current = totals
+
+  /** Apply a code: → checkCoupon's result; applied when its status is 'ok'. */
+  const applyCoupon = useCallback((code) => {
+    const { subtotalFils, bundleDiscountFils } = totalsRef.current
+    const result = checkCoupon(code, { merchandiseFils: subtotalFils - bundleDiscountFils, used: readUsedCoupons() })
+    if (result.status === 'ok') setCouponCode(result.coupon.code)
+    return result
+  }, [])
+  const removeCoupon = useCallback(() => setCouponCode(null), [])
 
   const value = useMemo(
     () => ({
@@ -154,6 +194,8 @@ export function CartProvider({ children }) {
       openCheckout,
       closeCheckout,
       lastAddedAt,
+      applyCoupon,
+      removeCoupon,
     }),
     [
       detailed,
@@ -174,6 +216,8 @@ export function CartProvider({ children }) {
       openCheckout,
       closeCheckout,
       lastAddedAt,
+      applyCoupon,
+      removeCoupon,
     ],
   )
 

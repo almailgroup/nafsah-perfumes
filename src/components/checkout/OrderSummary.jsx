@@ -1,4 +1,5 @@
 import BundleSavings from '../BundleSavings'
+import { CouponField, CouponLine } from './Coupon'
 import { TestTube } from 'lucide-react'
 import { ArchVial } from '../ui/Arch'
 import { Eyebrow } from '../ui/Ornament'
@@ -17,7 +18,7 @@ import { classNames, formatMl, formatNumber, formatPrice } from '../../lib/forma
  * `areaChosen` false adds the outlying-area fee as a note, since the area —
  * and so the fee — is not known yet.
  */
-export default function OrderSummary({ lines, totals, gift, areaChosen = true, title, headingId, className }) {
+export default function OrderSummary({ lines, totals, gift, areaChosen = true, editable = false, title, headingId, className }) {
   const { lang, t, tr } = useLocale()
   const price = (fils) => formatPrice(fils, lang)
   const box = gift?.enabled ? GIFT_BOX_BY_ID[gift.boxId] : null
@@ -69,12 +70,14 @@ export default function OrderSummary({ lines, totals, gift, areaChosen = true, t
         ))}
       </ul>
 
+      {editable && <CouponField className="mt-4 border-y border-snow-200 py-1" />}
       <dl className="mt-4 space-y-2 font-sans text-[14px] leading-snug rtl:font-sans-ar">
         <div className="flex justify-between gap-4 text-snow-600">
           <dt>{t('subtotal')}</dt>
           <dd className="tabular-nums text-ink-950">{price(totals.subtotalFils)}</dd>
         </div>
         <BundleSavings totals={totals} />
+        <CouponLine totals={totals} />
         {box && (
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 text-snow-600">
             <dt>{t('checkout.summary.giftBox')}</dt>

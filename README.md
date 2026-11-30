@@ -253,7 +253,8 @@ as it was.
 | Admin section | File | What it controls |
 |---|---|---|
 | Products | `src/content/products/<id>.json` (one per product; the file name is the id) | Name, short description, photos, price, category, wearer, family, best seller / new; folded away: full description, notes, how it wears, layering, bottle colours |
-| Deals | `src/content/deals.json` | A lower price on one size of a product |
+| Deals | `src/content/deals.json` | A lower price on one size of a product, and when the deals end (the homepage Deals banner counts down to it; the deal prices stop then) |
+| Coupons | `src/content/coupons.json` | Codes for a percentage or KWD off, with an expiry date, a minimum order and "once per visitor". Checked in the browser until the shop has a server, so for public promotions only |
 | Bundles | `src/content/bundles.json` | Products sold together and the bundle price |
 | Shop settings | `src/content/settings.json` | Sizes on sale, delivery fee, free-delivery threshold, cut-off, return window |
 

@@ -199,6 +199,17 @@ const config = {
           format: 'json',
           fields: [
             {
+              name: 'endsAt',
+              label: 'Deals end',
+              hint: 'Kuwait time. The homepage Deals banner counts down to it, and the deal prices stop at that moment. Leave empty for no end.',
+              widget: 'datetime',
+              required: false,
+              format: 'YYYY-MM-DDTHH:mm',
+              date_format: 'YYYY-MM-DD',
+              time_format: 'HH:mm',
+              picker_utc: false,
+            },
+            {
               name: 'deals',
               label: 'Deals',
               hint: 'A lower price on one size of a product. The usual price is shown crossed out.',
@@ -240,6 +251,40 @@ const config = {
                   ],
                 },
                 kwd('price', 'Bundle price', 'In KWD, lower than the products bought apart'),
+              ],
+            },
+          ],
+        },
+        {
+          name: 'coupons',
+          label: 'Coupons',
+          file: 'src/content/coupons.json',
+          format: 'json',
+          fields: [
+            {
+              name: 'coupons',
+              label: 'Coupon codes',
+              hint: 'Checked in the shopper\'s browser until the shop has a server: use them for public promotions. "Once per visitor" is kept per device.',
+              widget: 'list',
+              required: false,
+              summary: '{{fields.code}} — {{fields.type}} {{fields.value}}',
+              fields: [
+                { name: 'code', label: 'Code', widget: 'string', hint: 'Letters and numbers, e.g. WELCOME10', pattern: ['^[A-Za-z0-9-]{3,24}$', '3 to 24 letters, numbers or dashes'] },
+                {
+                  name: 'type',
+                  label: 'Discount type',
+                  widget: 'select',
+                  options: [
+                    { label: 'Percentage off', value: 'percent' },
+                    { label: 'Fixed amount off (KWD)', value: 'fixed' },
+                  ],
+                  default: 'percent',
+                },
+                { name: 'value', label: 'Discount', widget: 'number', value_type: 'float', min: 0.5, step: 0.5, hint: 'A percentage (e.g. 10) or KWD (e.g. 5)' },
+                { name: 'expires', label: 'Expires', widget: 'datetime', required: false, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false, hint: 'Valid until the end of this day, Kuwait time. Empty: no expiry.' },
+                kwd('minOrder', 'Minimum order', 'In KWD, after bundle savings. 0 for none'),
+                { name: 'oncePerVisitor', label: 'Once per visitor', widget: 'boolean', default: true },
+                { name: 'active', label: 'Active', widget: 'boolean', default: true },
               ],
             },
           ],

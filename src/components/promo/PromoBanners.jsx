@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { DEAL_PRODUCTS, PRODUCTS, PRODUCTS_BY_ID } from '../../data/products'
+import { DEALS_ENDS_AT } from '../../data/deals'
 import { policyVars } from '../../data/policy'
 import { useLocale } from '../../i18n/locale-context'
 import { BUNDLES_ON_SALE } from '../../lib/bundles'
@@ -8,6 +9,7 @@ import { Link } from '../../router/RouterProvider'
 import { SHIPPING, collectionPath } from '../../router/router-context'
 import { ArchVial } from '../ui/Arch'
 import { Eyebrow } from '../ui/Ornament'
+import Countdown from './Countdown'
 
 // Newest first, ties in catalogue order: the newest fragrance on sale.
 const NEWEST = [...PRODUCTS].filter((p) => p.isNew).sort((a, b) => b.year - a.year)[0] ?? null
@@ -47,6 +49,8 @@ function useBanners() {
       body: t('shop.banner.deals.body'),
       cta: t('shop.banner.deals.cta'),
       to: collectionPath('deals'),
+      // Counts down to the deals' end, set in the admin (src/data/deals.js).
+      endsAt: DEALS_ENDS_AT,
     })
   }
   if (BUNDLES_ON_SALE.length) {
@@ -96,6 +100,7 @@ function BannerCopy({ banner, headingLevel: Heading, dark, compact }) {
       <p className={classNames('t-copy mt-3 max-w-[42ch] sm:mt-4', compact && 'max-sm:hidden', dark ? 'text-snow-300' : 'text-snow-600')}>
         {banner.body}
       </p>
+      {banner.endsAt && <Countdown endsAt={banner.endsAt} tone={dark ? 'dark' : 'paper'} className="mt-4 sm:mt-5" />}
       <Link to={banner.to} className={classNames(compact ? 'mt-4' : 'mt-6', 'w-full sm:mt-8 sm:w-auto', dark ? 'btn-paper' : 'btn-ink')}>
         {banner.cta}
       </Link>

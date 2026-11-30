@@ -8,6 +8,7 @@ import { SHOP, useRouter } from '../router/router-context'
 import Confirmation from './checkout/Confirmation'
 import DeliveryStep from './checkout/DeliveryStep'
 import DetailsStep from './checkout/DetailsStep'
+import { markCouponUsed } from '../lib/coupons'
 import OrderSummary from './checkout/OrderSummary'
 import ReviewStep from './checkout/ReviewStep'
 import StepRail from './checkout/StepRail'
@@ -181,6 +182,7 @@ export default function CheckoutModal() {
       payTimer.current = null
       setReceipt(snapshot)
       setStatus('confirmed')
+      if (totals.coupon && totals.couponDiscountFils > 0) markCouponUsed(totals.coupon.code)
       // The order is placed: its draft, cart, gift and area go with it.
       setForm(EMPTY_FORM)
       setDeliveryAreaId(null)
@@ -223,7 +225,7 @@ export default function CheckoutModal() {
   const Forward = isRtl ? ArrowLeft : ArrowRight
   const Backward = isRtl ? ArrowRight : ArrowLeft
   const summary = (
-    <OrderSummary lines={lines} totals={totals} gift={gift} areaChosen={Boolean(deliveryAreaId)} />
+    <OrderSummary lines={lines} totals={totals} gift={gift} areaChosen={Boolean(deliveryAreaId)} editable />
   )
   const stepProps = { form, errors, onChange: update, headingRef }
 
@@ -391,6 +393,7 @@ export default function CheckoutModal() {
                           headingId="checkout-aside-summary"
                           lines={lines}
                           totals={totals}
+                          editable
                           gift={gift}
                           areaChosen={Boolean(deliveryAreaId)}
                         />
