@@ -20,7 +20,7 @@ export default function RatingBadge({ productId, onClick, className }) {
   const count = tc('reviews.count', summary.count)
   const content = (
     <>
-      {/* Seen: stars, "4.6 · 3 reviews" ("٤٫٦، ٣ مراجعات" — a middle dot
+      {/* Seen: stars, "4.6 · 3 reviews" ("٤.٦، ٣ مراجعات" — a middle dot
           beside Arabic-Indic digits reads as a zero). Heard: "4.6 out of 5,
           3 reviews". The figures and the separator share one inline run, so
           the separator keeps its spaces. */}

@@ -264,9 +264,9 @@ describe('deliveryVars', () => {
       remoteDays: '1',
     })
     expect(deliveryVars('ar')).toEqual({
-      threshold: 'د.ك. ٧٥٫٠٠٠',
-      shipping: 'د.ك. ٥٫٥٠٠',
-      surcharge: 'د.ك. ٢٫٠٠٠',
+      threshold: 'د.ك. ٧٥.٠٠٠',
+      shipping: 'د.ك. ٥.٥٠٠',
+      surcharge: 'د.ك. ٢.٠٠٠',
       cutoff: '١٤:٠٠',
       returnDays: '٣٠',
       remoteDays: '١',

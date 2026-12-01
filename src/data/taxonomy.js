@@ -62,7 +62,7 @@ export const FAMILIES = [
   {
     id: 'gourmand',
     en: 'Gourmand 2.0',
-    ar: 'غورماند ٢٫٠',
+    ar: 'غورماند ٢.٠',
     short: { en: 'Gourmand', ar: 'غورماند' },
     blurb: {
       en: 'Coffee, dates and cardamom: warmth without the sugar.',

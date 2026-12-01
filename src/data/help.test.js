@@ -58,7 +58,7 @@ describe('policy copy', () => {
       founded: '1974',
     })
     expect(policyVars('ar')).toMatchObject({
-      threshold: 'د.ك. ٧٥٫٠٠٠',
+      threshold: 'د.ك. ٧٥.٠٠٠',
       cutoff: '١٤:٠٠',
       restDays: 'الجمعة',
       returnPeriod: '٣٠ يوماً',

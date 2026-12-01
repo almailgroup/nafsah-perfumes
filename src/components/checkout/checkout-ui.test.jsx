@@ -67,7 +67,7 @@ describe('Confirmation', () => {
     expect(html).toContain('منطقة بعيدة')
     expect(html).toContain('علبة السدو التذكارية')
     expect(html).toContain('عيد مبارك')
-    expect(html).toContain('د.ك. ١٣٣٫٥٠٠')
+    expect(html).toContain('د.ك. ١٣٣.٥٠٠')
     // The driver calls the recipient, not the buyer.
     expect(html).toContain('⁦+965 5555 1234⁩')
     expect(arabicText(html)).not.toMatch(/[0-9]/)

@@ -75,7 +75,7 @@ describe('normalizeText', () => {
   })
 
   it('reads Arabic-Indic digits as Latin and punctuation as space', () => {
-    expect(normalizeText('غورماند ٢٫٠')).toBe('غورماند 2 0')
+    expect(normalizeText('غورماند ٢.٠')).toBe('غورماند 2 0')
     expect(normalizeText("Ta'if — Rose, & Oud")).toBe('taif rose oud')
     expect(normalizeText(null)).toBe('')
   })

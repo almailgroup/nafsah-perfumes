@@ -9,7 +9,7 @@
  */
 
 /**
- * Arabic mode writes numbers in Arabic-Indic digits (٧٥٫٠٠٠). Set this to
+ * Arabic mode writes numbers in Arabic-Indic digits (٧٥.٠٠٠). Set this to
  * false and Arabic mode keeps Latin digits (75.000) everywhere instead.
  */
 export const ARABIC_DIGITS = true
@@ -22,12 +22,14 @@ const NONE = '—'
 const KWD_EN = 'KWD'
 const KWD_AR = 'د.ك.'
 
-// Latin character → Arabic script. The minus gets an Arabic letter mark in
+// Latin character → Arabic script. The decimal point stays a point: the
+// Arabic decimal mark (٫) reads as a comma to most shoppers, so ١٨٫٠٠٠ looked
+// like eighteen thousand dinars. The minus gets an Arabic letter mark in
 // front, as the platform's own Arabic data does, so it stays on the right of
 // the number in a right-to-left line.
 const TO_ARABIC = {
   ...Object.fromEntries([...'٠١٢٣٤٥٦٧٨٩'].map((d, i) => [String(i), d])),
-  '.': '٫',
+  '.': '.',
   ',': '٬',
   '%': '٪',
   '-': '\u061C-',
@@ -82,7 +84,7 @@ export const pluralCategory = (count, lang = 'en') => pluralRules(lang).select(c
 /**
  * A price in fils, always to three decimals.
  *   en → "KWD 1,250.000"
- *   ar → "د.ك. ١٬٢٥٠٫٠٠٠" (or "د.ك. 1,250.000" with ARABIC_DIGITS off)
+ *   ar → "د.ك. ١٬٢٥٠.٠٠٠" (or "د.ك. 1,250.000" with ARABIC_DIGITS off)
  * Not a number → "—", never "KWD NaN".
  */
 export const formatPrice = (fils, lang = 'en', { arabicDigits = ARABIC_DIGITS } = {}) => {

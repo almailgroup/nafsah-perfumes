@@ -41,11 +41,11 @@ describe('formatPrice — English', () => {
 
 describe('formatPrice — Arabic', () => {
   it.each([
-    [75000, 'د.ك. ٧٥٫٠٠٠'],
-    [4500, 'د.ك. ٤٫٥٠٠'],
-    [0, 'د.ك. ٠٫٠٠٠'],
-    [1250000, 'د.ك. ١٬٢٥٠٫٠٠٠'],
-    [1234567890, 'د.ك. ١٬٢٣٤٬٥٦٧٫٨٩٠'],
+    [75000, 'د.ك. ٧٥.٠٠٠'],
+    [4500, 'د.ك. ٤.٥٠٠'],
+    [0, 'د.ك. ٠.٠٠٠'],
+    [1250000, 'د.ك. ١٬٢٥٠.٠٠٠'],
+    [1234567890, 'د.ك. ١٬٢٣٤٬٥٦٧.٨٩٠'],
   ])('%s fils → %s', (fils, expected) => {
     expect(formatPrice(fils, 'ar')).toBe(expected)
   })
@@ -85,13 +85,13 @@ describe('formatPrice — rounding and guards', () => {
 
   it('formats negatives with the sign before the amount', () => {
     expect(formatPrice(-5000)).toBe('-KWD 5.000')
-    expect(formatPrice(-5000, 'ar')).toBe(`د.ك. ${ALM}-٥٫٠٠٠`)
+    expect(formatPrice(-5000, 'ar')).toBe(`د.ك. ${ALM}-٥.٠٠٠`)
     expect(formatPrice(-0.4)).toBe('KWD 0.000')
   })
 
   it('accepts numeric strings, in either script', () => {
     expect(formatPrice('75000')).toBe('KWD 75.000')
-    expect(formatPrice('٧٥٠٠٠', 'ar')).toBe('د.ك. ٧٥٫٠٠٠')
+    expect(formatPrice('٧٥٠٠٠', 'ar')).toBe('د.ك. ٧٥.٠٠٠')
   })
 
   it.each([NaN, Infinity, -Infinity, null, undefined, '', '  ', 'abc', {}, []])(
@@ -118,14 +118,14 @@ describe('toFils / fromFils', () => {
 describe('formatNumber', () => {
   it('groups and keeps decimals in both scripts', () => {
     expect(formatNumber(1234.5)).toBe('1,234.5')
-    expect(formatNumber(1234.5, 'ar')).toBe('١٬٢٣٤٫٥')
+    expect(formatNumber(1234.5, 'ar')).toBe('١٬٢٣٤.٥')
     expect(formatNumber(12, 'ar')).toBe('١٢')
   })
 
   it('passes Intl options through', () => {
     expect(formatNumber(2019, 'ar', { useGrouping: false })).toBe('٢٠١٩')
     expect(formatNumber(4.25, 'en', { maximumFractionDigits: 1 })).toBe('4.3')
-    expect(formatNumber(4.25, 'ar', { maximumFractionDigits: 1 })).toBe('٤٫٣')
+    expect(formatNumber(4.25, 'ar', { maximumFractionDigits: 1 })).toBe('٤.٣')
   })
 
   it('honours the Latin-digit option in Arabic', () => {
@@ -164,7 +164,7 @@ describe('formatMl / formatHours', () => {
     expect(formatHours(11, 'ar')).toBe('١١ ساعة')
     expect(formatHours(2, 'ar')).toBe('ساعتان')
     expect(formatHours(1, 'ar')).toBe('ساعة واحدة')
-    expect(formatHours(7.5, 'ar')).toBe('٧٫٥ ساعة')
+    expect(formatHours(7.5, 'ar')).toBe('٧.٥ ساعة')
     expect(formatHours(1.04, 'ar')).toBe('ساعة واحدة')
     expect(formatHours('٨', 'ar')).toBe('٨ ساعات')
     expect(formatHours(undefined, 'ar')).toBe('—')

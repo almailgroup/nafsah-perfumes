@@ -210,7 +210,7 @@ describe('/shop', () => {
     expect(shopHeading({ families: ['rose'], format: 'sample' }, locale).title).toBe('Rose & Florals')
     const ar = shopHeading({ format: 'sample' }, localeFor('ar'))
     expect(ar.title).toBe('عيّنات ٢ مل')
-    expect(ar.lede).toContain('٣٫٥٠٠')
+    expect(ar.lede).toContain('٣.٥٠٠')
   })
 
   it('shows the banners, then the categories and the wearers, with their counts', () => {

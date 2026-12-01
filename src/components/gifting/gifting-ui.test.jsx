@@ -98,7 +98,7 @@ describe('GiftPanel', () => {
     const html = render('ar', <GiftPanel />, { gift: GIFT_ON })
     const text = visibleText(html)
     expect(text).not.toMatch(/[0-9]/)
-    expect(text).toContain('د.ك. ٤٫٥٠٠')
+    expect(text).toContain('د.ك. ٤.٥٠٠')
     expect(text).toContain('١١ / ٢٠٠')
     expect(text).toContain('مجاني')
   })

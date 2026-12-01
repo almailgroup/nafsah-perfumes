@@ -238,7 +238,7 @@ describe('ProductCard v4', () => {
     const html = card('oud-noir', {}, 'ar')
     expect(priceLine(html)).toBe(`يبدأ من ${formatPrice(priced(OUD).priceFils, 'ar')}`)
     expect(priceLine(withProduct(ONE_SIZE, {}, 'ar'))).toBe(formatPrice(ONE_SIZE.formats[0].priceFils, 'ar'))
-    expect(addLabel(html)).toMatch(/^أضف إلى السلة: العود الأسود، .+، د\.ك\. [٠-٩]+٫[٠-٩]{3}$/)
+    expect(addLabel(html)).toMatch(/^أضف إلى السلة: العود الأسود، .+، د\.ك\. [٠-٩]+.[٠-٩]{3}$/)
     expect(text(addButton(html))).toBe('أضف إلى السلة')
     expect(text(html)).not.toMatch(/[0-9]/)
     expect(text(html)).not.toContain('·')
