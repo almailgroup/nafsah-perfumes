@@ -230,7 +230,7 @@ describe('t / tc / tr', () => {
   })
 
   it('t still reads the real dictionary', () => {
-    expect(translate('ar', 'awayFromFree', { amount: 'د.ك. ٥.٠٠٠' })).toBe('يفصلك د.ك. ٥.٠٠٠ عن التوصيل المجاني')
+    expect(translate('ar', 'awayFromFree', { amount: 'د.ك. ٥' })).toBe('يفصلك د.ك. ٥ عن التوصيل المجاني')
     expect(translate('en', 'announce')).toEqual(CORE.en.announce)
   })
 

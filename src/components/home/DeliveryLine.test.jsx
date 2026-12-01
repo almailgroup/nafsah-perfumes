@@ -82,7 +82,7 @@ describe('DeliveryLine', () => {
     expect(lines(render('en'))[1]).toBe(
       'Al Khiran, Al Wafra, Sabah Al-Ahmad and other outlying areas: delivery in 2 days, +KWD 2.000',
     )
-    expect(lines(render('ar'))[1]).toMatch(/التوصيل خلال يومين برسوم إضافية د\.ك\. ٢.٠٠٠$/)
+    expect(lines(render('ar'))[1]).toMatch(/التوصيل خلال يومين برسوم إضافية د\.ك\. ٢$/)
     expect(lines(render('en', { caveat: false }))).toHaveLength(1)
   })
 

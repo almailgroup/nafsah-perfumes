@@ -69,14 +69,14 @@ describe('DeliveryBadge', () => {
     expect(render('en')).toBe(
       'Same-day delivery — order within 3 h 12 min Al Khiran, Al Wafra, Sabah Al-Ahmad and other outlying areas: delivery in 2 days, +KWD 2.000',
     )
-    expect(render('ar')).toMatch(/التوصيل خلال يومين برسوم إضافية د\.ك\. ٢.٠٠٠$/)
+    expect(render('ar')).toMatch(/التوصيل خلال يومين برسوم إضافية د\.ك\. ٢$/)
   })
 
   it('names a chosen remote area, its day and its fee — never same-day', () => {
     at(kuwait(SUNDAY, '10:48'))
     expect(render('en', { areaId: 'khiran' })).toBe('Delivery to Al Khiran on Tuesday Outlying-area fee: +KWD 2.000')
     expect(render('ar', { areaId: 'khiran' })).toBe(
-      'التوصيل إلى الخيران يوم الثلاثاء رسوم إضافية للمناطق البعيدة: د.ك. ٢.٠٠٠',
+      'التوصيل إلى الخيران يوم الثلاثاء رسوم إضافية للمناطق البعيدة: د.ك. ٢',
     )
   })
 

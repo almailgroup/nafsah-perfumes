@@ -82,9 +82,11 @@ const pluralRules = (lang) =>
 export const pluralCategory = (count, lang = 'en') => pluralRules(lang).select(count)
 
 /**
- * A price in fils, always to three decimals.
- *   en → "KWD 1,250.000"
- *   ar → "د.ك. ١٬٢٥٠.٠٠٠" (or "د.ك. 1,250.000" with ARABIC_DIGITS off)
+ * A price in fils.
+ *   en → "KWD 1,250.000", always to three decimals
+ *   ar → "د.ك. ١٬٢٥٠" for whole dinars, "د.ك. ١٨.٩٩٩" with fils: the Arabic
+ *        zero (٠) is itself a dot, so the point was lost among them
+ *        (or Latin digits with ARABIC_DIGITS off)
  * Not a number → "—", never "KWD NaN".
  */
 export const formatPrice = (fils, lang = 'en', { arabicDigits = ARABIC_DIGITS } = {}) => {
@@ -95,8 +97,12 @@ export const formatPrice = (fils, lang = 'en', { arabicDigits = ARABIC_DIGITS } 
   const whole = Math.round(Math.abs(value))
   const sign = value < 0 && whole !== 0 ? '-' : ''
   const dinars = latinNumber({ maximumFractionDigits: 0 }).format(Math.floor(whole / 1000))
-  const latin = `${dinars}.${String(whole % 1000).padStart(3, '0')}`
-  if (lang === 'ar') return `${KWD_AR} ${inScript(sign + latin, lang, arabicDigits)}`
+  const fraction = whole % 1000
+  const latin = `${dinars}.${String(fraction).padStart(3, '0')}`
+  if (lang === 'ar') {
+    const shown = fraction === 0 ? dinars : latin
+    return `${KWD_AR} ${inScript(sign + shown, lang, arabicDigits)}`
+  }
   return `${sign}${KWD_EN} ${latin}`
 }
 

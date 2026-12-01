@@ -49,7 +49,7 @@ describe('FormatToggle', () => {
 
   it('writes Arabic labels, volumes and prices in Arabic-Indic digits', () => {
     const shown = text(render('ar', { product: PRODUCTS_BY_ID['dehn-al-oud'], value: 'tola', variant: 'compact' }))
-    expect(shown).toContain('تولة دهن ١٢ مل د.ك. ١٢٠.٠٠٠')
+    expect(shown).toContain('تولة دهن ١٢ مل د.ك. ١٢٠')
     expect(shown).not.toMatch(/[0-9]/)
   })
 

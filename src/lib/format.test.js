@@ -41,13 +41,21 @@ describe('formatPrice — English', () => {
 
 describe('formatPrice — Arabic', () => {
   it.each([
-    [75000, 'د.ك. ٧٥.٠٠٠'],
+    [75000, 'د.ك. ٧٥'],
     [4500, 'د.ك. ٤.٥٠٠'],
-    [0, 'د.ك. ٠.٠٠٠'],
-    [1250000, 'د.ك. ١٬٢٥٠.٠٠٠'],
+    [0, 'د.ك. ٠'],
+    [1250000, 'د.ك. ١٬٢٥٠'],
     [1234567890, 'د.ك. ١٬٢٣٤٬٥٦٧.٨٩٠'],
+    [18999, 'د.ك. ١٨.٩٩٩'],
+    [18050, 'د.ك. ١٨.٠٥٠'],
   ])('%s fils → %s', (fils, expected) => {
     expect(formatPrice(fils, 'ar')).toBe(expected)
+  })
+
+  it('shows whole dinars without decimals in Arabic only, where a point is lost among Arabic zeros', () => {
+    expect(formatPrice(18000, 'ar')).toBe('د.ك. ١٨')
+    expect(formatPrice(18000, 'en')).toBe('KWD 18.000')
+    expect(formatPrice(18001, 'ar')).toBe('د.ك. ١٨.٠٠١')
   })
 
   it('puts the symbol first and carries no direction marks', () => {
@@ -63,8 +71,8 @@ describe('formatPrice — Arabic', () => {
   })
 
   it('keeps Latin digits when the flag is off', () => {
-    expect(formatPrice(75000, 'ar', { arabicDigits: false })).toBe('د.ك. 75.000')
-    expect(formatPrice(1250000, 'ar', { arabicDigits: false })).toBe('د.ك. 1,250.000')
+    expect(formatPrice(75000, 'ar', { arabicDigits: false })).toBe('د.ك. 75')
+    expect(formatPrice(1250000, 'ar', { arabicDigits: false })).toBe('د.ك. 1,250')
     // The flag only ever changes Arabic.
     expect(formatPrice(1250000, 'en', { arabicDigits: false })).toBe('KWD 1,250.000')
   })
@@ -85,13 +93,13 @@ describe('formatPrice — rounding and guards', () => {
 
   it('formats negatives with the sign before the amount', () => {
     expect(formatPrice(-5000)).toBe('-KWD 5.000')
-    expect(formatPrice(-5000, 'ar')).toBe(`د.ك. ${ALM}-٥.٠٠٠`)
+    expect(formatPrice(-5000, 'ar')).toBe(`د.ك. ${ALM}-٥`)
     expect(formatPrice(-0.4)).toBe('KWD 0.000')
   })
 
   it('accepts numeric strings, in either script', () => {
     expect(formatPrice('75000')).toBe('KWD 75.000')
-    expect(formatPrice('٧٥٠٠٠', 'ar')).toBe('د.ك. ٧٥.٠٠٠')
+    expect(formatPrice('٧٥٠٠٠', 'ar')).toBe('د.ك. ٧٥')
   })
 
   it.each([NaN, Infinity, -Infinity, null, undefined, '', '  ', 'abc', {}, []])(
